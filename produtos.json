@@ -1,4 +1,27 @@
 [
+   {
+    "id": "xiaomi-17t-5g-512gb",
+    "categoria": "mobile",
+    "keywords": [
+      "xiaomi",
+      "17t",
+      "celular",
+      "smartphone",
+      "512gb",
+      "12gb",
+      "leica",
+      "5g",
+      "nfc",
+      "mobile"
+    ],
+    "titulo": "Xiaomi 17T 5G 512GB • 12GB RAM • Câmera Leica",
+    "badge": "Destaque 512GB 📸",
+    "badgeCor": "bg-brand-yellow text-slate-950",
+    "opiniao": "A partir de R$ 4.127 no ML! Tela AMOLED 6,59\" 120Hz, bateria de 6.500 mAh e lentes Leica com zoom óptico 5x. Aviso sincero: confira na descrição do vendedor se o lote inclui a fonte do carregador.",
+    "alerta": "512GB • NFC • Homologado Anatel",
+    "link": "https://meli.la/1D9G5gq",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_980208-MLA112454464266_062026-F.webp"
+  },
   {
     "id": "gta-vi-ps5-black-friday",
     "categoria": "tech",
@@ -26,27 +49,28 @@
     "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_856639-MLA122241548609_112026-F.webp"
   },
   {
-    "id": "xiaomi-17t-5g-512gb",
-    "categoria": "mobile",
+    "id": "espelho-decorativo-curadoria",
+    "categoria": "casa",
     "keywords": [
-      "xiaomi",
-      "17t",
-      "celular",
-      "smartphone",
-      "512gb",
-      "12gb",
-      "leica",
-      "5g",
-      "nfc",
-      "mobile"
+      "espelho",
+      "espelho grande",
+      "espelho corpo inteiro",
+      "espelho organico",
+      "espelho led",
+      "decoracao",
+      "casa",
+      "quarto",
+      "sala",
+      "presente",
+      "natal"
     ],
-    "titulo": "Xiaomi 17T 5G 512GB • 12GB RAM • Câmera Leica",
-    "badge": "Destaque 512GB 📸",
-    "badgeCor": "bg-brand-yellow text-slate-950",
-    "opiniao": "A partir de R$ 4.127 no ML! Tela AMOLED 6,59\" 120Hz, bateria de 6.500 mAh e lentes Leica com zoom óptico 5x. Aviso sincero: confira na descrição do vendedor se o lote inclui a fonte do carregador.",
-    "alerta": "512GB • NFC • Homologado Anatel",
-    "link": "https://meli.la/1D9G5gq",
-    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_980208-MLA112454464266_062026-F.webp"
+    "titulo": "Espelho Decorativo [COMPLETAR MODELO/MEDIDA]",
+    "badge": "Pedido VIP 🪞",
+    "badgeCor": "bg-amber-500 text-slate-950",
+    "opiniao": "Garimpado especialmente após pedido aqui da comunidade! Dá amplitude, ilumina o ambiente e transforma qualquer canto da casa.",
+    "alerta": "Confira preço, frete e cupom ativo no Mercado Livre",
+    "link": "https://meli.la/16mpxSj",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_859177-MLA112117641164_062026-F.webp"
   },
   {
     "id": "bike-spinning-sevenfit-6kg",
