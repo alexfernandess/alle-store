@@ -261,7 +261,7 @@ function criarBlocoCupomRelampago(p) {
       <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
         <span class="text-lg font-extrabold tracking-tight text-slate-950 leading-none">R$ ${escaparHtml(p.precoPor)}</span>
         ${p.desconto ? `<span class="bg-[#FFE600] text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm leading-none">${escaparHtml(p.desconto)}</span>` : ""}
-        <span class="text-[10px] font-bold text-[#00A650] leading-none">com Cupom ›</span>
+        <span class="text-[10px] font-bold text-[#00A650] leading-none">${escaparHtml(p.textoCupom || "com Cupom ›")}</span>
       </div>
     </a>
   ` : "";
