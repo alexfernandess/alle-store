@@ -2,3 +2,6 @@
 .config.js
 .env
 .env.*
+
+# Skills e configurações locais do agente Antigravity
+.agents/
