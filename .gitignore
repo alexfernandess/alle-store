@@ -1,0 +1,4 @@
+# Arquivo oculto com dados pessoais (WhatsApp, Grupo VIP, Pix)
+.config.js
+.env
+.env.*

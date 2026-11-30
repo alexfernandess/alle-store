@@ -1,0 +1,612 @@
+// ================= CONFIGURAÇÃO PRINCIPAL =================
+// Valores padrão de produção (podem ser sobrescritos opcionalmente via window.ALLE_CONFIG)
+const ALLE_PRIV_CONFIG = window.ALLE_CONFIG || {};
+const WHATSAPP_NUM = ALLE_PRIV_CONFIG.WHATSAPP_NUM || "5561981700005";
+const WHATSAPP_DISPLAY = ALLE_PRIV_CONFIG.WHATSAPP_DISPLAY || "(61) 98170-0005";
+const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
+const PIX_COPIA_COLA = ALLE_PRIV_CONFIG.PIX_COPIA_COLA || "00020126360014br.gov.bcb.pix0114+55619817000055204000053039865802BR5910Alex Alves6009Sao Paulo62220518daqr9020142726873263041F27";
+const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!";
+
+// Dicionário de identidade visual e botões por loja parceira
+const LOJAS_CONFIG = {
+    ml: {
+        nome: "Mercado Livre",
+        badgeClass: "bg-yellow-400 text-slate-950",
+        btnClass: "bg-green-600 hover:bg-green-500 text-white"
+    },
+    magalu: {
+        nome: "Magalu",
+        badgeClass: "bg-blue-600 text-white",
+        btnClass: "bg-blue-600 hover:bg-blue-500 text-white"
+    },
+    shopee: {
+        nome: "Shopee",
+        badgeClass: "bg-orange-600 text-white",
+        btnClass: "bg-orange-600 hover:bg-orange-500 text-white"
+    },
+    amazon: {
+        nome: "Amazon",
+        badgeClass: "bg-slate-900 text-amber-400 border border-amber-400/40",
+        btnClass: "bg-amber-500 hover:bg-amber-400 text-slate-950"
+    }
+};
+
+// Identifica a loja do produto pela propriedade "loja" ou, por fallback, pelo domínio do link
+function detectarLojaProduto(p) {
+    if (p.loja && LOJAS_CONFIG[p.loja.toLowerCase()]) return p.loja.toLowerCase();
+    const link = (p.link || "").toLowerCase();
+    if (link.includes("magalu") || link.includes("magazinevoce") || link.includes("magazineluiza")) return "magalu";
+    if (link.includes("shopee") || link.includes("shp.ee")) return "shopee";
+    if (link.includes("amazon") || link.includes("amzn.to")) return "amazon";
+    return "ml"; // Padrão retrocompatível para itens antigos sem campo "loja"
+}
+
+// Retorna a chave da loja junto com suas configurações visuais
+function obterInfoLoja(p) {
+    const chave = detectarLojaProduto(p);
+    return { chave, ...LOJAS_CONFIG[chave] };
+}
+
+// Monta link wa.me codificado, personalizando o texto caso o usuário tenha buscado algo específico
+function gerarLinkZap(textoExtra = "") {
+    const msg = textoExtra
+        ? `Fala Alle Store! Procurei por "${textoExtra}" na vitrine, preciso de ajuda pra escolher!`
+        : WHATSAPP_MSG_PADRAO;
+    return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+}
+
+// Gera a URL padrão do WhatsApp e injeta nos links privados da página (WhatsApp, Grupo VIP e Pix)
+const WA_URL = gerarLinkZap();
+document.querySelectorAll("[data-link-wa]").forEach(el => {
+    el.href = WA_URL;
+});
+document.querySelectorAll("[data-link-vip]").forEach(el => {
+    el.href = GRUPO_VIP_URL;
+});
+const footerWaNumEl = document.getElementById("footerWhatsAppNum");
+if (footerWaNumEl && WHATSAPP_DISPLAY) {
+    footerWaNumEl.textContent = `: ${WHATSAPP_DISPLAY}`;
+}
+const pixEl = document.getElementById("pixCopiaCola");
+if (pixEl && PIX_COPIA_COLA) {
+    pixEl.value = PIX_COPIA_COLA;
+}
+
+// Escapa caracteres especiais para evitar quebra de HTML ou XSS ao renderizar strings dinâmicas
+function escaparHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+// Valida e sanitiza URLs para evitar protocolos inválidos (ex: javascript:) em href/src
+function sanitizarUrl(url, fallback = "#") {
+    const limpa = String(url || "").trim();
+    if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(limpa)) {
+        return limpa;
+    }
+    return fallback;
+}
+
+// Feedback visual temporário em botões (substitui o alert() padrão)
+function mostrarFeedbackBotao(btn, textoFeedback = "Copiado! ✅", duracaoMs = 2000) {
+    if (!btn) return;
+    if (!btn.dataset.textoOriginal) {
+        btn.dataset.textoOriginal = btn.innerHTML;
+    }
+    btn.innerHTML = textoFeedback;
+    btn.disabled = true;
+    setTimeout(() => {
+        btn.innerHTML = btn.dataset.textoOriginal;
+        btn.disabled = false;
+    }, duracaoMs);
+}
+
+// Re-renderiza os ícones SVG da biblioteca Lucide após injeções dinâmicas no DOM
+function atualizarIcones() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+    }
+}
+
+// ================= MODO CURADOR OCULTO (?admin=1) =================
+// Ativa ferramentas internas de curadoria quando a URL contém ?admin=1
+const MODO_ADMIN = new URLSearchParams(window.location.search).get("admin") === "1";
+
+// Exibe a barra superior do modo curador se ?admin=1 estiver ativo
+function inicializarModoAdmin() {
+    if (!MODO_ADMIN) return;
+    document.getElementById("adminBar")?.classList.remove("hidden");
+}
+
+// Monta e copia para a área de transferência um post formatado para WhatsApp com feedback suave no botão
+function copiarPostWhatsAppAdmin(id, btnEl = null) {
+    const p = PRODUTOS.find(item => item.id === id);
+    if (!p) return;
+    const loja = obterInfoLoja(p);
+    const linkSeguro = sanitizarUrl(p.link);
+    const texto = `🔥 *ACHADO DO DIA • ALLE STORE* 🛍️\n\n*${p.titulo}*\n💰 *Condição:* ${p.alerta || "Oferta verificada"}\n\n✨ *Opinião da Curadoria:*\n_${p.opiniao}_\n\n👇 *CONFERIR NA ${loja.nome.toUpperCase()}:*\n${linkSeguro}\n\n📲 *Grupo VIP Alle Store:*\n${GRUPO_VIP_URL}`;
+
+    navigator.clipboard.writeText(texto).then(() => {
+        mostrarFeedbackBotao(btnEl, "✅ Post copiado para o Zap!");
+    }).catch(() => {
+        mostrarFeedbackBotao(btnEl, "⚠️ Erro ao copiar", 2000);
+    });
+}
+
+// Abre o modal gerador de objeto JSON para novos produtos
+function abrirGeradorJson() {
+    document.getElementById("modalAdminJson")?.classList.remove("hidden");
+}
+
+// Fecha o modal gerador de JSON
+function fecharGeradorJson() {
+    document.getElementById("modalAdminJson")?.classList.add("hidden");
+}
+
+// Lê os campos do formulário admin, gera um objeto JSON formatado com slug e copia para o clipboard
+function gerarBlocoJson(btnEl = null) {
+    const titulo = document.getElementById("admTitulo").value.trim();
+    const loja = document.getElementById("admLoja").value;
+    const categoria = document.getElementById("admCategoria").value;
+    const link = document.getElementById("admLink").value.trim();
+    const imagem = document.getElementById("admImagem").value.trim();
+    const alerta = document.getElementById("admAlerta").value.trim();
+    const opiniao = document.getElementById("admOpiniao").value.trim();
+    const saida = document.getElementById("admJsonSaida");
+
+    if (!titulo || !link) {
+        if (saida) saida.value = "⚠️ Preencha pelo menos o Título e o Link antes de gerar.";
+        return;
+    }
+
+    // Gera um ID amigável (slug) sem acentos a partir do título
+    const slug = titulo
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "")
+        .slice(0, 36);
+
+    const obj = {
+        id: slug || `prod-${Date.now()}`,
+        loja,
+        categoria,
+        titulo,
+        imagem: sanitizarUrl(imagem, "https://via.placeholder.com/400"),
+        link: sanitizarUrl(link),
+        alerta: alerta || "Oferta selecionada",
+        opiniao: opiniao || "Ótimo custo-benefício selecionado pela curadoria.",
+        keywords: titulo.toLowerCase().split(" ").filter(w => w.length > 3).slice(0, 5)
+    };
+
+    const jsonStr = JSON.stringify(obj, null, 2) + ",";
+    if (saida) saida.value = jsonStr;
+
+    navigator.clipboard?.writeText(jsonStr).then(() => {
+        mostrarFeedbackBotao(btnEl, "✅ JSON gerado e copiado!");
+    });
+}
+
+// ================= PAY ME A COFFEE =================
+// Abre o modal de apoio via Pix Copia e Cola e registra evento no GA4
+function abrirModalCafe() {
+    registrarClique("apoio", "abrir_pay_me_a_coffee");
+    document.getElementById("modalCafe")?.classList.remove("hidden");
+}
+
+// Fecha o modal Pix e esconde a mensagem de confirmação
+function fecharModalCafe() {
+    document.getElementById("modalCafe")?.classList.add("hidden");
+    document.getElementById("statusCopiaPix")?.classList.add("hidden");
+}
+
+// Copia o código Pix para a área de transferência (com fallback para execCommand em navegadores antigos)
+async function copiarPixCafe() {
+    const codigo = document.getElementById("pixCopiaCola").value.trim();
+    registrarClique("apoio", "copiar_pix_cafe");
+    try {
+        await navigator.clipboard.writeText(codigo);
+        document.getElementById("statusCopiaPix").classList.remove("hidden");
+    } catch (e) {
+        const textarea = document.getElementById("pixCopiaCola");
+        textarea.select();
+        document.execCommand("copy");
+        document.getElementById("statusCopiaPix").classList.remove("hidden");
+    }
+}
+
+// Fecha o modal Pix ao clicar fora da caixa interna (no backdrop escuro)
+document.getElementById("modalCafe")?.addEventListener("click", (e) => {
+    if (e.target.id === "modalCafe") fecharModalCafe();
+});
+
+// ================= CUPOM RELÂMPAGO =================
+// Calcula horas, minutos e segundos restantes até uma data ISO; retorna expirado se o tempo acabou
+function calcularRestante(isoExpira) {
+    const diff = new Date(isoExpira).getTime() - Date.now();
+    if (isNaN(diff) || diff <= 0) return { expirado: true, hh: "00", mm: "00", ss: "00" };
+    const totalSeg = Math.floor(diff / 1000);
+    return {
+        expirado: false,
+        hh: String(Math.floor(totalSeg / 3600)).padStart(2, "0"),
+        mm: String(Math.floor((totalSeg % 3600) / 60)).padStart(2, "0"),
+        ss: String(totalSeg % 60).padStart(2, "0")
+    };
+}
+
+// Gera o HTML do bloco de oferta/cupom relâmpago com cronômetro regressivo
+function criarBlocoCupomRelampago(p) {
+    if (!p.expiraEm) return "";
+    const t = calcularRestante(p.expiraEm);
+    if (t.expirado) {
+        return `
+      <div class="rounded-lg bg-slate-200/80 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-semibold text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1.5">
+        <i data-lucide="clock" class="w-3 h-3 shrink-0"></i>
+        <span>Oferta relâmpago encerrada</span>
+      </div>
+    `;
+    }
+
+    const linkSeguro = sanitizarUrl(p.link);
+    const faixaPreco = (p.precoPor && p.precoDe) ? `
+    <a href="${linkSeguro}" onclick="registrarClique('produto_cupom', '${p.id}')" target="_blank" rel="noopener noreferrer"
+       class="block bg-[#FFFCE8] hover:bg-[#FFF7D1] transition px-2.5 py-1.5 text-slate-900">
+      <div class="text-[10px] text-slate-500 line-through leading-none">
+        R$ ${escaparHtml(p.precoDe)}${p.precoDeCentavos ? `<sup class="text-[7px] ml-0.5">${escaparHtml(p.precoDeCentavos)}</sup>` : ""}
+      </div>
+      <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
+        <span class="text-lg font-extrabold tracking-tight text-slate-950 leading-none">R$ ${escaparHtml(p.precoPor)}</span>
+        ${p.desconto ? `<span class="bg-[#FFE600] text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm leading-none">${escaparHtml(p.desconto)}</span>` : ""}
+        <span class="text-[10px] font-bold text-[#00A650] leading-none">com Cupom ›</span>
+      </div>
+    </a>
+  ` : "";
+
+    return `
+    <div class="ml-promo-box rounded-lg overflow-hidden border border-amber-400/50 shadow-sm" data-expira="${p.expiraEm}" data-prod-id="${p.id}">
+      <div class="ml-countdown bg-gradient-to-r from-[#FFBF00] via-[#FFD700] to-[#FFE600] text-slate-950 px-2 py-1 flex items-center justify-between gap-1 whitespace-nowrap">
+        <div class="flex items-center gap-1 font-black italic text-[9px] uppercase shrink-0">
+          <i data-lucide="ticket" class="w-3 h-3 stroke-[2.5] shrink-0"></i>
+          <span>OFERTA RELÂMPAGO</span>
+        </div>
+        <div class="flex items-center gap-0.5 text-[8.5px] font-semibold shrink-0">
+          <span class="cd-h bg-[#FFF7CC] text-slate-950 font-bold tabular-nums text-[9.5px] px-1 py-0.5 rounded-[3px]">${t.hh}</span>:
+          <span class="cd-m bg-[#FFF7CC] text-slate-950 font-bold tabular-nums text-[9.5px] px-1 py-0.5 rounded-[3px]">${t.mm}</span>:
+          <span class="cd-s bg-[#FFF7CC] text-slate-950 font-bold tabular-nums text-[9.5px] px-1 py-0.5 rounded-[3px]">${t.ss}</span>
+        </div>
+      </div>
+      ${faixaPreco}
+    </div>
+  `;
+}
+
+// Atualiza a cada segundo todos os cronômetros relâmpago ativos na tela
+function atualizarContadores() {
+    document.querySelectorAll(".ml-promo-box").forEach(box => {
+        const t = calcularRestante(box.dataset.expira);
+        if (t.expirado) {
+            box.className = "rounded-lg bg-slate-200/80 dark:bg-slate-800 px-2.5 py-1 text-[10px] font-semibold text-slate-500 flex items-center justify-center gap-1.5";
+            box.innerHTML = `<i data-lucide="clock" class="w-3 h-3 shrink-0"></i><span>Oferta relâmpago encerrada</span>`;
+            atualizarIcones();
+            return;
+        }
+        const hEl = box.querySelector(".cd-h");
+        const mEl = box.querySelector(".cd-m");
+        const sEl = box.querySelector(".cd-s");
+        if (hEl) hEl.textContent = t.hh;
+        if (mEl) mEl.textContent = t.mm;
+        if (sEl && sEl.textContent !== t.ss) sEl.innerHTML = `<span class="tick-anim">${t.ss}</span>`;
+    });
+}
+setInterval(atualizarContadores, 1000);
+
+// ================= VITRINE SPA & FILTROS =================
+// Estado global do catálogo e dos filtros ativos
+let PRODUTOS = [];
+let categoriaAtual = "todos";
+let lojaAtual = "todas";
+let termoBusca = "";
+
+// Limpa categoria, loja e busca textual, sincronizando inputs e selects
+function resetarFiltros() {
+    categoriaAtual = "todos";
+    lojaAtual = "todas";
+    termoBusca = "";
+    ["searchDesktop", "searchMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    ["storeSelectDesktop", "storeSelectMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "todas";
+    });
+    atualizarBotoesFiltro();
+    renderizarVitrine();
+}
+
+// Filtra a vitrine por categoria e registra evento no GA4
+function filtrarCategoria(cat) {
+    categoriaAtual = cat;
+    registrarClique("categoria", cat);
+    atualizarBotoesFiltro();
+    renderizarVitrine();
+}
+
+// Filtra a vitrine por loja parceira e sincroniza os seletores de loja
+function filtrarLoja(loja) {
+    lojaAtual = loja;
+    registrarClique("loja", loja);
+    ["storeSelectDesktop", "storeSelectMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = loja;
+    });
+    atualizarBotoesFiltro();
+    renderizarVitrine();
+}
+
+// Atualiza o destaque visual das abas de categoria e das pílulas de loja
+function atualizarBotoesFiltro() {
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+        const ativo = btn.dataset.cat === categoriaAtual;
+        btn.className = `cat-btn shrink-0 px-3 py-1 rounded-lg text-xs font-bold transition ${ativo
+            ? "bg-brand-yellow text-slate-950 shadow-sm"
+            : "text-slate-700 dark:text-slate-300 hover:bg-slate-300/60 dark:hover:bg-slate-800"
+            }`;
+    });
+
+    document.querySelectorAll(".store-pill").forEach(pill => {
+        const ativo = pill.dataset.store === lojaAtual;
+        pill.className = `store-pill px-3 py-1.5 rounded-xl text-xs font-bold transition shrink-0 ${ativo
+            ? "bg-slate-900 dark:bg-brand-yellow text-white dark:text-slate-950 shadow"
+            : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-yellow"
+            }`;
+    });
+}
+
+// Renderiza os 4 primeiros produtos na grade 2x2 do Bento Grid
+function renderizarBentoGrid() {
+    const grid2x2 = document.getElementById("bentoGrid2x2");
+    if (!grid2x2 || PRODUTOS.length === 0) return;
+
+    const destaques = PRODUTOS.slice(0, 4);
+    grid2x2.innerHTML = destaques.map(p => {
+        const linkSeguro = sanitizarUrl(p.link);
+        const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
+        return `
+    <a href="${linkSeguro}" onclick="registrarClique('bento_2x2', '${p.id}')" target="_blank" rel="noopener noreferrer"
+       class="group rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col items-center text-center hover:border-brand-yellow transition">
+      <div class="w-full h-16 bg-white rounded-xl p-1.5 flex items-center justify-center overflow-hidden">
+        <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" class="max-h-14 object-contain group-hover:scale-105 transition" />
+      </div>
+      <span class="text-[10px] font-bold line-clamp-1 mt-1.5 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+    </a>
+  `;
+    }).join("");
+}
+
+// Reorganiza a lista para evitar dois produtos da mesma categoria lado a lado (preservando a ordem sempre que possível)
+function intercalarCategorias(lista) {
+    if (lista.length <= 2) return lista;
+    const pendentes = [...lista];
+    const resultado = [];
+
+    while (pendentes.length > 0) {
+        const ultimaCat = resultado.length > 0 ? resultado[resultado.length - 1].categoria : null;
+        let idx = pendentes.findIndex(item => item.categoria !== ultimaCat);
+        if (idx === -1) idx = 0;
+        resultado.push(pendentes.splice(idx, 1)[0]);
+    }
+    return resultado;
+}
+
+// Renderiza os cards da vitrine (seja no modo lista compartilhada ou no catálogo filtrado)
+function renderizarVitrine() {
+    const grid = document.getElementById("produtosGrid");
+    const tituloEl = document.getElementById("vitrineTitulo");
+    const contadorEl = document.getElementById("contadorResultados");
+    const bentoSection = document.getElementById("bentoSection");
+
+    let filtrados = [];
+
+    if (modoListaCompartilhada) {
+        if (bentoSection) bentoSection.classList.add("hidden");
+        filtrados = modoListaCompartilhada.itens
+            .map(id => PRODUTOS.find(p => p.id === id))
+            .filter(Boolean);
+        if (tituloEl) tituloEl.textContent = "Itens escolhidos na lista";
+    } else {
+        if (bentoSection) bentoSection.classList.remove("hidden");
+        filtrados = PRODUTOS.filter(p => {
+            const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;
+            const matchLoja = lojaAtual === "todas" || detectarLojaProduto(p) === lojaAtual;
+            const matchBusca = !termoBusca ||
+                p.titulo.toLowerCase().includes(termoBusca) ||
+                (p.opiniao && p.opiniao.toLowerCase().includes(termoBusca)) ||
+                (p.keywords && p.keywords.some(k => termoBusca.includes(k)));
+            return matchCat && matchLoja && matchBusca;
+        });
+        if (categoriaAtual === "todos") {
+            filtrados = intercalarCategorias(filtrados);
+        }
+        if (tituloEl) tituloEl.textContent = "Catálogo de Achados";
+    }
+
+    if (contadorEl) {
+        contadorEl.textContent = `${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}`;
+    }
+
+    // Estado vazio com CTA para pedir ajuda no WhatsApp ou limpar filtros
+    if (filtrados.length === 0) {
+        const linkBuscaZap = termoBusca ? gerarLinkZap(termoBusca) : WA_URL;
+        grid.innerHTML = `
+      <div class="col-span-full rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-3">
+        <p class="font-bold text-lg">Nenhum achado encontrado com esse filtro!</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Se precisa de ajuda para encontrar um produto específico, eu garimpo grátis pra você no Zap!</p>
+        <div class="flex flex-wrap justify-center gap-3 pt-1">
+          <a href="${linkBuscaZap}" onclick="registrarClique('whatsapp', 'busca_vazia')" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir no Zap agora
+          </a>
+          <button onclick="resetarFiltros()"
+            class="inline-flex items-center gap-2 bg-slate-200 dark:bg-slate-800 font-bold text-sm px-5 py-2.5 rounded-xl transition">
+            Limpar filtros
+          </button>
+        </div>
+      </div>`;
+        atualizarIcones();
+        return;
+    }
+
+    // Monta cada card de produto com badge de loja, botão de wishlist, curadoria e ações contextuais
+    grid.innerHTML = filtrados.map(p => {
+        const expirou = p.expiraEm && calcularRestante(p.expiraEm).expirado;
+        const mostrarBadge = p.badge && !expirou;
+        const textoAlerta = (expirou && p.alertaExpirado) ? p.alertaExpirado : p.alerta;
+        const lojaInfo = obterInfoLoja(p);
+        const salvo = itemEstaNaWishlist(p.id);
+        const linkSeguro = sanitizarUrl(p.link);
+        const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/400");
+
+        const msgPresenteZap = encodeURIComponent(`Oi! Vi a lista de presentes na Alle Store e quero avisar que vou dar o item: *${p.titulo}* 🎁`);
+
+        return `
+      <article class="group flex flex-col justify-between rounded-3xl bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-brand-yellow/60 transition duration-300">
+        <div>
+          <div class="relative h-48 ${p.imagemCheia ? "bg-slate-950 p-0" : "bg-white p-4"} flex items-center justify-center overflow-hidden">
+            <span class="absolute top-3 left-3 z-20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg shadow ${lojaInfo.badgeClass}">
+              ${lojaInfo.nome}
+            </span>
+
+            <button type="button" onclick="toggleItemWishlist('${p.id}')" aria-label="Salvar na Minha Lista"
+              title="${salvo ? "Remover da Minha Lista" : "Salvar na Minha Lista de Presentes"}"
+              class="absolute top-2.5 right-2.5 z-20 w-9 h-9 rounded-full bg-slate-900/80 hover:bg-slate-950 text-white backdrop-blur flex items-center justify-center shadow transition transform active:scale-90">
+              <span class="text-base leading-none">${salvo ? "❤️" : "🤍"}</span>
+            </button>
+
+            ${mostrarBadge ? `
+              <span class="absolute bottom-2.5 left-3 z-20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow ${p.badgeCor}">
+                ${escaparHtml(p.badge)}
+              </span>
+            ` : ""}
+
+            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}"
+              onerror="this.style.display='none';"
+              class="relative z-10 ${p.imagemCheia ? "w-full h-full object-contain" : "max-h-40 object-contain"} group-hover:scale-105 transition duration-300" />
+          </div>
+
+          <div class="p-3.5 space-y-2.5">
+            ${criarBlocoCupomRelampago(p)}
+            <h2 class="font-extrabold text-sm leading-snug line-clamp-2">${escaparHtml(p.titulo)}</h2>
+            <div class="rounded-2xl bg-slate-100 dark:bg-slate-800/60 p-3 border border-slate-200/70 dark:border-slate-700/50">
+              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-brand-yellow mb-1">Curadoria Alle Store</p>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escaparHtml(p.opiniao)}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="px-3.5 pb-4 pt-1 space-y-2">
+          ${!p.precoPor || expirou ? `
+            <p class="text-xs font-bold text-amber-600 dark:text-brand-yellow flex items-center gap-1.5">
+              <i data-lucide="tag" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>${escaparHtml(textoAlerta)}</span>
+            </p>
+          ` : ""}
+
+          <a href="${linkSeguro}" onclick="registrarClique('produto_${lojaInfo.chave}', '${p.id}')" target="_blank" rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 ${lojaInfo.btnClass} font-bold text-xs py-3 px-4 rounded-xl transition shadow-md">
+            Ver oferta na ${lojaInfo.nome}
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+
+          ${modoListaCompartilhada ? `
+            <a href="https://wa.me/?text=${msgPresenteZap}" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-brand-yellow border border-amber-500/30 font-bold text-[11px] py-2 px-3 rounded-xl transition">
+              🎁 Vou dar este (Avisar no Zap)
+            </a>
+          ` : ""}
+
+          ${MODO_ADMIN ? `
+            <button type="button" onclick="copiarPostWhatsAppAdmin('${p.id}', this)"
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-brand-yellow border border-brand-yellow/40 font-bold text-[11px] py-2 px-3 rounded-xl transition">
+              📋 Copiar Post Zap (Curador)
+            </button>
+          ` : ""}
+        </div>
+      </article>
+    `;
+    }).join("");
+
+    atualizarIcones();
+}
+
+// ================= LISTENERS & INICIALIZAÇÃO =================
+// Registra eventos de clique e digitação nos filtros e buscas
+document.querySelectorAll(".cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => filtrarCategoria(btn.dataset.cat));
+});
+
+document.querySelectorAll(".store-pill").forEach(pill => {
+    pill.addEventListener("click", () => filtrarLoja(pill.dataset.store));
+});
+
+["storeSelectDesktop", "storeSelectMobile"].forEach(id => {
+    document.getElementById(id)?.addEventListener("change", (e) => filtrarLoja(e.target.value));
+});
+
+["searchDesktop", "searchMobile"].forEach(id => {
+    document.getElementById(id)?.addEventListener("input", (e) => {
+        termoBusca = e.target.value.trim().toLowerCase();
+        renderizarVitrine();
+    });
+});
+
+// Alterna e foca a barra de busca no mobile
+function abrirBuscaMobile() {
+    const bar = document.getElementById("mobileSearchBar");
+    bar.classList.toggle("hidden");
+    if (!bar.classList.contains("hidden")) {
+        document.getElementById("searchMobile")?.focus();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+}
+
+// Alternância de tema (Modo Claro por padrão; só ativa escuro se salvo como "dark")
+const html = document.documentElement;
+if (localStorage.getItem("theme") === "dark") {
+    html.classList.add("dark");
+} else {
+    html.classList.remove("dark");
+}
+
+document.getElementById("themeToggle")?.addEventListener("click", () => {
+    html.classList.toggle("dark");
+    localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
+});
+
+// Carrega produtos.json sem cache agressivo e inicializa a aplicação
+async function carregarCatalogo() {
+    try {
+        const resp = await fetch(`produtos.json?v=${Date.now()}`);
+        if (!resp.ok) throw new Error("Falha ao carregar produtos.json");
+        PRODUTOS = await resp.json();
+
+        const btnTodos = document.getElementById("btnTodos");
+        if (btnTodos) btnTodos.textContent = `Tudo (${PRODUTOS.length})`;
+
+        carregarWishlistLocal();
+        verificarUrlListaCompartilhada();
+        inicializarModoAdmin();
+        atualizarBotoesFiltro();
+        renderizarBentoGrid();
+        renderizarVitrine();
+        atualizarIcones();
+    } catch (err) {
+        console.error("Erro ao carregar catálogo:", err);
+    }
+}
+
+carregarCatalogo();
