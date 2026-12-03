@@ -1,5 +1,40 @@
 [
   {
+    "id": "ml-cuscuzeira-aco-inox-tramontina-solar-22l-inducao-gas",
+    "loja": "ml",
+    "categoria": "casa",
+    "preco": 329.83,
+    "keywords": [
+      "cuscuzeira",
+      "tramontina",
+      "tramontina solar",
+      "solar",
+      "aco inox",
+      "aço inox",
+      "inox",
+      "2,2l",
+      "2.2l",
+      "inducao",
+      "indução",
+      "gas",
+      "gás",
+      "panela",
+      "cozinha",
+      "casa",
+      "casa nova",
+      "casamento",
+      "presente",
+      "natal"
+    ],
+    "titulo": "Cuscuzeira Aço Inox Tramontina Solar 2,2L (Indução e Gás)",
+    "badge": "12% OFF • Loja Oficial 🔥",
+    "badgeCor": "bg-green-600 text-white",
+    "opiniao": "Clássica linha Tramontina Solar em aço inox (funciona em fogão de indução e a gás), vendida pela Loja Oficial Haven Plus com nota 4,7 ⭐ (71 avaliações) e +100 vendidos! Últimas 5 unidades e ainda sai por R$ 319,83 ativando o cupom de R$ 10 OFF por seguir a loja.",
+    "alerta": "De R$ 376,77 por R$ 329,83 (ou R$ 319,83 c/ cupom seguindo a loja) no ML",
+    "link": "https://meli.la/2cACBWH",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_649178-MLB92887392694_092025-F-cuscuzeira-aco-inox-tramontina-solar-22l-inducao-e-gas-top.webp"
+  },
+  {
     "id": "ml-panettone-chocotone-gotas-chocolate-lindt-390g",
     "loja": "ml",
     "categoria": "natal",
@@ -69,6 +104,33 @@
     "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_786349-MLA113662134517_062026-F.webp"
   },
   {
+    "id": "notebook-samsung-galaxy-book4-core-5-magalu",
+    "loja": "magalu",
+    "categoria": "setup",
+    "keywords": [
+      "notebook",
+      "samsung",
+      "galaxy book4",
+      "book4",
+      "intel",
+      "core 5",
+      "512gb",
+      "ssd",
+      "laptop",
+      "computador",
+      "estudo",
+      "trabalho",
+      "setup"
+    ],
+    "titulo": "Notebook Samsung Galaxy Book4 Intel Core 5 • 8GB RAM • 512GB SSD • 15.6\" Full HD • Win 11",
+    "badge": "Destaque Magalu 💻",
+    "badgeCor": "bg-blue-600 text-white",
+    "opiniao": "Design fino em metal, tela 15.6\" Full HD, processador Intel Core 5 e 512GB de SSD — excelente desempenho para trabalho, estudos, programação e multitarefa.",
+    "alerta": "Oferta verificada no Magalu",
+    "link": "https://magazineluiza.onelink.me/589508454/hkwumwv6",
+    "imagem": "https://a-static.mlcdn.com.br/800x560/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/magazineluiza/242119800/97a5c34f4284a3cfa152f147921464fa.jpg"
+  },
+  {
     "id": "ml-manta-para-sofa-protetor-gigante-240x150",
     "loja": "ml",
     "categoria": "casa",
@@ -97,33 +159,6 @@
     "alerta": "R$ 44,99 • Entrega FULL no Mercado Livre",
     "link": "https://meli.la/19P3cSc",
     "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_985762-MLB118126999693_092026-F-manta-para-sofa-protetor-gigante-grande-frio-luxo-240x150.webp"
-  },
-  {
-    "id": "notebook-samsung-galaxy-book4-core-5-magalu",
-    "loja": "magalu",
-    "categoria": "setup",
-    "keywords": [
-      "notebook",
-      "samsung",
-      "galaxy book4",
-      "book4",
-      "intel",
-      "core 5",
-      "512gb",
-      "ssd",
-      "laptop",
-      "computador",
-      "estudo",
-      "trabalho",
-      "setup"
-    ],
-    "titulo": "Notebook Samsung Galaxy Book4 Intel Core 5 • 8GB RAM • 512GB SSD • 15.6\" Full HD • Win 11",
-    "badge": "Destaque Magalu 💻",
-    "badgeCor": "bg-blue-600 text-white",
-    "opiniao": "Design fino em metal, tela 15.6\" Full HD, processador Intel Core 5 e 512GB de SSD — excelente desempenho para trabalho, estudos, programação e multitarefa.",
-    "alerta": "Oferta verificada no Magalu",
-    "link": "https://magazineluiza.onelink.me/589508454/hkwumwv6",
-    "imagem": "https://a-static.mlcdn.com.br/800x560/notebook-samsung-galaxy-book4-np750xgk-lg3br-intel-core-5-8gb-ram-512gb-ssd-156-full-hd-windows-11/magazineluiza/242119800/97a5c34f4284a3cfa152f147921464fa.jpg"
   },
   {
     "id": "ml-chocotone-maxi-recheio-trufa-gotas-bauducco-450g",
