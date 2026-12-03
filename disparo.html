@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de Disparo WhatsApp • Alle Store (03/12/2026)</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --bg-grad-1: rgba(250, 204, 21, 0.18);
+      --bg-grad-2: rgba(22, 163, 74, 0.14);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --inter-bg: rgba(16, 185, 129, 0.1);
+      --inter-border: rgba(16, 185, 129, 0.35);
+      --code-bg: rgba(241, 245, 249, 0.9);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg: #070d19;
+      --bg-grad-1: rgba(250, 204, 21, 0.1);
+      --bg-grad-2: rgba(16, 185, 129, 0.12);
+      --surface: rgba(17, 24, 39, 0.72);
+      --surface-strong: rgba(17, 24, 39, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ffe600;
+      --accent-soft: rgba(255, 230, 0, 0.14);
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+      --inter-bg: rgba(16, 185, 129, 0.12);
+      --inter-border: rgba(52, 211, 153, 0.35);
+      --code-bg: rgba(15, 23, 42, 0.85);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, var(--bg-grad-1), transparent 36%),
+        radial-gradient(circle at 90% 15%, var(--bg-grad-2), transparent 38%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .topbar-inner {
+      padding: 14px 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ffe600, #f59e0b);
+      color: #0f172a;
+      font-weight: 900;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+    }
+
+    .stat-pill.progress {
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+    }
+
+    html.dark .stat-pill.progress {
+      color: #4ade80;
+    }
+
+    .icon-btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 10px;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .filters::-webkit-scrollbar { display: none; }
+
+    .filter-btn {
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ffe600, #f59e0b);
+      color: #0f172a;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    main {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .offer-block {
+      border-radius: 24px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .offer-header {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 18px;
+      align-items: center;
+    }
+
+    @media (max-width: 720px) {
+      .offer-header { grid-template-columns: 1fr; }
+    }
+
+    .img-box {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 140px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .img-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      font-size: 11px;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-hover);
+      border-color: transparent;
+      color: #ffffff;
+    }
+
+    .btn-copy {
+      background: linear-gradient(135deg, #ffe600, #f59e0b);
+      border-color: transparent;
+      color: #0f172a;
+    }
+
+    .btn-copy:hover {
+      filter: brightness(1.04);
+      border-color: transparent;
+    }
+
+    .btn-check.sent {
+      background: rgba(22, 163, 74, 0.16);
+      border-color: rgba(22, 163, 74, 0.45);
+      color: #15803d;
+    }
+
+    html.dark .btn-check.sent {
+      color: #4ade80;
+    }
+
+    .offer-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .badge.step {
+      background: #0f172a;
+      color: #ffe600;
+    }
+
+    html.dark .badge.step {
+      background: #ffe600;
+      color: #0f172a;
+    }
+
+    .offer-title {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .offer-price {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .price-old {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-now {
+      font-size: 22px;
+      font-weight: 900;
+      color: #15803d;
+    }
+
+    html.dark .price-now {
+      color: #4ade80;
+    }
+
+    .offer-link {
+      font-size: 12px;
+      color: var(--muted);
+      word-break: break-all;
+    }
+
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .channels-grid { grid-template-columns: 1fr; }
+    }
+
+    .channel-card {
+      border-radius: 18px;
+      padding: 14px;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .channel-card.is-sent {
+      border-color: rgba(22, 163, 74, 0.45);
+      opacity: 0.82;
+    }
+
+    .channel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .channel-title {
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .msg-pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-family: inherit;
+      font-size: 13px;
+      line-height: 1.48;
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-actions .btn {
+      flex: 1;
+      min-width: 130px;
+    }
+
+    .inter-block {
+      border-radius: 24px;
+      padding: 20px;
+      background: var(--inter-bg);
+      border: 1.5px dashed var(--inter-border);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .inter-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #047857;
+    }
+
+    html.dark .inter-label {
+      color: #34d399;
+    }
+
+    .status-screens {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .screen-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .screen-box:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .screen-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .hidden { display: none !important; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 60;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-logo">A</div>
+          <div>
+            <h1>Painel Operacional de Disparo • Alle Store</h1>
+            <p>Edição 03/12/2026 • Promoções &amp; Cupons Verificados • Roteiro Intercalado Anti-Fadiga</p>
+          </div>
+        </div>
+        <div class="stats-bar">
+          <span class="stat-pill" id="statOfertas">5 ofertas</span>
+          <span class="stat-pill" id="statInter">3 intermediárias</span>
+          <span class="stat-pill progress" id="statProgresso">0/0 enviados</span>
+          <button type="button" class="icon-btn" id="btnResetChecklist" title="Limpar marcações de hoje">↺ Resetar</button>
+          <button type="button" class="icon-btn" id="btnTheme">🌙 Tema</button>
+        </div>
+      </div>
+
+      <nav class="filters" aria-label="Filtros por canal">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos (Roteiro Intercalado)</button>
+        <button type="button" class="filter-btn" data-filter="bairro">🏘️ Grupos do Bairro</button>
+        <button type="button" class="filter-btn" data-filter="amigos">💬 Amigos / Resenha</button>
+        <button type="button" class="filter-btn" data-filter="vip">🔥 Grupo VIP</button>
+        <button type="button" class="filter-btn" data-filter="status">📱 Status (2 Telas)</button>
+        <button type="button" class="filter-btn" data-filter="intermediaria">🌿 Mensagens Intermediárias</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="roteiroContainer"></main>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="copyCanvas" class="hidden"></canvas>
+
+  <script>
+    const DATA_EDICAO = "2026-12-03";
+    const STORAGE_CHECK_KEY = `alle_disparo_checks_${DATA_EDICAO}`;
+    const STORAGE_THEME_KEY = "alle_disparo_theme";
+    const PORTAL_URL = "https://alexfernandess.github.io/alle-store/";
+    const GRUPO_VIP_URL = "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
+
+    const ROTEIRO = [
+      {
+        tipo: "oferta",
+        id: "oferta-lindt-390g",
+        ordem: "OFERTA 1",
+        categoria: "Natal & Panetones",
+        selo: "1º em Panetones • 50% OFF • Full Super",
+        titulo: "Panettone Chocotone Gotas de Chocolate Lindt 390g",
+        precoDe: "R$ 99,99",
+        precoPor: "R$ 49,90",
+        desconto: "50% OFF",
+        link: "https://meli.la/14TRfDX",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_824798-MLB121198621447_112026-F.webp",
+        canais: {
+          bairro: `Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje para o Natal:\n\n🎄 *Panettone Chocotone Gotas de Chocolate Lindt 390g*\nÉ o 1º mais vendido em Panetones no Mercado Livre (+100 mil vendidos, nota 4,7 ⭐) com entrega *Full Super*.\n💰 De ~R$ 99,99~ por *R$ 49,90* (*50% OFF*)\n🔗 https://meli.la/14TRfDX\n\nConfira mais *Promoções & Cupons Verificados* e presentes até R$ 100 no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Olha o *Panettone Lindt 390g* que caiu pela metade do preço hoje (entrega *Full Super* entre hoje e amanhã) 👇\n\n🎄 *Panettone Gotas de Chocolate Lindt 390g*\nDe ~R$ 99,99~ por *R$ 49,90* (*50% OFF*) — 1º mais vendido do ML (+100 mil vendidos). Ótimo pra garantir a sobremesa ou amigo oculto antes que acabe!\n👉 https://meli.la/14TRfDX\n\nMais *Promoções & Cupons Verificados* reunidos aqui:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎄 *Panettone Chocotone Gotas de Chocolate Lindt — 390g*\n⭐ Nota 4,7 (4.003 avaliações) | +100 mil vendidos | *1º em Panetones (Mais Vendido)* | ⚡ *Full Super*\n✨ Gotas de chocolate Lindt com textura macia — *OFERTAÇO* relâmpago + cupom de *R$ 5 OFF em compras a partir de R$ 79 seguindo a loja*.\n💰 De ~R$ 99,99~ por *R$ 49,90 (50% OFF)*\n👉 Link direto: https://meli.la/14TRfDX\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _Oferta verificada agora — preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🎄 *OFERTAÇO: Panettone Lindt 390g com 50% OFF!*\nDe ~R$ 99,99~ por *R$ 49,90* com entrega Full Super ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🎄 *Panettone Lindt Gotas 390g (R$ 49,90):* https://meli.la/14TRfDX\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+        }
+      },
+      {
+        tipo: "intermediaria",
+        id: "inter-1-lista-presentes",
+        ordem: "INTERCALAÇÃO 1",
+        tema: "Guia Passo a Passo: Lista de Presentes no Portal Alle Store",
+        versaoGrupos: `🎁 *Dica rápida: você sabia que pode montar sua Lista de Presentes grátis no Portal Alle Store?*\n\nFunciona sem criar conta nem senha e evita presente repetido no *Natal, Amigo Oculto, Aniversário ou Chá de Casa Nova*:\n\n1️⃣ Acesse ${PORTAL_URL}\n2️⃣ Navegue pelas categorias (incluindo *Natal & Panetones* e o filtro *Presentes até R$ 100*)\n3️⃣ Toque no ❤️ nos seus produtos favoritos para salvar na *Minha Lista*\n4️⃣ Clique em *Compartilhar no WhatsApp* e envie para a família ou amigos — quem for presentear já avisa em 1 toque!\n\n_Promoções & Cupons Verificados em um só lugar._ ✨`,
+        versaoStatus: `🎁 *Monte sua Lista de Presentes de Natal grátis!*\nEscolha seus favoritos no portal, toque no ❤️ e compartilhe o link no WhatsApp sem presente repetido.\n🌐 ${PORTAL_URL}`
+      },
+      {
+        tipo: "oferta",
+        id: "oferta-bodyaction-900g",
+        ordem: "OFERTA 2",
+        categoria: "Suplementos",
+        selo: "59% OFF • Mais Vendido • FULL + Frete Grátis",
+        titulo: "Proteína Bodyaction Isolate Definition Sabor Chocolate 900g",
+        precoDe: "R$ 235,17",
+        precoPor: "R$ 95,99",
+        desconto: "59% OFF",
+        link: "https://meli.la/2RHukfq",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_786349-MLA113662134517_062026-F.webp",
+        canais: {
+          bairro: `Pessoal do bairro, ótima opção pra quem treina ou busca suplemento com custo-benefício hoje:\n\n💪 *Proteína Bodyaction Isolate Definition Chocolate 900g*\n4ª mais vendida da marca (+10 mil vendidos e nota 4,7 ⭐), com entrega *FULL* e *frete grátis*.\n💰 De ~R$ 235,17~ por *R$ 95,99* (*59% OFF*)\n🔗 https://meli.la/2RHukfq\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Pra quem treina, olha o preço dessa *Proteína Bodyaction Isolate 900g* hoje com *FULL* e *frete grátis* 👇\n\n💪 *Bodyaction Isolate Definition Chocolate 900g*\nDe ~R$ 235,17~ por *R$ 95,99* (*59% OFF*)! 26g de proteína por dose, 0% gordura e mais de 10 mil vendidos.\n👉 https://meli.la/2RHukfq\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n💪 *Proteína Bodyaction Isolate Definition Sabor Chocolate — 900g*\n⭐ Nota 4,7 (5.839 avaliações) | +10 mil vendidos | *4º em Suplementos Bodyaction* | ⚡ *FULL*\n✨ 26g de proteína por porção (30g), 1,8g de carboidratos, 0% gorduras e sem glúten _(também há Baunilha e Morango no anúncio)_.\n💰 De ~R$ 235,17~ por *R$ 95,99 (59% OFF)* com *Frete Grátis* _(ou opção em 4x de R$ 27,48 sem juros por R$ 109,90)_\n👉 Link direto: https://meli.la/2RHukfq\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🔥 *59% OFF na Proteína Bodyaction Isolate 900g!*\nDe ~R$ 235,17~ por *R$ 95,99* + Frete Grátis e entrega FULL ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n💪 *Proteína Bodyaction Isolate 900g (R$ 95,99):* https://meli.la/2RHukfq\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+        }
+      },
+      {
+        tipo: "intermediaria",
+        id: "inter-2-bem-estar",
+        ordem: "INTERCALAÇÃO 2",
+        tema: "Pílula de Saúde & Bem-Estar",
+        versaoGrupos: `💧 *Pausa rápida no meio do dia:* você já bebeu água na última hora?\n\nEntre correria, tela e clima seco, a gente só lembra quando a sede já apertou. Aproveita esse lembrete para:\n• Tomar um copo cheio de água agora 🥤\n• Levantar 3 minutinhos e alongar ombros e pescoço 🧘\n• Descansar os olhos olhando para longe da tela 👀\n\nPequenas pausas mudam a disposição do resto do dia!\n\n🌿 _Dica de bem-estar Alle Store_`,
+        versaoStatus: `💧 *Lembrete do bem:* beba um copo d'água agora e alongue os ombros por 2 minutinhos!\nPequenas pausas fazem diferença na energia do dia.\n🌿 _Dica de bem-estar Alle Store_`
+      },
+      {
+        tipo: "oferta",
+        id: "oferta-bauducco-450g",
+        ordem: "OFERTA 3",
+        categoria: "Natal & Panetones",
+        selo: "24% OFF • Nota 4,8 ⭐ • Full Super",
+        titulo: "Chocotone Maxi Recheio Trufa e Gotas Bauducco 450g",
+        precoDe: "R$ 78,82",
+        precoPor: "R$ 59,90",
+        desconto: "24% OFF",
+        link: "https://meli.la/1acrUdq",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_630791-MLU72535088669_102023-F.webp",
+        canais: {
+          bairro: `Pessoal do bairro, mais um achado natalino bem avaliado que baixou hoje no Mercado Livre:\n\n🍫 *Chocotone Maxi Recheio Trufa e Gotas Bauducco 450g*\nNota 4,8 ⭐ (+10 mil vendidos), fermentação natural, bastante recheio de trufa e entrega *Full Super*.\n💰 De ~R$ 78,82~ por *R$ 59,90* (*24% OFF*)\n🔗 https://meli.la/1acrUdq\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Olha esse *Chocotone Bauducco Maxi Trufa 450g* com entrega *Full Super* e desconto bom hoje 👇\n\n🍫 *Bauducco Maxi Recheio Trufa e Gotas 450g*\nDe ~R$ 78,82~ por *R$ 59,90* (*24% OFF*) — nota 4,8 ⭐ e alerta de últimas unidades no anúncio!\n👉 https://meli.la/1acrUdq\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🍫 *Chocotone Maxi Recheio Trufa e Gotas Bauducco — 450g*\n⭐ Nota 4,8 (1.360 avaliações) | +10 mil vendidos | *8º em Panetones (Mais Vendido)* | ⚡ *Full Super*\n✨ Fermentação natural com muito recheio de trufa e gotas de chocolate _(alerta de últimas unidades no estoque!)_.\n💰 De ~R$ 78,82~ por *R$ 59,90 (24% OFF)* ou *12x de R$ 5,90*\n👉 Link direto: https://meli.la/1acrUdq\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Últimas unidades — preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🍫 *Chocotone Bauducco Maxi Trufa 450g com 24% OFF!*\nDe ~R$ 78,82~ por *R$ 59,90* • Nota 4,8 ⭐ e entrega Full Super ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🍫 *Chocotone Bauducco Trufa 450g (R$ 59,90):* https://meli.la/1acrUdq\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+        }
+      },
+      {
+        tipo: "intermediaria",
+        id: "inter-3-enquete",
+        ordem: "INTERCALAÇÃO 3",
+        tema: "Enquete Rápida de Curadoria",
+        versaoGrupos: `🗳️ *Enquete rápida da Alle Store!* O que você mais quer ver nas próximas buscas de *Promoções & Cupons Verificados*?\n\nResponda com o número aqui no grupo 👇\n1️⃣ *Presentes de Natal até R$ 100*\n2️⃣ *Casa & Cozinha*\n3️⃣ *Tech, Celulares & Setup*\n4️⃣ *Esporte & Suplementos*\n\n_Se estiver procurando algum produto específico, pode mandar o nome aqui que eu garimpo o melhor preço!_ 🔎`,
+        versaoStatus: `🗳️ *O que você quer ver nos próximos achados?*\n1) Presentes até R$ 100 | 2) Casa & Cozinha | 3) Tech | 4) Suplementos\nResponda aqui no direct que eu garimpo pra você! 🔎`
+      },
+      {
+        tipo: "oferta",
+        id: "oferta-manta-sofa",
+        ordem: "OFERTA 4",
+        categoria: "Casa & Decor",
+        selo: "Nota 4,8 ⭐ • FULL • 5 Cores",
+        titulo: "Manta para Sofá Protetor Gigante Luxo 2,40m x 1,50m",
+        precoDe: "",
+        precoPor: "R$ 44,99",
+        desconto: "",
+        link: "https://meli.la/19P3cSc",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_985762-MLB118126999693_092026-F-manta-para-sofa-protetor-gigante-grande-frio-luxo-240x150.webp",
+        canais: {
+          bairro: `Pessoal do bairro, dica prática pra quem quer renovar ou proteger o sofá para as visitas de fim de ano:\n\n🛋️ *Manta para Sofá Protetor Gigante Luxo (2,40m x 1,50m)*\nNota 4,8 ⭐ (+500 vendidos), tamanho gigante com franjas, 5 cores disponíveis e entrega *FULL*.\n💰 Por *R$ 44,99*\n🔗 https://meli.la/19P3cSc\n\nConfira mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Achado barato pra dar cara nova na sala gastando pouco (e chega rapidinho no *FULL*) 👇\n\n🛋️ *Manta Protetora Gigante para Sofá 2,40m x 1,50m*\nApenas *R$ 44,99* com nota 4,8 ⭐, franjas e 5 opções de cores no anúncio.\n👉 https://meli.la/19P3cSc\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🛋️ *Manta para Sofá Protetor Gigante Luxo — 2,40m x 1,50m*\n⭐ Nota 4,8 (52 avaliações) | +500 vendidos | ⚡ *FULL* _(entrega rápida)_\n✨ Tamanho gigante com franjas para proteger e renovar o sofá — cor *Areia* e outras 4 cores disponíveis.\n💰 Por *R$ 44,99*\n👉 Link direto: https://meli.la/19P3cSc\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🛋️ *Manta Gigante para Sofá (2,40m x 1,50m) por R$ 44,99!*\nNota 4,8 ⭐ • 5 cores disponíveis • Entrega rápida FULL ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🛋️ *Manta Gigante para Sofá 2,40x1,50 (R$ 44,99):* https://meli.la/19P3cSc\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+        }
+      },
+      {
+        tipo: "oferta",
+        id: "oferta-lindt-50cacau",
+        ordem: "OFERTA 5",
+        categoria: "Natal & Panetones",
+        selo: "50% Cacau • Full Super • Caixa Presenteável",
+        titulo: "Panettone Lindt Natal Gotas de Chocolate 50% Cacau 400g",
+        precoDe: "",
+        precoPor: "R$ 85,41",
+        desconto: "",
+        link: "https://meli.la/29Vu6Xz",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_676094-MLA99359648276_112025-F.webp",
+        canais: {
+          bairro: `Pessoal do bairro, pra quem prefere chocolate amargo ou procura um presente elegante de Natal abaixo de R$ 100:\n\n🎁 *Panettone Lindt Natal Gotas de Chocolate 50% Cacau 400g*\nNota 4,5 ⭐ (+100 vendidos), caixa presenteável especial de Natal e entrega *Full Super*.\n💰 Por *R$ 85,41*\n🔗 https://meli.la/29Vu6Xz\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Opção diferenciada pra presente ou sobremesa de Natal abaixo de R$ 100 com entrega *Full Super* 👇\n\n🎁 *Panettone Lindt Natal 50% Cacau 400g*\nSai por *R$ 85,41* (ou 12x de R$ 8,41), gotas de chocolate amargo 50% cacau em caixa presenteável.\n👉 https://meli.la/29Vu6Xz\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎁 *Panettone Lindt Natal Gotas de Chocolate 50% Cacau — 400g*\n⭐ Nota 4,5 (13 avaliações) | +100 vendidos | ⚡ *Full Super*\n✨ Edição especial de Natal com gotas de chocolate amargo 50% cacau e caixa presenteável elegante — abaixo de R$ 100!\n💰 Por *R$ 85,41* _(ou 12x de R$ 8,41)_\n👉 Link direto: https://meli.la/29Vu6Xz\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🎁 *Panettone Lindt Natal 50% Cacau (400g) abaixo de R$ 100!*\nPor *R$ 85,41* em caixa presenteável + entrega Full Super ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🎁 *Panettone Lindt 50% Cacau 400g (R$ 85,41):* https://meli.la/29Vu6Xz\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+        }
+      }
+    ];
+
+    let filtroAtivo = "todos";
+    let checks = loadChecks();
+
+    function loadChecks() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CHECK_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function saveChecks() {
+      localStorage.setItem(STORAGE_CHECK_KEY, JSON.stringify(checks));
+      atualizarProgresso();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function waUrl(texto) {
+      return `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;
+    }
+
+    async function copiarTexto(texto, btn) {
+      try {
+        await navigator.clipboard.writeText(texto);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      if (btn) {
+        const orig = btn.dataset.orig || btn.innerHTML;
+        btn.dataset.orig = orig;
+        btn.innerHTML = "Copiado! ✅";
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      }
+      showToast("Mensagem copiada! ✅");
+    }
+
+    async function copiarImagem(url, nomeArquivo, btn) {
+      const orig = btn.dataset.orig || btn.innerHTML;
+      btn.dataset.orig = orig;
+      btn.innerHTML = "⏳ Copiando...";
+      try {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+        });
+        const canvas = document.getElementById("copyCanvas");
+        canvas.width = img.naturalWidth || 800;
+        canvas.height = img.naturalHeight || 800;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob || !navigator.clipboard || typeof ClipboardItem === "undefined") {
+          throw new Error("Clipboard image unsupported");
+        }
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        btn.innerHTML = "Imagem copiada! ✅";
+        showToast("Imagem copiada — cole com Ctrl+V no WhatsApp! ✅");
+      } catch {
+        btn.innerHTML = "⬇️ Baixando...";
+        baixarImagem(url, nomeArquivo);
+        showToast("Navegador bloqueou cópia direta — iniciando download da imagem.");
+      }
+      setTimeout(() => { btn.innerHTML = orig; }, 2200);
+    }
+
+    async function baixarImagem(url, nomeArquivo) {
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("fetch failed");
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = nomeArquivo || "oferta-alle-store.webp";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      } catch {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function toggleCheck(key) {
+      checks[key] = !checks[key];
+      saveChecks();
+      renderizar();
+    }
+
+    function atualizarProgresso() {
+      let total = 0;
+      let feitos = 0;
+      ROTEIRO.forEach(item => {
+        if (item.tipo === "oferta") {
+          ["bairro", "amigos", "vip", "status"].forEach(c => {
+            total++;
+            if (checks[`${item.id}__${c}`]) feitos++;
+          });
+        } else {
+          ["grupos", "status"].forEach(c => {
+            total++;
+            if (checks[`${item.id}__${c}`]) feitos++;
+          });
+        }
+      });
+      document.getElementById("statProgresso").textContent = `${feitos}/${total} enviados`;
+    }
+
+    function criarSubCardCanal(checkKey, canalId, titulo, texto) {
+      const enviado = !!checks[checkKey];
+      const visivel = filtroAtivo === "todos" || filtroAtivo === canalId;
+      return `
+        <div class="channel-card ${enviado ? "is-sent" : ""} ${visivel ? "" : "hidden"}" data-channel="${canalId}">
+          <div class="channel-head">
+            <span class="channel-title">${titulo}</span>
+            <button type="button" class="btn btn-sm btn-check ${enviado ? "sent" : ""}" data-check="${checkKey}">
+              ${enviado ? "✅ Enviado" : "☐ Marcar como Enviado"}
+            </button>
+          </div>
+          <pre class="msg-pre">${esc(texto)}</pre>
+          <div class="card-actions">
+            <button type="button" class="btn btn-copy" data-copy="${encodeURIComponent(texto)}">📋 Copiar Mensagem</button>
+            <a class="btn btn-wa" href="${waUrl(texto)}" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function criarSubCardStatus(checkKey, tela1, tela2) {
+      const enviado = !!checks[checkKey];
+      const visivel = filtroAtivo === "todos" || filtroAtivo === "status";
+      return `
+        <div class="channel-card ${enviado ? "is-sent" : ""} ${visivel ? "" : "hidden"}" data-channel="status">
+          <div class="channel-head">
+            <span class="channel-title">📱 Status do WhatsApp (2 Telas)</span>
+            <button type="button" class="btn btn-sm btn-check ${enviado ? "sent" : ""}" data-check="${checkKey}">
+              ${enviado ? "✅ Enviado" : "☐ Marcar como Enviado"}
+            </button>
+          </div>
+          <div class="status-screens">
+            <div class="screen-box">
+              <span class="screen-tag">Tela 1 — Legenda com Imagem do Produto</span>
+              <pre class="msg-pre">${esc(tela1)}</pre>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm btn-copy" data-copy="${encodeURIComponent(tela1)}">📋 Copiar Tela 1</button>
+                <a class="btn btn-sm btn-wa" href="${waUrl(tela1)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (Tela 1)</a>
+              </div>
+            </div>
+            <div class="screen-box">
+              <span class="screen-tag">Tela 2 — Texto Puro com Link Direto</span>
+              <pre class="msg-pre">${esc(tela2)}</pre>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm btn-copy" data-copy="${encodeURIComponent(tela2)}">📋 Copiar Tela 2</button>
+                <a class="btn btn-sm btn-wa" href="${waUrl(tela2)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (Tela 2)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizar() {
+      const container = document.getElementById("roteiroContainer");
+      const ofertasCount = ROTEIRO.filter(i => i.tipo === "oferta").length;
+      const interCount = ROTEIRO.filter(i => i.tipo === "intermediaria").length;
+      document.getElementById("statOfertas").textContent = `${ofertasCount} ofertas`;
+      document.getElementById("statInter").textContent = `${interCount} intermediárias`;
+
+      container.innerHTML = ROTEIRO.map(item => {
+        if (item.tipo === "intermediaria") {
+          const visivel = filtroAtivo === "todos" || filtroAtivo === "intermediaria";
+          const checkGrupos = `${item.id}__grupos`;
+          const checkStatus = `${item.id}__status`;
+          return `
+            <section class="inter-block ${visivel ? "" : "hidden"}">
+              <div>
+                <span class="inter-label">🌿 MENSAGEM INTERMEDIÁRIA (INTERCALAÇÃO) • ${esc(item.ordem)}</span>
+                <h2 class="offer-title" style="margin-top:4px;">${esc(item.tema)}</h2>
+              </div>
+              <div class="channels-grid">
+                ${criarSubCardCanal(checkGrupos, filtroAtivo === "intermediaria" ? "intermediaria" : "todos", "💬 Versão para Grupos", item.versaoGrupos)}
+                ${criarSubCardCanal(checkStatus, filtroAtivo === "intermediaria" ? "intermediaria" : "todos", "📱 Versão Curta (Status 1 Tela)", item.versaoStatus)}
+              </div>
+            </section>
+          `;
+        }
+
+        const visivelOferta = filtroAtivo !== "intermediaria";
+        return `
+          <section class="offer-block glass ${visivelOferta ? "" : "hidden"}">
+            <div class="offer-header">
+              <div class="img-box">
+                <img src="${esc(item.imagem)}" alt="${esc(item.titulo)}" loading="lazy" />
+                <div class="img-actions">
+                  <button type="button" class="btn btn-sm btn-copy" data-copy-img="${esc(item.imagem)}" data-img-name="${esc(item.id)}.png">🖼️ Copiar Imagem</button>
+                  <button type="button" class="btn btn-sm" data-download-img="${esc(item.imagem)}" data-img-name="${esc(item.id)}.webp">⬇️ Baixar Imagem</button>
+                  <a class="btn btn-sm" href="${esc(item.imagem)}" target="_blank" rel="noopener noreferrer">↗️ Abrir Imagem</a>
+                </div>
+              </div>
+
+              <div class="offer-meta">
+                <div class="badges">
+                  <span class="badge step">${esc(item.ordem)}</span>
+                  <span class="badge">${esc(item.categoria)}</span>
+                  <span class="badge">${esc(item.selo)}</span>
+                </div>
+                <h2 class="offer-title">${esc(item.titulo)}</h2>
+                <div class="offer-price">
+                  ${item.precoDe ? `<span class="price-old">De ${esc(item.precoDe)}</span>` : ""}
+                  <span class="price-now">${esc(item.precoPor)}</span>
+                  ${item.desconto ? `<span class="badge">${esc(item.desconto)}</span>` : ""}
+                </div>
+                <a class="offer-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.link)}</a>
+              </div>
+            </div>
+
+            <div class="channels-grid">
+              ${criarSubCardCanal(`${item.id}__bairro`, "bairro", "🏘️ Canal 1 — Grupos do Bairro", item.canais.bairro)}
+              ${criarSubCardCanal(`${item.id}__amigos`, "amigos", "💬 Canal 2 — Amigos / Resenha", item.canais.amigos)}
+              ${criarSubCardCanal(`${item.id}__vip`, "vip", "🔥 Canal 3 — Grupo VIP Alle Store", item.canais.vip)}
+              ${criarSubCardStatus(`${item.id}__status`, item.canais.statusTela1, item.canais.statusTela2)}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => copiarTexto(decodeURIComponent(btn.dataset.copy), btn));
+      });
+      container.querySelectorAll("[data-check]").forEach(btn => {
+        btn.addEventListener("click", () => toggleCheck(btn.dataset.check));
+      });
+      container.querySelectorAll("[data-copy-img]").forEach(btn => {
+        btn.addEventListener("click", () => copiarImagem(btn.dataset.copyImg, btn.dataset.imgName, btn));
+      });
+      container.querySelectorAll("[data-download-img]").forEach(btn => {
+        btn.addEventListener("click", () => baixarImagem(btn.dataset.downloadImg, btn.dataset.imgName));
+      });
+
+      atualizarProgresso();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filtroAtivo = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderizar();
+      });
+    });
+
+    document.getElementById("btnResetChecklist").addEventListener("click", () => {
+      checks = {};
+      saveChecks();
+      renderizar();
+      showToast("Checklist de hoje resetado!");
+    });
+
+    const btnTheme = document.getElementById("btnTheme");
+    function aplicarTema(tema) {
+      document.documentElement.classList.toggle("dark", tema === "dark");
+      btnTheme.textContent = tema === "dark" ? "☀️ Claro" : "🌙 Escuro";
+      localStorage.setItem(STORAGE_THEME_KEY, tema);
+    }
+    aplicarTema(localStorage.getItem(STORAGE_THEME_KEY) || "light");
+    btnTheme.addEventListener("click", () => {
+      aplicarTema(document.documentElement.classList.contains("dark") ? "light" : "dark");
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>
