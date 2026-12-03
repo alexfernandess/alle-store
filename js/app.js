@@ -310,12 +310,71 @@ let PRODUTOS = [];
 let categoriaAtual = "todos";
 let lojaAtual = "todas";
 let termoBusca = "";
+let filtroAte100 = false;
 
-// Limpa categoria, loja e busca textual, sincronizando inputs e selects
+// Extrai o preço numérico (em R$) do produto para o filtro "Presentes até R$ 100"
+function extrairPrecoNumerico(p) {
+    if (typeof p.preco === "number" && !isNaN(p.preco)) return p.preco;
+    if (p.precoPor) {
+        const v = parseFloat(String(p.precoPor).replace(/\./g, "").replace(",", "."));
+        if (!isNaN(v)) return v;
+    }
+    const texto = String(p.alerta || "");
+    // Prioriza o valor logo após "por R$" (ex: "De R$ 235,17 por R$ 95,99")
+    const matchPor = texto.match(/por\s+R\$\s*([\d.]+(?:,\d{1,2})?)/i);
+    if (matchPor) {
+        const v = parseFloat(matchPor[1].replace(/\./g, "").replace(",", "."));
+        if (!isNaN(v)) return v;
+    }
+    // Remove trechos de parcelamento ("12x de R$ 8,06") antes de capturar o preço principal
+    const semParcela = texto.replace(/\d+x\s*(?:de\s*)?R\$\s*[\d.]+(?:,\d{1,2})?/gi, "");
+    const matchGeral = semParcela.match(/R\$\s*([\d.]+(?:,\d{1,2})?)/i);
+    if (matchGeral) {
+        const v = parseFloat(matchGeral[1].replace(/\./g, "").replace(",", "."));
+        if (!isNaN(v)) return v;
+    }
+    return null;
+}
+
+// Rola suavemente até a seção da vitrine
+function rolarParaVitrine() {
+    document.getElementById("vitrine")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Alterna o filtro de presentes até R$ 100,00
+function alternarFiltroAte100() {
+    filtroAte100 = !filtroAte100;
+    registrarClique("filtro_preco", filtroAte100 ? "ate_100_on" : "ate_100_off");
+    atualizarBotoesFiltro();
+    renderizarVitrine();
+    if (filtroAte100) rolarParaVitrine();
+}
+
+// Ativa o filtro de presentes até R$ 100,00 em todas as categorias e rola até a vitrine
+function ativarFiltroAte100() {
+    categoriaAtual = "todos";
+    filtroAte100 = true;
+    registrarClique("filtro_preco", "natal_cta_ate_100");
+    atualizarBotoesFiltro();
+    renderizarVitrine();
+    rolarParaVitrine();
+}
+
+// Abre a Lista de Presentes já no tema Natal / Amigo Oculto
+function abrirWishlistNatal() {
+    if (typeof wishlistState !== "undefined" && (!wishlistState.tipo || wishlistState.tipo === "desejos")) {
+        wishlistState.tipo = "natal";
+        if (typeof persistirWishlistLocal === "function") persistirWishlistLocal();
+    }
+    if (typeof abrirWishlist === "function") abrirWishlist();
+}
+
+// Limpa categoria, loja, faixa de preço e busca textual, sincronizando inputs e selects
 function resetarFiltros() {
     categoriaAtual = "todos";
     lojaAtual = "todas";
     termoBusca = "";
+    filtroAte100 = false;
     ["searchDesktop", "searchMobile"].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
@@ -365,6 +424,95 @@ function atualizarBotoesFiltro() {
             : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-yellow"
             }`;
     });
+
+    document.querySelectorAll(".price-filter-btn").forEach(btn => {
+        btn.className = `price-filter-btn shrink-0 px-3 py-1 rounded-lg font-bold transition border ${filtroAte100
+            ? "bg-red-600 text-white border-red-600 shadow-sm"
+            : "border-red-500/30 bg-red-600/10 text-red-700 dark:text-red-300 hover:bg-red-600/20"
+            }`;
+    });
+
+    document.querySelectorAll(".price-filter-pill").forEach(pill => {
+        pill.className = `price-filter-pill px-3 py-1.5 rounded-xl font-extrabold transition shrink-0 border ${filtroAte100
+            ? "bg-red-600 text-white border-red-600 shadow"
+            : "bg-red-600/10 text-red-700 dark:text-red-300 border-red-500/30 hover:bg-red-600/20"
+            }`;
+    });
+}
+
+// Renderiza o Card de Natal estilo Amazon com os panetones e opção rápida de marcar na Lista de Natal
+function renderizarCardNatal() {
+    const gridNatal = document.getElementById("natalPanetonesGrid");
+    const natalSection = document.getElementById("natalCardSection");
+    if (!gridNatal || !natalSection) return;
+
+    const panetones = PRODUTOS.filter(p => p.categoria === "natal");
+    if (panetones.length === 0 || modoListaCompartilhada) {
+        natalSection.classList.add("hidden");
+        return;
+    }
+
+    natalSection.classList.remove("hidden");
+    gridNatal.innerHTML = panetones.map(p => {
+        const salvo = itemEstaNaWishlist(p.id);
+        const linkSeguro = sanitizarUrl(p.link);
+        const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/300");
+        const precoNum = extrairPrecoNumerico(p);
+        const precoFmt = precoNum !== null
+            ? `R$ ${precoNum.toFixed(2).replace(".", ",")}`
+            : (p.alerta || "Ver oferta");
+
+        return `
+      <div class="group rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-red-500/50 transition p-3.5 flex flex-col justify-between gap-3 shadow-sm">
+        <div class="space-y-2.5">
+          <div class="relative h-40 bg-white rounded-xl p-3 flex items-center justify-center overflow-hidden">
+            ${p.badge ? `
+              <span class="absolute top-2 left-2 z-20 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow ${p.badgeCor || "bg-red-600 text-white"}">
+                ${escaparHtml(p.badge)}
+              </span>
+            ` : ""}
+            <button type="button" onclick="toggleItemWishlist('${p.id}')" aria-label="Marcar goloseima na Lista de Natal"
+              title="${salvo ? "Remover da Lista de Natal" : "Marcar na Minha Lista de Natal"}"
+              class="absolute top-2 right-2 z-20 w-8 h-8 rounded-full bg-slate-900/80 hover:bg-slate-950 text-white backdrop-blur flex items-center justify-center shadow transition transform active:scale-90">
+              <span class="text-sm leading-none">${salvo ? "❤️" : "🤍"}</span>
+            </button>
+            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}"
+              onerror="this.style.display='none';"
+              class="max-h-32 object-contain group-hover:scale-105 transition duration-300" />
+          </div>
+
+          <div class="space-y-1">
+            <h3 class="font-extrabold text-xs sm:text-sm leading-snug line-clamp-2 text-slate-900 dark:text-slate-100">
+              ${escaparHtml(p.titulo)}
+            </h3>
+            <div class="flex items-baseline gap-2 flex-wrap">
+              ${p.precoDe ? `<span class="text-[11px] text-slate-400 line-through">R$ ${escaparHtml(p.precoDe)},${escaparHtml(p.precoDeCentavos || "00")}</span>` : ""}
+              <span class="text-base font-black text-emerald-700 dark:text-emerald-400">${escaparHtml(precoFmt)}</span>
+              ${p.desconto ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-red-600 text-white">${escaparHtml(p.desconto)}</span>` : ""}
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
+              ${escaparHtml(p.opiniao)}
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="toggleItemWishlist('${p.id}')"
+            class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold py-2 px-2.5 rounded-xl border transition ${salvo
+                ? "bg-red-600 text-white border-red-600 shadow-sm"
+                : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-red-500"
+            }">
+            <span>${salvo ? "❤️ Marcado" : "🤍 Marcar"}</span>
+          </button>
+          <a href="${linkSeguro}" onclick="registrarClique('natal_card_ml', '${p.id}')" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-1 bg-green-600 hover:bg-green-500 text-white text-[11px] font-extrabold py-2 px-2.5 rounded-xl transition shadow-sm">
+            <span>Ver oferta</span>
+            <i data-lucide="external-link" class="w-3 h-3"></i>
+          </a>
+        </div>
+      </div>
+    `;
+    }).join("");
 }
 
 // Renderiza os 4 primeiros produtos na grade 2x2 do Bento Grid
@@ -423,17 +571,31 @@ function renderizarVitrine() {
         filtrados = PRODUTOS.filter(p => {
             const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;
             const matchLoja = lojaAtual === "todas" || detectarLojaProduto(p) === lojaAtual;
+            const precoNum = extrairPrecoNumerico(p);
+            const matchPreco = !filtroAte100 || (precoNum !== null && precoNum <= 100);
             const matchBusca = !termoBusca ||
                 p.titulo.toLowerCase().includes(termoBusca) ||
                 (p.opiniao && p.opiniao.toLowerCase().includes(termoBusca)) ||
                 (p.keywords && p.keywords.some(k => termoBusca.includes(k)));
-            return matchCat && matchLoja && matchBusca;
+            return matchCat && matchLoja && matchPreco && matchBusca;
         });
         if (categoriaAtual === "todos") {
             filtrados = intercalarCategorias(filtrados);
         }
-        if (tituloEl) tituloEl.textContent = "Catálogo de Achados";
+        if (tituloEl) {
+            if (filtroAte100 && categoriaAtual === "natal") {
+                tituloEl.textContent = "🎄 Natal & Panetones até R$ 100";
+            } else if (filtroAte100) {
+                tituloEl.textContent = "🎁 Presentes até R$ 100";
+            } else if (categoriaAtual === "natal") {
+                tituloEl.textContent = "🎄 Natal & Panetones";
+            } else {
+                tituloEl.textContent = "Catálogo de Achados";
+            }
+        }
     }
+
+    renderizarCardNatal();
 
     if (contadorEl) {
         contadorEl.textContent = `${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}`;
