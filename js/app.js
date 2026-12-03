@@ -536,7 +536,7 @@ function renderizarBentoGrid() {
     }).join("");
 }
 
-// Reorganiza a lista para evitar dois produtos da mesma categoria lado a lado (preservando a ordem sempre que possível)
+// Reorganiza a lista de forma balanceada para nunca repetir a mesma categoria lado a lado (preservando prioridade)
 function intercalarCategorias(lista) {
     if (lista.length <= 2) return lista;
     const pendentes = [...lista];
@@ -544,7 +544,24 @@ function intercalarCategorias(lista) {
 
     while (pendentes.length > 0) {
         const ultimaCat = resultado.length > 0 ? resultado[resultado.length - 1].categoria : null;
-        let idx = pendentes.findIndex(item => item.categoria !== ultimaCat);
+        const counts = {};
+        for (const item of pendentes) {
+            counts[item.categoria] = (counts[item.categoria] || 0) + 1;
+        }
+        const restante = pendentes.length;
+        let catObrigatoria = null;
+        for (const [cat, qtd] of Object.entries(counts)) {
+            if (cat !== ultimaCat && qtd * 2 > restante) {
+                catObrigatoria = cat;
+                break;
+            }
+        }
+        let idx = -1;
+        if (catObrigatoria) {
+            idx = pendentes.findIndex(item => item.categoria === catObrigatoria);
+        } else {
+            idx = pendentes.findIndex(item => item.categoria !== ultimaCat);
+        }
         if (idx === -1) idx = 0;
         resultado.push(pendentes.splice(idx, 1)[0]);
     }
