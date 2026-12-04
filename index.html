@@ -154,10 +154,16 @@
           <option value="shopee">Shopee</option>
           <option value="amazon">Amazon</option>
         </select>
-        <input id="searchDesktop" type="text"
-          placeholder="Buscar achados (ex: Ryzen 3, whey, creatina, quadro, Galaxy)..."
-          class="flex-1 px-4 py-2 bg-transparent text-sm focus:outline-none" />
-        <button type="button" onclick="renderizarVitrine(); rolarParaVitrine();" aria-label="Buscar"
+        <div class="relative flex-1 flex items-center">
+          <input id="searchDesktop" type="text" autocomplete="off"
+            placeholder="Buscar achados (ex: copo, panetone, whey, tênis, Galaxy)..."
+            class="w-full pl-4 pr-8 py-2 bg-transparent text-sm focus:outline-none" />
+          <button id="clearSearchDesktop" type="button" onclick="limparBusca()" aria-label="Limpar busca"
+            class="hidden absolute right-2 w-6 h-6 rounded-full bg-slate-300/80 dark:bg-slate-700 hover:bg-slate-400/80 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center justify-center transition">
+            &times;
+          </button>
+        </div>
+        <button id="btnSearchDesktop" type="button" onclick="executarBuscaPassiva(event)" aria-label="Buscar"
           class="px-4 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-bold flex items-center justify-center transition">
           <i data-lucide="search" class="w-4 h-4"></i>
         </button>
@@ -233,8 +239,12 @@
         </select>
         <div class="relative flex-1">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input id="searchMobile" type="text" placeholder="Buscar produto com desconto..."
-            class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
+          <input id="searchMobile" type="text" autocomplete="off" placeholder="Buscar produto com desconto..."
+            class="w-full pl-9 pr-9 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
+          <button id="clearSearchMobile" type="button" onclick="limparBusca()" aria-label="Limpar busca"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-300/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center justify-center transition">
+            &times;
+          </button>
         </div>
       </div>
     </div>
@@ -290,9 +300,9 @@
 
       <!-- A. COLUNA ESQUERDA: DESTAQUE VERTICAL REDE DE AMIGOS (4 COLUNAS / 2 LINHAS NO DESKTOP) -->
       <div id="heroRedeAmigosCard"
-        class="lg:col-span-4 relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0b2239] via-[#0d2e36] to-[#0f3d2e] border border-emerald-400/25 p-5 text-white flex flex-col justify-between shadow-2xl">
+        class="lg:col-span-4 relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0b2239] via-[#0d2e36] to-[#0f3d2e] border border-emerald-400/25 p-5 pb-6 text-white flex flex-col justify-between gap-3 shadow-2xl">
         <div class="absolute -right-12 -top-12 w-44 h-44 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="space-y-3 relative z-10">
+        <div class="space-y-2.5 relative z-10">
           <span
             class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-yellow text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
             🛡️ REDE DE AMIGOS • VERIFICADO
@@ -313,7 +323,7 @@
         </div>
 
         <a href="#rede-amigos"
-          class="relative z-10 mt-4 pt-3 border-t border-white/15 text-xs font-bold text-brand-yellow hover:text-yellow-200 hover:underline inline-flex items-center gap-1 transition">
+          class="relative z-10 mt-2 pt-3 pb-0.5 border-t border-white/15 text-xs font-bold text-brand-yellow hover:text-yellow-200 hover:underline inline-flex items-center gap-1 transition">
           Ver todos os anúncios ou anunciar →
         </a>
       </div>
@@ -513,6 +523,16 @@
     </section>
 
     <section id="vitrine" class="space-y-5">
+      <div id="filtroAtivoBar"
+        class="hidden rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-amber-500/35 px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
+        <p id="filtroAtivoResumo" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100"></p>
+        <button type="button" onclick="resetarFiltros()"
+          class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
+          <span>&times;</span>
+          <span>Limpar filtro</span>
+        </button>
+      </div>
+
       <div class="flex items-center justify-between gap-3 flex-wrap">
         <div class="flex items-center gap-2 flex-wrap">
           <h2 id="vitrineTitulo" class="text-lg md:text-xl font-black tracking-tight">Catálogo de Achados</h2>
@@ -875,10 +895,10 @@
     </div>
   </div>
 
-  <script src="js/wishlist.js?v=20261204b"></script>
-  <script src="js/bot.js?v=20261204b"></script>
-  <script src="js/app.js?v=20261204b"></script>
-  <script src="js/anuncios.js?v=20261204b"></script>
+  <script src="js/wishlist.js?v=20261204c"></script>
+  <script src="js/bot.js?v=20261204c"></script>
+  <script src="js/app.js?v=20261204c"></script>
+  <script src="js/anuncios.js?v=20261204c"></script>
 </body>
 
 </html>

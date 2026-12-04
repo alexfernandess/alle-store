@@ -337,9 +337,53 @@ function extrairPrecoNumerico(p) {
     return null;
 }
 
-// Rola suavemente até a seção da vitrine
+// Rola suavemente até a seção da vitrine (apenas quando o Bento Grid está visível)
 function rolarParaVitrine() {
+    const bentoSection = document.getElementById("bentoSection");
+    if (bentoSection && bentoSection.classList.contains("hidden")) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+    }
     document.getElementById("vitrine")?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Alterna visibilidade dos botões "×" dentro dos campos de busca
+function atualizarBotoesLimparBusca() {
+    const temTexto = Boolean(termoBusca && termoBusca.length > 0);
+    ["clearSearchDesktop", "clearSearchMobile"].forEach(id => {
+        document.getElementById(id)?.classList.toggle("hidden", !temTexto);
+    });
+}
+
+// Limpa apenas o termo digitado na busca e reexibe o Bento Grid se não houver outro filtro ativo
+function limparBusca() {
+    termoBusca = "";
+    ["searchDesktop", "searchMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    atualizarBotoesLimparBusca();
+    renderizarVitrine();
+}
+
+// Suporte passivo ao clique na lupa ou Enter (sem reload; recolhe teclado virtual no mobile)
+function executarBuscaPassiva(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    clearTimeout(debounceBuscaTimer);
+    const active = document.activeElement;
+    if (active && (active.id === "searchDesktop" || active.id === "searchMobile")) {
+        termoBusca = active.value.trim();
+        active.blur();
+    } else {
+        const desktopEl = document.getElementById("searchDesktop");
+        const mobileEl = document.getElementById("searchMobile");
+        if (desktopEl && desktopEl.value.trim()) termoBusca = desktopEl.value.trim();
+        else if (mobileEl && mobileEl.value.trim()) termoBusca = mobileEl.value.trim();
+        desktopEl?.blur();
+        mobileEl?.blur();
+    }
+    atualizarBotoesLimparBusca();
+    renderizarVitrine();
 }
 
 // Alterna o filtro de presentes até R$ 100,00
@@ -384,6 +428,7 @@ function resetarFiltros() {
         const el = document.getElementById(id);
         if (el) el.value = "todas";
     });
+    atualizarBotoesLimparBusca();
     atualizarBotoesFiltro();
     renderizarVitrine();
 }
@@ -647,17 +692,28 @@ function renderizarVitrine() {
     const tituloEl = document.getElementById("vitrineTitulo");
     const contadorEl = document.getElementById("contadorResultados");
     const bentoSection = document.getElementById("bentoSection");
+    const natalSection = document.getElementById("natalCardSection");
+    const filtroBar = document.getElementById("filtroAtivoBar");
+    const filtroResumo = document.getElementById("filtroAtivoResumo");
 
     let filtrados = [];
+    const temBuscaOuFiltro = Boolean(
+        (termoBusca && termoBusca.trim().length > 0) ||
+        categoriaAtual !== "todos" ||
+        lojaAtual !== "todas" ||
+        filtroAte100
+    );
 
     if (modoListaCompartilhada) {
         if (bentoSection) bentoSection.classList.add("hidden");
+        if (natalSection) natalSection.classList.add("hidden");
+        if (filtroBar) filtroBar.classList.add("hidden");
         filtrados = modoListaCompartilhada.itens
             .map(id => PRODUTOS.find(p => p.id === id))
             .filter(Boolean);
         if (tituloEl) tituloEl.textContent = "Itens escolhidos na lista";
     } else {
-        if (bentoSection) bentoSection.classList.remove("hidden");
+        if (bentoSection) bentoSection.classList.toggle("hidden", temBuscaOuFiltro);
         const buscaNorm = normalizarTextoBusca(termoBusca);
         filtrados = PRODUTOS.filter(p => {
             const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;
@@ -676,23 +732,41 @@ function renderizarVitrine() {
         if (categoriaAtual === "todos") {
             filtrados = intercalarCategorias(filtrados);
         }
+        const nomesCat = {
+            natal: "🎄 Natal & Panetones",
+            setup: "💻 Notebooks & Setup",
+            suplementos: "💪 Suplementos",
+            casa: "🏠 Casa & Decor",
+            esporte: "⚽ Esporte",
+            mobile: "📱 Smartphones"
+        };
+        const baseTitulo = nomesCat[categoriaAtual] || "Catálogo de Achados";
         if (tituloEl) {
-            const nomesCat = {
-                natal: "🎄 Natal & Panetones",
-                setup: "💻 Notebooks & Setup",
-                suplementos: "💪 Suplementos",
-                casa: "🏠 Casa & Decor",
-                esporte: "⚽ Esporte",
-                mobile: "📱 Smartphones"
-            };
-            const baseTitulo = nomesCat[categoriaAtual] || "Catálogo de Achados";
             tituloEl.textContent = filtroAte100
                 ? (categoriaAtual === "todos" ? "🎁 Presentes até R$ 100" : `${baseTitulo} até R$ 100`)
                 : baseTitulo;
         }
+        if (filtroBar && filtroResumo) {
+            if (temBuscaOuFiltro) {
+                const partes = [];
+                if (termoBusca && termoBusca.trim()) partes.push(`para "${termoBusca.trim()}"`);
+                if (categoriaAtual !== "todos") partes.push(`em ${nomesCat[categoriaAtual] || categoriaAtual}`);
+                if (lojaAtual !== "todas") partes.push(`na loja ${(LOJAS_CONFIG[lojaAtual]?.nome || lojaAtual)}`);
+                if (filtroAte100) partes.push("até R$ 100");
+                const qtdTxt = `${filtrados.length} ${filtrados.length === 1 ? "achado" : "achados"}`;
+                filtroResumo.textContent = `🔎 ${qtdTxt} ${partes.join(" • ")}`;
+                filtroBar.classList.remove("hidden");
+            } else {
+                filtroBar.classList.add("hidden");
+            }
+        }
     }
 
-    renderizarCardNatal();
+    if (temBuscaOuFiltro) {
+        if (natalSection) natalSection.classList.add("hidden");
+    } else {
+        renderizarCardNatal();
+    }
 
     if (contadorEl) {
         contadorEl.textContent = `${filtrados.length} ${filtrados.length === 1 ? "item" : "itens"}`;
@@ -816,10 +890,35 @@ document.querySelectorAll(".store-pill").forEach(pill => {
     document.getElementById(id)?.addEventListener("change", (e) => filtrarLoja(e.target.value));
 });
 
+let debounceBuscaTimer = null;
 ["searchDesktop", "searchMobile"].forEach(id => {
-    document.getElementById(id)?.addEventListener("input", (e) => {
-        termoBusca = e.target.value.trim().toLowerCase();
-        renderizarVitrine();
+    const inputEl = document.getElementById(id);
+    if (!inputEl) return;
+
+    inputEl.addEventListener("input", (e) => {
+        const valor = e.target.value;
+        termoBusca = valor.trim();
+        // Mantém os campos desktop e mobile sincronizados
+        ["searchDesktop", "searchMobile"].forEach(otherId => {
+            if (otherId !== id) {
+                const otherEl = document.getElementById(otherId);
+                if (otherEl && otherEl.value !== valor) otherEl.value = valor;
+            }
+        });
+        atualizarBotoesLimparBusca();
+        clearTimeout(debounceBuscaTimer);
+        debounceBuscaTimer = setTimeout(() => {
+            renderizarVitrine();
+        }, 150);
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+            executarBuscaPassiva(e);
+        } else if (e.key === "Escape") {
+            e.preventDefault();
+            limparBusca();
+        }
     });
 });
 

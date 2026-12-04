@@ -96,7 +96,7 @@ function renderizarHeroRedeAmigos(item) {
           </span>
         ` : ""}
         <img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}"
-          class="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition duration-500" />
+          class="w-full h-40 sm:h-44 object-cover group-hover:scale-105 transition duration-500" />
       </a>
 
       <div class="space-y-1.5">
