@@ -526,25 +526,72 @@ function renderizarCardNatal() {
     }).join("");
 }
 
-// Renderiza os 4 primeiros produtos na grade 2x2 do Bento Grid
+// Extrai rótulo curto de desconto ou preço para badges compactos estilo Amazon
+function extrairBadgeDescontoAmazon(p) {
+    if (p.desconto) return String(p.desconto).split("•")[0].trim();
+    const fonte = `${p.badge || ""} ${p.alerta || ""}`;
+    const mOff = fonte.match(/(\d{1,2}%\s*OFF)/i);
+    if (mOff) return mOff[1].toUpperCase();
+    const preco = extrairPrecoNumerico(p);
+    if (preco !== null) return `R$ ${preco.toFixed(2).replace(".", ",")}`;
+    return "Oferta";
+}
+
+// Renderiza os 4 primeiros produtos na grade 2x2 e a faixa horizontal de Top Ofertas do Bento Grid
 function renderizarBentoGrid() {
     const grid2x2 = document.getElementById("bentoGrid2x2");
-    if (!grid2x2 || PRODUTOS.length === 0) return;
+    if (grid2x2 && PRODUTOS.length > 0) {
+        const destaques = PRODUTOS.slice(0, 4);
+        grid2x2.innerHTML = destaques.map(p => {
+            const linkSeguro = sanitizarUrl(p.link);
+            const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
+            const badgeOff = extrairBadgeDescontoAmazon(p);
+            return `
+      <a href="${linkSeguro}" onclick="registrarClique('bento_2x2', '${p.id}')" target="_blank" rel="noopener noreferrer"
+         class="group rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between hover:border-brand-yellow transition">
+        <div class="relative w-full h-16 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" class="max-h-14 object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="mt-1.5 space-y-1 text-left">
+          <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-red-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+          <span class="block text-[10px] font-bold line-clamp-1 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+        </div>
+      </a>
+    `;
+        }).join("");
+    }
 
-    const destaques = PRODUTOS.slice(0, 4);
-    grid2x2.innerHTML = destaques.map(p => {
-        const linkSeguro = sanitizarUrl(p.link);
-        const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
-        return `
-    <a href="${linkSeguro}" onclick="registrarClique('bento_2x2', '${p.id}')" target="_blank" rel="noopener noreferrer"
-       class="group rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col items-center text-center hover:border-brand-yellow transition">
-      <div class="w-full h-16 bg-white rounded-xl p-1.5 flex items-center justify-center overflow-hidden">
-        <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" class="max-h-14 object-contain group-hover:scale-105 transition" />
-      </div>
-      <span class="text-[10px] font-bold line-clamp-1 mt-1.5 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
-    </a>
-  `;
-    }).join("");
+    // Mini-cards 3 a 7: 5 produtos dinâmicos na faixa horizontal "Continue explorando • Top Ofertas"
+    const strip = document.getElementById("bentoTopOfertasStrip");
+    if (strip && PRODUTOS.length > 4) {
+        strip.querySelectorAll(".bento-top-oferta-dinamica").forEach(el => el.remove());
+        const topOfertas = PRODUTOS.slice(4, 9);
+        const rotulos = ["Top Oferta", "Oferta pra você", "Mais Vendido", "Achado do Dia", "Top Oferta"];
+        const htmlExtras = topOfertas.map((p, i) => {
+            const linkSeguro = sanitizarUrl(p.link);
+            const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
+            const badgeOff = extrairBadgeDescontoAmazon(p);
+            const precoNum = extrairPrecoNumerico(p);
+            const precoTxt = precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : "";
+            return `
+      <a href="${linkSeguro}" onclick="registrarClique('bento_strip', '${p.id}')" target="_blank" rel="noopener noreferrer"
+         class="bento-top-oferta-dinamica group w-[156px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition">
+        <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow">${rotulos[i % rotulos.length]}</span>
+        <div class="w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" class="max-h-16 object-contain group-hover:scale-105 transition" />
+        </div>
+        <div class="space-y-1">
+          <div class="flex items-center gap-1 flex-wrap">
+            <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-red-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+            ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+          </div>
+          <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+        </div>
+      </a>
+    `;
+        }).join("");
+        strip.insertAdjacentHTML("beforeend", htmlExtras);
+    }
 }
 
 // Reorganiza a lista de forma balanceada para nunca repetir a mesma categoria lado a lado (preservando prioridade)

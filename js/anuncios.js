@@ -66,16 +66,98 @@ function atualizarIconesSeguro() {
     }
 }
 
-// ================= RENDERIZAÇÃO NA HOME (index.html -> #rede-amigos) =================
+// ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID) + SEÇÃO #rede-amigos =================
+function renderizarHeroRedeAmigos(item) {
+    const heroEl = document.getElementById("heroRedeAmigosConteudo");
+    if (!heroEl) return;
+
+    if (!item) {
+        heroEl.innerHTML = `
+      <div class="rounded-xl bg-white/10 border border-white/15 p-5 text-center space-y-2">
+        <p class="text-xs font-bold text-white">Em breve novas oportunidades verificadas.</p>
+        <p class="text-[11px] text-emerald-100/80">Tem um carro, imóvel ou item de valor para anunciar?</p>
+      </div>
+    `;
+        return;
+    }
+
+    const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
+    const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
+    const chipsHtml = (Array.isArray(item.destaques) ? item.destaques : [])
+        .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
+        .join("");
+
+    heroEl.innerHTML = `
+    <div class="space-y-3">
+      <a href="${detalheUrl}" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group">
+        ${item.badge_topo ? `
+          <span class="absolute top-2.5 left-2.5 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-yellow text-slate-950 shadow">
+            ${escaparTextoAnuncio(item.badge_topo)}
+          </span>
+        ` : ""}
+        <img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}"
+          class="w-full h-44 sm:h-48 object-cover group-hover:scale-105 transition duration-500" />
+      </a>
+
+      <div class="space-y-1.5">
+        <div>
+          <h2 class="text-lg font-black tracking-tight text-white leading-tight">
+            ${escaparTextoAnuncio(item.titulo)}
+          </h2>
+          ${item.subtitulo ? `<p class="text-xs font-semibold text-emerald-100/85">${escaparTextoAnuncio(item.subtitulo)}</p>` : ""}
+        </div>
+
+        <p class="text-2xl font-black tracking-tight text-brand-yellow">
+          ${escaparTextoAnuncio(item.preco)}
+        </p>
+
+        ${chipsHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${chipsHtml}</div>` : ""}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2 pt-1">
+        <a href="${detalheUrl}"
+          class="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+          <i data-lucide="images" class="w-3.5 h-3.5"></i>
+          <span>Ver Galeria e Detalhes</span>
+        </a>
+        <button type="button"
+          data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
+          data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
+          class="btn-wa-codificado inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+          <span>Tenho Interesse</span>
+        </button>
+      </div>
+    </div>
+  `;
+
+    vincularBotoesWhatsAppCodificados(heroEl);
+    atualizarIconesSeguro();
+}
+
 async function carregarAnunciosHome() {
     const grid = document.getElementById("anunciosGrid");
-    if (!grid) return;
+    const heroEl = document.getElementById("heroRedeAmigosConteudo");
+
+    // Vincula o mini-card fixo "Anuncie aqui" da faixa horizontal do Bento Grid
+    const miniCardBtn = document.getElementById("miniCardQueroAnunciar");
+    if (miniCardBtn && miniCardBtn.dataset.waBound !== "1") {
+        miniCardBtn.dataset.waBound = "1";
+        miniCardBtn.addEventListener("click", () => {
+            abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, MENSAGEM_CAPTACAO_PADRAO);
+        });
+    }
+
+    if (!grid && !heroEl) return;
 
     try {
         const resp = await fetch(`anuncios.json?v=${Date.now()}`);
         if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
         const lista = await resp.json();
         const ativos = Array.isArray(lista) ? lista.filter(item => item && item.ativo) : [];
+
+        renderizarHeroRedeAmigos(ativos[0] || null);
+        if (!grid) return;
 
         const cardsAnuncios = ativos.map(item => {
             const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
