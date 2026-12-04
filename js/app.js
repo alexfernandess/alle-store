@@ -400,6 +400,20 @@ function normalizarTextoBusca(str) {
 // Filtra a vitrine por categoria, registra evento no GA4 e rola até o catálogo
 function filtrarCategoria(cat) {
     categoriaAtual = cat;
+    if (cat === "todos") {
+        filtroAte100 = false;
+        lojaAtual = "todas";
+        ["storeSelectDesktop", "storeSelectMobile"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "todas";
+        });
+    } else if (filtroAte100) {
+        const temNoPreco = PRODUTOS.some(p => {
+            const pr = extrairPrecoNumerico(p);
+            return p.categoria === cat && pr !== null && pr <= 100;
+        });
+        if (!temNoPreco) filtroAte100 = false;
+    }
     registrarClique("categoria", cat);
     atualizarBotoesFiltro();
     renderizarVitrine();
