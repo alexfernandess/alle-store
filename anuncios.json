@@ -1,0 +1,56 @@
+[
+  {
+    "id": "veiculo-onix-turbo-lt",
+    "ativo": true,
+    "categoria": "Veículos",
+    "badge_topo": "OPORTUNIDADE ÚNICA",
+    "selo_confianca": "🛡️ Procedência Verificada • Rede de Amigos",
+    "titulo": "Chevrolet Onix",
+    "subtitulo": "Motor 1.0 Turbo LT Automático",
+    "descricao": "Impecável, automático e pronto para o seu dia a dia. Veículo de procedência em excelente estado de conservação.",
+    "preco": "R$ 76.990,00",
+    "destaques": [
+      "Automático",
+      "52.584 KM",
+      "IPVA 2026 Pago"
+    ],
+    "whatsapp_b64": "NTU2MTgxMjAxMDU5",
+    "whatsapp_mensagem": "Olá! Vi o anúncio verificado do Chevrolet Onix 1.0 Turbo LT na Alle Store (Rede de Amigos) e tenho interesse. Ainda está disponível?",
+    "imagem_capa": "https://heartfelt-tartufo-bd8013.netlify.app/diagonal_dianteira_direita.jpg",
+    "galeria": [
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/frente.jpg",
+        "legenda": "Frente"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/lateral_dianteira.jpg",
+        "legenda": "Lateral Dianteira"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/diagonal_dianteira_direita.jpg",
+        "legenda": "Diagonal Dianteira Direita"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/painel_instrumentos.jpg",
+        "legenda": "Painel - KM"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/painel_multimidia.jpg",
+        "legenda": "Multimídia"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/console_cambio.jpg",
+        "legenda": "Câmbio Automático"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/detalhe_roda.jpg",
+        "legenda": "Detalhe Roda"
+      },
+      {
+        "url": "https://heartfelt-tartufo-bd8013.netlify.app/detalhe_traseira_esquerda.jpg",
+        "legenda": "Detalhe Traseira"
+      }
+    ],
+    "atualizado_em": "2026-12-04"
+  }
+]

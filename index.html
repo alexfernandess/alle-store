@@ -195,6 +195,10 @@
         <button data-cat="mobile" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">📱
           Smartphones</button>
         <span class="text-slate-400 dark:text-slate-700">|</span>
+        <a href="#rede-amigos"
+          class="shrink-0 px-2.5 py-1 rounded-lg font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 transition flex items-center gap-1">
+          🛡️ Rede de Amigos
+        </a>
         <button onclick="abrirWishlist()"
           class="shrink-0 px-2.5 py-1 rounded-lg font-bold text-amber-700 dark:text-brand-yellow hover:bg-amber-500/10 transition flex items-center gap-1">
           <i data-lucide="heart" class="w-3.5 h-3.5"></i> Criar Lista de Presentes
@@ -439,6 +443,24 @@
       </div>
 
       <div id="produtosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ================= ANÚNCIOS VERIFICADOS: REDE DE AMIGOS ================= -->
+    <section id="rede-amigos" class="space-y-5 scroll-mt-24 pt-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div class="space-y-1.5">
+          <span
+            class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+            🛡️ Procedência Garantida
+          </span>
+          <h2 class="text-xl md:text-2xl font-black tracking-tight">Anúncios Verificados: Rede de Amigos</h2>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+            Bens de valor anunciados diretamente por amigos e colegas próximos — negociação direta e transparente.
+          </p>
+        </div>
+      </div>
+
+      <div id="anunciosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
   </main>
 
@@ -708,6 +730,7 @@
   <script src="js/wishlist.js"></script>
   <script src="js/bot.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/anuncios.js"></script>
 </body>
 
 </html>

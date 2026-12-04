@@ -387,15 +387,25 @@ function resetarFiltros() {
     renderizarVitrine();
 }
 
-// Filtra a vitrine por categoria e registra evento no GA4
+// Normaliza texto removendo acentos e espaços extras para busca mais tolerante
+function normalizarTextoBusca(str) {
+    return String(str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+// Filtra a vitrine por categoria, registra evento no GA4 e rola até o catálogo
 function filtrarCategoria(cat) {
     categoriaAtual = cat;
     registrarClique("categoria", cat);
     atualizarBotoesFiltro();
     renderizarVitrine();
+    rolarParaVitrine();
 }
 
-// Filtra a vitrine por loja parceira e sincroniza os seletores de loja
+// Filtra a vitrine por loja parceira, sincroniza os seletores e rola até o catálogo
 function filtrarLoja(loja) {
     lojaAtual = loja;
     registrarClique("loja", loja);
@@ -405,6 +415,7 @@ function filtrarLoja(loja) {
     });
     atualizarBotoesFiltro();
     renderizarVitrine();
+    rolarParaVitrine();
 }
 
 // Atualiza o destaque visual das abas de categoria e das pílulas de loja
@@ -585,30 +596,37 @@ function renderizarVitrine() {
         if (tituloEl) tituloEl.textContent = "Itens escolhidos na lista";
     } else {
         if (bentoSection) bentoSection.classList.remove("hidden");
+        const buscaNorm = normalizarTextoBusca(termoBusca);
         filtrados = PRODUTOS.filter(p => {
             const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;
             const matchLoja = lojaAtual === "todas" || detectarLojaProduto(p) === lojaAtual;
             const precoNum = extrairPrecoNumerico(p);
             const matchPreco = !filtroAte100 || (precoNum !== null && precoNum <= 100);
-            const matchBusca = !termoBusca ||
-                p.titulo.toLowerCase().includes(termoBusca) ||
-                (p.opiniao && p.opiniao.toLowerCase().includes(termoBusca)) ||
-                (p.keywords && p.keywords.some(k => termoBusca.includes(k)));
+            const matchBusca = !buscaNorm ||
+                normalizarTextoBusca(p.titulo).includes(buscaNorm) ||
+                normalizarTextoBusca(p.opiniao).includes(buscaNorm) ||
+                (p.keywords && p.keywords.some(k => {
+                    const kNorm = normalizarTextoBusca(k);
+                    return kNorm.includes(buscaNorm) || buscaNorm.includes(kNorm);
+                }));
             return matchCat && matchLoja && matchPreco && matchBusca;
         });
         if (categoriaAtual === "todos") {
             filtrados = intercalarCategorias(filtrados);
         }
         if (tituloEl) {
-            if (filtroAte100 && categoriaAtual === "natal") {
-                tituloEl.textContent = "🎄 Natal & Panetones até R$ 100";
-            } else if (filtroAte100) {
-                tituloEl.textContent = "🎁 Presentes até R$ 100";
-            } else if (categoriaAtual === "natal") {
-                tituloEl.textContent = "🎄 Natal & Panetones";
-            } else {
-                tituloEl.textContent = "Catálogo de Achados";
-            }
+            const nomesCat = {
+                natal: "🎄 Natal & Panetones",
+                setup: "💻 Notebooks & Setup",
+                suplementos: "💪 Suplementos",
+                casa: "🏠 Casa & Decor",
+                esporte: "⚽ Esporte",
+                mobile: "📱 Smartphones"
+            };
+            const baseTitulo = nomesCat[categoriaAtual] || "Catálogo de Achados";
+            tituloEl.textContent = filtroAte100
+                ? (categoriaAtual === "todos" ? "🎁 Presentes até R$ 100" : `${baseTitulo} até R$ 100`)
+                : baseTitulo;
         }
     }
 

@@ -1,0 +1,424 @@
+// ================= REDE DE AMIGOS — ANÚNCIOS VERIFICADOS (ZERO-BUILD) =================
+// Número do administrador codificado em Base64 (nunca armazenar telefone em texto plano)
+const ADMIN_WHATSAPP_B64 = "NTU2MTk4MTcwMDAwNQ==";
+const MENSAGEM_CAPTACAO_PADRAO = "Olá Alex! Vi a seção Rede de Amigos na Alle Store e quero saber como divulgar um anúncio verificado.";
+
+function escaparTextoAnuncio(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+}
+
+function sanitizarImagemAnuncio(url) {
+    const limpa = String(url || "").trim();
+    if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(limpa)) return limpa;
+    return "https://via.placeholder.com/800x500?text=Alle+Store";
+}
+
+function mostrarAvisoRedeAmigos(texto) {
+    let toast = document.getElementById("redeAmigosToast");
+    if (!toast) {
+        toast = document.createElement("div");
+        toast.id = "redeAmigosToast";
+        toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 transition-opacity duration-200";
+        document.body.appendChild(toast);
+    }
+    toast.textContent = texto;
+    toast.classList.remove("hidden", "opacity-0");
+    clearTimeout(mostrarAvisoRedeAmigos._t);
+    mostrarAvisoRedeAmigos._t = setTimeout(() => {
+        toast.classList.add("opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 220);
+    }, 3000);
+}
+
+// Decodifica o WhatsApp Base64 apenas no clique do usuário (sem expor telefone em href estático)
+function abrirWhatsAppCodificado(b64, mensagem) {
+    if (!b64 || b64 === "SEU_ADMIN_WHATSAPP_B64") {
+        const sec = document.getElementById("rede-amigos");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        mostrarAvisoRedeAmigos("Contato em atualização. Tente novamente em instantes.");
+        return;
+    }
+
+    try {
+        const numero = atob(String(b64).trim()).replace(/\D/g, "");
+        if (!numero || numero.length < 10) {
+            throw new Error("Número inválido");
+        }
+        const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagem || "")}`;
+        if (typeof registrarClique === "function") {
+            registrarClique("rede_amigos_whatsapp", "clique_contato");
+        }
+        window.open(url, "_blank", "noopener,noreferrer");
+    } catch (err) {
+        const sec = document.getElementById("rede-amigos");
+        if (sec) sec.scrollIntoView({ behavior: "smooth" });
+        mostrarAvisoRedeAmigos("Não foi possível abrir o WhatsApp agora.");
+    }
+}
+
+function atualizarIconesSeguro() {
+    if (window.lucide && typeof window.lucide.createIcons === "function") {
+        window.lucide.createIcons();
+    }
+}
+
+// ================= RENDERIZAÇÃO NA HOME (index.html -> #rede-amigos) =================
+async function carregarAnunciosHome() {
+    const grid = document.getElementById("anunciosGrid");
+    if (!grid) return;
+
+    try {
+        const resp = await fetch(`anuncios.json?v=${Date.now()}`);
+        if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
+        const lista = await resp.json();
+        const ativos = Array.isArray(lista) ? lista.filter(item => item && item.ativo) : [];
+
+        const cardsAnuncios = ativos.map(item => {
+            const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
+                .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${escaparTextoAnuncio(d)}</span>`)
+                .join("");
+
+            const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
+            const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
+
+            return `
+        <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-emerald-500/50 transition duration-300">
+          <div>
+            <a href="${detalheUrl}" class="block relative h-56 bg-slate-200 dark:bg-slate-900 overflow-hidden">
+              ${item.badge_topo ? `
+                <span class="absolute top-3 left-3 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-yellow text-slate-950 shadow">
+                  ${escaparTextoAnuncio(item.badge_topo)}
+                </span>
+              ` : ""}
+              ${item.categoria ? `
+                <span class="absolute top-3 right-3 z-10 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-900/80 text-white backdrop-blur">
+                  ${escaparTextoAnuncio(item.categoria)}
+                </span>
+              ` : ""}
+              <img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}" loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            </a>
+
+            <div class="p-5 space-y-3">
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-1 rounded-full">
+                ${escaparTextoAnuncio(item.selo_confianca || "🛡️ Procedência Verificada • Rede de Amigos")}
+              </div>
+
+              <div>
+                <h3 class="text-lg font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                  ${escaparTextoAnuncio(item.titulo)}
+                </h3>
+                ${item.subtitulo ? `<p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">${escaparTextoAnuncio(item.subtitulo)}</p>` : ""}
+              </div>
+
+              <div class="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
+                ${escaparTextoAnuncio(item.preco)}
+              </div>
+
+              ${destaquesHtml ? `<div class="flex flex-wrap gap-1.5">${destaquesHtml}</div>` : ""}
+
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
+                ${escaparTextoAnuncio(item.descricao)}
+              </p>
+            </div>
+          </div>
+
+          <div class="px-5 pb-5 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <a href="${detalheUrl}"
+              class="inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-brand-yellow hover:bg-slate-800 dark:hover:bg-yellow-300 text-white dark:text-slate-950 font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow">
+              <i data-lucide="images" class="w-4 h-4"></i>
+              <span>Ver Galeria e Detalhes</span>
+            </a>
+            <button type="button"
+              data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
+              data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
+              class="btn-wa-codificado inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Tenho Interesse</span>
+            </button>
+          </div>
+        </article>
+      `;
+        }).join("");
+
+        const cardCaptacao = `
+      <article class="flex flex-col justify-between rounded-3xl glass bg-white/60 dark:bg-brand-card/50 border-2 border-dashed border-slate-300 dark:border-slate-700 p-6 text-center shadow-sm hover:border-amber-500/60 transition">
+        <div class="space-y-3 my-auto py-4">
+          <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brand-yellow flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-6 h-6"></i>
+          </div>
+          <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow">
+            Espaço para Amigos
+          </span>
+          <h3 class="text-lg font-black tracking-tight text-slate-900 dark:text-white leading-snug">
+            Quer vender seu carro, imóvel ou item de valor com segurança?
+          </h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed max-w-xs mx-auto">
+            Divulgue na Rede de Amigos da Alle Store com galeria dedicada e alcance qualificado.
+          </p>
+        </div>
+
+        <div class="pt-3">
+          <button type="button"
+            data-wa-b64="${ADMIN_WHATSAPP_B64}"
+            data-wa-msg="${encodeURIComponent(MENSAGEM_CAPTACAO_PADRAO)}"
+            class="btn-wa-codificado w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-3 px-4 rounded-xl transition shadow-md">
+            <i data-lucide="megaphone" class="w-4 h-4"></i>
+            <span>Quero Anunciar</span>
+          </button>
+        </div>
+      </article>
+    `;
+
+        grid.innerHTML = cardsAnuncios + cardCaptacao;
+        vincularBotoesWhatsAppCodificados(grid);
+        atualizarIconesSeguro();
+    } catch (err) {
+        console.error("Erro ao carregar Rede de Amigos:", err);
+    }
+}
+
+function vincularBotoesWhatsAppCodificados(root = document) {
+    root.querySelectorAll(".btn-wa-codificado").forEach(btn => {
+        if (btn.dataset.waBound === "1") return;
+        btn.dataset.waBound = "1";
+        btn.addEventListener("click", () => {
+            const b64 = btn.dataset.waB64 || "";
+            const msg = decodeURIComponent(btn.dataset.waMsg || "");
+            abrirWhatsAppCodificado(b64, msg);
+        });
+    });
+}
+
+// ================= PÁGINA DE DETALHES + LIGHTBOX (anuncio.html) =================
+let galeriaAtual = [];
+let lightboxIndice = 0;
+
+function abrirLightbox(idx) {
+    const modal = document.getElementById("lightboxModal");
+    if (!modal || galeriaAtual.length === 0) return;
+    lightboxIndice = (idx + galeriaAtual.length) % galeriaAtual.length;
+    atualizarLightbox();
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+}
+
+function fecharLightbox() {
+    const modal = document.getElementById("lightboxModal");
+    if (!modal) return;
+    modal.classList.add("hidden");
+    document.body.style.overflow = "";
+}
+
+function navegarLightbox(delta) {
+    if (galeriaAtual.length === 0) return;
+    lightboxIndice = (lightboxIndice + delta + galeriaAtual.length) % galeriaAtual.length;
+    atualizarLightbox();
+}
+
+function atualizarLightbox() {
+    const foto = galeriaAtual[lightboxIndice];
+    if (!foto) return;
+    const imgEl = document.getElementById("lightboxImg");
+    const capEl = document.getElementById("lightboxCaption");
+    const countEl = document.getElementById("lightboxCounter");
+    if (imgEl) {
+        imgEl.src = sanitizarImagemAnuncio(foto.url);
+        imgEl.alt = foto.legenda || "Foto do anúncio";
+    }
+    if (capEl) capEl.textContent = foto.legenda || "";
+    if (countEl) countEl.textContent = `${lightboxIndice + 1} / ${galeriaAtual.length}`;
+}
+
+async function carregarDetalheAnuncio() {
+    const container = document.getElementById("anuncioDetalheRoot");
+    if (!container) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const idParam = params.get("id");
+
+    try {
+        const resp = await fetch(`anuncios.json?v=${Date.now()}`);
+        if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
+        const lista = await resp.json();
+        const item = Array.isArray(lista)
+            ? lista.find(a => a && a.id === idParam && a.ativo)
+            : null;
+
+        if (!item) {
+            document.title = "Anúncio não encontrado • Alle Store";
+            container.innerHTML = `
+        <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-10 text-center max-w-xl mx-auto space-y-4 shadow-xl">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brand-yellow flex items-center justify-center">
+            <i data-lucide="search-x" class="w-7 h-7"></i>
+          </div>
+          <h1 class="text-2xl font-black tracking-tight">Anúncio não encontrado</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Este anúncio pode ter sido vendido ou removido da Rede de Amigos. Confira as ofertas disponíveis na vitrine da Alle Store!
+          </p>
+          <a href="index.html"
+            class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition shadow">
+            ← Voltar para a Alle Store
+          </a>
+        </section>
+      `;
+            atualizarIconesSeguro();
+            return;
+        }
+
+        document.title = `${item.titulo}${item.subtitulo ? " • " + item.subtitulo : ""} | Alle Store`;
+        galeriaAtual = Array.isArray(item.galeria) ? item.galeria : [];
+
+        const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
+            .map(d => `
+        <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
+          ${escaparTextoAnuncio(d)}
+        </span>
+      `).join("");
+
+        const galeriaHtml = galeriaAtual.map((foto, idx) => `
+      <figure class="group cursor-pointer rounded-2xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-md hover:shadow-xl hover:border-brand-yellow/60 transition"
+        data-lightbox-index="${idx}">
+        <div class="relative aspect-[4/3] bg-slate-200 dark:bg-slate-900 overflow-hidden">
+          <img src="${sanitizarImagemAnuncio(foto.url)}" alt="${escaparTextoAnuncio(foto.legenda || item.titulo)}" loading="lazy"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-slate-950/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </span>
+        </div>
+        <figcaption class="px-3.5 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">
+          ${escaparTextoAnuncio(foto.legenda || `Foto ${idx + 1}`)}
+        </figcaption>
+      </figure>
+    `).join("");
+
+        container.innerHTML = `
+      <!-- HERO DO ANÚNCIO -->
+      <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] bg-slate-200 dark:bg-slate-900 cursor-pointer group" id="heroCoverTrigger">
+            ${item.badge_topo ? `
+              <span class="absolute top-4 left-4 z-10 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-brand-yellow text-slate-950 shadow-lg">
+                ${escaparTextoAnuncio(item.badge_topo)}
+              </span>
+            ` : ""}
+            <img src="${sanitizarImagemAnuncio(item.imagem_capa)}" alt="${escaparTextoAnuncio(item.titulo)}"
+              class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
+            <span class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-950/75 text-white backdrop-blur">
+              <i data-lucide="images" class="w-3.5 h-3.5"></i> ${galeriaAtual.length} fotos
+            </span>
+          </div>
+
+          <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-full">
+                ${escaparTextoAnuncio(item.selo_confianca || "🛡️ Procedência Verificada • Rede de Amigos")}
+              </div>
+
+              <div>
+                <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                  ${escaparTextoAnuncio(item.titulo)}
+                </h1>
+                ${item.subtitulo ? `<p class="text-base font-bold text-slate-500 dark:text-slate-400 mt-1">${escaparTextoAnuncio(item.subtitulo)}</p>` : ""}
+              </div>
+
+              <div class="pt-1">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Valor anunciado</span>
+                <p class="text-3xl sm:text-4xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
+                  ${escaparTextoAnuncio(item.preco)}
+                </p>
+              </div>
+
+              ${destaquesHtml ? `<div class="flex flex-wrap gap-2">${destaquesHtml}</div>` : ""}
+
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                ${escaparTextoAnuncio(item.descricao)}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+              <a href="#galeria"
+                class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition border border-slate-700 shadow">
+                <i data-lucide="images" class="w-4 h-4 text-brand-yellow"></i>
+                <span>Ver Galeria</span>
+              </a>
+              <button type="button"
+                data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
+                data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
+                class="btn-wa-codificado inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition shadow-lg shadow-green-600/25">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Tenho Interesse</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERIA INTERATIVA -->
+      <section id="galeria" class="space-y-4 scroll-mt-24">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight">📸 Galeria de Fotos</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Toque em qualquer imagem para ampliar em tela cheia.</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            ${galeriaAtual.length} fotos reais
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${galeriaHtml}
+        </div>
+      </section>
+    `;
+
+        // Configura o botão flutuante de WhatsApp
+        const fab = document.getElementById("fabWhatsAppAnuncio");
+        if (fab) {
+            fab.dataset.waB64 = item.whatsapp_b64 || "";
+            fab.dataset.waMsg = encodeURIComponent(item.whatsapp_mensagem || "");
+            fab.classList.remove("hidden");
+            vincularBotoesWhatsAppCodificados(fab.parentElement || document);
+        }
+
+        // Vincula botões WhatsApp e cliques na galeria
+        vincularBotoesWhatsAppCodificados(container);
+        container.querySelectorAll("[data-lightbox-index]").forEach(el => {
+            el.addEventListener("click", () => abrirLightbox(Number(el.dataset.lightboxIndex)));
+        });
+        document.getElementById("heroCoverTrigger")?.addEventListener("click", () => {
+            const idxCapa = galeriaAtual.findIndex(f => f.url === item.imagem_capa);
+            abrirLightbox(idxCapa >= 0 ? idxCapa : 0);
+        });
+
+        atualizarIconesSeguro();
+    } catch (err) {
+        console.error("Erro ao carregar detalhes do anúncio:", err);
+    }
+}
+
+// Eventos globais do Lightbox (apenas em anuncio.html)
+document.getElementById("lightboxClose")?.addEventListener("click", fecharLightbox);
+document.getElementById("lightboxPrev")?.addEventListener("click", () => navegarLightbox(-1));
+document.getElementById("lightboxNext")?.addEventListener("click", () => navegarLightbox(1));
+document.getElementById("lightboxModal")?.addEventListener("click", (e) => {
+    if (e.target.id === "lightboxModal") fecharLightbox();
+});
+document.addEventListener("keydown", (e) => {
+    const modal = document.getElementById("lightboxModal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    if (e.key === "Escape") fecharLightbox();
+    if (e.key === "ArrowLeft") navegarLightbox(-1);
+    if (e.key === "ArrowRight") navegarLightbox(1);
+});
+
+// Inicialização automática conforme a página
+document.addEventListener("DOMContentLoaded", () => {
+    carregarAnunciosHome();
+    carregarDetalheAnuncio();
+});

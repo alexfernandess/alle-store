@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anúncio Verificado • Rede de Amigos | Alle Store</title>
+  <meta name="description"
+    content="Anúncios Verificados da Rede de Amigos na Alle Store — procedência garantida e negociação direta." />
+
+  <!-- Google Analytics 4 (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-G945EWPX2V"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-G945EWPX2V');
+
+    function registrarClique(tipo, detalhe) {
+      if (typeof gtag === 'function') {
+        gtag('event', 'clique_alle_store', {
+          tipo_acao: tipo,
+          item_clicado: detalhe
+        });
+      }
+    }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              yellow: '#FFE600',
+              amber: '#F59E0B',
+              dark: '#0B1120',
+              panel: '#111827',
+              card: '#131C31'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .glass {
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+  </style>
+</head>
+
+<body
+  class="bg-slate-100 text-slate-900 dark:bg-brand-dark dark:text-slate-100 min-h-screen pb-24 transition-colors duration-300">
+
+  <!-- ================= BARRA SUPERIOR ================= -->
+  <header
+    class="sticky top-0 z-30 glass bg-white/90 dark:bg-brand-dark/90 border-b border-slate-200 dark:border-slate-800/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+          <span
+            class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-yellow to-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow">A</span>
+          <div class="leading-none">
+            <span class="font-extrabold text-lg tracking-tight block">Alle <span
+                class="text-amber-500 dark:text-brand-yellow">Store</span></span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Rede de Amigos</span>
+          </div>
+        </a>
+
+        <a href="index.html"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 hover:bg-slate-300/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
+          ← Voltar para Ofertas
+        </a>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="index.html"
+          class="sm:hidden inline-flex items-center gap-1 text-xs font-bold px-2.5 py-2 rounded-xl bg-slate-200/80 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+          ← Ofertas
+        </a>
+
+        <a href="https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt"
+          onclick="registrarClique('whatsapp', 'anuncio_header_vip')" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-extrabold px-3 py-2 rounded-xl transition shadow">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Grupo VIP</span>
+          <span class="sm:hidden">VIP</span>
+        </a>
+
+        <button id="themeToggle" aria-label="Alternar tema"
+          class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center hover:ring-2 hover:ring-brand-yellow transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-brand-yellow"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+  <main class="max-w-7xl mx-auto px-4 pt-6 sm:pt-8 space-y-10">
+    <div id="anuncioDetalheRoot" class="space-y-10">
+      <div
+        class="rounded-3xl glass bg-white/80 dark:bg-brand-card/80 border border-slate-200 dark:border-slate-800 p-10 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
+        Carregando anúncio verificado...
+      </div>
+    </div>
+
+    <!-- ================= BANNER DE TRÁFEGO CRUZADO ALLE STORE ================= -->
+    <section
+      class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border border-amber-500/30 p-6 sm:p-8 text-white shadow-2xl">
+      <div class="absolute -right-12 -top-12 w-48 h-48 bg-brand-yellow/15 rounded-full blur-3xl pointer-events-none">
+      </div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <span
+            class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-yellow/15 text-brand-yellow border border-brand-yellow/30">
+            🔥 Promoções &amp; Cupons Verificados
+          </span>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">
+            Aproveite também as ofertas verificadas do dia no Mercado Livre
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Curadoria diária com descontos reais, presentes até R$ 100 e alertas relâmpago direto no WhatsApp.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a href="index.html"
+            class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow">
+            <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+            <span>Ver Vitrine de Ofertas</span>
+          </a>
+          <a href="https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt"
+            onclick="registrarClique('whatsapp', 'anuncio_banner_vip')" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Entrar no Grupo VIP</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= RODAPÉ ================= -->
+  <footer
+    class="max-w-7xl mx-auto px-4 mt-14 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+    <p class="font-semibold">alle.store • Alle Tech © 2026 • Anúncios Verificados &amp; Curadoria Multi-Loja</p>
+    <p class="mt-1">Negociação direta entre as partes • Rede de Amigos Alle Store</p>
+  </footer>
+
+  <!-- ================= BOTÃO FLUTUANTE DE WHATSAPP ================= -->
+  <button type="button" id="fabWhatsAppAnuncio" aria-label="Tenho interesse no WhatsApp"
+    class="hidden btn-wa-codificado fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-4 py-3.5 rounded-full shadow-2xl shadow-green-600/40 transition transform hover:scale-105 active:scale-95">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span class="hidden sm:inline">Tenho Interesse</span>
+  </button>
+
+  <!-- ================= LIGHTBOX NATIVO (TELA CHEIA) ================= -->
+  <div id="lightboxModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/92 backdrop-blur-md flex items-center justify-center p-4">
+    <button type="button" id="lightboxClose" aria-label="Fechar galeria"
+      class="fixed top-4 right-4 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <button type="button" id="lightboxPrev" aria-label="Foto anterior"
+      class="fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="lightboxImg" src="" alt=""
+        class="max-h-[80vh] max-w-full object-contain rounded-2xl shadow-2xl select-none" />
+      <div class="flex items-center gap-3 text-white text-xs sm:text-sm font-bold">
+        <span id="lightboxCaption"></span>
+        <span id="lightboxCounter" class="px-2.5 py-0.5 rounded-full bg-white/15 text-[11px]"></span>
+      </div>
+    </div>
+
+    <button type="button" id="lightboxNext" aria-label="Próxima foto"
+      class="fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <script>
+    // Sincroniza tema Light/Dark com o mesmo localStorage da home (index.html)
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem("theme") === "dark") {
+      htmlEl.classList.add("dark");
+    } else {
+      htmlEl.classList.remove("dark");
+    }
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      htmlEl.classList.toggle("dark");
+      localStorage.setItem("theme", htmlEl.classList.contains("dark") ? "dark" : "light");
+    });
+  </script>
+  <script src="js/anuncios.js"></script>
+</body>
+
+</html>
