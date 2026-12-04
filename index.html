@@ -178,12 +178,12 @@
           <span>Alle Bot</span>
         </button>
 
-        <a id="headerWhatsApp" data-link-wa onclick="registrarClique('whatsapp', 'header')" href="#"
-          target="_blank" rel="noopener noreferrer"
+        <button id="headerWhatsApp" type="button"
+          onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!')"
           class="hidden lg:inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Ajuda no Zap</span>
-        </a>
+        </button>
 
         <button id="themeToggle" aria-label="Alternar tema"
           class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center hover:ring-2 hover:ring-brand-yellow transition">
@@ -213,10 +213,6 @@
         <button data-cat="mobile" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">📱
           Smartphones</button>
         <span class="text-slate-400 dark:text-slate-700">|</span>
-        <a href="#rede-amigos"
-          class="shrink-0 px-2.5 py-1 rounded-lg font-bold text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10 transition flex items-center gap-1">
-          🛡️ Rede de Amigos
-        </a>
         <button onclick="abrirWishlist()"
           class="shrink-0 px-2.5 py-1 rounded-lg font-bold text-amber-700 dark:text-brand-yellow hover:bg-amber-500/10 transition flex items-center gap-1">
           <i data-lucide="heart" class="w-3.5 h-3.5"></i> Criar Lista de Presentes
@@ -556,29 +552,87 @@
 
       <div id="anunciosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
     </section>
+
+    <!-- ================= FAIXA B2B — PÁGINA SOB MEDIDA ================= -->
+    <section
+      class="relative overflow-hidden rounded-3xl glass bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700/80 p-6 sm:p-7 text-white shadow-2xl">
+      <div class="absolute -right-10 -top-10 w-44 h-44 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <h2 class="text-lg sm:text-xl font-black tracking-tight leading-snug text-white">
+            🚀 Precisa de uma página rápida e moderna como esta para sua empresa?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Catálogos digitais, vitrines de ofertas, portais de vendas ou páginas de apresentação sob medida — sem mensalidade de plataforma.
+          </p>
+        </div>
+        <button type="button"
+          onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Olá Alex! Vi a página da Alle Store e tenho interesse em uma página como essa para minha empresa.')"
+          class="shrink-0 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition shadow-lg shadow-green-600/25">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Me chama no Zap! 😉</span>
+        </button>
+      </div>
+    </section>
   </main>
 
-  <footer
-    class="max-w-7xl mx-auto px-4 mt-16 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
-    <p class="font-semibold">alle.store • Alle Tech © 2026 • Curadoria &amp; Afiliado Oficial (Mercado Livre, Magalu,
-      Shopee &amp; Amazon)</p>
-    <p class="mt-1">
-      <a id="footerWhatsApp" data-link-wa onclick="registrarClique('whatsapp', 'footer')" href="#" target="_blank"
-        rel="noopener noreferrer" class="hover:text-green-500 underline underline-offset-2">
-        Se precisa de ajuda e não sabe o que comprar, ajudo grátis no Zap<span id="footerWhatsAppNum"></span>
-      </a>
-    </p>
-    <div class="mt-3 flex items-center justify-center gap-3">
-      <button type="button" onclick="abrirModalCafe()"
-        class="inline-flex items-center gap-2 bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-300 border border-amber-400/30 font-semibold text-xs px-3.5 py-1.5 rounded-xl transition">
-        <span>☕</span>
-        <span>Pay me a Coffee</span>
-      </button>
-      <a href="#" data-link-vip target="_blank" rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 bg-green-600/15 hover:bg-green-600/25 text-green-600 dark:text-green-400 border border-green-500/30 font-semibold text-xs px-3.5 py-1.5 rounded-xl transition">
-        <span>📲</span>
-        <span>Grupo VIP WhatsApp</span>
-      </a>
+  <footer class="max-w-7xl mx-auto px-4 mt-12 pt-8 pb-6 border-t border-slate-200 dark:border-slate-800 text-xs">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+      <!-- Coluna 1: Alle Store & Grupo VIP -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <span
+            class="w-7 h-7 rounded-lg bg-gradient-to-br from-brand-yellow to-amber-500 text-slate-950 font-black flex items-center justify-center text-sm shadow">A</span>
+          <span class="font-extrabold text-base tracking-tight text-slate-900 dark:text-white">Alle <span
+              class="text-amber-500 dark:text-brand-yellow">Store</span></span>
+        </div>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Curadoria diária de Promoções &amp; Cupons Verificados no Mercado Livre, Magalu, Shopee e Amazon, além da Rede de Amigos.
+        </p>
+        <a href="https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt"
+          onclick="registrarClique('whatsapp', 'footer_vip')" target="_blank" rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition shadow">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Entrar no Grupo VIP</span>
+        </a>
+      </div>
+
+      <!-- Coluna 2: Apoie o Projeto (Pay me a Coffee) -->
+      <div
+        class="rounded-2xl bg-amber-500/12 dark:bg-amber-500/15 border border-amber-500/40 p-4 flex flex-col justify-between gap-3">
+        <div class="space-y-1">
+          <p class="font-extrabold text-sm text-amber-800 dark:text-brand-yellow flex items-center gap-1.5">
+            <span>☕</span>
+            <span>Apoie o Projeto</span>
+          </p>
+          <p class="text-slate-700 dark:text-slate-200 leading-relaxed">
+            Economizou com algum garimpo? Dê uma força para o café de quem mantém a vitrine gratuita no ar.
+          </p>
+        </div>
+        <button type="button" onclick="abrirModalCafe()"
+          class="w-full inline-flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs px-4 py-2.5 rounded-xl transition shadow-md shadow-amber-500/20">
+          <span>☕</span>
+          <span>Pay me a Coffee</span>
+        </button>
+      </div>
+
+      <!-- Coluna 3: Atendimento & Parcerias -->
+      <div class="space-y-3">
+        <p class="font-extrabold text-sm text-slate-900 dark:text-white">Atendimento &amp; Parcerias</p>
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+          Precisa de ajuda para escolher um produto, quer divulgar um anúncio verificado ou solicitar uma página sob medida?
+        </p>
+        <button type="button"
+          onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Olá Alex! Vim pelo rodapé da Alle Store.')"
+          class="inline-flex items-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 font-extrabold text-xs px-4 py-2.5 rounded-xl transition shadow">
+          <i data-lucide="message-circle" class="w-4 h-4 text-green-400"></i>
+          <span>Falar no WhatsApp</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-center text-[11px] text-slate-500 dark:text-slate-400">
+      alle.store • Alle Tech © 2026 • Curadoria Multi-Loja &amp; Rede de Amigos
     </div>
   </footer>
 
@@ -745,12 +799,12 @@
           </div>
         </div>
         <div class="flex items-center gap-2">
-          <a id="botTopWaBtn" data-link-wa onclick="registrarClique('whatsapp', 'bot_header')" href="#"
-            target="_blank" rel="noopener noreferrer"
+          <button id="botTopWaBtn" type="button"
+            onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Fala Alle Store! Vim pelo Alle Tech Bot e preciso de ajuda pra escolher!')"
             class="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>Zap</span>
-          </a>
+          </button>
           <button onclick="fecharBot()" aria-label="Fechar Bot"
             class="w-9 h-9 rounded-xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center hover:bg-red-500/20 hover:text-red-400 transition">
             <i data-lucide="x" class="w-5 h-5"></i>

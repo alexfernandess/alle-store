@@ -1,8 +1,7 @@
 // ================= CONFIGURAÇÃO PRINCIPAL =================
-// Valores padrão de produção (podem ser sobrescritos opcionalmente via window.ALLE_CONFIG)
+// Valores padrão de produção (sem números de telefone em texto plano)
 const ALLE_PRIV_CONFIG = window.ALLE_CONFIG || {};
-const WHATSAPP_NUM = ALLE_PRIV_CONFIG.WHATSAPP_NUM || "5561981700005";
-const WHATSAPP_DISPLAY = ALLE_PRIV_CONFIG.WHATSAPP_DISPLAY || "(61) 98170-0005";
+const WHATSAPP_ADMIN_B64_FALLBACK = "NTU2MTk4MTcwMDAwNQ==";
 const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
 const PIX_COPIA_COLA = ALLE_PRIV_CONFIG.PIX_COPIA_COLA || "00020126360014br.gov.bcb.pix0114+55619817000055204000053039865802BR5910Alex Alves6009Sao Paulo62220518daqr9020142726873263041F27";
 const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!";
@@ -47,29 +46,31 @@ function obterInfoLoja(p) {
     return { chave, ...LOJAS_CONFIG[chave] };
 }
 
-// Monta link wa.me codificado, personalizando o texto caso o usuário tenha buscado algo específico
-function gerarLinkZap(textoExtra = "") {
+// Abre o WhatsApp do administrador via Base64 apenas no clique (sem expor telefone em href estático)
+function abrirZapAdmin(textoExtra = "") {
     const msg = textoExtra
         ? `Fala Alle Store! Procurei por "${textoExtra}" na vitrine, preciso de ajuda pra escolher!`
         : WHATSAPP_MSG_PADRAO;
-    return `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+    if (typeof abrirWhatsAppCodificado === "function") {
+        abrirWhatsAppCodificado(typeof ADMIN_WHATSAPP_B64 !== "undefined" ? ADMIN_WHATSAPP_B64 : WHATSAPP_ADMIN_B64_FALLBACK, msg);
+    }
 }
 
-// Gera a URL padrão do WhatsApp e injeta nos links privados da página (WhatsApp, Grupo VIP e Pix)
-const WA_URL = gerarLinkZap();
-document.querySelectorAll("[data-link-wa]").forEach(el => {
-    el.href = WA_URL;
-});
+// Mantém compatibilidade com links legados sem expor telefone em texto plano
+function gerarLinkZap() {
+    return "#";
+}
+
+const WA_URL = "#";
 document.querySelectorAll("[data-link-vip]").forEach(el => {
     el.href = GRUPO_VIP_URL;
 });
-const footerWaNumEl = document.getElementById("footerWhatsAppNum");
-if (footerWaNumEl && WHATSAPP_DISPLAY) {
-    footerWaNumEl.textContent = `: ${WHATSAPP_DISPLAY}`;
-}
 const pixEl = document.getElementById("pixCopiaCola");
 if (pixEl && PIX_COPIA_COLA) {
     pixEl.value = PIX_COPIA_COLA;
+}
+if (new URLSearchParams(window.location.search).get("cafe") === "1") {
+    setTimeout(() => abrirModalCafe(), 250);
 }
 
 // Escapa caracteres especiais para evitar quebra de HTML ou XSS ao renderizar strings dinâmicas
@@ -685,16 +686,16 @@ function renderizarVitrine() {
 
     // Estado vazio com CTA para pedir ajuda no WhatsApp ou limpar filtros
     if (filtrados.length === 0) {
-        const linkBuscaZap = termoBusca ? gerarLinkZap(termoBusca) : WA_URL;
+        const termoEscapado = escaparHtml(termoBusca || "").replace(/'/g, "");
         grid.innerHTML = `
       <div class="col-span-full rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center space-y-3">
         <p class="font-bold text-lg">Nenhum achado encontrado com esse filtro!</p>
         <p class="text-sm text-slate-500 dark:text-slate-400">Se precisa de ajuda para encontrar um produto específico, eu garimpo grátis pra você no Zap!</p>
         <div class="flex flex-wrap justify-center gap-3 pt-1">
-          <a href="${linkBuscaZap}" onclick="registrarClique('whatsapp', 'busca_vazia')" target="_blank" rel="noopener noreferrer"
+          <button type="button" onclick="registrarClique('whatsapp', 'busca_vazia'); abrirZapAdmin('${termoEscapado}')"
             class="inline-flex items-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-sm px-5 py-2.5 rounded-xl transition">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir no Zap agora
-          </a>
+          </button>
           <button onclick="resetarFiltros()"
             class="inline-flex items-center gap-2 bg-slate-200 dark:bg-slate-800 font-bold text-sm px-5 py-2.5 rounded-xl transition">
             Limpar filtros

@@ -13,11 +13,11 @@ function abrirBot() {
       <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl rounded-tl-sm shadow-sm space-y-2.5 text-sm">
         <p class="font-bold">Fala! Bem-vindo ao Alle Tech Bot 🤖</p>
         <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Busco achados reais no Mercado Livre, Magalu, Shopee e Amazon. Digite o que procura ou toque nos atalhos abaixo!</p>
-        <a href="${WA_URL}" onclick="registrarClique('whatsapp', 'bot_boas_vindas')" target="_blank" rel="noopener noreferrer"
+        <button type="button" onclick="registrarClique('whatsapp', 'bot_boas_vindas'); abrirZapAdmin()"
           class="w-full inline-flex items-center justify-center gap-2 bg-green-600/15 hover:bg-green-600/25 border border-green-500/40 text-green-700 dark:text-green-400 font-bold text-xs py-2.5 px-3 rounded-xl transition">
           <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
           Precisa de ajuda pra escolher? Chame grátis no Zap!
-        </a>
+        </button>
       </div>
     `);
     }
@@ -119,10 +119,10 @@ function responderBot(tipoOuTexto) {
             adicionarMsgBot(`
         <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl rounded-tl-sm shadow-sm space-y-3 text-xs sm:text-sm">
           <p><strong>Se precisa de ajuda e não sabe o que comprar, ajudo grátis no Zap!!!</strong></p>
-          <a href="${WA_URL}" onclick="registrarClique('whatsapp', 'bot_comando')" target="_blank" rel="noopener noreferrer"
+          <button type="button" onclick="registrarClique('whatsapp', 'bot_comando'); abrirZapAdmin()"
             class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-xs py-3 px-4 rounded-xl transition">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Chamar no Zap agora
-          </a>
+          </button>
         </div>
       `);
             return;
@@ -131,7 +131,7 @@ function responderBot(tipoOuTexto) {
         let encontrados = [];
         if (q === "todos" || q.includes("tudo")) {
             encontrados = PRODUTOS;
-        } else if (["suplementos", "casa", "setup", "mobile", "esporte"].includes(q)) {
+        } else if (["natal", "suplementos", "casa", "setup", "mobile", "esporte"].includes(q)) {
             encontrados = PRODUTOS.filter(p => p.categoria === q);
         } else {
             encontrados = PRODUTOS.filter(p =>
@@ -146,14 +146,14 @@ function responderBot(tipoOuTexto) {
       </div>`;
             adicionarMsgBot(intro + encontrados.map(criarCardBot).join(""));
         } else {
-            const zapPersonalizado = gerarLinkZap(tipoOuTexto);
+            const termoBotLimpo = escaparHtml(tipoOuTexto).replace(/'/g, "");
             adicionarMsgBot(`
         <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl rounded-tl-sm shadow-sm space-y-3 text-xs sm:text-sm">
           <p>Ainda não coloquei <strong>"${escaparHtml(tipoOuTexto)}"</strong> na vitrine, mas posso garimpar pra você no Zap!</p>
-          <a href="${zapPersonalizado}" onclick="registrarClique('whatsapp', 'bot_nao_encontrado')" target="_blank" rel="noopener noreferrer"
+          <button type="button" onclick="registrarClique('whatsapp', 'bot_nao_encontrado'); abrirZapAdmin('${termoBotLimpo}')"
             class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition">
             <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir "${escaparHtml(tipoOuTexto)}" no Zap
-          </a>
+          </button>
         </div>
       `);
         }
