@@ -107,9 +107,12 @@ function renderizarHeroRedeAmigos(item) {
           ${item.subtitulo ? `<p class="text-xs font-semibold text-emerald-100/85">${escaparTextoAnuncio(item.subtitulo)}</p>` : ""}
         </div>
 
-        <p class="text-2xl font-black tracking-tight text-brand-yellow">
-          ${escaparTextoAnuncio(item.preco)}
-        </p>
+        <div class="flex items-baseline gap-2 flex-wrap">
+          ${item.preco_de ? `<span class="text-xs font-bold text-emerald-100/70 line-through">${escaparTextoAnuncio(item.preco_de)}</span>` : ""}
+          <p class="text-2xl font-black tracking-tight text-brand-yellow">
+            ${escaparTextoAnuncio(item.preco)}
+          </p>
+        </div>
 
         ${chipsHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${chipsHtml}</div>` : ""}
       </div>
@@ -197,8 +200,11 @@ async function carregarAnunciosHome() {
                 ${item.subtitulo ? `<p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-0.5">${escaparTextoAnuncio(item.subtitulo)}</p>` : ""}
               </div>
 
-              <div class="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
-                ${escaparTextoAnuncio(item.preco)}
+              <div class="flex items-baseline gap-2 flex-wrap">
+                ${item.preco_de ? `<span class="text-xs font-bold text-slate-400 line-through">${escaparTextoAnuncio(item.preco_de)}</span>` : ""}
+                <span class="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
+                  ${escaparTextoAnuncio(item.preco)}
+                </span>
               </div>
 
               ${destaquesHtml ? `<div class="flex flex-wrap gap-1.5">${destaquesHtml}</div>` : ""}
@@ -410,10 +416,13 @@ async function carregarDetalheAnuncio() {
               </div>
 
               <div class="pt-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Valor anunciado</span>
-                <p class="text-3xl sm:text-4xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
-                  ${escaparTextoAnuncio(item.preco)}
-                </p>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">Valor promocional</span>
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  ${item.preco_de ? `<span class="text-sm sm:text-base font-bold text-slate-400 line-through">${escaparTextoAnuncio(item.preco_de)}</span>` : ""}
+                  <p class="text-3xl sm:text-4xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
+                    ${escaparTextoAnuncio(item.preco)}
+                  </p>
+                </div>
               </div>
 
               ${destaquesHtml ? `<div class="flex flex-wrap gap-2">${destaquesHtml}</div>` : ""}

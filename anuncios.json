@@ -3,16 +3,19 @@
     "id": "veiculo-onix-turbo-lt",
     "ativo": true,
     "categoria": "Veículos",
-    "badge_topo": "OPORTUNIDADE ÚNICA",
+    "badge_topo": "BAIXOU! OPORTUNIDADE ÚNICA",
     "selo_confianca": "🛡️ Procedência Verificada • Rede de Amigos",
     "titulo": "Chevrolet Onix 2023",
-    "subtitulo": "Motor 1.0 Turbo LT Automático",
-    "descricao": "Impecável, automático e pronto para o seu dia a dia. Veículo de procedência em excelente estado de conservação.",
-    "preco": "R$ 71.990,00",
+    "subtitulo": "Motor 1.0 Turbo LT Automático • Única Dona",
+    "descricao": "Ano 2023, primeira dona (única dona), impecável e pronto para o dia a dia! Procedência e tranquilidade total: correia dentada original coberta pela garantia estendida de fábrica de 10 anos (nada que comprometa o veículo).",
+    "preco_de": "R$ 71.990,00",
+    "preco": "R$ 69.900,00",
     "destaques": [
       "Ano 2023",
+      "Única Dona",
       "Automático",
       "52.584 KM",
+      "Garantia Fábrica 10 Anos (Correia)",
       "IPVA 2026 Pago"
     ],
     "whatsapp_b64": "NTU2MTgxMjAxMDU5",
@@ -52,6 +55,6 @@
         "legenda": "Detalhe Traseira"
       }
     ],
-    "atualizado_em": "2026-12-04"
+    "atualizado_em": "2026-12-08"
   }
 ]
