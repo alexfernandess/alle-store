@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>Painel de Disparo WhatsApp • Alle Store (03/12/2026)</title>
+  <title>Painel de Disparo WhatsApp • Alle Store (08/12/2026 — Tarde)</title>
   <style>
     :root {
       --bg: #eef2f7;
@@ -537,7 +537,7 @@
           <div class="brand-logo">A</div>
           <div>
             <h1>Painel Operacional de Disparo • Alle Store</h1>
-            <p>Edição 03/12/2026 • Promoções &amp; Cupons Verificados • Roteiro Intercalado Anti-Fadiga</p>
+            <p>Edição 08/12/2026 (Tarde) • Promoções &amp; Cupons Verificados • Roteiro Intercalado Anti-Fadiga</p>
           </div>
         </div>
         <div class="stats-bar">
@@ -566,7 +566,7 @@
   <canvas id="copyCanvas" class="hidden"></canvas>
 
   <script>
-    const DATA_EDICAO = "2026-12-03";
+    const DATA_EDICAO = "2026-12-08";
     const STORAGE_CHECK_KEY = `alle_disparo_checks_${DATA_EDICAO}`;
     const STORAGE_THEME_KEY = "alle_disparo_theme";
     const PORTAL_URL = "https://alletechstore.com.br/";
@@ -575,162 +575,22 @@
     const ROTEIRO = [
       {
         tipo: "oferta",
-        id: "oferta-kit-10-pares-meias-mash",
-        ordem: "OFERTA RELÂMPAGO",
-        categoria: "Esporte & Dia a Dia",
-        selo: "63% OFF • +100 mil vendidos • 78% Vendidos",
-        titulo: "Kit 10 Pares Meias Mash Invisível Esportiva Algodão Original",
-        precoDe: "R$ 121,89",
-        precoPor: "R$ 44,99 (R$ 4,50/par)",
-        desconto: "63% OFF",
-        link: "https://meli.la/2mVtwSo",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_789952-MLB83499685094_042025-F-kit-10-pares-meias-mash-invisivel-esportiva-algodo-original.webp",
+        id: "oferta-kit-relogio-condor",
+        ordem: "OFERTA 1 • 14:00 (DESTAQUE)",
+        categoria: "Presentes & Acessórios",
+        selo: "37% OFF no Pix • Nota 4,9 ⭐ • Estojo Presenteável",
+        titulo: "Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4K)",
+        precoDe: "R$ 296,61",
+        precoPor: "R$ 184,93 no Pix",
+        desconto: "37% OFF",
+        link: "https://meli.la/1A1QRMK",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_803190-MLA118966972939_102026-F.webp",
         canais: {
-          bairro: `Pessoal do bairro, achado super útil pro dia a dia e academia que está em *Oferta Relâmpago* hoje (já com 78% vendidos):\n\n🧦 *Kit 10 Pares Meias Mash Invisível Esportiva Algodão Original*\n2º mais vendido em Meias Mash no Mercado Livre (*+100 mil vendidos* e nota *4,8 ⭐* em 27.582 avaliações), com entrega rápida.\n💰 De ~R$ 121,89~ por *R$ 44,99* (*63% OFF* — sai a apenas *R$ 4,50 cada par*!)\n🔗 https://meli.la/2mVtwSo\n\nVeja mais *Promoções & Cupons Verificados* e presentes até R$ 100 no portal:\n🌐 ${PORTAL_URL}\n\n_Oferta relâmpago por tempo limitado. Preços sujeitos a alteração._`,
-          amigos: `Fala galera! *Oferta Relâmpago* absurda no *Kit 10 Pares de Meias Mash Originais* (já bateu 78% do estoque!) 👇\n\n🧦 *Kit 10 Pares Meias Mash Invisível Algodão*\nDe ~R$ 121,89~ por *R$ 44,99* (*63% OFF* — só *R$ 4,50 o par*!) • Nota 4,8 ⭐ em +27 mil avaliações e chega rápido amanhã.\n👉 https://meli.la/2mVtwSo\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🧦 *Kit 10 Pares Meias Mash Invisível Esportiva Algodão Original*\n⭐ Nota 4,8 (27.582 avaliações) | *+100 mil vendidos* | *2º em Meias Mash (Mais Vendido)* | ⚡ *OFERTA RELÂMPAGO (78% vendidos)*\n✨ Algodão original Mash em cores básicas (preto, branco e cinza) saindo a apenas *R$ 4,50 por par* + entrega rápida _(ainda tem cupom de R$ 3 OFF em compras a partir de R$ 60 seguindo a loja)_.\n💰 De ~R$ 121,89~ por *R$ 44,99 (63% OFF)*\n👉 Link direto: https://meli.la/2mVtwSo\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _78% do lote já vendido — oferta relâmpago pode encerrar a qualquer momento._`,
-          statusTela1: `🔥 *63% OFF: Kit 10 Pares Meias Mash Originais (78% vendidos)!*\nDe ~R$ 121,89~ por *R$ 44,99* (apenas *R$ 4,50/par*) • +100 mil vendidos ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Oferta Relâmpago de hoje:*\n\n🧦 *Kit 10 Pares Meias Mash Algodão (R$ 44,99):* https://meli.la/2mVtwSo\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-copo-termico-12l-romantic-crown",
-        ordem: "NOVA OFERTA",
-        categoria: "Casa & Presentes até R$ 100",
-        selo: "51% OFF • Mais Vendido • Nota 4,9 ⭐",
-        titulo: "Copo Térmico Gigante 1,2L Inox c/ Tampa, Canudo e Escova (Romantic Crown)",
-        precoDe: "R$ 99,99",
-        precoPor: "R$ 48,99",
-        desconto: "51% OFF",
-        link: "https://meli.la/1xjZ2zy",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_879721-MLB115920850639_082026-F-copo-termico-gigante-12l-inox-com-tampa-inox-canudo-escova.webp",
-        canais: {
-          bairro: `Pessoal do bairro, ótima opção de presente de amigo oculto ou pro dia a dia por menos de R$ 50:\n\n🥤 *Copo Térmico Gigante 1,2L Inox c/ Tampa, Canudo e Escova (Romantic Crown)*\n10º mais vendido em Copos Térmicos no Mercado Livre (*+10 mil vendidos* e nota *4,9 ⭐* em 1.472 avaliações). Conserva bebida gelada por até *24h* e quente por *12h*!\n💰 De ~R$ 99,99~ por *R$ 48,99* (*51% OFF*)\n🔗 https://meli.la/1xjZ2zy\n\nVeja mais *Promoções & Cupons Verificados* e presentes até R$ 100 no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Olha esse *Copo Térmico Gigante de 1,2L em Aço Inox* pela metade do preço — presente certeiro de amigo oculto abaixo de R$ 50 👇\n\n🥤 *Copo Térmico 1,2L Romantic Crown (c/ Tampa, Canudo e Escova)*\nDe ~R$ 99,99~ por *R$ 48,99* (*51% OFF*) — nota *4,9 ⭐* e +10 mil vendidos! Segura gelado por até 24h e ainda vem na caixa presenteável.\n👉 https://meli.la/1xjZ2zy\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🥤 *Copo Térmico Gigante 1,2L Inox c/ Tampa, Canudo e Escova — Romantic Crown*\n⭐ Nota 4,9 (1.472 avaliações) | +10 mil vendidos | *10º em Copos Térmicos (Mais Vendido)*\n✨ Aço inox com capacidade de *1,2L*, conserva bebida gelada por até *24h* e quente por *12h* — já acompanha tampa, canudo, escova de limpeza e caixa presenteável _(cor Roxo Claro e opção Azul Claro no anúncio)_.\n💰 De ~R$ 99,99~ por *R$ 48,99 (51% OFF)*\n👉 Link direto: https://meli.la/1xjZ2zy\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🥤 *Copo Térmico Gigante 1,2L Inox com 51% OFF!*\nDe ~R$ 99,99~ por *R$ 48,99* • Nota 4,9 ⭐ (+10 mil vendidos) • Gelado por até 24h ❄️\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🥤 *Copo Térmico Gigante 1,2L Inox (R$ 48,99):* https://meli.la/1xjZ2zy\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-converse-all-star-cano-longo",
-        ordem: "OFERTA RELÂMPAGO",
-        categoria: "Calçados & Moda",
-        selo: "Nota 5,0 ⭐ • 52% OFF + Cupom R$ 106,07 • FULL",
-        titulo: "Tênis Converse All Star Chuck Taylor Cano Longo (Nude Rosa/Ouro)",
-        precoDe: "R$ 279,99",
-        precoPor: "R$ 132,59 no Pix (R$ 106,07 c/ cupom)",
-        desconto: "52% OFF + Cupom",
-        link: "https://meli.la/2f7jh85",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_738602-MLB100069197255_122025-F-tenis-converse-all-star-chuck-taylor-cano-longo.webp",
-        canais: {
-          bairro: `Pessoal do bairro, passando pra compartilhar uma *Oferta Relâmpago* difícil de ver igual no Mercado Livre:\n\n👟 *Tênis Converse All Star Chuck Taylor Cano Longo (Nude Rosa/Ouro)*\nNota máxima *5,0 ⭐* (186 avaliações), *+1.000 vendidos*, vendido por *Mercado Livre Moda* com entrega *FULL* e *frete grátis*.\n💰 De ~R$ 279,99~ por *R$ 132,59 no Pix* _(e marcando o cupom no anúncio cai para *R$ 106,07*!)_ ou *5x de R$ 31,20 sem juros* (R$ 155,99)\n🔗 https://meli.la/2f7jh85\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Oferta relâmpago por tempo limitado. Preços e cupons sujeitos a alteração._`,
-          amigos: `Fala galera! *All Star Cano Longo* original saindo a *R$ 106,07 com cupom* hoje na *Oferta Relâmpago* com *FULL* e *frete grátis* 😱👇\n\n👟 *Converse All Star Chuck Taylor Cano Longo (Nude Rosa/Ouro)*\nDe ~R$ 279,99~ por *R$ 132,59 no Pix* — e marcando o cupom no anúncio despenca pra *R$ 106,07*! Nota *5,0 ⭐* perfeita e +1.000 vendidos.\n👉 https://meli.la/2f7jh85\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n👟 *Tênis Converse All Star Chuck Taylor Cano Longo — Nude Rosa/Branco/Ouro*\n⭐ *Nota 5,0 perfeita* (186 avaliações) | +1.000 vendidos | *9º em Tênis Converse (Mais Vendido)* | ⚡ *FULL* + *Frete Grátis*\n✨ Vendido por *Mercado Livre Moda* com entrega amanhã em várias regiões e devolução grátis!\n🎟️ *CUPOM ATIVO:* Marque a caixinha do cupom no anúncio para pagar apenas *R$ 106,07*!\n💰 De ~R$ 279,99~ por *R$ 132,59 no Pix (52% OFF)* _(ou R$ 155,99 em 5x de R$ 31,20 sem juros)_\n👉 Link direto: https://meli.la/2f7jh85\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Oferta relâmpago com tempo limitado — preços, cupom e numeração podem mudar a qualquer momento._`,
-          statusTela1: `🔥 *ALL STAR CANO LONGO POR R$ 106,07 COM CUPOM!* 😱\nDe ~R$ 279,99~ por *R$ 132,59 no Pix* (ou *R$ 106,07 c/ cupom*) • Nota 5,0 ⭐ • FULL ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Oferta Relâmpago de hoje:*\n\n👟 *Converse All Star Cano Longo (R$ 106,07 c/ cupom):* https://meli.la/2f7jh85\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-puma-flyer-runner-feminino",
-        ordem: "NOVA OFERTA",
-        categoria: "Esporte & Calçados",
-        selo: "1º em Tênis Puma • 20% OFF • Loja Oficial",
-        titulo: "Tênis Puma Flyer Runner Mesh Feminino Rosa/Preto (Loja Oficial)",
-        precoDe: "R$ 249,99",
-        precoPor: "R$ 199,99",
-        desconto: "20% OFF",
-        link: "https://meli.la/2xCceKh",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_894619-MLA106612726984_022026-F.webp",
-        canais: {
-          bairro: `Pessoal do bairro, ótima opção de presente ou pra quem busca tênis confortável pra academia e caminhada:\n\n👟 *Tênis Puma Flyer Runner Mesh Feminino (Rosa/Preto)*\nÉ o *1º mais vendido em Tênis Puma* direto na *Loja Oficial Puma* (+1.000 vendidos e nota *4,9 ⭐* em 5.406 avaliações).\n💰 De ~R$ 249,99~ por *R$ 199,99* (*20% OFF*) ou *6x de R$ 33,33 sem juros*\n🔗 https://meli.la/2xCceKh\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços e numeração sujeitos a alteração._`,
-          amigos: `Fala galera! Olha o *1º tênis mais vendido da Puma* direto na *Loja Oficial* com 20% OFF e 6x sem juros 👇\n\n👟 *Puma Flyer Runner Mesh Feminino (Rosa/Preto)*\nDe ~R$ 249,99~ por *R$ 199,99* ou *6x de R$ 33,33 sem juros* — nota *4,9 ⭐* em mais de 5.400 avaliações! Leve e respirável pra treino ou dia a dia.\n👉 https://meli.la/2xCceKh\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n👟 *Tênis Puma Flyer Runner Mesh Feminino — Rosa/Preto e Branco*\n⭐ Nota 4,9 (5.406 avaliações) | +1.000 vendidos | *1º em Tênis Puma (Mais Vendido)* | ✅ *Loja Oficial Puma*\n✨ Cabedal em mesh respirável, super leve e confortável para academia, caminhada e rotina _(numeração 35 ao 38 BR e também na cor preta no anúncio)_.\n💰 De ~R$ 249,99~ por *R$ 199,99 (20% OFF)* ou *6x de R$ 33,33 sem juros*\n👉 Link direto: https://meli.la/2xCceKh\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e grade de tamanhos podem mudar a qualquer momento._`,
-          statusTela1: `👟 *1º em Tênis Puma com 20% OFF na Loja Oficial!*\n*Puma Flyer Runner Mesh Feminino* de ~R$ 249,99~ por *R$ 199,99* (6x s/ juros) • Nota 4,9 ⭐\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n👟 *Tênis Puma Flyer Runner Feminino (R$ 199,99):* https://meli.la/2xCceKh\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-kit-3-camisetas-reserva",
-        ordem: "NOVA OFERTA",
-        categoria: "Moda Masculina",
-        selo: "38% OFF • Nota 4,9 ⭐ • Frete Grátis",
-        titulo: "Kit 3 Camisetas Bordadas Céu Reserva (Marinho, Cinza e Preto)",
-        precoDe: "R$ 357,00",
-        precoPor: "R$ 219,99 (R$ 73,33 cada)",
-        desconto: "38% OFF",
-        link: "https://meli.la/2ticUP4",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_954769-MLB99752497161_112025-F-kit-3-camisetas-bordadas-ceu-reserva.webp",
-        canais: {
-          bairro: `Pessoal do bairro, ótima opção pra quem procura kit de camisetas básicas de qualidade com desconto real:\n\n👕 *Kit 3 Camisetas Bordadas Céu Reserva (Marinho, Cinza e Preto)*\nNota altíssima de *4,9 ⭐* (197 avaliações) e *+1.000 vendidos* no Mercado Livre, com *frete grátis*.\n💰 De ~R$ 357,00~ por *R$ 219,99* (*38% OFF* — R$ 73,33 cada!) ou *6x de R$ 36,66 sem juros*\n🔗 https://meli.la/2ticUP4\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Confira o tamanho disponível no anúncio (GGG/XGG). Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Mais um kit da *Reserva* com desconto bom hoje — 3 camisetas bordadas em cores coringa (marinho, cinza e preto) com *frete grátis* 👇\n\n👕 *Kit 3 Camisetas Bordadas Céu Reserva*\nDe ~R$ 357,00~ por *R$ 219,99* (*38% OFF*) ou *6x de R$ 36,66 sem juros* — nota 4,9 ⭐ e +1.000 vendidos! _(Atenção ao tamanho GGG/XGG disponível no anúncio)._\n👉 https://meli.la/2ticUP4\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n👕 *Kit 3 Camisetas Bordadas Céu Reserva (Marinho, Cinza e Preto)*\n⭐ Nota 4,9 (197 avaliações) | +1.000 vendidos | 🚚 *Frete Grátis*\n✨ Três camisetas bordadas Reserva em cores versáteis saindo a *R$ 73,33 cada* _(aviso transparente: confira a grade disponível no anúncio — GGG/XGG)_.\n💰 De ~R$ 357,00~ por *R$ 219,99 (38% OFF)* ou *6x de R$ 36,66 sem juros*\n👉 Link direto: https://meli.la/2ticUP4\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `👕 *Kit 3 Camisetas Bordadas Reserva com 38% OFF!*\nDe ~R$ 357~ por *R$ 219,99* (6x s/ juros + Frete Grátis) • Nota 4,9 ⭐\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n👕 *Kit 3 Camisetas Bordadas Reserva (R$ 219,99):* https://meli.la/2ticUP4\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-kit-2-camisetas-reserva",
-        ordem: "OFERTA RELÂMPAGO",
-        categoria: "Moda & Presentes até R$ 100",
-        selo: "54% OFF • Loja Oficial Reserva • Frete Grátis",
-        titulo: "Kit 2 Camisetas Bolso Pica-Pau Xadrez Reserva (Loja Oficial)",
-        precoDe: "R$ 199,00",
-        precoPor: "R$ 89,99 (R$ 44,99 cada)",
-        desconto: "54% OFF",
-        link: "https://meli.la/2Q1vqjo",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_676978-MLB98663749768_112025-F-kit-2-camisetas-bolso-cb-pica-pau-xadrez-reserva.webp",
-        canais: {
-          bairro: `Pessoal do bairro, passando pra compartilhar uma *Oferta Relâmpago* muito boa para presente de Natal abaixo de R$ 100:\n\n👕 *Kit 2 Camisetas Bolso Pica-Pau Reserva (Loja Oficial)*\n+1.000 vendidos e nota 4,8 ⭐ (593 avaliações) direto na *Loja Oficial Reserva* no Mercado Livre, com *frete grátis*.\n💰 De ~R$ 199,00~ por *R$ 89,99* (*54% OFF* — sai por menos de R$ 45 cada camiseta!) ou *3x de R$ 30 sem juros*\n🔗 https://meli.la/2Q1vqjo\n\nVeja mais *Promoções & Cupons Verificados* e presentes até R$ 100 no portal:\n🌐 ${PORTAL_URL}\n\n_Oferta relâmpago por tempo limitado. Preços sujeitos a alteração._`,
-          amigos: `Fala galera! *Oferta Relâmpago* pesada na *Loja Oficial Reserva* hoje — cada camiseta original saindo por menos de R$ 45 com *frete grátis* 👇\n\n👕 *Kit 2 Camisetas Bolso Pica-Pau Reserva*\nDe ~R$ 199,00~ por *R$ 89,99* (*54% OFF*) ou *3x de R$ 30 sem juros*! Nota 4,8 ⭐ e +1.000 vendidos — excelente pra renovar o guarda-roupa ou garantir presente de Natal.\n👉 https://meli.la/2Q1vqjo\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n👕 *Kit 2 Camisetas Bolso Pica-Pau Xadrez Reserva*\n⭐ Nota 4,8 (593 avaliações) | +1.000 vendidos | ✅ *Loja Oficial Reserva* | ⚡ *OFERTA RELÂMPAGO*\n✨ Duas camisetas originais Reserva com bolso e logo Pica-Pau saindo a *menos de R$ 45 cada* — presente certeiro de Natal abaixo de R$ 100!\n💰 De ~R$ 199,00~ por *R$ 89,99 (54% OFF)* ou *3x de R$ 30 sem juros* + *Frete Grátis*\n👉 Link direto: https://meli.la/2Q1vqjo\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _Oferta relâmpago com tempo limitado — preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🔥 *OFERTA RELÂMPAGO: Kit 2 Camisetas Reserva (Loja Oficial) com 54% OFF!*\nDe ~R$ 199~ por *R$ 89,99* (3x s/ juros + Frete Grátis) — menos de R$ 45 cada ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Oferta Relâmpago de hoje:*\n\n👕 *Kit 2 Camisetas Reserva Loja Oficial (R$ 89,99):* https://meli.la/2Q1vqjo\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-cuscuzeira-tramontina-solar",
-        ordem: "NOVA OFERTA",
-        categoria: "Casa & Cozinha",
-        selo: "12% OFF • Loja Oficial • Cupom R$ 10 OFF",
-        titulo: "Cuscuzeira Aço Inox Tramontina Solar 2,2L (Indução e Gás)",
-        precoDe: "R$ 376,77",
-        precoPor: "R$ 329,83 (R$ 319,83 c/ cupom)",
-        desconto: "12% OFF + Cupom",
-        link: "https://meli.la/2cACBWH",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_649178-MLB92887392694_092025-F-cuscuzeira-aco-inox-tramontina-solar-22l-inducao-e-gas-top.webp",
-        canais: {
-          bairro: `Pessoal do bairro, passando pra compartilhar um achado de cozinha daqueles que duram a vida inteira:\n\n🍲 *Cuscuzeira Aço Inox Tramontina Solar 2,2L (Indução e Gás)*\nVendida por *Loja Oficial* no Mercado Livre (+100 vendidos, nota 4,7 ⭐) — funciona em fogão de indução e a gás.\n💰 De ~R$ 376,77~ por *R$ 329,83* _(e sai por *R$ 319,83* ativando o cupom de R$ 10 OFF seguindo a loja)_\n🔗 https://meli.la/2cACBWH\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Últimas 5 unidades. Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Pra quem curte cozinha de qualidade ou tá montando casa nova, olha essa *Cuscuzeira Tramontina Solar em Aço Inox (2,2L)* 👇\n\n🍲 *Tramontina Solar 2,2L (Indução e Gás)*\nDe ~R$ 376,77~ por *R$ 329,83* — e ainda cai pra *R$ 319,83* ativando o cupom de R$ 10 OFF por seguir a loja! Nota 4,7 ⭐ e últimas 5 unidades.\n👉 https://meli.la/2cACBWH\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🍲 *Cuscuzeira Aço Inox Tramontina Solar — 2,2L (Indução e Gás)*\n⭐ Nota 4,7 (71 avaliações) | +100 vendidos | ✅ *Loja Oficial Haven Plus* | 🔥 *Últimas 5 unidades*\n✨ Linha *Tramontina Solar* em aço inox prateado, compatível com fogão de *indução e gás* — excelente para uso diário ou presente de casamento/casa nova.\n🎟️ *Cupom:* Marque o cupom no anúncio seguindo a loja para pagar *R$ 319,83*!\n💰 De ~R$ 376,77~ por *R$ 329,83 (12% OFF)* _(ou 12x de R$ 32,27)_\n👉 Link direto: https://meli.la/2cACBWH\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Últimas 5 unidades — preços, cupons e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🍲 *Cuscuzeira Aço Inox Tramontina Solar 2,2L (Indução e Gás)!*\nDe ~R$ 376,77~ por *R$ 319,83* com cupom da Loja Oficial 🔥\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🍲 *Cuscuzeira Tramontina Solar Inox 2,2L (R$ 319,83 c/ cupom):* https://meli.la/2cACBWH\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
-        }
-      },
-      {
-        tipo: "oferta",
-        id: "oferta-lindt-390g",
-        ordem: "OFERTA 1",
-        categoria: "Natal & Panetones",
-        selo: "1º em Panetones • 50% OFF • Full Super",
-        titulo: "Panettone Chocotone Gotas de Chocolate Lindt 390g",
-        precoDe: "R$ 99,99",
-        precoPor: "R$ 49,90",
-        desconto: "50% OFF",
-        link: "https://meli.la/14TRfDX",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_824798-MLB121198621447_112026-F.webp",
-        canais: {
-          bairro: `Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje para o Natal:\n\n🎄 *Panettone Chocotone Gotas de Chocolate Lindt 390g*\nÉ o 1º mais vendido em Panetones no Mercado Livre (+100 mil vendidos, nota 4,7 ⭐) com entrega *Full Super*.\n💰 De ~R$ 99,99~ por *R$ 49,90* (*50% OFF*)\n🔗 https://meli.la/14TRfDX\n\nConfira mais *Promoções & Cupons Verificados* e presentes até R$ 100 no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Olha o *Panettone Lindt 390g* que caiu pela metade do preço hoje (entrega *Full Super* entre hoje e amanhã) 👇\n\n🎄 *Panettone Gotas de Chocolate Lindt 390g*\nDe ~R$ 99,99~ por *R$ 49,90* (*50% OFF*) — 1º mais vendido do ML (+100 mil vendidos). Ótimo pra garantir a sobremesa ou amigo oculto antes que acabe!\n👉 https://meli.la/14TRfDX\n\nMais *Promoções & Cupons Verificados* reunidos aqui:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎄 *Panettone Chocotone Gotas de Chocolate Lindt — 390g*\n⭐ Nota 4,7 (4.003 avaliações) | +100 mil vendidos | *1º em Panetones (Mais Vendido)* | ⚡ *Full Super*\n✨ Gotas de chocolate Lindt com textura macia — *OFERTAÇO* relâmpago + cupom de *R$ 5 OFF em compras a partir de R$ 79 seguindo a loja*.\n💰 De ~R$ 99,99~ por *R$ 49,90 (50% OFF)*\n👉 Link direto: https://meli.la/14TRfDX\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _Oferta verificada agora — preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🎄 *OFERTAÇO: Panettone Lindt 390g com 50% OFF!*\nDe ~R$ 99,99~ por *R$ 49,90* com entrega Full Super ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🎄 *Panettone Lindt Gotas 390g (R$ 49,90):* https://meli.la/14TRfDX\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+          bairro: `Pessoal do bairro, passando pra compartilhar uma opção linda de presente de Natal que acabei de verificar hoje! *Fiquei muito fã desse relógio. E você???* 😍👇\n\n⌚ *Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4K)*\nNota *4,9 ⭐* (79 avaliações) e +100 vendidos no Mercado Livre. Pulseira dourada em aço inoxidável, caixa 3,8 cm, fundo branco e já vem com colar e brincos no estojo presenteável!\n💰 De ~R$ 296,61~ por *R$ 184,93 no Pix* (*37% OFF*) ou *6x de R$ 32,79 sem juros* (R$ 196,73)\n🔗 https://meli.la/1A1QRMK\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! *Fiquei muito fã desse relógio. E você???* Olha que presentaço de Natal no Mercado Livre 👇\n\n⌚ *Kit Relógio Feminino Condor Dourado + Colar e Brinco*\nDe ~R$ 296,61~ por *R$ 184,93 no Pix* (*37% OFF*) ou *6x de R$ 32,79 sem juros*! Nota *4,9 ⭐*, aço inoxidável e já vem prontinho no estojo pra presentear.\n👉 https://meli.la/1A1QRMK\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DA TARDE | ALLE STORE* ⚡\n\n⌚ *Kit Relógio Feminino Condor Com Colar e Brinco — CO2035NCO/K4K*\n⭐ Nota 4,9 (79 avaliações) | +100 vendidos | 🎁 *Estojo Presenteável Condor*\n💬 _Fiquei muito fã desse relógio. E você???_\n✨ Pulseira dourada em aço inoxidável com fecho dobrável, fundo branco elegante, caixa 3,8 cm, resistência 50m e kit completo com colar + par de brincos.\n💰 De ~R$ 296,61~ por *R$ 184,93 no Pix (37% OFF)* _(ou R$ 196,73 em 6x de R$ 32,79 sem juros)_\n👉 Link direto: https://meli.la/1A1QRMK\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `⌚ *Fiquei muito fã desse relógio. E você???* 😍\n*Kit Relógio Condor + Colar e Brinco* de ~R$ 296,61~ por *R$ 184,93 no Pix* (37% OFF)!\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Destaque da Tarde:*\n⌚ *Kit Relógio Condor + Colar e Brinco (R$ 184,93):* https://meli.la/1A1QRMK\n🌐 *Vitrine e Grupo VIP:* ${PORTAL_URL}`
         }
       },
       {
@@ -738,27 +598,27 @@
         id: "inter-1-lista-presentes",
         ordem: "INTERCALAÇÃO 1",
         tema: "Guia Passo a Passo: Lista de Presentes no Portal Alle Store",
-        versaoGrupos: `🎁 *Dica rápida: você sabia que pode montar sua Lista de Presentes grátis no Portal Alle Store?*\n\nFunciona sem criar conta nem senha e evita presente repetido no *Natal, Amigo Oculto, Aniversário ou Chá de Casa Nova*:\n\n1️⃣ Acesse ${PORTAL_URL}\n2️⃣ Navegue pelas categorias (incluindo *Natal & Panetones* e o filtro *Presentes até R$ 100*)\n3️⃣ Toque no ❤️ nos seus produtos favoritos para salvar na *Minha Lista*\n4️⃣ Clique em *Compartilhar no WhatsApp* e envie para a família ou amigos — quem for presentear já avisa em 1 toque!\n\n_Promoções & Cupons Verificados em um só lugar._ ✨`,
-        versaoStatus: `🎁 *Monte sua Lista de Presentes de Natal grátis!*\nEscolha seus favoritos no portal, toque no ❤️ e compartilhe o link no WhatsApp sem presente repetido.\n🌐 ${PORTAL_URL}`
+        versaoGrupos: `🎁 *Dica rápida: você sabia que pode montar sua Lista de Presentes grátis no Portal Alle Store?*\n\nFunciona sem criar conta nem senha e evita presente repetido no *Natal, Amigo Oculto, Aniversário ou Chá de Casa Nova*:\n\n1️⃣ Acesse ${PORTAL_URL}\n2️⃣ Navegue pelas categorias (ou use a busca instantânea e o filtro *Presentes até R$ 100*)\n3️⃣ Toque no ❤️ nos seus produtos favoritos para salvar na *Minha Lista*\n4️⃣ Clique em *Compartilhar no WhatsApp* e envie para a família ou amigos — quem for presentear já avisa em 1 toque!\n\n_Promoções & Cupons Verificados em um só lugar._ ✨`,
+        versaoStatus: `🎁 *Monte sua Lista de Presentes de Natal grátis!*\nEscolha seus favoritos no portal, toque no ❤️ e compartilhe no WhatsApp sem presente repetido.\n🌐 ${PORTAL_URL}`
       },
       {
         tipo: "oferta",
-        id: "oferta-bodyaction-900g",
-        ordem: "OFERTA 2",
-        categoria: "Suplementos",
-        selo: "59% OFF • Mais Vendido • FULL + Frete Grátis",
-        titulo: "Proteína Bodyaction Isolate Definition Sabor Chocolate 900g",
-        precoDe: "R$ 235,17",
-        precoPor: "R$ 95,99",
-        desconto: "59% OFF",
-        link: "https://meli.la/2RHukfq",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_786349-MLA113662134517_062026-F.webp",
+        id: "oferta-parafusadeira-simake",
+        ordem: "OFERTA 2 • 15:30",
+        categoria: "Casa & Ferramentas",
+        selo: "61% OFF • +100 mil vendidos • 2 Baterias + Maleta",
+        titulo: "Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Simake",
+        precoDe: "R$ 299,00",
+        precoPor: "R$ 116,60",
+        desconto: "61% OFF",
+        link: "https://meli.la/1H8sy3D",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_835659-MLA116548375638_092026-F.webp",
         canais: {
-          bairro: `Pessoal do bairro, ótima opção pra quem treina ou busca suplemento com custo-benefício hoje:\n\n💪 *Proteína Bodyaction Isolate Definition Chocolate 900g*\n4ª mais vendida da marca (+10 mil vendidos e nota 4,7 ⭐), com entrega *FULL* e *frete grátis*.\n💰 De ~R$ 235,17~ por *R$ 95,99* (*59% OFF*)\n🔗 https://meli.la/2RHukfq\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Pra quem treina, olha o preço dessa *Proteína Bodyaction Isolate 900g* hoje com *FULL* e *frete grátis* 👇\n\n💪 *Bodyaction Isolate Definition Chocolate 900g*\nDe ~R$ 235,17~ por *R$ 95,99* (*59% OFF*)! 26g de proteína por dose, 0% gordura e mais de 10 mil vendidos.\n👉 https://meli.la/2RHukfq\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n💪 *Proteína Bodyaction Isolate Definition Sabor Chocolate — 900g*\n⭐ Nota 4,7 (5.839 avaliações) | +10 mil vendidos | *4º em Suplementos Bodyaction* | ⚡ *FULL*\n✨ 26g de proteína por porção (30g), 1,8g de carboidratos, 0% gorduras e sem glúten _(também há Baunilha e Morango no anúncio)_.\n💰 De ~R$ 235,17~ por *R$ 95,99 (59% OFF)* com *Frete Grátis* _(ou opção em 4x de R$ 27,48 sem juros por R$ 109,90)_\n👉 Link direto: https://meli.la/2RHukfq\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🔥 *59% OFF na Proteína Bodyaction Isolate 900g!*\nDe ~R$ 235,17~ por *R$ 95,99* + Frete Grátis e entrega FULL ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n💪 *Proteína Bodyaction Isolate 900g (R$ 95,99):* https://meli.la/2RHukfq\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+          bairro: `Pessoal do bairro, achado campeão de vendas pra ter em casa e resolver qualquer reparo ou montagem de móvel:\n\n🛠️ *Parafusadeira Furadeira Simake c/ 2 Baterias + Maleta Completa*\n*+100 mil vendidos* e nota *4,7 ⭐* em mais de 44 mil avaliações! Já vem com 2 baterias, maleta, eixo flexível, LED e bivolt.\n💰 De ~R$ 299,00~ por *R$ 116,60* (*61% OFF*) ou *12x de R$ 11,52*\n🔗 https://meli.la/1H8sy3D\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Olha essa *Parafusadeira/Furadeira Simake com 2 Baterias e Maleta* com *61% OFF* hoje 👇\n\n🛠️ *Kit Completo Simake (2 Baterias + Eixo Flexível + Bivolt)*\nDe ~R$ 299,00~ por *R$ 116,60* — mais de *100 mil vendidos* e nota 4,7 ⭐! Baita custo-benefício pra casa ou presente.\n👉 https://meli.la/1H8sy3D\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DA TARDE | ALLE STORE* ⚡\n\n🛠️ *Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo — Simake*\n⭐ Nota 4,7 (+44 mil avaliações) | *+100 mil vendidos* | ⚡ *FULL* | ✅ *Loja Oficial HW*\n✨ Acompanha *2 baterias* (não te deixa na mão no meio do serviço), maleta completa com acessórios, luz LED, eixo flexível e carregador bivolt.\n💰 De ~R$ 299,00~ por *R$ 116,60 (61% OFF)* ou *12x de R$ 11,52*\n👉 Link direto: https://meli.la/1H8sy3D\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🛠️ *61% OFF na Parafusadeira Simake com 2 Baterias + Maleta!*\nDe ~R$ 299,00~ por *R$ 116,60* • +100 mil vendidos e entrega FULL ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Oferta das 15:30:*\n🛠️ *Parafusadeira Simake 2 Baterias (R$ 116,60):* https://meli.la/1H8sy3D\n🌐 *Vitrine e Grupo VIP:* ${PORTAL_URL}`
         }
       },
       {
@@ -766,27 +626,27 @@
         id: "inter-2-bem-estar",
         ordem: "INTERCALAÇÃO 2",
         tema: "Pílula de Saúde & Bem-Estar",
-        versaoGrupos: `💧 *Pausa rápida no meio do dia:* você já bebeu água na última hora?\n\nEntre correria, tela e clima seco, a gente só lembra quando a sede já apertou. Aproveita esse lembrete para:\n• Tomar um copo cheio de água agora 🥤\n• Levantar 3 minutinhos e alongar ombros e pescoço 🧘\n• Descansar os olhos olhando para longe da tela 👀\n\nPequenas pausas mudam a disposição do resto do dia!\n\n🌿 _Dica de bem-estar Alle Store_`,
-        versaoStatus: `💧 *Lembrete do bem:* beba um copo d'água agora e alongue os ombros por 2 minutinhos!\nPequenas pausas fazem diferença na energia do dia.\n🌿 _Dica de bem-estar Alle Store_`
+        versaoGrupos: `💧 *Pausa rápida no meio da tarde:* você já bebeu água na última hora?\n\nEntre correria, tela e clima seco, a gente só lembra quando a sede já apertou. Aproveita esse lembrete para:\n• Tomar um copo cheio de água agora 🥤\n• Levantar 3 minutinhos e alongar ombros e pescoço 🧘\n• Descansar os olhos olhando para longe da tela 👀\n\nPequenas pausas mudam a disposição do resto do dia!\n\n🌿 _Dica de bem-estar Alle Store_`,
+        versaoStatus: `💧 *Lembrete do bem:* beba um copo d'água agora e alongue os ombros por 2 minutinhos!\nPequenas pausas fazem diferença na energia da tarde.\n🌿 _Dica de bem-estar Alle Store_`
       },
       {
         tipo: "oferta",
-        id: "oferta-bauducco-450g",
-        ordem: "OFERTA 3",
-        categoria: "Natal & Panetones",
-        selo: "24% OFF • Nota 4,8 ⭐ • Full Super",
-        titulo: "Chocotone Maxi Recheio Trufa e Gotas Bauducco 450g",
-        precoDe: "R$ 78,82",
-        precoPor: "R$ 59,90",
-        desconto: "24% OFF",
-        link: "https://meli.la/1acrUdq",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_630791-MLU72535088669_102023-F.webp",
+        id: "oferta-monitor-3green-195",
+        ordem: "OFERTA 3 • 15:30",
+        categoria: "Notebooks & Setup",
+        selo: "54% OFF • Giratório (Pivô) • FULL",
+        titulo: "Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Altura Ajustável VESA",
+        precoDe: "R$ 899,99",
+        precoPor: "R$ 409,00",
+        desconto: "54% OFF",
+        link: "https://meli.la/2HGxPHA",
+        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_913405-MLA99984542557_112025-F.webp",
         canais: {
-          bairro: `Pessoal do bairro, mais um achado natalino bem avaliado que baixou hoje no Mercado Livre:\n\n🍫 *Chocotone Maxi Recheio Trufa e Gotas Bauducco 450g*\nNota 4,8 ⭐ (+10 mil vendidos), fermentação natural, bastante recheio de trufa e entrega *Full Super*.\n💰 De ~R$ 78,82~ por *R$ 59,90* (*24% OFF*)\n🔗 https://meli.la/1acrUdq\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Olha esse *Chocotone Bauducco Maxi Trufa 450g* com entrega *Full Super* e desconto bom hoje 👇\n\n🍫 *Bauducco Maxi Recheio Trufa e Gotas 450g*\nDe ~R$ 78,82~ por *R$ 59,90* (*24% OFF*) — nota 4,8 ⭐ e alerta de últimas unidades no anúncio!\n👉 https://meli.la/1acrUdq\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🍫 *Chocotone Maxi Recheio Trufa e Gotas Bauducco — 450g*\n⭐ Nota 4,8 (1.360 avaliações) | +10 mil vendidos | *8º em Panetones (Mais Vendido)* | ⚡ *Full Super*\n✨ Fermentação natural com muito recheio de trufa e gotas de chocolate _(alerta de últimas unidades no estoque!)_.\n💰 De ~R$ 78,82~ por *R$ 59,90 (24% OFF)* ou *12x de R$ 5,90*\n👉 Link direto: https://meli.la/1acrUdq\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Últimas unidades — preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🍫 *Chocotone Bauducco Maxi Trufa 450g com 24% OFF!*\nDe ~R$ 78,82~ por *R$ 59,90* • Nota 4,8 ⭐ e entrega Full Super ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🍫 *Chocotone Bauducco Trufa 450g (R$ 59,90):* https://meli.la/1acrUdq\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+          bairro: `Pessoal do bairro, ótima opção econômica pra quem faz home office, estuda ou precisa de uma segunda tela prática:\n\n🖥️ *Monitor 3Green 19.5" LED HD+ 75Hz com Altura Ajustável e Rotação Vertical*\n+1.000 vendidos e nota *4,6 ⭐* — já vem com base ajustável, rotação pivô (fica em pé!) e furação VESA.\n💰 De ~R$ 899,99~ por *R$ 409,00* (*54% OFF*) ou *9x de R$ 52,00 sem juros* (R$ 468,00)\n🔗 https://meli.la/2HGxPHA\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
+          amigos: `Fala galera! Pra quem quer montar segunda tela no home office ou estudos sem gastar muito, olha esse *Monitor 3Green 19.5" Giratório* com *54% OFF* 👇\n\n🖥️ *Monitor 3Green 19.5" 75Hz HDMI (Altura Ajustável + Rotação Pivô)*\nDe ~R$ 899,99~ por *R$ 409,00* com entrega *FULL*! Dá até pra usar na vertical pra ler documentos ou código.\n👉 https://meli.la/2HGxPHA\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DA TARDE | ALLE STORE* ⚡\n\n🖥️ *Monitor 3Green 19.5" LED HD+ 2ms 75Hz HDMI — Altura Ajustável & Rotação VESA*\n⭐ Nota 4,6 | +1.000 vendidos | ⚡ *FULL*\n✨ A opção mais econômica do catálogo com *ajuste de altura, inclinação, rotação vertical (pivô)* e padrão VESA de fábrica — perfeito como segunda tela de apoio!\n💰 De ~R$ 899,99~ por *R$ 409,00 (54% OFF)* _(ou R$ 468,00 em 9x de R$ 52,00 sem juros)_\n👉 Link direto: https://meli.la/2HGxPHA\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🖥️ *54% OFF no Monitor 3Green 19.5" Giratório (75Hz HDMI)!*\nDe ~R$ 899,99~ por *R$ 409,00* • Ajuste de altura + rotação vertical • FULL ⚡\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Oferta das 15:30:*\n🖥️ *Monitor 3Green 19.5" Giratório (R$ 409,00):* https://meli.la/2HGxPHA\n🌐 *Vitrine e Grupo VIP:* ${PORTAL_URL}`
         }
       },
       {
@@ -794,47 +654,47 @@
         id: "inter-3-enquete",
         ordem: "INTERCALAÇÃO 3",
         tema: "Enquete Rápida de Curadoria",
-        versaoGrupos: `🗳️ *Enquete rápida da Alle Store!* O que você mais quer ver nas próximas buscas de *Promoções & Cupons Verificados*?\n\nResponda com o número aqui no grupo 👇\n1️⃣ *Presentes de Natal até R$ 100*\n2️⃣ *Casa & Cozinha*\n3️⃣ *Tech, Celulares & Setup*\n4️⃣ *Esporte & Suplementos*\n\n_Se estiver procurando algum produto específico, pode mandar o nome aqui que eu garimpo o melhor preço!_ 🔎`,
-        versaoStatus: `🗳️ *O que você quer ver nos próximos achados?*\n1) Presentes até R$ 100 | 2) Casa & Cozinha | 3) Tech | 4) Suplementos\nResponda aqui no direct que eu garimpo pra você! 🔎`
+        versaoGrupos: `🗳️ *Enquete rápida da Alle Store!* O que você mais quer ver nas próximas buscas de *Promoções & Cupons Verificados*?\n\nResponda com o número aqui no grupo 👇\n1️⃣ *Presentes de Natal até R$ 100*\n2️⃣ *Casa, Eletro & Cozinha*\n3️⃣ *Tech, Monitores & Setup*\n4️⃣ *Relógios, Perfumes & Acessórios*\n\n_Lembre-se: o que não achar na vitrine, é só pedir que eu garimpo pra você!_ 🔎`,
+        versaoStatus: `🗳️ *O que você quer ver nos próximos achados?*\n1) Presentes até R$ 100 | 2) Casa & Eletro | 3) Tech | 4) Relógios & Perfumes\nManda aqui que eu garimpo pra você! 🔎`
       },
       {
         tipo: "oferta",
-        id: "oferta-manta-sofa",
-        ordem: "OFERTA 4",
-        categoria: "Casa & Decor",
-        selo: "Nota 4,8 ⭐ • FULL • 5 Cores",
-        titulo: "Manta para Sofá Protetor Gigante Luxo 2,40m x 1,50m",
-        precoDe: "",
-        precoPor: "R$ 44,99",
-        desconto: "",
-        link: "https://meli.la/19P3cSc",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_985762-MLB118126999693_092026-F-manta-para-sofa-protetor-gigante-grande-frio-luxo-240x150.webp",
+        id: "oferta-lavadora-brastemp-14kg",
+        ordem: "OFERTA 4 • EXTRA DA TARDE",
+        categoria: "Casa & Eletro",
+        selo: "1º em Lavadoras • 39% OFF no Pix • Nota 4,8 ⭐",
+        titulo: "Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14ABANA)",
+        precoDe: "R$ 2.989,00",
+        precoPor: "R$ 1.793,91 no Pix",
+        desconto: "39% OFF",
+        link: "https://meli.la/15FsYte",
+        imagem: "https://http2.mlstatic.com/D_Q_NP_689270-MLA99993124957_112025-F.webp",
         canais: {
-          bairro: `Pessoal do bairro, dica prática pra quem quer renovar ou proteger o sofá para as visitas de fim de ano:\n\n🛋️ *Manta para Sofá Protetor Gigante Luxo (2,40m x 1,50m)*\nNota 4,8 ⭐ (+500 vendidos), tamanho gigante com franjas, 5 cores disponíveis e entrega *FULL*.\n💰 Por *R$ 44,99*\n🔗 https://meli.la/19P3cSc\n\nConfira mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Achado barato pra dar cara nova na sala gastando pouco (e chega rapidinho no *FULL*) 👇\n\n🛋️ *Manta Protetora Gigante para Sofá 2,40m x 1,50m*\nApenas *R$ 44,99* com nota 4,8 ⭐, franjas e 5 opções de cores no anúncio.\n👉 https://meli.la/19P3cSc\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🛋️ *Manta para Sofá Protetor Gigante Luxo — 2,40m x 1,50m*\n⭐ Nota 4,8 (52 avaliações) | +500 vendidos | ⚡ *FULL* _(entrega rápida)_\n✨ Tamanho gigante com franjas para proteger e renovar o sofá — cor *Areia* e outras 4 cores disponíveis.\n💰 Por *R$ 44,99*\n👉 Link direto: https://meli.la/19P3cSc\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🛋️ *Manta Gigante para Sofá (2,40m x 1,50m) por R$ 44,99!*\nNota 4,8 ⭐ • 5 cores disponíveis • Entrega rápida FULL ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🛋️ *Manta Gigante para Sofá 2,40x1,50 (R$ 44,99):* https://meli.la/19P3cSc\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+          bairro: `Pessoal do bairro, pra quem está precisando trocar a máquina de lavar ou montando casa nova, apareceu uma *Oferta Imperdível* na líder de vendas:\n\n🧺 *Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14ABANA)*\n*1ª mais vendida em Máquinas de Lavar* no Mercado Livre (+10 mil vendidos e nota *4,8 ⭐* em 5.209 avaliações).\n💰 De ~R$ 2.989,00~ por *R$ 1.793,91 no Pix* (*39% OFF*) ou *10x de R$ 194,99 sem juros* (R$ 1.949,90)\n🔗 https://meli.la/15FsYte\n\n_Atenção: escolha a voltagem certa (127V ou 220V) no anúncio._\n🌐 ${PORTAL_URL}`,
+          amigos: `Fala galera! Se alguém estiver de olho em máquina de lavar grande, a *Brastemp 14kg Compacta* (1ª mais vendida do ML) baixou muito hoje 👇\n\n🧺 *Lavadora Brastemp 14kg Smart Top Load (BWF14ABANA)*\nDe ~R$ 2.989,00~ por *R$ 1.793,91 no Pix* (*39% OFF*) ou *10x de R$ 194,99 sem juros*! Nota 4,8 ⭐ em +5.200 avaliações.\n👉 https://meli.la/15FsYte\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DA TARDE | ALLE STORE* ⚡\n\n🧺 *Lavadora Brastemp Smart Top Load 14kg Compacta Branca — BWF14ABANA*\n⭐ Nota 4,8 (5.209 avaliações) | *+10 mil vendidos* | 🏆 *1º em Máquinas de Lavar* | 🏷️ *OFERTA IMPERDÍVEL*\n✨ Grande capacidade de *14kg* em formato compacto — escolha *127V ou 220V* diretamente no anúncio antes de fechar.\n💰 De ~R$ 2.989,00~ por *R$ 1.793,91 no Pix (39% OFF)* _(ou R$ 1.949,90 em 10x de R$ 194,99 sem juros)_\n👉 Link direto: https://meli.la/15FsYte\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
+          statusTela1: `🧺 *39% OFF na Lavadora Brastemp 14kg (1ª mais vendida do ML)!*\nDe ~R$ 2.989~ por *R$ 1.793,91 no Pix* (ou 10x s/ juros) • Nota 4,8 ⭐\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Oferta Imperdível da Tarde:*\n🧺 *Lavadora Brastemp 14kg (R$ 1.793,91 Pix):* https://meli.la/15FsYte\n🌐 *Vitrine e Grupo VIP:* ${PORTAL_URL}`
         }
       },
       {
         tipo: "oferta",
-        id: "oferta-lindt-50cacau",
-        ordem: "OFERTA 5",
-        categoria: "Natal & Panetones",
-        selo: "50% Cacau • Full Super • Caixa Presenteável",
-        titulo: "Panettone Lindt Natal Gotas de Chocolate 50% Cacau 400g",
-        precoDe: "",
-        precoPor: "R$ 85,41",
-        desconto: "",
-        link: "https://meli.la/29Vu6Xz",
-        imagem: "https://http2.mlstatic.com/D_NQ_NP_2X_676094-MLA99359648276_112025-F.webp",
+        id: "oferta-bicicleta-oryon-aro24",
+        ordem: "OFERTA 5 • 18:30 (FIM DE TARDE / PAIS)",
+        categoria: "Esporte & Presente Infantil",
+        selo: "27% OFF • +1.000 vendidos • 18 Marchas",
+        titulo: "Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e Preto)",
+        precoDe: "R$ 757,97",
+        precoPor: "R$ 550,83 (ou 10x R$ 58,10 s/ juros)",
+        desconto: "27% OFF",
+        link: "https://meli.la/1PaAh2m",
+        imagem: "https://http2.mlstatic.com/D_Q_NP_931046-MLA116141305993_082026-F.webp",
         canais: {
-          bairro: `Pessoal do bairro, pra quem prefere chocolate amargo ou procura um presente elegante de Natal abaixo de R$ 100:\n\n🎁 *Panettone Lindt Natal Gotas de Chocolate 50% Cacau 400g*\nNota 4,5 ⭐ (+100 vendidos), caixa presenteável especial de Natal e entrega *Full Super*.\n💰 Por *R$ 85,41*\n🔗 https://meli.la/29Vu6Xz\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}\n\n_Preços sujeitos a alteração._`,
-          amigos: `Fala galera! Opção diferenciada pra presente ou sobremesa de Natal abaixo de R$ 100 com entrega *Full Super* 👇\n\n🎁 *Panettone Lindt Natal 50% Cacau 400g*\nSai por *R$ 85,41* (ou 12x de R$ 8,41), gotas de chocolate amargo 50% cacau em caixa presenteável.\n👉 https://meli.la/29Vu6Xz\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
-          vip: `🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎁 *Panettone Lindt Natal Gotas de Chocolate 50% Cacau — 400g*\n⭐ Nota 4,5 (13 avaliações) | +100 vendidos | ⚡ *Full Super*\n✨ Edição especial de Natal com gotas de chocolate amargo 50% cacau e caixa presenteável elegante — abaixo de R$ 100!\n💰 Por *R$ 85,41* _(ou 12x de R$ 8,41)_\n👉 Link direto: https://meli.la/29Vu6Xz\n\n🛍️ *Promoções & Cupons Verificados + Presentes até R$ 100:*\n${PORTAL_URL}\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._`,
-          statusTela1: `🎁 *Panettone Lindt Natal 50% Cacau (400g) abaixo de R$ 100!*\nPor *R$ 85,41* em caixa presenteável + entrega Full Super ⚡\n👉 Link direto no próximo status!`,
-          statusTela2: `⚡ *Link direto — Promoção de hoje:*\n\n🎁 *Panettone Lindt 50% Cacau 400g (R$ 85,41):* https://meli.la/29Vu6Xz\n\n🌐 *Vitrine e Grupo VIP (Promoções & Cupons Verificados):*\n${PORTAL_URL}`
+          bairro: `Pessoal do bairro, dica excelente pra quem ainda está escolhendo o presente de Natal ou das férias da criançada 👇\n\n🚲 *Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e Preto)*\n2ª mais vendida da marca no Mercado Livre (*+1.000 vendidos* e nota *4,6 ⭐* em 549 avaliações), quadro em aço (suporta até 60 kg), aros de alumínio e várias opções de cores no anúncio!\n💰 De ~R$ 757,97~ por *R$ 550,83* (*27% OFF*) — ou opção em *10x de R$ 58,10 sem juros* (R$ 581,03 na Loja Oficial BIKE4U)\n🔗 https://meli.la/1PaAh2m\n\n_Confira o prazo de entrega para o seu CEP direto no anúncio._\n🌐 Mais *Promoções & Cupons Verificados*: ${PORTAL_URL}`,
+          amigos: `Fala galera! Pra quem tá procurando presentão de Natal ou férias pros filhos/sobrinhos, olha essa *Bicicleta Aro 24 com 18 marchas* 👇\n\n🚲 *Bicicleta Infantil ORYON Aro 24 — 18 Marchas (Várias Cores)*\nDe ~R$ 757,97~ por *R$ 550,83* (*27% OFF*) ou *10x de R$ 58,10 sem juros* (R$ 581,03 na Loja Oficial)! Nota 4,6 ⭐ e +1.000 vendidos.\n👉 https://meli.la/1PaAh2m\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 ${PORTAL_URL}`,
+          vip: `🔥 *PROMOÇÕES VERIFICADAS DO FIM DE TARDE | ALLE STORE* ⚡\n\n🚲 *Bicicleta Infantil ORYON Aro 24 com 18 Marchas — Turquesa e Preto*\n⭐ Nota 4,6 (549 avaliações) | *+1.000 vendidos* | 🏆 *2º em Bicicletas Convencionais ORYON*\n✨ Quadro XS em aço resistente (suporta até *60 kg*), *18 marchas*, aros de alumínio leves e *várias cores disponíveis* no anúncio — presentão de Natal e férias escolares!\n💰 De ~R$ 757,97~ por *R$ 550,83 (27% OFF)* _(ou R$ 581,03 em 10x de R$ 58,10 sem juros na Loja Oficial BIKE4U)_\n👉 Link direto: https://meli.la/1PaAh2m\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\n${PORTAL_URL}\n\n⚠️ _Confira o prazo de entrega para o seu CEP no anúncio — preços e cores podem mudar a qualquer momento._`,
+          statusTela1: `🚲 *27% OFF na Bicicleta Infantil ORYON Aro 24 (18 Marchas)!*\nDe ~R$ 757,97~ por *R$ 550,83* (ou 10x R$ 58,10 s/ juros) • +1.000 vendidos!\n👉 Link direto no próximo status!`,
+          statusTela2: `⚡ *Link direto — Presentão de Natal / Férias:*\n🚲 *Bicicleta ORYON Aro 24 18 Marchas (R$ 550,83):* https://meli.la/1PaAh2m\n🌐 *Vitrine e Grupo VIP:* ${PORTAL_URL}`
         }
       }
     ];
