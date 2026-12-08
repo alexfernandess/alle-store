@@ -117,19 +117,24 @@ function renderizarHeroRedeAmigos(item) {
         ${chipsHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${chipsHtml}</div>` : ""}
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2 pt-1">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-5">
         <a href="${detalheUrl}"
           class="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
           <i data-lucide="images" class="w-3.5 h-3.5"></i>
           <span>Ver Galeria e Detalhes</span>
         </a>
-        <button type="button"
-          data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
-          data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
-          class="btn-wa-codificado inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
-          <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>Tenho Interesse</span>
-        </button>
+        <div class="wa-btn-wrap" title="Atendimento direto com Alle Tech">
+          <button type="button"
+            data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
+            data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
+            class="btn-wa-codificado w-full inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+            <span>Tenho Interesse</span>
+          </button>
+          <span class="avatar-wa-selo" title="Atendimento direto com Alle Tech">
+            <img src="img/avatar-alle-tech-natal.jpg" alt="Avatar Alle Tech Natalino" loading="lazy" />
+          </span>
+        </div>
       </div>
     </div>
   `;

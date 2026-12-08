@@ -111,6 +111,43 @@
       display: inline-block;
       animation: tickFlip 0.22s ease-out;
     }
+
+    .wa-btn-wrap {
+      position: relative;
+      display: inline-flex;
+      width: 100%;
+    }
+
+    .avatar-wa-selo {
+      position: absolute;
+      top: -19px;
+      right: -6px;
+      z-index: 2;
+      pointer-events: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #0b332d;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .avatar-wa-selo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 18%;
+      transform: scale(1.35);
+      display: block;
+    }
+
+    @media (max-width: 480px) {
+      .avatar-wa-selo {
+        top: -17px;
+        width: 32px;
+        height: 32px;
+      }
+    }
   </style>
 </head>
 
@@ -898,7 +935,7 @@
   <script src="js/wishlist.js?v=20261204c"></script>
   <script src="js/bot.js?v=20261204c"></script>
   <script src="js/app.js?v=20261204c"></script>
-  <script src="js/anuncios.js?v=20261204c"></script>
+  <script src="js/anuncios.js?v=20261208a"></script>
 </body>
 
 </html>
