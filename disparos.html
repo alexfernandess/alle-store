@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de Disparos WhatsApp • Alle Store (09/12/2026)</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --bg-grad-1: rgba(250, 204, 21, 0.18);
+      --bg-grad-2: rgba(22, 163, 74, 0.14);
+      --surface: rgba(255, 255, 255, 0.78);
+      --surface-strong: rgba(255, 255, 255, 0.94);
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --inter-bg: rgba(16, 185, 129, 0.1);
+      --inter-border: rgba(16, 185, 129, 0.35);
+      --code-bg: rgba(241, 245, 249, 0.9);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg: #070d19;
+      --bg-grad-1: rgba(250, 204, 21, 0.1);
+      --bg-grad-2: rgba(16, 185, 129, 0.12);
+      --surface: rgba(17, 24, 39, 0.72);
+      --surface-strong: rgba(17, 24, 39, 0.92);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ffe600;
+      --accent-soft: rgba(255, 230, 0, 0.14);
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+      --inter-bg: rgba(16, 185, 129, 0.12);
+      --inter-border: rgba(52, 211, 153, 0.35);
+      --code-bg: rgba(15, 23, 42, 0.85);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, var(--bg-grad-1), transparent 36%),
+        radial-gradient(circle at 90% 15%, var(--bg-grad-2), transparent 38%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+    .topbar-inner { padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #ffe600, #f59e0b);
+      color: #0f172a; font-weight: 900; font-size: 18px;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .stats-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      font-size: 12px; font-weight: 700; padding: 6px 11px;
+      border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border);
+    }
+    .stat-pill.progress { background: rgba(22, 163, 74, 0.14); color: #15803d; }
+    html.dark .stat-pill.progress { color: #4ade80; }
+
+    .scheduler-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 14px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.06), rgba(245, 158, 11, 0.12));
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    html.dark .scheduler-bar {
+      background: linear-gradient(135deg, rgba(255, 230, 0, 0.08), rgba(16, 185, 129, 0.12));
+    }
+    .scheduler-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .clock-badge {
+      font-variant-numeric: tabular-nums; font-weight: 900; font-size: 13px;
+      padding: 4px 10px; border-radius: 8px; background: #0f172a; color: #ffe600;
+    }
+    .scheduler-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .due-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 14px;
+      background: linear-gradient(135deg, #16a34a, #059669);
+      color: #ffffff; font-size: 13px; font-weight: 700;
+      box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+      animation: subtlePop 0.35s ease;
+    }
+    @keyframes subtlePop {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulseDue {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.65), 0 12px 32px rgba(22, 163, 74, 0.22); }
+      50% { box-shadow: 0 0 0 5px rgba(250, 204, 21, 0.65), 0 14px 36px rgba(22, 163, 74, 0.35); }
+    }
+    .offer-block.is-due {
+      border-color: rgba(34, 197, 94, 0.75);
+      animation: pulseDue 2.4s ease-in-out infinite;
+    }
+    .badge.due-now {
+      background: #16a34a; color: #ffffff;
+    }
+
+    .icon-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 12px; font-weight: 700; padding: 6px 11px;
+      border-radius: 10px; transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      cursor: pointer; white-space: nowrap; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700;
+      padding: 7px 13px; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ffe600, #f59e0b); color: #0f172a;
+      border-color: transparent; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    main { padding-top: 22px; display: flex; flex-direction: column; gap: 22px; }
+    .offer-block { border-radius: 24px; padding: 20px; display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 170px; }
+    .offer-header { display: grid; grid-template-columns: 180px 1fr; gap: 18px; align-items: center; }
+    @media (max-width: 720px) { .offer-header { grid-template-columns: 1fr; } }
+
+    .img-box {
+      background: #ffffff; border-radius: 18px; padding: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .img-box img { width: 100%; height: 140px; object-fit: contain; display: block; }
+    .img-actions { display: grid; grid-template-columns: 1fr; gap: 6px; width: 100%; }
+
+    .btn {
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+      font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 10px;
+      text-decoration: none; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-sm { font-size: 11px; padding: 6px 10px; border-radius: 8px; }
+    .btn-wa { background: var(--wa); border-color: transparent; color: #ffffff; }
+    .btn-wa:hover { background: var(--wa-hover); border-color: transparent; color: #ffffff; }
+    .btn-copy { background: linear-gradient(135deg, #ffe600, #f59e0b); border-color: transparent; color: #0f172a; }
+    .btn-check.sent { background: rgba(22, 163, 74, 0.16); border-color: rgba(22, 163, 74, 0.45); color: #15803d; }
+    html.dark .btn-check.sent { color: #4ade80; }
+
+    .offer-meta { display: flex; flex-direction: column; gap: 8px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--text); }
+    .badge.step { background: #0f172a; color: #ffe600; }
+    html.dark .badge.step { background: #ffe600; color: #0f172a; }
+
+    .offer-title { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; }
+    .offer-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .price-now { font-size: 22px; font-weight: 900; color: #15803d; }
+    html.dark .price-now { color: #4ade80; }
+    .offer-link { font-size: 12px; color: var(--muted); word-break: break-all; }
+
+    .channels-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 860px) { .channels-grid { grid-template-columns: 1fr; } }
+
+    .channel-card {
+      border-radius: 18px; padding: 14px; background: var(--surface-strong);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px; transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .channel-card.is-sent { border-color: rgba(22, 163, 74, 0.45); opacity: 0.82; }
+    .channel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .channel-title { font-size: 13px; font-weight: 800; }
+    .msg-pre {
+      white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13px;
+      line-height: 1.48; background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; color: var(--text);
+    }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-actions .btn { flex: 1; min-width: 130px; }
+
+    .inter-block {
+      border-radius: 24px; padding: 20px; background: var(--inter-bg);
+      border: 1.5px dashed var(--inter-border); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .inter-label { font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #047857; }
+    html.dark .inter-label { color: #34d399; }
+
+    .status-screens { display: flex; flex-direction: column; gap: 12px; }
+    .screen-box { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+    .screen-box:first-child { padding-top: 0; border-top: none; }
+    .screen-tag { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60;
+      background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-row">
+        <div class="brand">
+          <div class="brand-logo">A</div>
+          <div>
+            <h1>Painel de Disparos • Alle Store</h1>
+            <p>Edição 09/12/2026 • Promoções &amp; Cupons Verificados • Agendador com Alertas Sutis</p>
+          </div>
+        </div>
+        <div class="stats-bar">
+          <span class="stat-pill" id="statOfertas">0 ofertas</span>
+          <span class="stat-pill" id="statInter">0 intermediárias</span>
+          <span class="stat-pill progress" id="statProgresso">0/0 enviados</span>
+          <button type="button" class="icon-btn" id="btnResetChecklist">↺ Resetar</button>
+          <button type="button" class="icon-btn" id="btnTheme">🌙 Escuro</button>
+        </div>
+      </div>
+
+      <!-- AGENDADOR EM TEMPO REAL -->
+      <div class="scheduler-bar">
+        <div class="scheduler-info">
+          <span class="clock-badge" id="clockNow">--:--:--</span>
+          <span id="nextDispatchText">Calculando próximo disparo...</span>
+        </div>
+        <div class="scheduler-controls">
+          <button type="button" class="icon-btn" id="btnJumpNext" style="display:none;">⬇️ Ir para oferta</button>
+          <button type="button" class="icon-btn" id="btnSoundToggle">🔔 Som: Ligado</button>
+          <button type="button" class="icon-btn" id="btnTestSound">🔊 Testar alerta</button>
+          <button type="button" class="icon-btn" id="btnNotifyPerm">🖥️ Notificações</button>
+        </div>
+      </div>
+
+      <!-- BANNER VISUAL SUTIL QUANDO CHEGA A HORA DE UM DISPARO -->
+      <div id="dueBanner" class="due-banner hidden">
+        <span id="dueBannerText">🔔 Hora de postar!</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-sm btn-copy" id="btnDueGo">Ir para a oferta</button>
+          <button type="button" class="btn btn-sm" id="btnDueDismiss">Dispensar</button>
+        </div>
+      </div>
+
+      <nav class="filters" aria-label="Filtros por canal">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos (Roteiro Intercalado)</button>
+        <button type="button" class="filter-btn" data-filter="bairro">🏘️ Grupos do Bairro</button>
+        <button type="button" class="filter-btn" data-filter="amigos">💬 Amigos / Resenha</button>
+        <button type="button" class="filter-btn" data-filter="vip">🔥 Grupo VIP</button>
+        <button type="button" class="filter-btn" data-filter="status">📱 Status (2 Telas)</button>
+        <button type="button" class="filter-btn" data-filter="intermediaria">🌿 Mensagens Intermediárias</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="roteiroContainer"></main>
+
+  <div class="toast" id="toast"></div>
+  <canvas id="copyCanvas" class="hidden"></canvas>
+
+  <script>
+    const DATA_EDICAO = "2026-12-09";
+    const STORAGE_CHECK_KEY = `alle_disparos_checks_${DATA_EDICAO}`;
+    const STORAGE_ALERTED_KEY = `alle_disparos_alerted_${DATA_EDICAO}`;
+    const STORAGE_SOUND_KEY = "alle_disparos_sound";
+    const STORAGE_THEME_KEY = "alle_disparo_theme";
+    const PORTAL_URL = "https://alletechstore.com.br/";
+
+    const ROTEIRO = [
+  {
+    "tipo": "oferta",
+    "id": "ml-kit-3-camisetas-algodao-peruano-elastano-lisa-preto-verde-azul",
+    "ordem": "OFERTA 1 • 12:00",
+    "horario": "12:00",
+    "categoria": "🎁 Presentes & Acessórios",
+    "selo": "Esquenta 12/12 • 26% OFF 🔥",
+    "titulo": "Kit 3 Camisetas Masculinas Algodão Peruano com Elastano (Preto, Verde e Azul)",
+    "precoDe": "R$ 129,90",
+    "precoPor": "R$ 94,95",
+    "desconto": "26% OFF",
+    "link": "https://meli.la/1ej4pSb",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_624687-MLB115095575018_082026-F-kit-3-camiseta-masculina-algodo-peruano-com-elastano-lisa.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🎁 *Kit 3 Camisetas Masculinas Algodão Peruano com Elastano (Preto, Verde e Azul)*\nEsquenta 12/12 abaixo de R$ 100! +1.000 vendidos e nota 4,5 ⭐ (646 avaliações): kit com 3 camisetas lisas em algodão peruano com elastano saindo a R$ 31,65 cada no Pix, com frete grátis — presente certeiro de Natal!\n💰 De ~R$ 129,90~ por *R$ 94,95* (*26% OFF*)\n🔗 https://meli.la/1ej4pSb\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (12:00) 👇\n\n🎁 *Kit 3 Camisetas Masculinas Algodão Peruano com Elastano (Preto, Verde e Azul)*\nDe ~R$ 129,90~ por *R$ 94,95* (*26% OFF*) — De R$ 129,90 por R$ 94,95 no Pix (26% OFF — R$ 31,65/un) • Frete grátis no ML\n👉 https://meli.la/1ej4pSb\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎁 *Kit 3 Camisetas Masculinas Algodão Peruano com Elastano (Preto, Verde e Azul)*\n✨ Esquenta 12/12 abaixo de R$ 100! +1.000 vendidos e nota 4,5 ⭐ (646 avaliações): kit com 3 camisetas lisas em algodão peruano com elastano saindo a R$ 31,65 cada no Pix, com frete grátis — presente certeiro de Natal!\n💰 De R$ 129,90 por R$ 94,95 no Pix (26% OFF — R$ 31,65/un) • Frete grátis no ML\n👉 Link direto: https://meli.la/1ej4pSb\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🎁 *26% OFF: Kit 3 Camisetas Masculinas Algodão Peruano com Elastano (Pre*\nDe ~R$ 129,90~ por *R$ 94,95* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 12:00:*\n🎁 *Kit 3 Camisetas Masculinas Algodão Peruano com (R$ 94,95):* https://meli.la/1ej4pSb\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "intermediaria",
+    "id": "inter-1-lista-presentes",
+    "ordem": "INTERCALAÇÃO 1",
+    "horario": "",
+    "tema": "Guia Passo a Passo: Lista de Presentes no Portal Alle Store",
+    "versaoGrupos": "🎁 *Dica rápida: você sabia que pode montar sua Lista de Presentes grátis no Portal Alle Store?*\n\nFunciona sem criar conta nem senha e evita presente repetido no *Natal, Amigo Oculto, Aniversário ou Chá de Casa Nova*:\n\n1️⃣ Acesse https://alletechstore.com.br/\n2️⃣ Use a busca instantânea ou o filtro *Presentes até R$ 100*\n3️⃣ Toque no ❤️ nos seus favoritos para salvar na *Minha Lista*\n4️⃣ Clique em *Compartilhar no WhatsApp* e envie para a família ou amigos!\n\n_Promoções & Cupons Verificados em um só lugar._ ✨",
+    "versaoStatus": "🎁 *Monte sua Lista de Presentes grátis!*\nEscolha seus favoritos no portal, toque no ❤️ e compartilhe no WhatsApp sem presente repetido.\n🌐 https://alletechstore.com.br/"
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-soprador-turbo-portatil-quicko-48v-1050w-2-baterias",
+    "ordem": "OFERTA 2 • 12:00",
+    "horario": "12:00",
+    "categoria": "🏠 Casa & Eletro",
+    "selo": "66% OFF • +10 mil vendidos 🌪️",
+    "titulo": "Soprador Turbo Portátil Quicko 48V 1050 W com 2 Baterias de 2 Ah 210 km/h Preto",
+    "precoDe": "R$ 266,00",
+    "precoPor": "R$ 88,88",
+    "desconto": "66% OFF",
+    "link": "https://meli.la/1JGbSPz",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_701979-MLA116014170680_092026-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🏠 *Soprador Turbo Portátil Quicko 48V 1050 W com 2 Baterias de 2 Ah 210 km/h Preto*\nCampeão de custo-benefício (+10 mil vendidos e nota 4.6): já acompanha 2 baterias de 2 Ah para ter autonomia de sobra na limpeza de quintal, oficina ou secagem de carro, com 66% OFF no Pix e +10% OFF adicional usando Saldo no Mercado Pago.\n💰 De ~R$ 266,00~ por *R$ 88,88* (*66% OFF*)\n🔗 https://meli.la/1JGbSPz\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (12:00) 👇\n\n🏠 *Soprador Turbo Portátil Quicko 48V 1050 W com 2 Baterias de 2 Ah 210 km/h Preto*\nDe ~R$ 266,00~ por *R$ 88,88* (*66% OFF*) — De R$ 266,00 por R$ 88,88 no Pix (66% OFF) ou R$ 101,00 em outros meios • +10% OFF com Saldo MP\n👉 https://meli.la/1JGbSPz\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🏠 *Soprador Turbo Portátil Quicko 48V 1050 W com 2 Baterias de 2 Ah 210 km/h Preto*\n✨ Campeão de custo-benefício (+10 mil vendidos e nota 4.6): já acompanha 2 baterias de 2 Ah para ter autonomia de sobra na limpeza de quintal, oficina ou secagem de carro, com 66% OFF no Pix e +10% OFF adicional usando Saldo no Mercado Pago.\n💰 De R$ 266,00 por R$ 88,88 no Pix (66% OFF) ou R$ 101,00 em outros meios • +10% OFF com Saldo MP\n👉 Link direto: https://meli.la/1JGbSPz\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🏠 *66% OFF: Soprador Turbo Portátil Quicko 48V 1050 W com 2 Baterias de *\nDe ~R$ 266,00~ por *R$ 88,88* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 12:00:*\n🏠 *Soprador Turbo Portátil Quicko 48V 1050 W com  (R$ 88,88):* https://meli.la/1JGbSPz\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-monitor-gamer-pivot-24-ox-orbita-ips-full-hd-165hz-preto",
+    "ordem": "OFERTA 3 • 12:00",
+    "horario": "12:00",
+    "categoria": "💻 Notebooks & Setup",
+    "selo": "IPS + Pivô • Nota 4.9 ⭐ 🖥️",
+    "titulo": "Monitor Gamer Pivot 24 Ox Órbita Ips Full Hd, 165hz, Hdmi Preto",
+    "precoDe": "R$ 1.095,36",
+    "precoPor": "R$ 853,28",
+    "desconto": "22% OFF",
+    "link": "https://meli.la/2tkqGcv",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_617331-MLA104908122476_012026-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🖥️ *Monitor Gamer Pivot 24 Ox Órbita Ips Full Hd, 165hz, Hdmi Preto*\nTela IPS de 24\" Full HD com rotação vertical (pivô), ajuste de altura, furação VESA e envio FULL — ótimo para leitura de documentos na vertical sem rolar tanto e montar estação limpa com suporte.\n💰 De ~R$ 1.095,36~ por *R$ 853,28* (*22% OFF*)\n🔗 https://meli.la/2tkqGcv\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (12:00) 👇\n\n🖥️ *Monitor Gamer Pivot 24 Ox Órbita Ips Full Hd, 165hz, Hdmi Preto*\nDe ~R$ 1.095,36~ por *R$ 853,28* (*22% OFF*) — De R$ 1.095,36 por R$ 853,28 no Pix (22% OFF) ou R$ 898,19 em outros meios • Bivolt\n👉 https://meli.la/2tkqGcv\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🖥️ *Monitor Gamer Pivot 24 Ox Órbita Ips Full Hd, 165hz, Hdmi Preto*\n✨ Tela IPS de 24\" Full HD com rotação vertical (pivô), ajuste de altura, furação VESA e envio FULL — ótimo para leitura de documentos na vertical sem rolar tanto e montar estação limpa com suporte.\n💰 De R$ 1.095,36 por R$ 853,28 no Pix (22% OFF) ou R$ 898,19 em outros meios • Bivolt\n👉 Link direto: https://meli.la/2tkqGcv\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🖥️ *22% OFF: Monitor Gamer Pivot 24 Ox Órbita Ips Full Hd, 165hz, Hdmi Pr*\nDe ~R$ 1.095,36~ por *R$ 853,28* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 12:00:*\n🖥️ *Monitor Gamer Pivot 24 Ox Órbita Ips Full Hd,  (R$ 853,28):* https://meli.la/2tkqGcv\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "intermediaria",
+    "id": "inter-2-bem-estar",
+    "ordem": "INTERCALAÇÃO 2",
+    "horario": "",
+    "tema": "Pílula de Saúde & Bem-Estar",
+    "versaoGrupos": "💧 *Pausa rápida no meio do dia:* você já bebeu água na última hora?\n\nAproveita esse lembrete para:\n• Tomar um copo cheio de água agora 🥤\n• Levantar 3 minutinhos e alongar ombros e pescoço 🧘\n• Descansar os olhos olhando para longe da tela 👀\n\nPequenas pausas mudam a disposição do resto do dia!\n\n🌿 _Dica de bem-estar Alle Store_",
+    "versaoStatus": "💧 *Lembrete do bem:* beba um copo d'água agora e alongue os ombros por 2 minutinhos!\n🌿 _Dica de bem-estar Alle Store_"
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-kit-relogio-feminino-condor-colar-brinco-co2035nco-k4k",
+    "ordem": "OFERTA 4 • 14:00",
+    "horario": "14:00",
+    "categoria": "🎁 Presentes & Acessórios",
+    "selo": "37% OFF • Nota 4,9 ⭐ ⌚",
+    "titulo": "Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4K)",
+    "precoDe": "R$ 296,61",
+    "precoPor": "R$ 184,93",
+    "desconto": "37% OFF",
+    "link": "https://meli.la/1A1QRMK",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_803190-MLA118966972939_102026-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🎁 *Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4K)*\nFiquei muito fã desse relógio! Nota 4,9 ⭐ (79 avaliações) e +100 vendidos: pulseira dourada em aço inoxidável, caixa 3,8 cm, fundo branco, resistência 50m e já acompanha colar e brincos no estojo presenteável Condor.\n💰 De ~R$ 296,61~ por *R$ 184,93* (*37% OFF*)\n🔗 https://meli.la/1A1QRMK\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (14:00) 👇\n\n🎁 *Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4K)*\nDe ~R$ 296,61~ por *R$ 184,93* (*37% OFF*) — De R$ 296,61 por R$ 184,93 no Pix (37% OFF) ou 6x de R$ 32,79 sem juros (R$ 196,73)\n👉 https://meli.la/1A1QRMK\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎁 *Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4K)*\n✨ Fiquei muito fã desse relógio! Nota 4,9 ⭐ (79 avaliações) e +100 vendidos: pulseira dourada em aço inoxidável, caixa 3,8 cm, fundo branco, resistência 50m e já acompanha colar e brincos no estojo presenteável Condor.\n💰 De R$ 296,61 por R$ 184,93 no Pix (37% OFF) ou 6x de R$ 32,79 sem juros (R$ 196,73)\n👉 Link direto: https://meli.la/1A1QRMK\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🎁 *37% OFF: Kit Relógio Feminino Condor Com Colar e Brinco (CO2035NCO/K4*\nDe ~R$ 296,61~ por *R$ 184,93* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 14:00:*\n🎁 *Kit Relógio Feminino Condor Com Colar e Brinco (R$ 184,93):* https://meli.la/1A1QRMK\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-monitor-3green-19-5-led-hd-75hz-altura-ajustavel-rotacao-vesa",
+    "ordem": "OFERTA 5 • 15:30",
+    "horario": "15:30",
+    "categoria": "💻 Notebooks & Setup",
+    "selo": "54% OFF • Giratório FULL 🖥️",
+    "titulo": "Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Altura Ajustável Rotação VESA",
+    "precoDe": "R$ 899,99",
+    "precoPor": "R$ 409,00",
+    "desconto": "54% OFF",
+    "link": "https://meli.la/2HGxPHA",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_913405-MLA99984542557_112025-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🖥️ *Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Altura Ajustável Rotação VESA*\nA opção mais econômica do catálogo com ajuste de altura, inclinação, rotação vertical (pivô) e padrão VESA de fábrica — excelente segunda tela de apoio para escritório ou estudos sem estourar o orçamento (+1.000 vendidos, nota 4.6).\n💰 De ~R$ 899,99~ por *R$ 409,00* (*54% OFF*)\n🔗 https://meli.la/2HGxPHA\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (15:30) 👇\n\n🖥️ *Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Altura Ajustável Rotação VESA*\nDe ~R$ 899,99~ por *R$ 409,00* (*54% OFF*) — De R$ 899,99 por R$ 409,00 (54% OFF) ou 9x de R$ 52,00 sem juros (R$ 468,00)\n👉 https://meli.la/2HGxPHA\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🖥️ *Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Altura Ajustável Rotação VESA*\n✨ A opção mais econômica do catálogo com ajuste de altura, inclinação, rotação vertical (pivô) e padrão VESA de fábrica — excelente segunda tela de apoio para escritório ou estudos sem estourar o orçamento (+1.000 vendidos, nota 4.6).\n💰 De R$ 899,99 por R$ 409,00 (54% OFF) ou 9x de R$ 52,00 sem juros (R$ 468,00)\n👉 Link direto: https://meli.la/2HGxPHA\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🖥️ *54% OFF: Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Altura Ajustável *\nDe ~R$ 899,99~ por *R$ 409,00* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 15:30:*\n🖥️ *Monitor 3Green 19.5\" LED HD+ 2ms 75Hz HDMI Alt (R$ 409,00):* https://meli.la/2HGxPHA\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "intermediaria",
+    "id": "inter-3-enquete",
+    "ordem": "INTERCALAÇÃO 3",
+    "horario": "",
+    "tema": "Enquete Rápida de Curadoria",
+    "versaoGrupos": "🗳️ *Enquete rápida da Alle Store!* O que você mais quer ver nas próximas buscas de *Promoções & Cupons Verificados*?\n\nResponda com o número aqui no grupo 👇\n1️⃣ *Presentes até R$ 100*\n2️⃣ *Casa, Eletro & Cozinha*\n3️⃣ *Tech, Monitores & Setup*\n4️⃣ *Esporte, Relógios & Perfumes*\n\n_Lembre-se: o que não achar na vitrine, é só pedir que eu garimpo pra você!_ 🔎",
+    "versaoStatus": "🗳️ *O que você quer ver nos próximos achados?*\n1) Até R$ 100 | 2) Casa & Eletro | 3) Tech | 4) Esporte & Presentes\nManda aqui que eu garimpo pra você! 🔎"
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-parafusadeira-furadeira-2-baterias-maleta-kit-completo-simake",
+    "ordem": "OFERTA 6 • 15:30",
+    "horario": "15:30",
+    "categoria": "🏠 Casa & Eletro",
+    "selo": "61% OFF • +100 mil vendidos 🛠️",
+    "titulo": "Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Led Eixo Flexível Simake",
+    "precoDe": "R$ 299,00",
+    "precoPor": "R$ 116,60",
+    "desconto": "61% OFF",
+    "link": "https://meli.la/1H8sy3D",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_835659-MLA116548375638_092026-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🏠 *Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Led Eixo Flexível Simake*\nCampeã de vendas no Mercado Livre (+100 mil vendidos e nota 4.7 em mais de 44 mil avaliações). Já vem com 2 baterias para não ficar na mão no meio do serviço, maleta completa, eixo flexível e bivolt.\n💰 De ~R$ 299,00~ por *R$ 116,60* (*61% OFF*)\n🔗 https://meli.la/1H8sy3D\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (15:30) 👇\n\n🏠 *Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Led Eixo Flexível Simake*\nDe ~R$ 299,00~ por *R$ 116,60* (*61% OFF*) — De R$ 299,00 por R$ 116,60 (61% OFF) ou 12x de R$ 11,52 • Loja Oficial HW\n👉 https://meli.la/1H8sy3D\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🏠 *Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Led Eixo Flexível Simake*\n✨ Campeã de vendas no Mercado Livre (+100 mil vendidos e nota 4.7 em mais de 44 mil avaliações). Já vem com 2 baterias para não ficar na mão no meio do serviço, maleta completa, eixo flexível e bivolt.\n💰 De R$ 299,00 por R$ 116,60 (61% OFF) ou 12x de R$ 11,52 • Loja Oficial HW\n👉 Link direto: https://meli.la/1H8sy3D\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🏠 *61% OFF: Parafusadeira Furadeira C/ 2 Baterias Maleta Kit Completo Le*\nDe ~R$ 299,00~ por *R$ 116,60* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 15:30:*\n🏠 *Parafusadeira Furadeira C/ 2 Baterias Maleta K (R$ 116,60):* https://meli.la/1H8sy3D\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-lavadora-brastemp-smart-top-load-14kg-bwf14abana",
+    "ordem": "OFERTA 7 • 18:30",
+    "horario": "18:30",
+    "categoria": "🏠 Casa & Eletro",
+    "selo": "1º em Lavadoras • 39% OFF 🔥",
+    "titulo": "Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14ABANA)",
+    "precoDe": "R$ 2.989,00",
+    "precoPor": "R$ 1.793,91",
+    "desconto": "39% OFF",
+    "link": "https://meli.la/15FsYte",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_689270-MLA99993124957_112025-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🏠 *Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14ABANA)*\n1ª mais vendida em Máquinas de Lavar no ML (+10 mil vendidos e nota 4,8 ⭐ em 5.209 avaliações)! Oferta Imperdível de 39% OFF no Pix com 14kg em corpo compacto. Aviso importante: escolha a voltagem certa (127V ou 220V) antes de finalizar!\n💰 De ~R$ 2.989,00~ por *R$ 1.793,91* (*39% OFF*)\n🔗 https://meli.la/15FsYte\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (18:30) 👇\n\n🏠 *Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14ABANA)*\nDe ~R$ 2.989,00~ por *R$ 1.793,91* (*39% OFF*) — De R$ 2.989,00 por R$ 1.793,91 no Pix (39% OFF) ou 10x de R$ 194,99 sem juros\n👉 https://meli.la/15FsYte\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🏠 *Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14ABANA)*\n✨ 1ª mais vendida em Máquinas de Lavar no ML (+10 mil vendidos e nota 4,8 ⭐ em 5.209 avaliações)! Oferta Imperdível de 39% OFF no Pix com 14kg em corpo compacto. Aviso importante: escolha a voltagem certa (127V ou 220V) antes de finalizar!\n💰 De R$ 2.989,00 por R$ 1.793,91 no Pix (39% OFF) ou 10x de R$ 194,99 sem juros\n👉 Link direto: https://meli.la/15FsYte\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🏠 *39% OFF: Lavadora Brastemp Smart Top Load 14kg Compacta Branca (BWF14*\nDe ~R$ 2.989,00~ por *R$ 1.793,91* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 18:30:*\n🏠 *Lavadora Brastemp Smart Top Load 14kg Compacta (R$ 1.793,91):* https://meli.la/15FsYte\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-bicicleta-infantil-oryon-aro-24-18-marchas-turquesa-preto",
+    "ordem": "OFERTA 8 • 18:30",
+    "horario": "18:30",
+    "categoria": "⚽ Esporte & Lazer",
+    "selo": "27% OFF • +1.000 vendidos 🚲",
+    "titulo": "Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e Preto)",
+    "precoDe": "R$ 757,97",
+    "precoPor": "R$ 550,83",
+    "desconto": "27% OFF",
+    "link": "https://meli.la/1PaAh2m",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_931046-MLA116141305993_082026-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🚲 *Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e Preto)*\n2ª mais vendida da marca ORYON (+1.000 vendidos e nota 4,6 ⭐ em 549 avaliações)! Aro 24 com 18 marchas, quadro em aço (até 60 kg), aros de alumínio e várias cores disponíveis — opção incrível de presente de Natal ou férias (tem opção em 10x de R$ 58,10 sem juros por R$ 581,03).\n💰 De ~R$ 757,97~ por *R$ 550,83* (*27% OFF*)\n🔗 https://meli.la/1PaAh2m\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (18:30) 👇\n\n🚲 *Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e Preto)*\nDe ~R$ 757,97~ por *R$ 550,83* (*27% OFF*) — De R$ 757,97 por R$ 550,83 (27% OFF) ou R$ 581,03 em 10x de R$ 58,10 sem juros\n👉 https://meli.la/1PaAh2m\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🚲 *Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e Preto)*\n✨ 2ª mais vendida da marca ORYON (+1.000 vendidos e nota 4,6 ⭐ em 549 avaliações)! Aro 24 com 18 marchas, quadro em aço (até 60 kg), aros de alumínio e várias cores disponíveis — opção incrível de presente de Natal ou férias (tem opção em 10x de R$ 58,10 sem juros por R$ 581,03).\n💰 De R$ 757,97 por R$ 550,83 (27% OFF) ou R$ 581,03 em 10x de R$ 58,10 sem juros\n👉 Link direto: https://meli.la/1PaAh2m\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🚲 *27% OFF: Bicicleta Infantil ORYON Aro 24 com 18 Marchas (Turquesa e P*\nDe ~R$ 757,97~ por *R$ 550,83* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 18:30:*\n🚲 *Bicicleta Infantil ORYON Aro 24 com 18 Marchas (R$ 550,83):* https://meli.la/1PaAh2m\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-egeo-choc-high-colonia-feminino-90ml-o-boticario",
+    "ordem": "OFERTA 9 • 20:30",
+    "horario": "20:30",
+    "categoria": "🎁 Presentes & Acessórios",
+    "selo": "15% OFF • Nota 4.7 ⭐ 🎁",
+    "titulo": "Egeo Choc High Colônia Feminino 90ml O Boticário",
+    "precoDe": "R$ 139,97",
+    "precoPor": "R$ 118,97",
+    "desconto": "15% OFF",
+    "link": "https://meli.la/1XDRmnD",
+    "imagem": "https://http2.mlstatic.com/D_Q_NP_983281-MLA81203604628_122024-F-egeo-choc-high-colonia-feminino-90ml-o-boticario.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🎁 *Egeo Choc High Colônia Feminino 90ml O Boticário*\nSucesso de vendas de O Boticário em frasco grande de 90 ml (nota 4.7), com envio FULL e preço abaixo da tabela — acerto garantido para presente de Natal ou amigo oculto.\n💰 De ~R$ 139,97~ por *R$ 118,97* (*15% OFF*)\n🔗 https://meli.la/1XDRmnD\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (20:30) 👇\n\n🎁 *Egeo Choc High Colônia Feminino 90ml O Boticário*\nDe ~R$ 139,97~ por *R$ 118,97* (*15% OFF*) — De R$ 139,97 por R$ 118,97 (15% OFF) ou 12x de R$ 11,76\n👉 https://meli.la/1XDRmnD\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🎁 *Egeo Choc High Colônia Feminino 90ml O Boticário*\n✨ Sucesso de vendas de O Boticário em frasco grande de 90 ml (nota 4.7), com envio FULL e preço abaixo da tabela — acerto garantido para presente de Natal ou amigo oculto.\n💰 De R$ 139,97 por R$ 118,97 (15% OFF) ou 12x de R$ 11,76\n👉 Link direto: https://meli.la/1XDRmnD\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🎁 *15% OFF: Egeo Choc High Colônia Feminino 90ml O Boticário*\nDe ~R$ 139,97~ por *R$ 118,97* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 20:30:*\n🎁 *Egeo Choc High Colônia Feminino 90ml O Boticár (R$ 118,97):* https://meli.la/1XDRmnD\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-aspirador-power-clean-elgin-1500w-1l-vertical",
+    "ordem": "OFERTA 10 • 20:30",
+    "horario": "20:30",
+    "categoria": "🏠 Casa & Eletro",
+    "selo": "44% OFF • Nota 4.7 ⭐ 🧹",
+    "titulo": "Aspirador Power Clean Elgin 1.500w 1l Vertical Preto",
+    "precoDe": "R$ 244,90",
+    "precoPor": "R$ 135,24",
+    "desconto": "44% OFF",
+    "link": "https://meli.la/1FDFQJc",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_2X_914192-MLA107655222961_022026-F.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🏠 *Aspirador Power Clean Elgin 1.500w 1l Vertical Preto*\nExcelente custo-benefício para limpeza diária (+1.000 vendidos e nota 4.7): motor forte de 1.500W, filtro HEPA e função 2 em 1 que vira aspirador de mão para sofá e carro.\n💰 De ~R$ 244,90~ por *R$ 135,24* (*44% OFF*)\n🔗 https://meli.la/1FDFQJc\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (20:30) 👇\n\n🏠 *Aspirador Power Clean Elgin 1.500w 1l Vertical Preto*\nDe ~R$ 244,90~ por *R$ 135,24* (*44% OFF*) — De R$ 244,90 por R$ 135,24 no Pix (44% OFF) ou R$ 147,00 em outros meios • Escolha 127V ou 220V\n👉 https://meli.la/1FDFQJc\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🏠 *Aspirador Power Clean Elgin 1.500w 1l Vertical Preto*\n✨ Excelente custo-benefício para limpeza diária (+1.000 vendidos e nota 4.7): motor forte de 1.500W, filtro HEPA e função 2 em 1 que vira aspirador de mão para sofá e carro.\n💰 De R$ 244,90 por R$ 135,24 no Pix (44% OFF) ou R$ 147,00 em outros meios • Escolha 127V ou 220V\n👉 Link direto: https://meli.la/1FDFQJc\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🏠 *44% OFF: Aspirador Power Clean Elgin 1.500w 1l Vertical Preto*\nDe ~R$ 244,90~ por *R$ 135,24* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 20:30:*\n🏠 *Aspirador Power Clean Elgin 1.500w 1l Vertical (R$ 135,24):* https://meli.la/1FDFQJc\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  },
+  {
+    "tipo": "oferta",
+    "id": "ml-jogo-lencol-queen-3-pecas-400-fios-casa-laura-enxovais",
+    "ordem": "OFERTA 11 • 21:00",
+    "horario": "21:00",
+    "categoria": "🏠 Casa & Eletro",
+    "selo": "30% OFF • Nota 4.8 ⭐ 🛏️",
+    "titulo": "Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Cereja Vermelha",
+    "precoDe": "R$ 49,90",
+    "precoPor": "R$ 34,90",
+    "desconto": "30% OFF",
+    "link": "https://meli.la/1dXhZBd",
+    "imagem": "https://http2.mlstatic.com/D_NQ_NP_930649-MLA118979603571_102026-O.webp",
+    "canais": {
+      "bairro": "Pessoal do bairro, passando pra compartilhar uma oferta real que acabei de verificar hoje 👇\n\n🏠 *Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Cereja Vermelha*\nCampeão de avaliações na Loja Oficial Casa Laura Enxovais (nota 4.8 em mais de 41 mil opiniões): jogo Queen 3 peças 400 fios com elástico por apenas R$ 34,90 e envio FULL — ótimo tanto para renovar o quarto quanto para presentear.\n💰 De ~R$ 49,90~ por *R$ 34,90* (*30% OFF*)\n🔗 https://meli.la/1dXhZBd\n\nVeja mais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/\n\n_Preços sujeitos a alteração._",
+      "amigos": "Fala galera! Olha o achado que entrou agora no radar (21:00) 👇\n\n🏠 *Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Cereja Vermelha*\nDe ~R$ 49,90~ por *R$ 34,90* (*30% OFF*) — De R$ 49,90 por R$ 34,90 (30% OFF) • Loja Oficial Casa Laura Enxovais\n👉 https://meli.la/1dXhZBd\n\nMais *Promoções & Cupons Verificados* no portal:\n🌐 https://alletechstore.com.br/",
+      "vip": "🔥 *PROMOÇÕES VERIFICADAS DO DIA | ALLE STORE* ⚡\n\n🏠 *Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Cereja Vermelha*\n✨ Campeão de avaliações na Loja Oficial Casa Laura Enxovais (nota 4.8 em mais de 41 mil opiniões): jogo Queen 3 peças 400 fios com elástico por apenas R$ 34,90 e envio FULL — ótimo tanto para renovar o quarto quanto para presentear.\n💰 De R$ 49,90 por R$ 34,90 (30% OFF) • Loja Oficial Casa Laura Enxovais\n👉 Link direto: https://meli.la/1dXhZBd\n\n🛍️ *Promoções & Cupons Verificados na vitrine:*\nhttps://alletechstore.com.br/\n\n⚠️ _Preços e estoque podem mudar a qualquer momento._",
+      "statusTela1": "🏠 *30% OFF: Jogo De Lençol Queen 3 Peças 400 Fios C/ Elástico Hotel Cere*\nDe ~R$ 49,90~ por *R$ 34,90* • Confira antes que acabe ⚡\n👉 Link direto no próximo status!",
+      "statusTela2": "⚡ *Link direto — Oferta das 21:00:*\n🏠 *Jogo De Lençol Queen 3 Peças 400 Fios C/ Elást (R$ 34,90):* https://meli.la/1dXhZBd\n🌐 *Vitrine e Grupo VIP:* https://alletechstore.com.br/"
+    }
+  }
+];
+
+    let filtroAtivo = "todos";
+    let checks = loadJson(STORAGE_CHECK_KEY, {});
+    let alerted = loadJson(STORAGE_ALERTED_KEY, {});
+    let somAtivo = localStorage.getItem(STORAGE_SOUND_KEY) !== "off";
+    let proximoAlvoId = null;
+    let dueAlvoId = null;
+    let audioCtx = null;
+
+    function loadJson(key, fallback) {
+      try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; }
+      catch { return fallback; }
+    }
+
+    function saveChecks() {
+      localStorage.setItem(STORAGE_CHECK_KEY, JSON.stringify(checks));
+      atualizarProgresso();
+    }
+
+    function saveAlerted() {
+      localStorage.setItem(STORAGE_ALERTED_KEY, JSON.stringify(alerted));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Sino digital suave de 2 notas via Web Audio API (sem arquivo externo, volume discreto)
+    function tocarAlertaSutil() {
+      if (!somAtivo) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notas = [587.33, 880.0]; // Ré5 -> Lá5 (acorde suave)
+        notas.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now + i * 0.16);
+          gain.gain.setValueAtTime(0.0001, now + i * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.08, now + i * 0.16 + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.16 + 0.55);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.16);
+          osc.stop(now + i * 0.16 + 0.6);
+        });
+      } catch (e) {
+        // Silencioso caso o navegador bloqueie autoplay antes da primeira interação
+      }
+    }
+
+    function notificarNavegador(titulo, corpo) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return;
+      try {
+        new Notification(titulo, { body: corpo, silent: true });
+      } catch {}
+    }
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function waUrl(texto) {
+      return `https://api.whatsapp.com/send?text=${encodeURIComponent(texto)}`;
+    }
+
+    async function copiarTexto(texto, btn) {
+      try { await navigator.clipboard.writeText(texto); }
+      catch {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      if (btn) {
+        const orig = btn.dataset.orig || btn.innerHTML;
+        btn.dataset.orig = orig;
+        btn.innerHTML = "Copiado! ✅";
+        setTimeout(() => { btn.innerHTML = orig; }, 1800);
+      }
+      showToast("Mensagem copiada! ✅");
+    }
+
+    async function copiarImagem(url, nomeArquivo, btn) {
+      const orig = btn.dataset.orig || btn.innerHTML;
+      btn.dataset.orig = orig;
+      btn.innerHTML = "⏳ Copiando...";
+      try {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+          img.src = url + (url.includes("?") ? "&" : "?") + "t=" + Date.now();
+        });
+        const canvas = document.getElementById("copyCanvas");
+        canvas.width = img.naturalWidth || 800;
+        canvas.height = img.naturalHeight || 800;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0);
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        if (!blob || !navigator.clipboard || typeof ClipboardItem === "undefined") throw new Error("unsupported");
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        btn.innerHTML = "Imagem copiada! ✅";
+        showToast("Imagem copiada — cole com Ctrl+V no WhatsApp! ✅");
+      } catch {
+        btn.innerHTML = "⬇️ Baixando...";
+        baixarImagem(url, nomeArquivo);
+        showToast("Iniciando download da imagem.");
+      }
+      setTimeout(() => { btn.innerHTML = orig; }, 2200);
+    }
+
+    async function baixarImagem(url, nomeArquivo) {
+      try {
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("fetch failed");
+        const blob = await resp.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = blobUrl;
+        a.download = nomeArquivo || "oferta-alle-store.webp";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+      } catch {
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+    }
+
+    function ofertaConcluida(item) {
+      return ["bairro", "amigos", "vip", "status"].every(c => !!checks[`${item.id}__${c}`]);
+    }
+
+    function toggleCheck(key) {
+      checks[key] = !checks[key];
+      saveChecks();
+      renderizar();
+    }
+
+    function atualizarProgresso() {
+      let total = 0, feitos = 0;
+      ROTEIRO.forEach(item => {
+        const keys = item.tipo === "oferta" ? ["bairro", "amigos", "vip", "status"] : ["grupos", "status"];
+        keys.forEach(c => {
+          total++;
+          if (checks[`${item.id}__${c}`]) feitos++;
+        });
+      });
+      document.getElementById("statProgresso").textContent = `${feitos}/${total} enviados`;
+    }
+
+    function minutosDeHorario(hhmm) {
+      if (!hhmm || !/^\d{2}:\d{2}$/.test(hhmm)) return null;
+      const [h, m] = hhmm.split(":").map(Number);
+      return h * 60 + m;
+    }
+
+    function atualizarAgendador() {
+      const agora = new Date();
+      const hh = String(agora.getHours()).padStart(2, "0");
+      const mm = String(agora.getMinutes()).padStart(2, "0");
+      const ss = String(agora.getSeconds()).padStart(2, "0");
+      document.getElementById("clockNow").textContent = `${hh}:${mm}:${ss}`;
+
+      const segAgora = agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+      const ofertas = ROTEIRO.filter(i => i.tipo === "oferta" && i.horario);
+
+      let proxima = null;
+      let menorDiff = Infinity;
+      let vencidaAgora = null;
+
+      ofertas.forEach(of => {
+        const mins = minutosDeHorario(of.horario);
+        if (mins === null) return;
+        const secAlvo = mins * 60;
+        const diff = secAlvo - segAgora;
+        const cardEl = document.getElementById(`card-${of.id}`);
+        const concluida = ofertaConcluida(of);
+
+        // Janela de disparo ativo: do minuto exato até +15 min (se ainda não concluída)
+        const naHora = !concluida && diff <= 0 && diff >= -900;
+        if (cardEl) cardEl.classList.toggle("is-due", naHora);
+
+        if (naHora && !vencidaAgora) vencidaAgora = of;
+
+        if (!concluida && diff <= 0 && diff >= -120 && !alerted[of.id]) {
+          alerted[of.id] = true;
+          saveAlerted();
+          tocarAlertaSutil();
+          notificarNavegador(`🔔 Hora do Disparo (${of.horario})`, of.titulo);
+          mostrarBannerDue(of);
+          showToast(`🔔 Hora de postar (${of.horario}): ${of.titulo.slice(0, 42)}...`);
+        }
+
+        if (!concluida && diff > 0 && diff < menorDiff) {
+          menorDiff = diff;
+          proxima = of;
+        }
+      });
+
+      const txtEl = document.getElementById("nextDispatchText");
+      const btnJump = document.getElementById("btnJumpNext");
+
+      if (vencidaAgora) {
+        proximoAlvoId = vencidaAgora.id;
+        txtEl.innerHTML = `<strong>🔔 Na hora agora (${vencidaAgora.horario}):</strong> ${esc(vencidaAgora.titulo.slice(0, 52))}`;
+        btnJump.style.display = "inline-flex";
+      } else if (proxima) {
+        proximoAlvoId = proxima.id;
+        const fh = String(Math.floor(menorDiff / 3600)).padStart(2, "0");
+        const fm = String(Math.floor((menorDiff % 3600) / 60)).padStart(2, "0");
+        const fs = String(menorDiff % 60).padStart(2, "0");
+        txtEl.innerHTML = `⏳ Próximo disparo às <strong>${proxima.horario}</strong> (em <strong>${fh}:${fm}:${fs}</strong>) — ${esc(proxima.titulo.slice(0, 44))}`;
+        btnJump.style.display = "inline-flex";
+      } else {
+        proximoAlvoId = null;
+        txtEl.textContent = "✅ Todos os disparos agendados de hoje concluídos ou já passaram.";
+        btnJump.style.display = "none";
+      }
+    }
+
+    function mostrarBannerDue(of) {
+      dueAlvoId = of.id;
+      document.getElementById("dueBannerText").textContent = `🔔 Hora do disparo (${of.horario}): ${of.titulo}`;
+      document.getElementById("dueBanner").classList.remove("hidden");
+    }
+
+    function criarSubCardCanal(checkKey, canalId, titulo, texto) {
+      const enviado = !!checks[checkKey];
+      const visivel = filtroAtivo === "todos" || filtroAtivo === canalId;
+      return `
+        <div class="channel-card ${enviado ? "is-sent" : ""} ${visivel ? "" : "hidden"}" data-channel="${canalId}">
+          <div class="channel-head">
+            <span class="channel-title">${titulo}</span>
+            <button type="button" class="btn btn-sm btn-check ${enviado ? "sent" : ""}" data-check="${checkKey}">
+              ${enviado ? "✅ Enviado" : "☐ Marcar como Enviado"}
+            </button>
+          </div>
+          <pre class="msg-pre">${esc(texto)}</pre>
+          <div class="card-actions">
+            <button type="button" class="btn btn-copy" data-copy="${encodeURIComponent(texto)}">📋 Copiar Mensagem</button>
+            <a class="btn btn-wa" href="${waUrl(texto)}" target="_blank" rel="noopener noreferrer">📲 Enviar no WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function criarSubCardStatus(checkKey, tela1, tela2) {
+      const enviado = !!checks[checkKey];
+      const visivel = filtroAtivo === "todos" || filtroAtivo === "status";
+      return `
+        <div class="channel-card ${enviado ? "is-sent" : ""} ${visivel ? "" : "hidden"}" data-channel="status">
+          <div class="channel-head">
+            <span class="channel-title">📱 Status do WhatsApp (2 Telas)</span>
+            <button type="button" class="btn btn-sm btn-check ${enviado ? "sent" : ""}" data-check="${checkKey}">
+              ${enviado ? "✅ Enviado" : "☐ Marcar como Enviado"}
+            </button>
+          </div>
+          <div class="status-screens">
+            <div class="screen-box">
+              <span class="screen-tag">Tela 1 — Legenda com Imagem do Produto</span>
+              <pre class="msg-pre">${esc(tela1)}</pre>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm btn-copy" data-copy="${encodeURIComponent(tela1)}">📋 Copiar Tela 1</button>
+                <a class="btn btn-sm btn-wa" href="${waUrl(tela1)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (Tela 1)</a>
+              </div>
+            </div>
+            <div class="screen-box">
+              <span class="screen-tag">Tela 2 — Texto Puro com Link Direto</span>
+              <pre class="msg-pre">${esc(tela2)}</pre>
+              <div class="card-actions">
+                <button type="button" class="btn btn-sm btn-copy" data-copy="${encodeURIComponent(tela2)}">📋 Copiar Tela 2</button>
+                <a class="btn btn-sm btn-wa" href="${waUrl(tela2)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp (Tela 2)</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderizar() {
+      const container = document.getElementById("roteiroContainer");
+      document.getElementById("statOfertas").textContent = `${ROTEIRO.filter(i => i.tipo === "oferta").length} ofertas`;
+      document.getElementById("statInter").textContent = `${ROTEIRO.filter(i => i.tipo === "intermediaria").length} intermediárias`;
+
+      container.innerHTML = ROTEIRO.map(item => {
+        if (item.tipo === "intermediaria") {
+          const visivel = filtroAtivo === "todos" || filtroAtivo === "intermediaria";
+          return `
+            <section class="inter-block ${visivel ? "" : "hidden"}">
+              <div>
+                <span class="inter-label">🌿 MENSAGEM INTERMEDIÁRIA • ${esc(item.ordem)}</span>
+                <h2 class="offer-title" style="margin-top:4px;">${esc(item.tema)}</h2>
+              </div>
+              <div class="channels-grid">
+                ${criarSubCardCanal(`${item.id}__grupos`, filtroAtivo === "intermediaria" ? "intermediaria" : "todos", "💬 Versão para Grupos", item.versaoGrupos)}
+                ${criarSubCardCanal(`${item.id}__status`, filtroAtivo === "intermediaria" ? "intermediaria" : "todos", "📱 Versão Curta (Status 1 Tela)", item.versaoStatus)}
+              </div>
+            </section>
+          `;
+        }
+
+        const visivelOferta = filtroAtivo !== "intermediaria";
+        return `
+          <section id="card-${esc(item.id)}" class="offer-block glass ${visivelOferta ? "" : "hidden"}">
+            <div class="offer-header">
+              <div class="img-box">
+                <img src="${esc(item.imagem)}" alt="${esc(item.titulo)}" loading="lazy" />
+                <div class="img-actions">
+                  <button type="button" class="btn btn-sm btn-copy" data-copy-img="${esc(item.imagem)}" data-img-name="${esc(item.id)}.png">🖼️ Copiar Imagem</button>
+                  <button type="button" class="btn btn-sm" data-download-img="${esc(item.imagem)}" data-img-name="${esc(item.id)}.webp">⬇️ Baixar Imagem</button>
+                  <a class="btn btn-sm" href="${esc(item.imagem)}" target="_blank" rel="noopener noreferrer">↗️ Abrir Imagem</a>
+                </div>
+              </div>
+
+              <div class="offer-meta">
+                <div class="badges">
+                  <span class="badge step">🕒 ${esc(item.ordem)}</span>
+                  <span class="badge">${esc(item.categoria)}</span>
+                  <span class="badge">${esc(item.selo)}</span>
+                </div>
+                <h2 class="offer-title">${esc(item.titulo)}</h2>
+                <div class="offer-price">
+                  ${item.precoDe ? `<span class="price-old">De ${esc(item.precoDe)}</span>` : ""}
+                  <span class="price-now">${esc(item.precoPor)}</span>
+                  ${item.desconto ? `<span class="badge">${esc(item.desconto)}</span>` : ""}
+                </div>
+                <a class="offer-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.link)}</a>
+              </div>
+            </div>
+
+            <div class="channels-grid">
+              ${criarSubCardCanal(`${item.id}__bairro`, "bairro", "🏘️ Canal 1 — Grupos do Bairro", item.canais.bairro)}
+              ${criarSubCardCanal(`${item.id}__amigos`, "amigos", "💬 Canal 2 — Amigos / Resenha", item.canais.amigos)}
+              ${criarSubCardCanal(`${item.id}__vip`, "vip", "🔥 Canal 3 — Grupo VIP Alle Store", item.canais.vip)}
+              ${criarSubCardStatus(`${item.id}__status`, item.canais.statusTela1, item.canais.statusTela2)}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      container.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copiarTexto(decodeURIComponent(b.dataset.copy), b)));
+      container.querySelectorAll("[data-check]").forEach(b => b.addEventListener("click", () => toggleCheck(b.dataset.check)));
+      container.querySelectorAll("[data-copy-img]").forEach(b => b.addEventListener("click", () => copiarImagem(b.dataset.copyImg, b.dataset.imgName, b)));
+      container.querySelectorAll("[data-download-img]").forEach(b => b.addEventListener("click", () => baixarImagem(b.dataset.downloadImg, b.dataset.imgName)));
+      atualizarProgresso();
+      atualizarAgendador();
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        filtroAtivo = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderizar();
+      });
+    });
+
+    document.getElementById("btnResetChecklist").addEventListener("click", () => {
+      checks = {};
+      alerted = {};
+      saveChecks();
+      saveAlerted();
+      renderizar();
+      showToast("Checklist e alertas de hoje resetados!");
+    });
+
+    const btnSound = document.getElementById("btnSoundToggle");
+    function atualizarBotaoSom() {
+      btnSound.textContent = somAtivo ? "🔔 Som: Ligado" : "🔇 Som: Mudo";
+      localStorage.setItem(STORAGE_SOUND_KEY, somAtivo ? "on" : "off");
+    }
+    atualizarBotaoSom();
+    btnSound.addEventListener("click", () => {
+      somAtivo = !somAtivo;
+      atualizarBotaoSom();
+      if (somAtivo) tocarAlertaSutil();
+    });
+
+    document.getElementById("btnTestSound").addEventListener("click", () => {
+      somAtivo = true;
+      atualizarBotaoSom();
+      tocarAlertaSutil();
+      showToast("🔔 Alerta sonoro sutil ativado e testado!");
+    });
+
+    document.getElementById("btnNotifyPerm").addEventListener("click", async () => {
+      if (!("Notification" in window)) {
+        showToast("Este navegador não suporta notificações.");
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      showToast(perm === "granted" ? "🖥️ Notificações ativadas!" : "Permissão de notificação não concedida.");
+    });
+
+    document.getElementById("btnJumpNext").addEventListener("click", () => {
+      if (proximoAlvoId) document.getElementById(`card-${proximoAlvoId}`)?.scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("btnDueGo").addEventListener("click", () => {
+      if (dueAlvoId) document.getElementById(`card-${dueAlvoId}`)?.scrollIntoView({ behavior: "smooth" });
+      document.getElementById("dueBanner").classList.add("hidden");
+    });
+    document.getElementById("btnDueDismiss").addEventListener("click", () => {
+      document.getElementById("dueBanner").classList.add("hidden");
+    });
+
+    const btnTheme = document.getElementById("btnTheme");
+    function aplicarTema(tema) {
+      document.documentElement.classList.toggle("dark", tema === "dark");
+      btnTheme.textContent = tema === "dark" ? "☀️ Claro" : "🌙 Escuro";
+      localStorage.setItem(STORAGE_THEME_KEY, tema);
+    }
+    aplicarTema(localStorage.getItem(STORAGE_THEME_KEY) || "light");
+    btnTheme.addEventListener("click", () => aplicarTema(document.documentElement.classList.contains("dark") ? "light" : "dark"));
+
+    renderizar();
+    setInterval(atualizarAgendador, 1000);
+  </script>
+</body>
+</html>

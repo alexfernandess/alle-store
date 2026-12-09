@@ -1,0 +1,10 @@
+# Cole 1 oferta por linha (linhas começando com # são ignoradas)
+# Formatos aceitos:
+# 1) Apenas o link afiliado (horário sugerido automaticamente):
+#    https://meli.la/1A1QRMK
+#
+# 2) Horário + link afiliado:
+#    14:00 | https://meli.la/1A1QRMK
+#
+# 3) Horário + URL completa do anúncio ML (para extração) + link curto meli.la:
+#    18:30 | https://www.mercadolivre.com.br/... | https://meli.la/1PaAh2m
