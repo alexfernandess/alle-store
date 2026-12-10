@@ -5,3 +5,8 @@
 
 # Skills e configurações locais do agente Antigravity
 .agents/
+
+# Ambiente virtual Python e caches locais
+venv/
+.venv/
+__pycache__/

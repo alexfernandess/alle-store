@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#0F172A">
+  <title>Alle Store • Roteiro de Disparos WhatsApp (v2)</title>
+  <style>
+    /* =========================================================
+       ALLE STORE • CSS AUTOCONTIDO (100% OFFLINE NO CELULAR)
+       ========================================================= */
+    :root {
+      --bg-page: #F8FAFC;
+      --bg-header: rgba(255, 255, 255, 0.94);
+      --bg-card: #FFFFFF;
+      --bg-card-sent: rgba(236, 253, 245, 0.85);
+      --bg-input: #F8FAFC;
+      --bg-chip: #F1F5F9;
+      --bg-subtle: #F1F5F9;
+      --bg-tip: #EFF6FF;
+      --border-tip: #BFDBFE;
+      --text-tip: #1E3A8A;
+      --bg-warn: #FFFBEB;
+      --border-warn: #FCD34D;
+      --text-warn: #78350F;
+      --border: #E2E8F0;
+      --border-input: #CBD5E1;
+      --border-sent: rgba(16, 185, 129, 0.55);
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --amber: #FACC15;
+      --amber-hover: #EAB308;
+      --amber-text: #B45309;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --zap: #16A34A;
+      --zap-hover: #15803D;
+      --emerald: #059669;
+      --rose: #E11D48;
+      --rose-hover: #BE123C;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg-page: #0F172A;
+      --bg-header: rgba(15, 23, 42, 0.94);
+      --bg-card: #1E293B;
+      --bg-card-sent: rgba(30, 41, 59, 0.58);
+      --bg-input: #0F172A;
+      --bg-chip: #1E293B;
+      --bg-subtle: #0F172A;
+      --bg-tip: rgba(30, 58, 138, 0.25);
+      --border-tip: rgba(59, 130, 246, 0.35);
+      --text-tip: #BFDBFE;
+      --bg-warn: rgba(120, 53, 15, 0.45);
+      --border-warn: rgba(217, 119, 6, 0.55);
+      --text-warn: #FDE68A;
+      --border: #334155;
+      --border-input: #334155;
+      --border-sent: rgba(16, 185, 129, 0.55);
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --amber-text: #FACC15;
+      --amber-soft: rgba(250, 204, 21, 0.14);
+      --amber-border: rgba(250, 204, 21, 0.3);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.22);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.45;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    /* Cabeçalho Fixo */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      padding: 12px 14px 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-md);
+      background: var(--amber);
+      color: #020617;
+      font-weight: 800;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-title span {
+      color: var(--amber-text);
+    }
+
+    .brand-sub {
+      margin: 1px 0 0;
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .progress-badge {
+      padding: 6px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--zap);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-md);
+      background: var(--bg-chip);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.94);
+    }
+
+    .icon-btn.theme-btn {
+      color: var(--amber-text);
+    }
+
+    .icon-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Barra de Progresso */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--zap);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Chips de Filtro */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--bg-chip);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .filter-chip.active {
+      background: var(--amber);
+      color: #020617;
+      border-color: var(--amber);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Banners superiores */
+    .banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-lg);
+      font-size: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .banner-warn {
+      background: var(--bg-warn);
+      border-color: var(--border-warn);
+      color: var(--text-warn);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .banner-warn.hidden {
+      display: none;
+    }
+
+    .banner-warn-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .url-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .url-switcher-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-secondary);
+      flex: 1 1 220px;
+    }
+
+    .url-toggle-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .url-toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .url-toggle-btn.active {
+      background: var(--amber);
+      color: #020617;
+    }
+
+    /* Lista de Cards */
+    .cards-list {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .card.is-sent {
+      background: var(--bg-card-sent);
+      border-color: var(--border-sent);
+      opacity: 0.9;
+    }
+
+    .card-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .badge-time {
+      background: var(--amber);
+      color: #020617;
+      font-weight: 800;
+    }
+
+    .badge-store {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .badge-discount {
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .badge-sent {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .card-title {
+      margin: 0 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    .card.is-sent .card-title {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Box de Estratégia de Conversão */
+    .conversion-tip {
+      background: var(--bg-tip);
+      border: 1px solid var(--border-tip);
+      color: var(--text-tip);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 11.5px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.4;
+    }
+
+    /* Resumo visual de preço De/Por */
+    .price-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .price-old {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      font-weight: 500;
+    }
+
+    .price-now {
+      color: var(--zap);
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    html.dark .price-now {
+      color: #4ADE80;
+    }
+
+    .price-extra {
+      color: var(--text-secondary);
+      font-size: 11.5px;
+    }
+
+    /* Campos Editáveis */
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .field-label {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .field-hint {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    .link-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .text-input,
+    .msg-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-md);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input {
+      padding: 10px 12px;
+      font-weight: 500;
+    }
+
+    .msg-textarea {
+      padding: 11px 12px;
+      line-height: 1.5;
+      resize: vertical;
+      min-height: 185px;
+    }
+
+    .text-input:focus,
+    .msg-textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.3);
+    }
+
+    .open-link-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--radius-md);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .open-link-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Botões de Ação */
+    .actions-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .actions-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 12px 12px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+      width: 100%;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-zap {
+      background: var(--zap);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-zap:hover {
+      background: var(--zap-hover);
+    }
+
+    .btn-copy {
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      border: 1px solid var(--border-input);
+    }
+
+    .btn-mark {
+      background: var(--amber);
+      color: #020617;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-mark:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-mark.done {
+      background: var(--emerald);
+      color: #FFFFFF;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 7px 12px;
+      font-size: 12px;
+    }
+
+    .btn-danger {
+      background: var(--rose);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background: var(--rose-hover);
+    }
+
+    .btn-neutral {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    /* Estado Vazio */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--bg-card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Toast Flutuante */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%, 14px);
+      z-index: 60;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: calc(100vw - 32px);
+    }
+
+    html.dark .toast {
+      background: var(--amber);
+      color: #020617;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho Fixo -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-logo">A</div>
+          <div class="brand-text">
+            <h1 class="brand-title">Alle Store <span>• Disparos</span></h1>
+            <p class="brand-sub">Roteiro de bolso • Domingo (Offline Ready)</p>
+          </div>
+        </div>
+
+        <div class="header-controls">
+          <div class="progress-badge">
+            <span class="pulse-dot"></span>
+            <span id="progress-text">0 / 11 enviados</span>
+          </div>
+
+          <button id="btn-reset" type="button" class="icon-btn" title="Resetar marcações e textos" aria-label="Resetar progresso">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+          </button>
+
+          <button id="btn-theme" type="button" class="icon-btn theme-btn" title="Alternar tema claro/escuro" aria-label="Alternar tema">
+            <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <svg id="icon-moon" class="hidden" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Barra de Progresso -->
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill"></div>
+      </div>
+
+      <!-- Filtros por Janela de Conversão -->
+      <nav id="filter-bar" class="filter-bar" aria-label="Filtros de horário">
+        <button type="button" data-filter="todos" class="filter-chip active">Todos (11)</button>
+        <button type="button" data-filter="pendentes" class="filter-chip">Pendentes</button>
+        <button type="button" data-filter="09h30" class="filter-chip">09h30 Manhã</button>
+        <button type="button" data-filter="11h00" class="filter-chip">11h00 Rede Amigos</button>
+        <button type="button" data-filter="12h30" class="filter-chip">12h30 Almoço</button>
+        <button type="button" data-filter="14h30" class="filter-chip">14h30 Tarde</button>
+        <button type="button" data-filter="16h00" class="filter-chip">16h00 Corrida</button>
+        <button type="button" data-filter="17h30" class="filter-chip">17h30 Estilo</button>
+        <button type="button" data-filter="18h30" class="filter-chip">18h30 Treino/Casa</button>
+        <button type="button" data-filter="19h30" class="filter-chip">19h30 Noite</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Banner de Confirmação de Reset -->
+    <div id="reset-banner" class="banner banner-warn hidden">
+      <div>
+        <strong>Zerar marcações de enviados?</strong><br>
+        Isso limpa o status de envio dos 11 cards (ou restaura também textos originais se preferir).
+      </div>
+      <div class="banner-warn-actions">
+        <button id="btn-cancel-reset" type="button" class="btn btn-sm btn-neutral">Cancelar</button>
+        <button id="btn-reset-status" type="button" class="btn btn-sm btn-danger">Zerar Enviados</button>
+        <button id="btn-reset-all" type="button" class="btn btn-sm btn-danger">Reset Total</button>
+      </div>
+    </div>
+
+    <!-- Seletor Rápido de URL do Portal (GitHub hoje / Domínio Próprio na Segunda) -->
+    <div class="banner url-switcher">
+      <div class="url-switcher-info">
+        <span>🌐</span>
+        <span><strong>Rodapé do Portal:</strong> hoje no GitHub; segunda-feira troque com 1 toque para o domínio oficial.</span>
+      </div>
+      <div class="url-toggle-group" role="group" aria-label="Alternar URL do portal">
+        <button id="btn-url-github" type="button" class="url-toggle-btn active">GitHub (Hoje)</button>
+        <button id="btn-url-dominio" type="button" class="url-toggle-btn">alletechstore.com.br</button>
+      </div>
+    </div>
+
+    <!-- Lista de Cards -->
+    <main id="cards-container" class="cards-list"></main>
+  </div>
+
+  <!-- Toast de Feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span id="toast-icon">✅</span>
+    <span id="toast-msg">Ação concluída!</span>
+  </div>
+
+  <script>
+    /* =========================================================
+       ALLE STORE • LÓGICA DE DISPAROS (v2 - OFFLINE & MOBILE)
+       ========================================================= */
+    const URL_GITHUB = 'https://alexfernandess.github.io/alle-store/';
+    const URL_DOMINIO = 'https://alletechstore.com.br';
+    const STORAGE_KEY = 'alle_store_disparos_v2';
+
+    const PRODUTOS_ROTEIRO = [
+      {
+        id: 'prod-mizuno',
+        turno: '09h30',
+        horarioBadge: '09h30 – 10h30 • Manhã & Pós-Pelada',
+        motivoConversao: 'Janela clássica pós-futebol de fim de semana, quando o pessoal está ativo nos grupos comentando material esportivo e compra por impulso itens abaixo de R$ 90.',
+        loja: 'Mercado Livre',
+        descontoBadge: '24% OFF • 4.7 ⭐',
+        precoDe: 'R$ 109,99',
+        precoPor: 'R$ 83,46 — 24% OFF',
+        precoExtra: '3x R$ 27,82 sem juros • +R$ 2,50 cashback Meli+',
+        titulo: 'Tênis Futsal Salão Quadra Mizuno Costurada Masculino',
+        linkPadrao: 'https://meli.la/1A1koWU',
+        corpoTemplate: `*CHUTEIRA DE FUTSAL MIZUNO COSTURADA ABAIXO DE R$ 85! ⚽🔥*
+
+✨ *Tênis Futsal Salão Quadra Mizuno Costurada Masculino*
+• Solado costurado resistente para quadra e society leve
+• *+1.000 vendidos* e nota *4,7 ⭐* (238 avaliações)
+• Cores Preto ou Branco • Tamanhos *34 ao 37 e 39 ao 43*
+
+De ~R$ 109,99~
+🔥 *Por R$ 83,46 — 24% OFF* (ou *3x de R$ 27,82 sem juros* + até R$ 2,50 de cashback no Meli+)
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-onix',
+        turno: '11h00',
+        horarioBadge: '11h00 – 12h00 • Rede de Amigos',
+        motivoConversao: 'Horário nobre de domingo nos grupos de bairro/condomínio e Status, quando famílias estão reunidas conversando sobre troca de carro e oportunidades locais verificadas.',
+        loja: 'Rede de Amigos • Verificado',
+        descontoBadge: 'OPORTUNIDADE ÚNICA',
+        precoDe: '',
+        precoPor: 'R$ 71.990,00',
+        precoExtra: 'Automático • 52.584 KM • IPVA 2026 Pago',
+        titulo: 'Chevrolet Onix 1.0 Turbo LT Automático',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*OPORTUNIDADE VERIFICADA NA REDE DE AMIGOS! 🚗🔑*
+
+✨ *Chevrolet Onix Motor 1.0 Turbo LT Automático*
+• Câmbio *Automático* • *52.584 KM* rodados
+• *IPVA 2026 Pago* — pronto para transferir
+• Procedência conferida e negociação direta com proprietário de confiança
+
+🔥 *Por R$ 71.990,00* *(Oportunidade Única • Verificado Alle Store)*
+
+⚠️ _Veículo sujeito à disponibilidade. Chame no privado para agendar visita._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-lindt',
+        turno: '12h30',
+        horarioBadge: '12h30 – 13h30 • Almoço & Sobremesa',
+        motivoConversao: 'Horário do almoço e sobremesa em família no domingo; altíssimo apelo emocional para chocolates premium e presentes de fim de ano.',
+        loja: 'Curadoria Alle Store',
+        descontoBadge: '50% OFF',
+        precoDe: '',
+        precoPor: '50% OFF no link',
+        precoExtra: 'Chocolate suíço Lindt • 390g',
+        titulo: 'Panettone Chocotone Gotas de Chocolate Lindt 390g',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*PANETTONE LINDT GOTAS DE CHOCOLATE COM 50% OFF! 🍫🎄*
+
+✨ *Panettone Chocotone Gotas de Chocolate Lindt 390g*
+• Chocolate suíço Lindt original com massa macia de fermentação natural
+• Perfeito para a mesa de fim de ano ou presente de alto nível
+• Oferta verificada pela metade do preço!
+
+🔥 *50% OFF ativo direto no link acima*
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-cuscuzeira',
+        turno: '12h30',
+        horarioBadge: '12h30 – 13h30 • Almoço & Cozinha',
+        motivoConversao: 'Público focado em casa e cozinha durante o preparo e pós-almoço de domingo; forte interesse em utilidades duráveis Tramontina.',
+        loja: 'Curadoria Alle Store',
+        descontoBadge: '12% OFF',
+        precoDe: '',
+        precoPor: 'R$ 329,83 — 12% OFF',
+        precoExtra: 'Aço Inox Fundo Triplo • Indução e Gás',
+        titulo: 'Cuscuzeira Aço Inox Tramontina Solar 2,2L (Indução e Gás)',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*CUSCUZEIRA TRAMONTINA SOLAR EM AÇO INOX COM 12% OFF! ☕🔥*
+
+✨ *Cuscuzeira Aço Inox Tramontina Solar 2,2L*
+• Fundo triplo em aço inox: funciona em fogão de *indução, gás, elétrico e vitrocerâmico*
+• Durabilidade lendária da linha Solar Tramontina (não solta resíduos)
+• Capacidade de 2,2L ideal para a rotina da família
+
+🔥 *Por R$ 329,83 — 12% OFF*
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-bike',
+        turno: '14h30',
+        horarioBadge: '14h30 – 15h30 • Tarde & Ticket Alto',
+        motivoConversao: 'Produtos de ticket alto (R$ 6.500) exigem leitura calma após o almoço de domingo para avaliar autonomia, especificações técnicas e parcelamento em 10x sem juros.',
+        loja: 'Mercado Livre',
+        descontoBadge: 'MAIS VENDIDO • 4.6 ⭐',
+        precoDe: '',
+        precoPor: 'R$ 6.500,00',
+        precoExtra: '10x R$ 650,00 sem juros • +R$ 10 cashback Meli+',
+        titulo: 'Bicicleta Elétrica S9 750W Freio NFC 45km 2026 Lançamento',
+        linkPadrao: 'https://meli.la/2jEepfS',
+        corpoTemplate: `*BIKE ELÉTRICA S9 750W COM NFC (LANÇAMENTO 2026) EM 10X SEM JUROS! ⚡🚲*
+
+✨ *Bicicleta Elétrica S9 750W — Autonomia de 45 km*
+• Motor potente de *750W*, bateria de *íon de lítio 48V* e quadro *20"*
+• Desbloqueio prático por *NFC* e freio reforçado
+• *Mais Vendida* (Top 9 da categoria), *+100 unidades vendidas* e nota *4,6 ⭐*
+
+🔥 *Por R$ 6.500,00 — 10x de R$ 650,00 sem juros* (+ até R$ 10 de cashback no Meli+)
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-puma',
+        turno: '16h00',
+        horarioBadge: '16h00 – 17h00 • Tarde & Corrida',
+        motivoConversao: 'Meio da tarde de domingo é o pico de navegação feminina sem pressa no celular, ideal para calçados de caminhada, academia e conforto para a semana.',
+        loja: 'Mercado Livre Oficial',
+        descontoBadge: '20% OFF • 4.9 ⭐',
+        precoDe: 'R$ 249,99',
+        precoPor: 'R$ 199,99 — 20% OFF',
+        precoExtra: '6x R$ 33,33 sem juros • Loja Oficial Puma',
+        titulo: 'Tênis Puma Flyer Runner Mesh Feminino Rosa/Preto (Loja Oficial)',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*TÊNIS PUMA FEMININO NA LOJA OFICIAL COM 20% OFF! 👟✨*
+
+✨ *Tênis Puma Flyer Runner Mesh Feminino Rosa/Preto*
+• *1º mais vendido* em Tênis Puma na Loja Oficial (+1.000 vendidos)
+• Nota *4,9 ⭐* em *5.406 avaliações*
+• Leve, respirável em mesh e ideal para academia, caminhada ou dia a dia
+
+De ~R$ 249,99~
+🔥 *Por R$ 199,99 — 20% OFF* (ou *6x de R$ 33,33 sem juros*)
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-allstar',
+        turno: '17h30',
+        horarioBadge: '17h30 – 18h30 • Fim de Tarde & Estilo',
+        motivoConversao: 'Final da tarde de domingo tem forte conversão por desejo visual e presente, funcionando muito bem tanto nos grupos quanto no Status do WhatsApp.',
+        loja: 'Mercado Livre FULL',
+        descontoBadge: '52% OFF + Cupom • 5.0 ⭐',
+        precoDe: 'R$ 132,59',
+        precoPor: 'R$ 106,07 — 20% OFF no cupom',
+        precoExtra: '52% OFF sobre tabela • Envio FULL + Frete Grátis',
+        titulo: 'Tênis Converse All Star Chuck Taylor Cano Longo (Nude Rosa/Ouro)',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*ALL STAR CHUCK TAYLOR CANO LONGO POR R$ 106 NO CUPOM! 👟🔥*
+
+✨ *Tênis Converse All Star Chuck Taylor Cano Longo (Nude Rosa/Ouro)*
+• Nota máxima *5,0 ⭐* (186 avaliações) • *+1.000 vendidos*
+• Vendido por *Mercado Livre Moda* com envio *FULL* e frete grátis
+• Marque o cupom direto no anúncio para garantir o menor valor no Pix
+
+De ~R$ 132,59~
+🔥 *Por R$ 106,07 — 20% OFF extra no cupom* *(52% OFF sobre tabela)*
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-whey',
+        turno: '18h30',
+        horarioBadge: '18h30 – 19h30 • Pré-Semana & Treino',
+        motivoConversao: 'Início da noite de domingo é quando quem treina organiza suplementação, marmitas e mochila da academia para segunda-feira.',
+        loja: 'Curadoria Alle Store',
+        descontoBadge: '61% OFF',
+        precoDe: '',
+        precoPor: '61% OFF no link',
+        precoExtra: 'Proteína Isolada • Pote 900g Chocolate',
+        titulo: 'Proteína Bodyaction Isolate Definition Sabor Chocolate 900g',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*WHEY ISOLATE BODYACTION 900G COM 61% OFF PRA SEMANA NO FOCO! 💪🍫*
+
+✨ *Proteína Bodyaction Isolate Definition Sabor Chocolate 900g*
+• Proteína isolada de alta absorção para recuperação muscular pós-treino
+• Pote econômico de *900g* com sabor intenso de chocolate
+• Oportunidade pesada para repor o estoque da semana
+
+🔥 *61% OFF ativo direto no link acima*
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-meias',
+        turno: '18h30',
+        horarioBadge: '18h30 – 19h30 • Pré-Semana & Utilidades',
+        motivoConversao: 'Compra utilitária de reposição rápida enquanto o público prepara as roupas de treino e trabalho da semana.',
+        loja: 'Curadoria Alle Store',
+        descontoBadge: '63% OFF',
+        precoDe: '',
+        precoPor: '63% OFF no link',
+        precoExtra: 'Kit 10 Pares • Algodão Original Mash',
+        titulo: 'Kit 10 Pares Meias Mash Invisível Esportiva Algodão Original',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*KIT 10 PARES DE MEIAS MASH ORIGINAIS COM 63% OFF! 🧦🔥*
+
+✨ *Kit 10 Pares Meias Mash Invisível Esportiva Algodão Original*
+• Algodão macio e respirável que não fica escorregando no calcanhar
+• Kit completo com *10 pares* para renovar a gaveta pagando pouco por par
+• Qualidade original Mash para treino e dia a dia
+
+🔥 *63% OFF ativo direto no link acima*
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-copo',
+        turno: '18h30',
+        horarioBadge: '18h30 – 19h30 • Pré-Semana & Escritório',
+        motivoConversao: 'Alto apelo para quem organiza mesa do escritório, carro e hidratação para a semana que começa amanhã.',
+        loja: 'Curadoria Alle Store',
+        descontoBadge: '51% OFF',
+        precoDe: '',
+        precoPor: '51% OFF no link',
+        precoExtra: '1,2L Inox • Tampa, Canudo e Escova',
+        titulo: 'Copo Térmico Gigante 1,2L Inox c/ Tampa, Canudo e Escova (Romantic Crown)',
+        linkPadrao: '{{PORTAL_URL}}',
+        corpoTemplate: `*COPO TÉRMICO GIGANTE 1,2L EM INOX COM 51% OFF! 🧊🥤*
+
+✨ *Copo Térmico Gigante 1,2L Inox c/ Tampa, Canudo e Escova (Romantic Crown)*
+• Capacidade gigante de *1,2 Litro* para manter água gelada o dia inteiro
+• Aço inox com alça ergonômica, tampa vedada, canudo reutilizável e escova higiênica
+• Ideal para escritório, carro, academia e rotina em casa
+
+🔥 *51% OFF ativo direto no link acima*
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      },
+      {
+        id: 'prod-calca',
+        turno: '19h30',
+        horarioBadge: '19h30 – 20h30 • Noite & Trabalho',
+        motivoConversao: 'Domingo à noite é o momento em que o público masculino organiza a rotina de trabalho e escritório da segunda-feira — peças versáteis abaixo de R$ 80 convertem muito bem.',
+        loja: 'Mercado Livre',
+        descontoBadge: '28% OFF • 4.8 ⭐',
+        precoDe: 'R$ 109,90',
+        precoPor: 'R$ 78,90 — 28% OFF',
+        precoExtra: '12x R$ 7,77 • +R$ 2,37 cashback Meli+',
+        titulo: 'Calça Alfaiataria Masculina Social Slim Fit Esporte Fino',
+        linkPadrao: 'https://meli.la/2tCUp8p',
+        corpoTemplate: `*CALÇA ALFAIATARIA SLIM FIT ESPORTE FINO POR R$ 78,90! 👔🔥*
+
+✨ *Calça Alfaiataria Masculina Social Slim Fit Esporte Fino*
+• *Mais Vendida* (Top 8 da categoria), *+10 mil unidades vendidas* e nota *4,8 ⭐* (4.635 avaliações)
+• Corte moderno slim fit ideal para trabalho, eventos ou uso casual
+• Disponível em *4 cores* (Azul-marinho, Bege, Cinza e Preto) • Tamanhos *38 ao 48*
+
+De ~R$ 109,90~
+🔥 *Por R$ 78,90 — 28% OFF* (ou *12x de R$ 7,77* + até R$ 2,37 de cashback no Meli+)
+
+⚠️ _Oferta sujeita à alteração de preço e estoque._
+
+🛒 *Curadoria Alle Store* | Veja mais achados: {{PORTAL_URL}}`
+      }
+    ];
+
+    let state = {
+      filtroAtual: 'todos',
+      usarDominioOficial: false,
+      enviados: {},
+      linksCustom: {},
+      textosCustom: {}
+    };
+
+    function getPortalUrl() {
+      return state.usarDominioOficial ? URL_DOMINIO : URL_GITHUB;
+    }
+
+    function getLinkProduto(produto) {
+      if (state.linksCustom[produto.id] !== undefined) {
+        return state.linksCustom[produto.id];
+      }
+      return produto.linkPadrao.replace(/\{\{PORTAL_URL\}\}/g, getPortalUrl());
+    }
+
+    function montarMensagem(produto) {
+      if (state.textosCustom[produto.id] !== undefined) {
+        return state.textosCustom[produto.id];
+      }
+      const link = getLinkProduto(produto);
+      const corpo = produto.corpoTemplate.replace(/\{\{PORTAL_URL\}\}/g, getPortalUrl());
+      return `Entra aqui: ${link}\n\n${corpo}`;
+    }
+
+    function carregarEstado() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        if (salvo) {
+          const parsed = JSON.parse(salvo);
+          state.usarDominioOficial = Boolean(parsed.usarDominioOficial);
+          state.enviados = parsed.enviados || {};
+          state.linksCustom = parsed.linksCustom || {};
+          state.textosCustom = parsed.textosCustom || {};
+        }
+      } catch (e) {
+        console.warn('localStorage indisponível:', e);
+      }
+    }
+
+    function salvarEstado() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          usarDominioOficial: state.usarDominioOficial,
+          enviados: state.enviados,
+          linksCustom: state.linksCustom,
+          textosCustom: state.textosCustom
+        }));
+      } catch (e) {
+        console.warn('Erro ao salvar estado:', e);
+      }
+    }
+
+    let toastTimer = null;
+    function mostrarToast(mensagem, icone = '✅') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = mensagem;
+      document.getElementById('toast-icon').textContent = icone;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function atualizarProgresso() {
+      const total = PRODUTOS_ROTEIRO.length;
+      const qtd = PRODUTOS_ROTEIRO.filter(p => state.enviados[p.id]).length;
+      const pct = Math.round((qtd / total) * 100);
+      document.getElementById('progress-text').textContent = `${qtd} / ${total} enviados`;
+      document.getElementById('progress-bar').style.width = `${pct}%`;
+    }
+
+    async function copiarParaClipboard(texto) {
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(texto);
+          return true;
+        } catch (err) {
+          // Segue para fallback compatível com file:// e WebView
+        }
+      }
+      const tempArea = document.createElement('textarea');
+      tempArea.value = texto;
+      tempArea.setAttribute('readonly', '');
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      tempArea.style.top = '0';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      tempArea.setSelectionRange(0, 99999);
+      let ok = false;
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+      document.body.removeChild(tempArea);
+      return ok;
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeHtmlText(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function renderizarCards() {
+      const container = document.getElementById('cards-container');
+      let filtrados = PRODUTOS_ROTEIRO;
+
+      if (state.filtroAtual === 'pendentes') {
+        filtrados = PRODUTOS_ROTEIRO.filter(p => !state.enviados[p.id]);
+      } else if (state.filtroAtual !== 'todos') {
+        filtrados = PRODUTOS_ROTEIRO.filter(p => p.turno === state.filtroAtual);
+      }
+
+      if (filtrados.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <div style="font-size: 28px; margin-bottom: 6px;">🎉</div>
+            <strong>Tudo disparado por aqui!</strong><br>
+            Nenhum item pendente neste filtro.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtrados.map((produto) => {
+        const enviado = Boolean(state.enviados[produto.id]);
+        const linkAtual = getLinkProduto(produto);
+        const textoAtual = montarMensagem(produto);
+        const numeroGlobal = PRODUTOS_ROTEIRO.findIndex(item => item.id === produto.id) + 1;
+
+        return `
+          <article id="card-${produto.id}" class="card ${enviado ? 'is-sent' : ''}">
+            <div class="card-badges">
+              <div class="badge-group">
+                <span class="badge badge-time">#${numeroGlobal} • ${escapeHtmlText(produto.horarioBadge)}</span>
+                <span class="badge badge-store">${escapeHtmlText(produto.loja)}</span>
+              </div>
+              <span class="badge ${enviado ? 'badge-sent' : 'badge-discount'}">
+                ${enviado ? '✓ ENVIADO' : escapeHtmlText(produto.descontoBadge)}
+              </span>
+            </div>
+
+            <h2 class="card-title">${escapeHtmlText(produto.titulo)}</h2>
+
+            <div class="conversion-tip">
+              <span>🎯</span>
+              <span><strong>Conversão:</strong> ${escapeHtmlText(produto.motivoConversao)}</span>
+            </div>
+
+            <div class="price-strip">
+              ${produto.precoDe ? `<span class="price-old">De ${escapeHtmlText(produto.precoDe)}</span>` : ''}
+              <span class="price-now">${escapeHtmlText(produto.precoPor)}</span>
+              ${produto.precoExtra ? `<span class="price-extra">• ${escapeHtmlText(produto.precoExtra)}</span>` : ''}
+            </div>
+
+            <div class="field-group">
+              <div class="field-header">
+                <label for="link-${produto.id}" class="field-label">Link do Produto (atualiza o topo)</label>
+              </div>
+              <div class="link-row">
+                <input
+                  id="link-${produto.id}"
+                  data-id="${produto.id}"
+                  type="url"
+                  value="${escapeHtmlAttr(linkAtual)}"
+                  placeholder="Cole o link de afiliado aqui..."
+                  class="text-input input-link"
+                />
+                <a
+                  id="open-link-${produto.id}"
+                  href="${escapeHtmlAttr(linkAtual || getPortalUrl())}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Testar link"
+                  class="open-link-btn">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <div class="field-header">
+                <label for="msg-${produto.id}" class="field-label">Mensagem Pronta (WhatsApp)</label>
+                <span class="field-hint">Formatação nativa ativa</span>
+              </div>
+              <textarea id="msg-${produto.id}" data-id="${produto.id}" class="msg-textarea input-msg">${escapeHtmlText(textoAtual)}</textarea>
+            </div>
+
+            <div class="actions-grid">
+              <button type="button" data-action="whatsapp" data-id="${produto.id}" class="btn btn-zap btn-action">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                </svg>
+                <span>Enviar no WhatsApp</span>
+              </button>
+
+              <button type="button" data-action="copiar" data-id="${produto.id}" class="btn btn-copy btn-action">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span class="copy-label">Copiar Texto</span>
+              </button>
+
+              <button type="button" data-action="marcar" data-id="${produto.id}" class="btn btn-mark ${enviado ? 'done' : ''} btn-action">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span>${enviado ? 'Enviado ✓' : 'Marcar Enviado'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      vincularEventosCards();
+    }
+
+    function vincularEventosCards() {
+      document.querySelectorAll('.input-link').forEach(input => {
+        input.addEventListener('input', (e) => {
+          const id = e.target.dataset.id;
+          const novoLink = e.target.value.trim();
+          state.linksCustom[id] = novoLink;
+
+          const anchor = document.getElementById(`open-link-${id}`);
+          if (anchor) anchor.href = novoLink || getPortalUrl();
+
+          const textarea = document.getElementById(`msg-${id}`);
+          if (textarea) {
+            const linhas = textarea.value.split('\n');
+            if (linhas[0] && linhas[0].startsWith('Entra aqui:')) {
+              linhas[0] = `Entra aqui: ${novoLink}`;
+            } else {
+              linhas.unshift(`Entra aqui: ${novoLink}`, '');
+            }
+            textarea.value = linhas.join('\n');
+            state.textosCustom[id] = textarea.value;
+          }
+
+          salvarEstado();
+        });
+      });
+
+      document.querySelectorAll('.input-msg').forEach(textarea => {
+        textarea.addEventListener('input', (e) => {
+          const id = e.target.dataset.id;
+          state.textosCustom[id] = e.target.value;
+          salvarEstado();
+        });
+      });
+
+      document.querySelectorAll('.btn-action').forEach(btn => {
+        btn.addEventListener('click', async (e) => {
+          const button = e.currentTarget;
+          const action = button.dataset.action;
+          const id = button.dataset.id;
+          const textarea = document.getElementById(`msg-${id}`);
+          const textoFinal = textarea ? textarea.value : '';
+
+          if (action === 'whatsapp') {
+            const zapUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(textoFinal)}`;
+            window.open(zapUrl, '_blank', 'noopener,noreferrer');
+          }
+
+          if (action === 'copiar') {
+            const ok = await copiarParaClipboard(textoFinal);
+            const label = button.querySelector('.copy-label');
+            if (ok) {
+              if (label) label.textContent = 'Copiado!';
+              mostrarToast('Texto copiado com formatação!', '📋');
+              setTimeout(() => {
+                if (label) label.textContent = 'Copiar Texto';
+              }, 1800);
+            } else {
+              mostrarToast('Selecione e copie o texto no campo acima.', '⚠️');
+            }
+          }
+
+          if (action === 'marcar') {
+            state.enviados[id] = !state.enviados[id];
+            salvarEstado();
+            atualizarProgresso();
+            renderizarCards();
+            mostrarToast(
+              state.enviados[id] ? 'Oferta marcada como enviada!' : 'Marcação desfeita.',
+              state.enviados[id] ? '✅' : '↩️'
+            );
+          }
+        });
+      });
+    }
+
+    function configurarFiltros() {
+      const chips = document.querySelectorAll('.filter-chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          state.filtroAtual = chip.dataset.filter;
+          chips.forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          renderizarCards();
+        });
+      });
+    }
+
+    function atualizarBotoesUrl() {
+      const btnGit = document.getElementById('btn-url-github');
+      const btnDom = document.getElementById('btn-url-dominio');
+      btnGit.classList.toggle('active', !state.usarDominioOficial);
+      btnDom.classList.toggle('active', state.usarDominioOficial);
+    }
+
+    function trocarUrlPortal(usarOficial) {
+      if (state.usarDominioOficial === usarOficial) return;
+      const urlAntiga = getPortalUrl();
+      state.usarDominioOficial = usarOficial;
+      const urlNova = getPortalUrl();
+
+      // Atualiza também textos/links já editados manualmente substituindo apenas a URL do portal
+      Object.keys(state.textosCustom).forEach(id => {
+        if (state.textosCustom[id]) {
+          state.textosCustom[id] = state.textosCustom[id].split(urlAntiga).join(urlNova);
+        }
+      });
+      Object.keys(state.linksCustom).forEach(id => {
+        if (state.linksCustom[id] === urlAntiga) {
+          state.linksCustom[id] = urlNova;
+        }
+      });
+
+      salvarEstado();
+      atualizarBotoesUrl();
+      renderizarCards();
+      mostrarToast(
+        usarOficial ? 'Domínio alletechstore.com.br ativado nas copys!' : 'URL do GitHub ativada nas copys!',
+        '🌐'
+      );
+    }
+
+    function configurarUrlToggle() {
+      atualizarBotoesUrl();
+      document.getElementById('btn-url-github').addEventListener('click', () => trocarUrlPortal(false));
+      document.getElementById('btn-url-dominio').addEventListener('click', () => trocarUrlPortal(true));
+    }
+
+    function atualizarIconeTema() {
+      const isDark = document.documentElement.classList.contains('dark');
+      document.getElementById('icon-sun').classList.toggle('hidden', !isDark);
+      document.getElementById('icon-moon').classList.toggle('hidden', isDark);
+    }
+
+    function configurarTema() {
+      const btnTheme = document.getElementById('btn-theme');
+      const temaSalvo = localStorage.getItem('alle_store_theme_v2');
+      if (temaSalvo === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+      atualizarIconeTema();
+
+      btnTheme.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('alle_store_theme_v2', isDark ? 'dark' : 'light');
+        atualizarIconeTema();
+      });
+    }
+
+    function configurarReset() {
+      const btnReset = document.getElementById('btn-reset');
+      const banner = document.getElementById('reset-banner');
+
+      btnReset.addEventListener('click', () => banner.classList.toggle('hidden'));
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => banner.classList.add('hidden'));
+
+      document.getElementById('btn-reset-status').addEventListener('click', () => {
+        state.enviados = {};
+        salvarEstado();
+        atualizarProgresso();
+        renderizarCards();
+        banner.classList.add('hidden');
+        mostrarToast('Status de envios zerado!', '🔄');
+      });
+
+      document.getElementById('btn-reset-all').addEventListener('click', () => {
+        state.enviados = {};
+        state.linksCustom = {};
+        state.textosCustom = {};
+        salvarEstado();
+        atualizarProgresso();
+        renderizarCards();
+        banner.classList.add('hidden');
+        mostrarToast('Links, textos e envios restaurados!', '♻️');
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      carregarEstado();
+      configurarTema();
+      configurarUrlToggle();
+      configurarFiltros();
+      configurarReset();
+      atualizarProgresso();
+      renderizarCards();
+    });
+  </script>
+</body>
+</html>
