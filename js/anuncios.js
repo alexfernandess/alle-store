@@ -67,6 +67,51 @@ function atualizarIconesSeguro() {
 }
 
 // ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID) + SEÇÃO #rede-amigos =================
+let heroAnunciosLista = [];
+let heroAnuncioIndice = 0;
+let heroAnuncioTimer = null;
+let heroAnuncioPausado = false;
+
+function iniciarRotacaoHeroRedeAmigos(ativos) {
+    heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
+    heroAnuncioIndice = 0;
+    clearInterval(heroAnuncioTimer);
+
+    if (heroAnunciosLista.length === 0) {
+        renderizarHeroRedeAmigos(null);
+        return;
+    }
+
+    renderizarHeroRedeAmigos(heroAnunciosLista[0]);
+
+    if (heroAnunciosLista.length > 1) {
+        const heroEl = document.getElementById("heroRedeAmigosConteudo");
+        if (heroEl && heroEl.dataset.hoverBound !== "1") {
+            heroEl.dataset.hoverBound = "1";
+            heroEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
+            heroEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
+        }
+
+        heroAnuncioTimer = setInterval(() => {
+            if (heroAnuncioPausado || heroAnunciosLista.length <= 1) return;
+            heroAnuncioIndice = (heroAnuncioIndice + 1) % heroAnunciosLista.length;
+            renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+        }, 7000);
+    }
+}
+
+function alternarHeroRedeAmigos(delta) {
+    if (heroAnunciosLista.length <= 1) return;
+    heroAnuncioIndice = (heroAnuncioIndice + delta + heroAnunciosLista.length) % heroAnunciosLista.length;
+    renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+}
+
+function irParaHeroRedeAmigos(idx) {
+    if (heroAnunciosLista.length <= 1) return;
+    heroAnuncioIndice = (idx + heroAnunciosLista.length) % heroAnunciosLista.length;
+    renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+}
+
 function renderizarHeroRedeAmigos(item) {
     const heroEl = document.getElementById("heroRedeAmigosConteudo");
     if (!heroEl) return;
@@ -86,9 +131,31 @@ function renderizarHeroRedeAmigos(item) {
     const chipsHtml = (Array.isArray(item.destaques) ? item.destaques : [])
         .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
         .join("");
+    const totalHero = heroAnunciosLista.length;
+    const controlesRotacaoHtml = totalHero > 1 ? `
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-1.5">
+          ${heroAnunciosLista.map((_, i) => `
+            <button type="button" onclick="irParaHeroRedeAmigos(${i})" aria-label="Ver anúncio ${i + 1}"
+              class="h-1.5 rounded-full transition-all ${i === heroAnuncioIndice ? "w-5 bg-brand-yellow" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
+          `).join("")}
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-[10px] font-bold text-emerald-100/80">${heroAnuncioIndice + 1}/${totalHero}</span>
+          <button type="button" onclick="alternarHeroRedeAmigos(-1)" aria-label="Anúncio anterior"
+            class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
+          </button>
+          <button type="button" onclick="alternarHeroRedeAmigos(1)" aria-label="Próximo anúncio"
+            class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      </div>
+    ` : "";
 
     heroEl.innerHTML = `
-    <div class="space-y-3">
+    <div class="space-y-3 animate-fade-up">
       <a href="${detalheUrl}" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group">
         ${item.badge_topo ? `
           <span class="absolute top-2.5 left-2.5 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-yellow text-slate-950 shadow">
@@ -117,7 +184,7 @@ function renderizarHeroRedeAmigos(item) {
         ${chipsHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${chipsHtml}</div>` : ""}
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-5">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-3">
         <a href="${detalheUrl}"
           class="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
           <i data-lucide="images" class="w-3.5 h-3.5"></i>
@@ -136,6 +203,8 @@ function renderizarHeroRedeAmigos(item) {
           </span>
         </div>
       </div>
+
+      ${controlesRotacaoHtml}
     </div>
   `;
 
@@ -164,7 +233,7 @@ async function carregarAnunciosHome() {
         const lista = await resp.json();
         const ativos = Array.isArray(lista) ? lista.filter(item => item && item.ativo) : [];
 
-        renderizarHeroRedeAmigos(ativos[0] || null);
+        iniciarRotacaoHeroRedeAmigos(ativos);
         if (!grid) return;
 
         const cardsAnuncios = ativos.map(item => {
@@ -374,6 +443,32 @@ async function carregarDetalheAnuncio() {
         </span>
       `).join("");
 
+        const temVideo = Boolean(item.video && item.video.url);
+        const videoUrlSeguro = temVideo ? sanitizarImagemAnuncio(item.video.url) : "";
+        const videoPosterSeguro = temVideo ? sanitizarImagemAnuncio(item.video.poster || item.imagem_capa) : "";
+        const videoHtml = temVideo ? `
+      <!-- VÍDEO REAL DO ANÚNCIO -->
+      <section id="videoAnuncio" class="space-y-4 scroll-mt-24">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight">🎬 Vídeo Real do Produto</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">${escaparTextoAnuncio(item.video.legenda || "Veja todos os detalhes em movimento antes de fechar.")}</p>
+          </div>
+          <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25">
+            Vídeo verificado
+          </span>
+        </div>
+
+        <div class="rounded-3xl glass bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl max-w-2xl mx-auto">
+          <video controls playsinline preload="metadata" poster="${videoPosterSeguro}"
+            class="w-full max-h-[520px] bg-black object-contain">
+            <source src="${videoUrlSeguro}" type="video/mp4" />
+            Seu navegador não suporta a reprodução de vídeo HTML5.
+          </video>
+        </div>
+      </section>
+    ` : "";
+
         const galeriaHtml = galeriaAtual.map((foto, idx) => `
       <figure class="group cursor-pointer rounded-2xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-md hover:shadow-xl hover:border-brand-yellow/60 transition"
         data-lightbox-index="${idx}">
@@ -403,7 +498,7 @@ async function carregarDetalheAnuncio() {
             <img src="${sanitizarImagemAnuncio(item.imagem_capa)}" alt="${escaparTextoAnuncio(item.titulo)}"
               class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
             <span class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-950/75 text-white backdrop-blur">
-              <i data-lucide="images" class="w-3.5 h-3.5"></i> ${galeriaAtual.length} fotos
+              <i data-lucide="images" class="w-3.5 h-3.5"></i> ${galeriaAtual.length} fotos${temVideo ? " + vídeo" : ""}
             </span>
           </div>
 
@@ -454,6 +549,8 @@ async function carregarDetalheAnuncio() {
           </div>
         </div>
       </section>
+
+      ${videoHtml}
 
       <!-- GALERIA INTERATIVA -->
       <section id="galeria" class="space-y-4 scroll-mt-24">
