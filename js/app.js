@@ -614,7 +614,7 @@ function renderizarBentoGrid() {
         </div>
         <div class="mt-1.5 space-y-1 text-left">
           <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-red-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
-          <span class="block text-[10px] font-bold line-clamp-1 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+          <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
         </div>
       </a>
     `;

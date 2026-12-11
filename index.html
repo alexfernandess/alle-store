@@ -349,10 +349,25 @@
               Oportunidades Verificadas
             </h1>
             <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">
-              Negociação direta com amigos e colegas de confiança.
+              Negociação direta com amigos e profissionais de confiança.
             </p>
           </div>
-          <div id="heroRedeAmigosConteudo" class="pt-1">
+
+          <!-- Guias internas do Card Rede de Amigos -->
+          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/25 border border-white/10" role="tablist" aria-label="Guias Rede de Amigos">
+            <button type="button" id="heroTabAnuncios" role="tab" aria-selected="true"
+              onclick="trocarAbaHeroRedeAmigos('anuncios')"
+              class="hero-rede-tab text-[11px] font-extrabold py-1.5 px-2 rounded-lg transition bg-brand-yellow text-slate-950 shadow">
+              🚗 Veículos &amp; Bens
+            </button>
+            <button type="button" id="heroTabParceiros" role="tab" aria-selected="false"
+              onclick="trocarAbaHeroRedeAmigos('parceiros')"
+              class="hero-rede-tab text-[11px] font-bold py-1.5 px-2 rounded-lg transition text-emerald-100/85 hover:text-white hover:bg-white/10">
+              🤝 Parceiros
+            </button>
+          </div>
+
+          <div id="heroRedeAmigosConteudo" class="pt-0.5">
             <div class="rounded-xl bg-white/10 border border-white/15 p-6 text-center text-xs text-emerald-100/80">
               Carregando oportunidade verificada...
             </div>
@@ -361,7 +376,7 @@
 
         <a href="#rede-amigos"
           class="relative z-10 mt-2 pt-3 pb-0.5 border-t border-white/15 text-xs font-bold text-brand-yellow hover:text-yellow-200 hover:underline inline-flex items-center gap-1 transition">
-          Ver todos os anúncios ou anunciar →
+          Ver todos os anúncios e parceiros →
         </a>
       </div>
 
@@ -608,6 +623,22 @@
       </div>
 
       <div id="anunciosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- SUBSEÇÃO: PARCEIROS & SERVIÇOS VERIFICADOS -->
+      <div id="parceiros-verificados" class="pt-6 border-t border-slate-200 dark:border-slate-800/80 space-y-4">
+        <div class="space-y-1">
+          <span
+            class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow border border-amber-500/30">
+            🤝 Indicações de Confiança
+          </span>
+          <h3 class="text-lg md:text-xl font-black tracking-tight">Parceiros &amp; Serviços Verificados</h3>
+          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+            Profissionais e especialistas recomendados pela curadoria da Alle Store com atendimento direto e benefícios exclusivos.
+          </p>
+        </div>
+
+        <div id="parceirosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
     </section>
 
     <!-- ================= FAIXA B2B — PÁGINA SOB MEDIDA ================= -->
@@ -935,7 +966,7 @@
   <script src="js/wishlist.js?v=20261204c"></script>
   <script src="js/bot.js?v=20261204c"></script>
   <script src="js/app.js?v=20261204c"></script>
-  <script src="js/anuncios.js?v=20261208a"></script>
+  <script src="js/anuncios.js?v=20261210a"></script>
 </body>
 
 </html>
