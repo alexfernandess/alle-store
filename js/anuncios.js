@@ -4,66 +4,66 @@ const ADMIN_WHATSAPP_B64 = "NTU2MTk4MTcwMDAwNQ==";
 const MENSAGEM_CAPTACAO_PADRAO = "Olá Alex! Vi a seção Rede de Amigos na Alle Store e quero saber como divulgar um anúncio verificado.";
 
 function escaparTextoAnuncio(str) {
-    return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function sanitizarImagemAnuncio(url) {
-    const limpa = String(url || "").trim();
-    if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(limpa)) return limpa;
-    return "https://via.placeholder.com/800x500?text=Alle+Store";
+  const limpa = String(url || "").trim();
+  if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(limpa)) return limpa;
+  return "https://via.placeholder.com/800x500?text=Alle+Store";
 }
 
 function mostrarAvisoRedeAmigos(texto) {
-    let toast = document.getElementById("redeAmigosToast");
-    if (!toast) {
-        toast = document.createElement("div");
-        toast.id = "redeAmigosToast";
-        toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 transition-opacity duration-200";
-        document.body.appendChild(toast);
-    }
-    toast.textContent = texto;
-    toast.classList.remove("hidden", "opacity-0");
-    clearTimeout(mostrarAvisoRedeAmigos._t);
-    mostrarAvisoRedeAmigos._t = setTimeout(() => {
-        toast.classList.add("opacity-0");
-        setTimeout(() => toast.classList.add("hidden"), 220);
-    }, 3000);
+  let toast = document.getElementById("redeAmigosToast");
+  if (!toast) {
+    toast = document.createElement("div");
+    toast.id = "redeAmigosToast";
+    toast.className = "fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold shadow-2xl border border-slate-700 transition-opacity duration-200";
+    document.body.appendChild(toast);
+  }
+  toast.textContent = texto;
+  toast.classList.remove("hidden", "opacity-0");
+  clearTimeout(mostrarAvisoRedeAmigos._t);
+  mostrarAvisoRedeAmigos._t = setTimeout(() => {
+    toast.classList.add("opacity-0");
+    setTimeout(() => toast.classList.add("hidden"), 220);
+  }, 3000);
 }
 
 // Decodifica o WhatsApp Base64 apenas no clique do usuário (sem expor telefone em href estático)
 function abrirWhatsAppCodificado(b64, mensagem) {
-    if (!b64 || b64 === "SEU_ADMIN_WHATSAPP_B64") {
-        const sec = document.getElementById("rede-amigos");
-        if (sec) sec.scrollIntoView({ behavior: "smooth" });
-        mostrarAvisoRedeAmigos("Contato em atualização. Tente novamente em instantes.");
-        return;
-    }
+  if (!b64 || b64 === "SEU_ADMIN_WHATSAPP_B64") {
+    const sec = document.getElementById("rede-amigos");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    mostrarAvisoRedeAmigos("Contato em atualização. Tente novamente em instantes.");
+    return;
+  }
 
-    try {
-        const numero = atob(String(b64).trim()).replace(/\D/g, "");
-        if (!numero || numero.length < 10) {
-            throw new Error("Número inválido");
-        }
-        const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagem || "")}`;
-        if (typeof registrarClique === "function") {
-            registrarClique("rede_amigos_whatsapp", "clique_contato");
-        }
-        window.open(url, "_blank", "noopener,noreferrer");
-    } catch (err) {
-        const sec = document.getElementById("rede-amigos");
-        if (sec) sec.scrollIntoView({ behavior: "smooth" });
-        mostrarAvisoRedeAmigos("Não foi possível abrir o WhatsApp agora.");
+  try {
+    const numero = atob(String(b64).trim()).replace(/\D/g, "");
+    if (!numero || numero.length < 10) {
+      throw new Error("Número inválido");
     }
+    const url = `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(mensagem || "")}`;
+    if (typeof registrarClique === "function") {
+      registrarClique("rede_amigos_whatsapp", "clique_contato");
+    }
+    window.open(url, "_blank", "noopener,noreferrer");
+  } catch (err) {
+    const sec = document.getElementById("rede-amigos");
+    if (sec) sec.scrollIntoView({ behavior: "smooth" });
+    mostrarAvisoRedeAmigos("Não foi possível abrir o WhatsApp agora.");
+  }
 }
 
 function atualizarIconesSeguro() {
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-        window.lucide.createIcons();
-    }
+  if (window.lucide && typeof window.lucide.createIcons === "function") {
+    window.lucide.createIcons();
+  }
 }
 
 // ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID COM GUIAS + ROTAÇÃO) + SEÇÃO #rede-amigos =================
@@ -75,53 +75,53 @@ let heroAnuncioTimer = null;
 let heroAnuncioPausado = false;
 
 function atualizarEstiloAbasHero() {
-    const tabAnuncios = document.getElementById("heroTabAnuncios");
-    const tabParceiros = document.getElementById("heroTabParceiros");
-    const ativaClass = "hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-extrabold py-2 px-2 rounded-lg bg-brand-yellow text-slate-950 shadow";
-    const inativaClass = "hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-bold py-2 px-2 rounded-lg text-emerald-100/85 hover:text-white hover:bg-white/10";
+  const tabAnuncios = document.getElementById("heroTabAnuncios");
+  const tabParceiros = document.getElementById("heroTabParceiros");
+  const ativaClass = "hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-extrabold py-2 px-2 rounded-lg bg-brand-yellow text-slate-950 shadow";
+  const inativaClass = "hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-bold py-2 px-2 rounded-lg text-emerald-100/85 hover:text-white hover:bg-white/10";
 
-    if (tabAnuncios) {
-        tabAnuncios.className = abaHeroRedeAmigos === "anuncios" ? ativaClass : inativaClass;
-        tabAnuncios.setAttribute("aria-selected", abaHeroRedeAmigos === "anuncios" ? "true" : "false");
-    }
-    if (tabParceiros) {
-        tabParceiros.className = abaHeroRedeAmigos === "parceiros" ? ativaClass : inativaClass;
-        tabParceiros.setAttribute("aria-selected", abaHeroRedeAmigos === "parceiros" ? "true" : "false");
-    }
+  if (tabAnuncios) {
+    tabAnuncios.className = abaHeroRedeAmigos === "anuncios" ? ativaClass : inativaClass;
+    tabAnuncios.setAttribute("aria-selected", abaHeroRedeAmigos === "anuncios" ? "true" : "false");
+  }
+  if (tabParceiros) {
+    tabParceiros.className = abaHeroRedeAmigos === "parceiros" ? ativaClass : inativaClass;
+    tabParceiros.setAttribute("aria-selected", abaHeroRedeAmigos === "parceiros" ? "true" : "false");
+  }
 }
 
 function trocarAbaHeroRedeAmigos(aba) {
-    abaHeroRedeAmigos = aba === "parceiros" ? "parceiros" : "anuncios";
-    atualizarEstiloAbasHero();
-    if (abaHeroRedeAmigos === "parceiros") {
-        const primeiroParceiro = parceirosVerificados.find(p => p && p.ativo) || null;
-        renderizarHeroParceiro(primeiroParceiro);
-    } else {
-        renderizarHeroRedeAmigos(anuncioDestaqueHero);
-    }
+  abaHeroRedeAmigos = aba === "parceiros" ? "parceiros" : "anuncios";
+  atualizarEstiloAbasHero();
+  if (abaHeroRedeAmigos === "parceiros") {
+    const primeiroParceiro = parceirosVerificados.find(p => p && p.ativo) || null;
+    renderizarHeroParceiro(primeiroParceiro);
+  } else {
+    renderizarHeroRedeAmigos(anuncioDestaqueHero);
+  }
 }
 
 function renderizarHeroParceiro(parceiro) {
-    const heroEl = document.getElementById("heroRedeAmigosConteudo");
-    if (!heroEl) return;
+  const heroEl = document.getElementById("heroRedeAmigosConteudo");
+  if (!heroEl) return;
 
-    if (!parceiro) {
-        heroEl.innerHTML = `
+  if (!parceiro) {
+    heroEl.innerHTML = `
       <div class="rounded-xl bg-white/10 border border-white/15 p-5 text-center space-y-2">
         <p class="text-xs font-bold text-white">Em breve novos parceiros verificados.</p>
       </div>
     `;
-        return;
-    }
+    return;
+  }
 
-    const fotoSegura = sanitizarImagemAnuncio(parceiro.foto);
-    const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
-    const iniciais = escaparTextoAnuncio(obterIniciaisParceiro(parceiro.nome));
-    const instaSeguro = /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl || "")
-        ? parceiro.instagramUrl
-        : "https://instagram.com/";
+  const fotoSegura = sanitizarImagemAnuncio(parceiro.foto);
+  const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
+  const iniciais = escaparTextoAnuncio(obterIniciaisParceiro(parceiro.nome));
+  const instaSeguro = /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl || "")
+    ? parceiro.instagramUrl
+    : "https://instagram.com/";
 
-    heroEl.innerHTML = `
+  heroEl.innerHTML = `
     <div class="space-y-3">
       <a href="${instaSeguro}" target="_blank" rel="noopener noreferrer"
         class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">
@@ -187,79 +187,79 @@ function renderizarHeroParceiro(parceiro) {
     </div>
   `;
 
-    vincularBotoesWhatsAppParceiro(heroEl);
-    heroEl.querySelectorAll(".btn-copiar-cupom-hero").forEach(btn => {
-        btn.addEventListener("click", () => copiarCupomParceiro(btn.dataset.copiarCupom || "", btn));
-    });
-    atualizarIconesSeguro();
+  vincularBotoesWhatsAppParceiro(heroEl);
+  heroEl.querySelectorAll(".btn-copiar-cupom-hero").forEach(btn => {
+    btn.addEventListener("click", () => copiarCupomParceiro(btn.dataset.copiarCupom || "", btn));
+  });
+  atualizarIconesSeguro();
 }
 
 function iniciarRotacaoHeroRedeAmigos(ativos) {
-    heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
-    heroAnuncioIndice = 0;
-    clearInterval(heroAnuncioTimer);
+  heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
+  heroAnuncioIndice = 0;
+  clearInterval(heroAnuncioTimer);
 
-    if (heroAnunciosLista.length === 0) {
-        if (abaHeroRedeAmigos === "anuncios") renderizarHeroRedeAmigos(null);
-        return;
+  if (heroAnunciosLista.length === 0) {
+    if (abaHeroRedeAmigos === "anuncios") renderizarHeroRedeAmigos(null);
+    return;
+  }
+
+  if (abaHeroRedeAmigos === "anuncios") {
+    renderizarHeroRedeAmigos(heroAnunciosLista[0]);
+  } else {
+    anuncioDestaqueHero = heroAnunciosLista[0];
+  }
+
+  if (heroAnunciosLista.length > 1) {
+    const heroEl = document.getElementById("heroRedeAmigosConteudo");
+    if (heroEl && heroEl.dataset.hoverBound !== "1") {
+      heroEl.dataset.hoverBound = "1";
+      heroEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
+      heroEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
     }
 
-    if (abaHeroRedeAmigos === "anuncios") {
-        renderizarHeroRedeAmigos(heroAnunciosLista[0]);
-    } else {
-        anuncioDestaqueHero = heroAnunciosLista[0];
-    }
-
-    if (heroAnunciosLista.length > 1) {
-        const heroEl = document.getElementById("heroRedeAmigosConteudo");
-        if (heroEl && heroEl.dataset.hoverBound !== "1") {
-            heroEl.dataset.hoverBound = "1";
-            heroEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
-            heroEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
-        }
-
-        heroAnuncioTimer = setInterval(() => {
-            if (heroAnuncioPausado || abaHeroRedeAmigos !== "anuncios" || heroAnunciosLista.length <= 1) return;
-            heroAnuncioIndice = (heroAnuncioIndice + 1) % heroAnunciosLista.length;
-            renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
-        }, 7000);
-    }
+    heroAnuncioTimer = setInterval(() => {
+      if (heroAnuncioPausado || abaHeroRedeAmigos !== "anuncios" || heroAnunciosLista.length <= 1) return;
+      heroAnuncioIndice = (heroAnuncioIndice + 1) % heroAnunciosLista.length;
+      renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+    }, 7000);
+  }
 }
 
 function alternarHeroRedeAmigos(delta) {
-    if (heroAnunciosLista.length <= 1) return;
-    heroAnuncioIndice = (heroAnuncioIndice + delta + heroAnunciosLista.length) % heroAnunciosLista.length;
-    renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+  if (heroAnunciosLista.length <= 1) return;
+  heroAnuncioIndice = (heroAnuncioIndice + delta + heroAnunciosLista.length) % heroAnunciosLista.length;
+  renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
 }
 
 function irParaHeroRedeAmigos(idx) {
-    if (heroAnunciosLista.length <= 1) return;
-    heroAnuncioIndice = (idx + heroAnunciosLista.length) % heroAnunciosLista.length;
-    renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+  if (heroAnunciosLista.length <= 1) return;
+  heroAnuncioIndice = (idx + heroAnunciosLista.length) % heroAnunciosLista.length;
+  renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
 }
 
 function renderizarHeroRedeAmigos(item) {
-    anuncioDestaqueHero = item;
-    const heroEl = document.getElementById("heroRedeAmigosConteudo");
-    if (!heroEl) return;
+  anuncioDestaqueHero = item;
+  const heroEl = document.getElementById("heroRedeAmigosConteudo");
+  if (!heroEl) return;
 
-    if (!item) {
-        heroEl.innerHTML = `
+  if (!item) {
+    heroEl.innerHTML = `
       <div class="rounded-xl bg-white/10 border border-white/15 p-5 text-center space-y-2">
         <p class="text-xs font-bold text-white">Em breve novas oportunidades verificadas.</p>
         <p class="text-[11px] text-emerald-100/80">Tem um carro, imóvel ou item de valor para anunciar?</p>
       </div>
     `;
-        return;
-    }
+    return;
+  }
 
-    const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
-    const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
-    const chipsHtml = (Array.isArray(item.destaques) ? item.destaques : [])
-        .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
-        .join("");
-    const totalHero = heroAnunciosLista.length;
-    const controlesRotacaoHtml = totalHero > 1 ? `
+  const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
+  const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
+  const chipsHtml = (Array.isArray(item.destaques) ? item.destaques : [])
+    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
+    .join("");
+  const totalHero = heroAnunciosLista.length;
+  const controlesRotacaoHtml = totalHero > 1 ? `
       <div class="flex items-center justify-between gap-2 pt-1">
         <div class="flex items-center gap-1.5">
           ${heroAnunciosLista.map((_, i) => `
@@ -281,7 +281,7 @@ function renderizarHeroRedeAmigos(item) {
       </div>
     ` : "";
 
-    heroEl.innerHTML = `
+  heroEl.innerHTML = `
     <div class="space-y-3 animate-fade-up">
       <a href="${detalheUrl}" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group">
         ${item.badge_topo ? `
@@ -335,43 +335,43 @@ function renderizarHeroRedeAmigos(item) {
     </div>
   `;
 
-    vincularBotoesWhatsAppCodificados(heroEl);
-    atualizarIconesSeguro();
+  vincularBotoesWhatsAppCodificados(heroEl);
+  atualizarIconesSeguro();
 }
 
 async function carregarAnunciosHome() {
-    const grid = document.getElementById("anunciosGrid");
-    const heroEl = document.getElementById("heroRedeAmigosConteudo");
+  const grid = document.getElementById("anunciosGrid");
+  const heroEl = document.getElementById("heroRedeAmigosConteudo");
 
-    // Vincula o mini-card fixo "Anuncie aqui" da faixa horizontal do Bento Grid
-    const miniCardBtn = document.getElementById("miniCardQueroAnunciar");
-    if (miniCardBtn && miniCardBtn.dataset.waBound !== "1") {
-        miniCardBtn.dataset.waBound = "1";
-        miniCardBtn.addEventListener("click", () => {
-            abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, MENSAGEM_CAPTACAO_PADRAO);
-        });
-    }
+  // Vincula o mini-card fixo "Anuncie aqui" da faixa horizontal do Bento Grid
+  const miniCardBtn = document.getElementById("miniCardQueroAnunciar");
+  if (miniCardBtn && miniCardBtn.dataset.waBound !== "1") {
+    miniCardBtn.dataset.waBound = "1";
+    miniCardBtn.addEventListener("click", () => {
+      abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, MENSAGEM_CAPTACAO_PADRAO);
+    });
+  }
 
-    if (!grid && !heroEl) return;
+  if (!grid && !heroEl) return;
 
-    try {
-        const resp = await fetch(`anuncios.json?v=${Date.now()}`);
-        if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
-        const lista = await resp.json();
-        const ativos = Array.isArray(lista) ? lista.filter(item => item && item.ativo) : [];
+  try {
+    const resp = await fetch(`anuncios.json?v=${Date.now()}`);
+    if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
+    const lista = await resp.json();
+    const ativos = Array.isArray(lista) ? lista.filter(item => item && item.ativo) : [];
 
-        iniciarRotacaoHeroRedeAmigos(ativos);
-        if (!grid) return;
+    iniciarRotacaoHeroRedeAmigos(ativos);
+    if (!grid) return;
 
-        const cardsAnuncios = ativos.map(item => {
-            const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
-                .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${escaparTextoAnuncio(d)}</span>`)
-                .join("");
+    const cardsAnuncios = ativos.map(item => {
+      const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
+        .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${escaparTextoAnuncio(d)}</span>`)
+        .join("");
 
-            const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
-            const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
+      const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
+      const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
 
-            return `
+      return `
         <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-emerald-500/50 transition duration-300">
           <div>
             <a href="${detalheUrl}" class="block relative h-56 bg-slate-200 dark:bg-slate-900 overflow-hidden">
@@ -432,9 +432,9 @@ async function carregarAnunciosHome() {
           </div>
         </article>
       `;
-        }).join("");
+    }).join("");
 
-        const cardCaptacao = `
+    const cardCaptacao = `
       <article class="flex flex-col justify-between rounded-3xl glass bg-white/60 dark:bg-brand-card/50 border-2 border-dashed border-slate-300 dark:border-slate-700 p-6 text-center shadow-sm hover:border-amber-500/60 transition">
         <div class="space-y-3 my-auto py-4">
           <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brand-yellow flex items-center justify-center">
@@ -463,24 +463,24 @@ async function carregarAnunciosHome() {
       </article>
     `;
 
-        grid.innerHTML = cardsAnuncios + cardCaptacao;
-        vincularBotoesWhatsAppCodificados(grid);
-        atualizarIconesSeguro();
-    } catch (err) {
-        console.error("Erro ao carregar Rede de Amigos:", err);
-    }
+    grid.innerHTML = cardsAnuncios + cardCaptacao;
+    vincularBotoesWhatsAppCodificados(grid);
+    atualizarIconesSeguro();
+  } catch (err) {
+    console.error("Erro ao carregar Rede de Amigos:", err);
+  }
 }
 
 function vincularBotoesWhatsAppCodificados(root = document) {
-    root.querySelectorAll(".btn-wa-codificado").forEach(btn => {
-        if (btn.dataset.waBound === "1") return;
-        btn.dataset.waBound = "1";
-        btn.addEventListener("click", () => {
-            const b64 = btn.dataset.waB64 || "";
-            const msg = decodeURIComponent(btn.dataset.waMsg || "");
-            abrirWhatsAppCodificado(b64, msg);
-        });
+  root.querySelectorAll(".btn-wa-codificado").forEach(btn => {
+    if (btn.dataset.waBound === "1") return;
+    btn.dataset.waBound = "1";
+    btn.addEventListener("click", () => {
+      const b64 = btn.dataset.waB64 || "";
+      const msg = decodeURIComponent(btn.dataset.waMsg || "");
+      abrirWhatsAppCodificado(b64, msg);
     });
+  });
 }
 
 // ================= PÁGINA DE DETALHES + LIGHTBOX (anuncio.html) =================
@@ -488,59 +488,59 @@ let galeriaAtual = [];
 let lightboxIndice = 0;
 
 function abrirLightbox(idx) {
-    const modal = document.getElementById("lightboxModal");
-    if (!modal || galeriaAtual.length === 0) return;
-    lightboxIndice = (idx + galeriaAtual.length) % galeriaAtual.length;
-    atualizarLightbox();
-    modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
+  const modal = document.getElementById("lightboxModal");
+  if (!modal || galeriaAtual.length === 0) return;
+  lightboxIndice = (idx + galeriaAtual.length) % galeriaAtual.length;
+  atualizarLightbox();
+  modal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
 }
 
 function fecharLightbox() {
-    const modal = document.getElementById("lightboxModal");
-    if (!modal) return;
-    modal.classList.add("hidden");
-    document.body.style.overflow = "";
+  const modal = document.getElementById("lightboxModal");
+  if (!modal) return;
+  modal.classList.add("hidden");
+  document.body.style.overflow = "";
 }
 
 function navegarLightbox(delta) {
-    if (galeriaAtual.length === 0) return;
-    lightboxIndice = (lightboxIndice + delta + galeriaAtual.length) % galeriaAtual.length;
-    atualizarLightbox();
+  if (galeriaAtual.length === 0) return;
+  lightboxIndice = (lightboxIndice + delta + galeriaAtual.length) % galeriaAtual.length;
+  atualizarLightbox();
 }
 
 function atualizarLightbox() {
-    const foto = galeriaAtual[lightboxIndice];
-    if (!foto) return;
-    const imgEl = document.getElementById("lightboxImg");
-    const capEl = document.getElementById("lightboxCaption");
-    const countEl = document.getElementById("lightboxCounter");
-    if (imgEl) {
-        imgEl.src = sanitizarImagemAnuncio(foto.url);
-        imgEl.alt = foto.legenda || "Foto do anúncio";
-    }
-    if (capEl) capEl.textContent = foto.legenda || "";
-    if (countEl) countEl.textContent = `${lightboxIndice + 1} / ${galeriaAtual.length}`;
+  const foto = galeriaAtual[lightboxIndice];
+  if (!foto) return;
+  const imgEl = document.getElementById("lightboxImg");
+  const capEl = document.getElementById("lightboxCaption");
+  const countEl = document.getElementById("lightboxCounter");
+  if (imgEl) {
+    imgEl.src = sanitizarImagemAnuncio(foto.url);
+    imgEl.alt = foto.legenda || "Foto do anúncio";
+  }
+  if (capEl) capEl.textContent = foto.legenda || "";
+  if (countEl) countEl.textContent = `${lightboxIndice + 1} / ${galeriaAtual.length}`;
 }
 
 async function carregarDetalheAnuncio() {
-    const container = document.getElementById("anuncioDetalheRoot");
-    if (!container) return;
+  const container = document.getElementById("anuncioDetalheRoot");
+  if (!container) return;
 
-    const params = new URLSearchParams(window.location.search);
-    const idParam = params.get("id");
+  const params = new URLSearchParams(window.location.search);
+  const idParam = params.get("id");
 
-    try {
-        const resp = await fetch(`anuncios.json?v=${Date.now()}`);
-        if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
-        const lista = await resp.json();
-        const item = Array.isArray(lista)
-            ? lista.find(a => a && a.id === idParam && a.ativo)
-            : null;
+  try {
+    const resp = await fetch(`anuncios.json?v=${Date.now()}`);
+    if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
+    const lista = await resp.json();
+    const item = Array.isArray(lista)
+      ? lista.find(a => a && a.id === idParam && a.ativo)
+      : null;
 
-        if (!item) {
-            document.title = "Anúncio não encontrado • Alle Store";
-            container.innerHTML = `
+    if (!item) {
+      document.title = "Anúncio não encontrado • Alle Store";
+      container.innerHTML = `
         <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-10 text-center max-w-xl mx-auto space-y-4 shadow-xl">
           <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brand-yellow flex items-center justify-center">
             <i data-lucide="search-x" class="w-7 h-7"></i>
@@ -555,25 +555,25 @@ async function carregarDetalheAnuncio() {
           </a>
         </section>
       `;
-            atualizarIconesSeguro();
-            return;
-        }
+      atualizarIconesSeguro();
+      return;
+    }
 
-        document.title = `${item.titulo}${item.subtitulo ? " • " + item.subtitulo : ""} | Alle Store`;
-        galeriaAtual = Array.isArray(item.galeria) ? item.galeria : [];
+    document.title = `${item.titulo}${item.subtitulo ? " • " + item.subtitulo : ""} | Alle Store`;
+    galeriaAtual = Array.isArray(item.galeria) ? item.galeria : [];
 
-        const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
-            .map(d => `
+    const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
+      .map(d => `
         <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
           ${escaparTextoAnuncio(d)}
         </span>
       `).join("");
 
-        const temVideo = Boolean(item.video && item.video.url);
-        const videoUrlSeguro = temVideo ? sanitizarImagemAnuncio(item.video.url) : "";
-        const videoPosterSeguro = temVideo ? sanitizarImagemAnuncio(item.video.poster || item.imagem_capa) : "";
-        const videoHtml = temVideo ? `
+    const temVideo = Boolean(item.video && item.video.url);
+    const videoUrlSeguro = temVideo ? sanitizarImagemAnuncio(item.video.url) : "";
+    const videoPosterSeguro = temVideo ? sanitizarImagemAnuncio(item.video.poster || item.imagem_capa) : "";
+    const videoHtml = temVideo ? `
       <!-- VÍDEO REAL DO ANÚNCIO -->
       <section id="videoAnuncio" class="space-y-4 scroll-mt-24">
         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -596,7 +596,7 @@ async function carregarDetalheAnuncio() {
       </section>
     ` : "";
 
-        const galeriaHtml = galeriaAtual.map((foto, idx) => `
+    const galeriaHtml = galeriaAtual.map((foto, idx) => `
       <figure class="group cursor-pointer rounded-2xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-md hover:shadow-xl hover:border-brand-yellow/60 transition"
         data-lightbox-index="${idx}">
         <div class="relative aspect-[4/3] bg-slate-200 dark:bg-slate-900 overflow-hidden">
@@ -612,7 +612,7 @@ async function carregarDetalheAnuncio() {
       </figure>
     `).join("");
 
-        container.innerHTML = `
+    container.innerHTML = `
       <!-- HERO DO ANÚNCIO -->
       <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
         <div class="grid grid-cols-1 lg:grid-cols-12">
@@ -697,29 +697,29 @@ async function carregarDetalheAnuncio() {
       </section>
     `;
 
-        // Configura o botão flutuante de WhatsApp
-        const fab = document.getElementById("fabWhatsAppAnuncio");
-        if (fab) {
-            fab.dataset.waB64 = item.whatsapp_b64 || "";
-            fab.dataset.waMsg = encodeURIComponent(item.whatsapp_mensagem || "");
-            fab.classList.remove("hidden");
-            vincularBotoesWhatsAppCodificados(fab.parentElement || document);
-        }
-
-        // Vincula botões WhatsApp e cliques na galeria
-        vincularBotoesWhatsAppCodificados(container);
-        container.querySelectorAll("[data-lightbox-index]").forEach(el => {
-            el.addEventListener("click", () => abrirLightbox(Number(el.dataset.lightboxIndex)));
-        });
-        document.getElementById("heroCoverTrigger")?.addEventListener("click", () => {
-            const idxCapa = galeriaAtual.findIndex(f => f.url === item.imagem_capa);
-            abrirLightbox(idxCapa >= 0 ? idxCapa : 0);
-        });
-
-        atualizarIconesSeguro();
-    } catch (err) {
-        console.error("Erro ao carregar detalhes do anúncio:", err);
+    // Configura o botão flutuante de WhatsApp
+    const fab = document.getElementById("fabWhatsAppAnuncio");
+    if (fab) {
+      fab.dataset.waB64 = item.whatsapp_b64 || "";
+      fab.dataset.waMsg = encodeURIComponent(item.whatsapp_mensagem || "");
+      fab.classList.remove("hidden");
+      vincularBotoesWhatsAppCodificados(fab.parentElement || document);
     }
+
+    // Vincula botões WhatsApp e cliques na galeria
+    vincularBotoesWhatsAppCodificados(container);
+    container.querySelectorAll("[data-lightbox-index]").forEach(el => {
+      el.addEventListener("click", () => abrirLightbox(Number(el.dataset.lightboxIndex)));
+    });
+    document.getElementById("heroCoverTrigger")?.addEventListener("click", () => {
+      const idxCapa = galeriaAtual.findIndex(f => f.url === item.imagem_capa);
+      abrirLightbox(idxCapa >= 0 ? idxCapa : 0);
+    });
+
+    atualizarIconesSeguro();
+  } catch (err) {
+    console.error("Erro ao carregar detalhes do anúncio:", err);
+  }
 }
 
 // Eventos globais do Lightbox (apenas em anuncio.html)
@@ -727,114 +727,114 @@ document.getElementById("lightboxClose")?.addEventListener("click", fecharLightb
 document.getElementById("lightboxPrev")?.addEventListener("click", () => navegarLightbox(-1));
 document.getElementById("lightboxNext")?.addEventListener("click", () => navegarLightbox(1));
 document.getElementById("lightboxModal")?.addEventListener("click", (e) => {
-    if (e.target.id === "lightboxModal") fecharLightbox();
+  if (e.target.id === "lightboxModal") fecharLightbox();
 });
 document.addEventListener("keydown", (e) => {
-    const modal = document.getElementById("lightboxModal");
-    if (!modal || modal.classList.contains("hidden")) return;
-    if (e.key === "Escape") fecharLightbox();
-    if (e.key === "ArrowLeft") navegarLightbox(-1);
-    if (e.key === "ArrowRight") navegarLightbox(1);
+  const modal = document.getElementById("lightboxModal");
+  if (!modal || modal.classList.contains("hidden")) return;
+  if (e.key === "Escape") fecharLightbox();
+  if (e.key === "ArrowLeft") navegarLightbox(-1);
+  if (e.key === "ArrowRight") navegarLightbox(1);
 });
 
 // ================= PARCEIROS & SERVIÇOS VERIFICADOS (DATA-DRIVEN • ZERO TELEFONE/WHATSAPP) =================
 const parceirosVerificados = [
-    {
-        id: "kelvis-lima-consultoria-fitness",
-        ativo: true,
-        nome: "Kelvis Lima",
-        servico: "Consultoria Fitness ONLINE (Personal & Treinador Físico)",
-        categoria: "Saúde & Fitness",
-        credencial: "Pós-Graduado em Nutrição e Ed. Física • Rede de Amigos",
-        descricao: "Te ajudo a transformar seu corpo de forma rápida e eficiente.",
-        abrangencia: "ONLINE • Brasil e Exterior",
-        foto: "img/parceiros/kelvis-lima.jpg",
-        fotoPosicao: "object-[center_36%]",
-        whatsappBase64: "NTU2MTk4NDI4ODgyNg==",
-        instagramHandle: "@kellvisslima",
-        instagramUrl: "https://instagram.com/kellvisslima",
-        seloTopo: "Parceiro Verificado • Indicação Alle Store",
-        cupom: "ALLESTORE",
-        badgeCupom: "Indicação Alle Store • Cupom: ALLESTORE"
-    }
+  {
+    id: "kelvis-lima-consultoria-fitness",
+    ativo: true,
+    nome: "Kelvis Lima",
+    servico: "Consultoria Fitness ONLINE (Nutrição e Treinamento Físico)",
+    categoria: "Saúde & Fitness",
+    credencial: "Pós-Graduado em Nutrição e Ed. Física • Rede de Amigos",
+    descricao: "Te ajudo a transformar seu corpo de forma rápida e eficiente.",
+    abrangencia: "ONLINE • Brasil e Exterior",
+    foto: "img/parceiros/kelvis-lima.jpg",
+    fotoPosicao: "object-[center_36%]",
+    whatsappBase64: "NTU2MTk4NDI4ODgyNg==",
+    instagramHandle: "@kellvisslima",
+    instagramUrl: "https://instagram.com/kellvisslima",
+    seloTopo: "Parceiro Verificado • Indicação Alle Store",
+    cupom: "ALLESTORE",
+    badgeCupom: "Indicação Alle Store • Cupom: ALLESTORE"
+  }
 ];
 
 function abrirWhatsAppParceiro(base64, nomeParceiro, cupom) {
-    if (!base64) return;
-    try {
-        const numero = atob(String(base64).trim()).replace(/\D/g, "");
-        if (!numero || numero.length < 10) throw new Error("Número inválido");
-        const primeiroNome = String(nomeParceiro || "").trim().split(/\s+/)[0] || "parceiro";
-        const trechoCupom = cupom ? ` (cupom ${cupom})` : "";
-        const mensagem = `Olá ${primeiroNome}! Vim pela indicação da Rede de Amigos do portal Alle Store${trechoCupom} e gostaria de saber mais sobre a consultoria fitness.`;
-        if (typeof registrarClique === "function") {
-            registrarClique("parceiro_whatsapp", primeiroNome.toLowerCase());
-        }
-        window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener,noreferrer");
-    } catch {
-        mostrarAvisoRedeAmigos("Não foi possível abrir o WhatsApp agora.");
+  if (!base64) return;
+  try {
+    const numero = atob(String(base64).trim()).replace(/\D/g, "");
+    if (!numero || numero.length < 10) throw new Error("Número inválido");
+    const primeiroNome = String(nomeParceiro || "").trim().split(/\s+/)[0] || "parceiro";
+    const trechoCupom = cupom ? ` (cupom ${cupom})` : "";
+    const mensagem = `Olá ${primeiroNome}! Vim pela indicação da Rede de Amigos do portal Alle Store${trechoCupom} e gostaria de saber mais sobre a consultoria fitness.`;
+    if (typeof registrarClique === "function") {
+      registrarClique("parceiro_whatsapp", primeiroNome.toLowerCase());
     }
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener,noreferrer");
+  } catch {
+    mostrarAvisoRedeAmigos("Não foi possível abrir o WhatsApp agora.");
+  }
 }
 
 function vincularBotoesWhatsAppParceiro(root = document) {
-    root.querySelectorAll(".btn-wa-parceiro").forEach(btn => {
-        if (btn.dataset.parceiroWaBound === "1") return;
-        btn.dataset.parceiroWaBound = "1";
-        btn.addEventListener("click", () => {
-            abrirWhatsAppParceiro(
-                btn.dataset.parceiroWaB64 || "",
-                btn.dataset.parceiroNome || "",
-                btn.dataset.parceiroCupom || ""
-            );
-        });
+  root.querySelectorAll(".btn-wa-parceiro").forEach(btn => {
+    if (btn.dataset.parceiroWaBound === "1") return;
+    btn.dataset.parceiroWaBound = "1";
+    btn.addEventListener("click", () => {
+      abrirWhatsAppParceiro(
+        btn.dataset.parceiroWaB64 || "",
+        btn.dataset.parceiroNome || "",
+        btn.dataset.parceiroCupom || ""
+      );
     });
+  });
 }
 
 function obterIniciaisParceiro(nome) {
-    return String(nome || "AS")
-        .trim()
-        .split(/\s+/)
-        .slice(0, 2)
-        .map(p => p[0]?.toUpperCase() || "")
-        .join("");
+  return String(nome || "AS")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(p => p[0]?.toUpperCase() || "")
+    .join("");
 }
 
 async function copiarCupomParceiro(codigo, btnEl) {
-    if (!codigo) return;
-    try {
-        await navigator.clipboard.writeText(codigo);
-    } catch {
-        const ta = document.createElement("textarea");
-        ta.value = codigo;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        ta.remove();
-    }
-    if (typeof registrarClique === "function") {
-        registrarClique("parceiro_cupom", codigo);
-    }
-    if (btnEl) {
-        if (!btnEl.dataset.textoOriginal) btnEl.dataset.textoOriginal = btnEl.innerHTML;
-        btnEl.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Cupom copiado!</span>`;
-        atualizarIconesSeguro();
-        clearTimeout(btnEl._copyTimer);
-        btnEl._copyTimer = setTimeout(() => {
-            btnEl.innerHTML = btnEl.dataset.textoOriginal;
-            atualizarIconesSeguro();
-        }, 2000);
-    }
+  if (!codigo) return;
+  try {
+    await navigator.clipboard.writeText(codigo);
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = codigo;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  if (typeof registrarClique === "function") {
+    registrarClique("parceiro_cupom", codigo);
+  }
+  if (btnEl) {
+    if (!btnEl.dataset.textoOriginal) btnEl.dataset.textoOriginal = btnEl.innerHTML;
+    btnEl.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Cupom copiado!</span>`;
+    atualizarIconesSeguro();
+    clearTimeout(btnEl._copyTimer);
+    btnEl._copyTimer = setTimeout(() => {
+      btnEl.innerHTML = btnEl.dataset.textoOriginal;
+      atualizarIconesSeguro();
+    }, 2000);
+  }
 }
 
 function criarCardParceiro(parceiro) {
-    const fotoSegura = sanitizarImagemAnuncio(parceiro.foto);
-    const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
-    const iniciais = escaparTextoAnuncio(obterIniciaisParceiro(parceiro.nome));
-    const instaSeguro = /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl || "")
-        ? parceiro.instagramUrl
-        : "https://instagram.com/";
+  const fotoSegura = sanitizarImagemAnuncio(parceiro.foto);
+  const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
+  const iniciais = escaparTextoAnuncio(obterIniciaisParceiro(parceiro.nome));
+  const instaSeguro = /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl || "")
+    ? parceiro.instagramUrl
+    : "https://instagram.com/";
 
-    return `
+  return `
     <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
       <div>
         <div class="relative h-56 bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 overflow-hidden">
@@ -922,23 +922,23 @@ function criarCardParceiro(parceiro) {
 }
 
 function renderizarParceirosVerificados() {
-    const grid = document.getElementById("parceirosGrid");
-    if (!grid) return;
+  const grid = document.getElementById("parceirosGrid");
+  if (!grid) return;
 
-    const ativos = parceirosVerificados.filter(p => p && p.ativo);
-    grid.innerHTML = ativos.map(criarCardParceiro).join("");
+  const ativos = parceirosVerificados.filter(p => p && p.ativo);
+  grid.innerHTML = ativos.map(criarCardParceiro).join("");
 
-    vincularBotoesWhatsAppParceiro(grid);
-    grid.querySelectorAll(".btn-copiar-cupom-parceiro").forEach(btn => {
-        btn.addEventListener("click", () => copiarCupomParceiro(btn.dataset.copiarCupom || "", btn));
-    });
-    atualizarIconesSeguro();
+  vincularBotoesWhatsAppParceiro(grid);
+  grid.querySelectorAll(".btn-copiar-cupom-parceiro").forEach(btn => {
+    btn.addEventListener("click", () => copiarCupomParceiro(btn.dataset.copiarCupom || "", btn));
+  });
+  atualizarIconesSeguro();
 }
 
 // Inicialização automática conforme a página
 document.addEventListener("DOMContentLoaded", () => {
-    trocarAbaHeroRedeAmigos("parceiros");
-    carregarAnunciosHome();
-    renderizarParceirosVerificados();
-    carregarDetalheAnuncio();
+  trocarAbaHeroRedeAmigos("parceiros");
+  carregarAnunciosHome();
+  renderizarParceirosVerificados();
+  carregarDetalheAnuncio();
 });
