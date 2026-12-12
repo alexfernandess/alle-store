@@ -68,7 +68,7 @@ function atualizarIconesSeguro() {
 
 // ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID COM GUIAS + ROTAÇÃO INTELIGENTE) + SEÇÃO #rede-amigos =================
 let anuncioDestaqueHero = null;
-let abaHeroRedeAmigos = "parceiros";
+let abaHeroRedeAmigos = "anuncios";
 let heroAnunciosLista = [];
 let heroAnuncioIndice = 0;
 let heroSlidesUnificados = [];
@@ -193,28 +193,44 @@ function renderizarHeroParceiro(parceiro) {
     return;
   }
 
-  const fotoSegura = sanitizarImagemAnuncio(parceiro.foto);
+  const temFoto = Boolean(parceiro.foto);
+  const fotoSegura = temFoto ? sanitizarImagemAnuncio(parceiro.foto) : "";
   const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
   const iniciais = escaparTextoAnuncio(obterIniciaisParceiro(parceiro.nome));
-  const instaSeguro = /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl || "")
-    ? parceiro.instagramUrl
-    : "https://instagram.com/";
-
-  heroEl.innerHTML = `
-    <div class="space-y-3 animate-fade-up">
-      <a href="${instaSeguro}" target="_blank" rel="noopener noreferrer"
-        class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">
-        <div class="hidden w-full h-full flex items-center justify-center text-3xl font-black text-brand-yellow">${iniciais}</div>
+  const temInstagram = Boolean(parceiro.instagramUrl && /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl));
+  const instaSeguro = temInstagram ? parceiro.instagramUrl : "";
+  const temCupom = Boolean(parceiro.cupom);
+  const badgeSup = escaparTextoAnuncio(parceiro.badgeSuperior || `🛡️ ${parceiro.categoria || "Parceiro Verificado"}`);
+  const badgeInf = escaparTextoAnuncio(parceiro.badgeInferior || `🌎 ${parceiro.abrangencia || "ONLINE"}`);
+  const mediaInner = temFoto
+    ? `<div class="hidden w-full h-full flex items-center justify-center text-3xl font-black text-brand-yellow">${iniciais}</div>
         <span class="absolute top-2.5 left-2.5 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">
-          🛡️ ${escaparTextoAnuncio(parceiro.categoria || "Parceiro Verificado")}
+          ${badgeSup}
         </span>
         <span class="absolute bottom-2 right-2 z-10 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
-          🌎 ${escaparTextoAnuncio(parceiro.abrangencia || "ONLINE")}
+          ${badgeInf}
         </span>
         <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)}"
           onerror="this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.previousElementSibling.classList.remove('hidden');"
-          class="w-full h-full object-cover ${fotoPos} group-hover:scale-105 transition duration-500" />
-      </a>
+          class="w-full h-full object-cover ${fotoPos} group-hover:scale-105 transition duration-500" />`
+    : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 flex flex-col items-center justify-center gap-1.5 px-4 text-center">
+          <div class="w-14 h-14 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-2xl shadow-lg">🛡️</div>
+          <p class="text-sm font-black tracking-wide uppercase text-white">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</p>
+          <p class="text-[11px] font-semibold text-emerald-200/90">${escaparTextoAnuncio(parceiro.servico)}</p>
+        </div>
+        <span class="absolute top-2.5 left-2.5 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">
+          ${badgeSup}
+        </span>
+        <span class="absolute bottom-2 right-2 z-10 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
+          ${badgeInf}
+        </span>`;
+
+  heroEl.innerHTML = `
+    <div class="space-y-3 animate-fade-up">
+      ${temInstagram
+        ? `<a href="${instaSeguro}" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">${mediaInner}</a>`
+        : `<div class="relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">${mediaInner}</div>`
+      }
 
       <div class="space-y-1.5">
         <div>
@@ -222,7 +238,7 @@ function renderizarHeroParceiro(parceiro) {
             ${escaparTextoAnuncio(parceiro.nome)}
           </h2>
           <p class="text-xs font-bold text-brand-yellow">${escaparTextoAnuncio(parceiro.servico)}</p>
-          <p class="text-[11px] text-emerald-100/80 mt-0.5">${escaparTextoAnuncio(parceiro.credencial)}</p>
+          ${parceiro.credencial ? `<p class="text-[11px] text-emerald-100/80 mt-0.5">${escaparTextoAnuncio(parceiro.credencial)}</p>` : ""}
         </div>
 
         <p class="text-xs text-emerald-50/90 leading-relaxed">
@@ -231,7 +247,7 @@ function renderizarHeroParceiro(parceiro) {
 
         ${parceiro.badgeCupom ? `
           <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-brand-yellow">
-            🎟️ ${escaparTextoAnuncio(parceiro.badgeCupom)}
+            ${temCupom ? "🎟️" : "🛡️"} ${escaparTextoAnuncio(parceiro.badgeCupom)}
           </div>
         ` : ""}
       </div>
@@ -242,26 +258,33 @@ function renderizarHeroParceiro(parceiro) {
             data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
             data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
             data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+            data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
             class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>Falar no WhatsApp</span>
           </button>
         ` : ""}
-        <div class="grid grid-cols-2 gap-2 mt-2">
-          <a href="${instaSeguro}"
-            onclick="if (typeof registrarClique === 'function') registrarClique('hero_parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
-            target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
-            <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-            <span>Instagram</span>
-          </a>
-          <button type="button"
-            data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-            class="btn-copiar-cupom-hero inline-flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-brand-yellow border border-white/25 font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
-            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-            <span>Copiar Cupom</span>
-          </button>
-        </div>
+        ${(temInstagram || temCupom) ? `
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            ${temInstagram ? `
+              <a href="${instaSeguro}"
+                onclick="if (typeof registrarClique === 'function') registrarClique('hero_parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
+                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
+                <span>Instagram</span>
+              </a>
+            ` : ""}
+            ${temCupom ? `
+              <button type="button"
+                data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+                class="btn-copiar-cupom-hero inline-flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-brand-yellow border border-white/25 font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span>Copiar Cupom</span>
+              </button>
+            ` : ""}
+          </div>
+        ` : ""}
       </div>
     </div>
   `;
@@ -276,9 +299,11 @@ function renderizarHeroParceiro(parceiro) {
 function iniciarRotacaoHeroRedeAmigos(ativos) {
   heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
   const parceirosAtivos = parceirosVerificados.filter(p => p && p.ativo);
+  // Ordem estratégica: Slide 1 = 1º Veículo/Bem (Bike Aro 16), Slides 2–3 = Serviços (Evogard, Kelvis), Slide 4+ = Demais Veículos/Bens
   heroSlidesUnificados = [
+    ...(heroAnunciosLista.length > 0 ? [{ tipo: "anuncio", dados: heroAnunciosLista[0] }] : []),
     ...parceirosAtivos.map(p => ({ tipo: "parceiro", dados: p })),
-    ...heroAnunciosLista.map(a => ({ tipo: "anuncio", dados: a }))
+    ...heroAnunciosLista.slice(1).map(a => ({ tipo: "anuncio", dados: a }))
   ];
   heroAnuncioIndice = 0;
   heroSlideAtual = 0;
@@ -865,10 +890,29 @@ document.addEventListener("keydown", (e) => {
 // ================= PARCEIROS & SERVIÇOS VERIFICADOS (DATA-DRIVEN • ZERO TELEFONE/WHATSAPP) =================
 const parceirosVerificados = [
   {
+    id: "gustavo-veloso-evogard-protecao-veicular",
+    ativo: true,
+    nome: "Gustavo Veloso — Evogard Proteção Veicular",
+    marcaBanner: "Evogard Proteção Veicular",
+    servico: "Especialista em Proteção Veicular (Carro e Moto)",
+    categoria: "Proteção Veicular",
+    badgeSuperior: "🛡️ PROTEÇÃO VEICULAR",
+    badgeInferior: "🌐 100% Online • DF e Entorno",
+    credencial: "Atendimento 100% Online • Carro e Moto • DF e Entorno",
+    descricao: "Resolva tudo online, zero dor de cabeça! Cotação gratuita e sem compromisso.",
+    abrangencia: "100% Online • DF e Entorno",
+    foto: "",
+    whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
+    whatsappMensagem: "Olá Gustavo! Vim pela indicação da Alle Store e gostaria de uma cotação de proteção veicular.",
+    seloTopo: "Parceiro Oficial Alle Store • Cotação Grátis",
+    cupom: "",
+    badgeCupom: "Parceiro Oficial Alle Store • Cotação Grátis"
+  },
+  {
     id: "kelvis-lima-consultoria-fitness",
     ativo: true,
-    nome: "Kelvis Lima",
-    servico: "Consultoria Fitness ONLINE (Nutrição e Treinamento Físico)",
+    nome: "Kelvis Lima — Consultoria Fitness ONLINE",
+    servico: "Nutrição e Treinamento Físico • Pós-Graduado • Online Brasil e Exterior",
     categoria: "Saúde & Fitness",
     credencial: "Pós-Graduado em Nutrição e Ed. Física • Rede de Amigos",
     descricao: "Te ajudo a transformar seu corpo de forma rápida e eficiente.",
@@ -884,14 +928,15 @@ const parceirosVerificados = [
   }
 ];
 
-function abrirWhatsAppParceiro(base64, nomeParceiro, cupom) {
+function abrirWhatsAppParceiro(base64, nomeParceiro, cupom, mensagemPersonalizada = "") {
   if (!base64) return;
   try {
     const numero = atob(String(base64).trim()).replace(/\D/g, "");
     if (!numero || numero.length < 10) throw new Error("Número inválido");
     const primeiroNome = String(nomeParceiro || "").trim().split(/\s+/)[0] || "parceiro";
     const trechoCupom = cupom ? ` (cupom ${cupom})` : "";
-    const mensagem = `Olá ${primeiroNome}! Vim pela indicação da Rede de Amigos do portal Alle Store${trechoCupom} e gostaria de saber mais sobre a consultoria fitness.`;
+    const mensagem = mensagemPersonalizada
+      || `Olá ${primeiroNome}! Vim pela indicação da Rede de Amigos do portal Alle Store${trechoCupom} e gostaria de saber mais sobre a consultoria fitness.`;
     if (typeof registrarClique === "function") {
       registrarClique("parceiro_whatsapp", primeiroNome.toLowerCase());
     }
@@ -909,7 +954,8 @@ function vincularBotoesWhatsAppParceiro(root = document) {
       abrirWhatsAppParceiro(
         btn.dataset.parceiroWaB64 || "",
         btn.dataset.parceiroNome || "",
-        btn.dataset.parceiroCupom || ""
+        btn.dataset.parceiroCupom || "",
+        decodeURIComponent(btn.dataset.parceiroMsg || "")
       );
     });
   });
@@ -952,27 +998,36 @@ async function copiarCupomParceiro(codigo, btnEl) {
 }
 
 function criarCardParceiro(parceiro) {
-  const fotoSegura = sanitizarImagemAnuncio(parceiro.foto);
+  const temFoto = Boolean(parceiro.foto);
+  const fotoSegura = temFoto ? sanitizarImagemAnuncio(parceiro.foto) : "";
   const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
   const iniciais = escaparTextoAnuncio(obterIniciaisParceiro(parceiro.nome));
-  const instaSeguro = /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl || "")
-    ? parceiro.instagramUrl
-    : "https://instagram.com/";
+  const temInstagram = Boolean(parceiro.instagramUrl && /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl));
+  const instaSeguro = temInstagram ? parceiro.instagramUrl : "";
+  const temCupom = Boolean(parceiro.cupom);
 
   return `
     <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
       <div>
-        <div class="relative h-56 bg-gradient-to-br from-slate-800 via-slate-900 to-emerald-950 overflow-hidden">
-          <div class="parceiro-fallback hidden w-full h-full flex items-center justify-center text-4xl font-black tracking-tight text-brand-yellow/90 select-none">
-            ${iniciais}
-          </div>
-          <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)} — ${escaparTextoAnuncio(parceiro.servico)}" loading="lazy"
-            onerror="this.classList.add('hidden'); this.previousElementSibling.classList.remove('hidden');"
-            class="w-full h-full object-cover ${fotoPos} group-hover:scale-105 transition duration-500" />
+        <div class="relative h-56 bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 overflow-hidden">
+          ${temFoto ? `
+            <div class="parceiro-fallback hidden w-full h-full flex items-center justify-center text-4xl font-black tracking-tight text-brand-yellow/90 select-none">
+              ${iniciais}
+            </div>
+            <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)} — ${escaparTextoAnuncio(parceiro.servico)}" loading="lazy"
+              onerror="this.classList.add('hidden'); this.previousElementSibling.classList.remove('hidden');"
+              class="w-full h-full object-cover ${fotoPos} group-hover:scale-105 transition duration-500" />
+          ` : `
+            <div class="w-full h-full flex flex-col items-center justify-center gap-2 px-5 text-center">
+              <div class="w-16 h-16 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-3xl shadow-lg">🛡️</div>
+              <p class="text-base font-black tracking-wide uppercase text-white">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</p>
+              <p class="text-xs font-semibold text-emerald-200/90">${escaparTextoAnuncio(parceiro.servico)}</p>
+            </div>
+          `}
           <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/65 to-transparent pointer-events-none"></div>
 
           <span class="absolute top-3 left-3 z-10 inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-600 text-white shadow">
-            🛡️ ${escaparTextoAnuncio(parceiro.seloTopo || "Parceiro Verificado • Indicação Alle Store")}
+            ${escaparTextoAnuncio(parceiro.badgeSuperior || `🛡️ ${parceiro.seloTopo || "Parceiro Verificado • Indicação Alle Store"}`)}
           </span>
           ${parceiro.categoria ? `
             <span class="absolute top-3 right-3 z-10 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-900/80 text-white backdrop-blur">
@@ -981,7 +1036,7 @@ function criarCardParceiro(parceiro) {
           ` : ""}
           ${parceiro.abrangencia ? `
             <span class="absolute bottom-2.5 left-3 z-10 inline-flex items-center gap-1 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-900 dark:text-slate-100 shadow">
-              🌎 ${escaparTextoAnuncio(parceiro.abrangencia)}
+              ${escaparTextoAnuncio(parceiro.badgeInferior || `🌎 ${parceiro.abrangencia}`)}
             </span>
           ` : ""}
         </div>
@@ -1008,7 +1063,7 @@ function criarCardParceiro(parceiro) {
 
           ${parceiro.badgeCupom ? `
             <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-200 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-xl">
-              <span>🎟️</span>
+              <span>${temCupom ? "🎟️" : "🛡️"}</span>
               <span>${escaparTextoAnuncio(parceiro.badgeCupom)}</span>
             </div>
           ` : ""}
@@ -1021,26 +1076,33 @@ function criarCardParceiro(parceiro) {
             data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
             data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
             data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+            data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
             class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow-md">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>Falar no WhatsApp</span>
           </button>
         ` : ""}
-        <div class="grid grid-cols-2 gap-2 mt-2">
-          <a href="${instaSeguro}"
-            onclick="if (typeof registrarClique === 'function') registrarClique('parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
-            target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
-            <i data-lucide="instagram" class="w-4 h-4"></i>
-            <span>Instagram</span>
-          </a>
-          <button type="button"
-            data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-            class="btn-copiar-cupom-parceiro inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-brand-yellow border border-slate-700 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow">
-            <i data-lucide="copy" class="w-4 h-4"></i>
-            <span>Copiar Cupom</span>
-          </button>
-        </div>
+        ${(temInstagram || temCupom) ? `
+          <div class="grid grid-cols-2 gap-2 mt-2">
+            ${temInstagram ? `
+              <a href="${instaSeguro}"
+                onclick="if (typeof registrarClique === 'function') registrarClique('parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
+                target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+                <i data-lucide="instagram" class="w-4 h-4"></i>
+                <span>Instagram</span>
+              </a>
+            ` : ""}
+            ${temCupom ? `
+              <button type="button"
+                data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+                class="btn-copiar-cupom-parceiro inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-brand-yellow border border-slate-700 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+                <span>Copiar Cupom</span>
+              </button>
+            ` : ""}
+          </div>
+        ` : ""}
       </div>
     </article>
   `;
@@ -1062,7 +1124,7 @@ function renderizarParceirosVerificados() {
 
 // Inicialização automática conforme a página
 document.addEventListener("DOMContentLoaded", () => {
-  trocarAbaHeroRedeAmigos("parceiros", false);
+  atualizarEstiloAbasHero();
   carregarAnunciosHome();
   renderizarParceirosVerificados();
   carregarDetalheAnuncio();

@@ -1,5 +1,57 @@
 [
   {
+    "id": "bike-infantil-houston-aro-16-azul",
+    "ativo": true,
+    "categoria": "Infantil / Esporte",
+    "badge_topo": "OPORTUNIDADE • NATAL 🚲",
+    "selo_confianca": "🛡️ Oportunidade Verificada • Procedência Garantida",
+    "titulo": "Bicicleta Infantil Houston Aro 16",
+    "subtitulo": "Azul V-Brake • Rodas Aero • Ideal de 4 a 6 anos",
+    "descricao": "Bicicleta infantil Houston aro 16, ano 2022, cor azul, sem marchas (1 velocidade), rodas aero e freios V-Brake dianteiro e traseiro. Bem conservada, pronta para o Natal (DF) — motivo da venda: ficou pequena para o meu filho! Ótima opção para crianças entre 4 e 6 anos (altura recomendada de 110 cm a 130 cm).",
+    "preco": "R$ 399,00",
+    "destaques": [
+      "Pronta para o Natal (DF)",
+      "Aro 16 • Rodas Aero",
+      "4 a 6 anos (110–130 cm)",
+      "Freios V-Brake",
+      "Ano 2022 • Conservada",
+      "Com Vídeo Real"
+    ],
+    "whatsapp_b64": "NTU2MTk4MTcwMDAwNQ==",
+    "whatsapp_mensagem": "Olá Alex! Vi o anúncio verificado da Bicicleta Infantil Houston Aro 16 Azul na Alle Store (Rede de Amigos) e tenho interesse. Ainda está disponível?",
+    "imagem_capa": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+    "foto_posicao": "object-top",
+    "video": {
+      "url": "assets/bike-houston-aro16.mp4",
+      "poster": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+      "destaque": true,
+      "legenda": "Vídeo real mostrando a Bicicleta Infantil Houston Aro 16 em detalhes."
+    },
+    "galeria": [
+      {
+        "url": "img/anuncios/bike-houston-aro16/05-lateral-direita.webp",
+        "legenda": "Lateral Direita"
+      },
+      {
+        "url": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+        "legenda": "Bicicleta em uso (Proporção real)"
+      },
+      {
+        "url": "img/anuncios/bike-houston-aro16/03-lateral-esquerda.webp",
+        "legenda": "Lateral Esquerda"
+      },
+      {
+        "url": "img/anuncios/bike-houston-aro16/02-detalhe-quadro.webp",
+        "legenda": "Detalhe do Quadro, Guidão e Freios"
+      },
+      {
+        "url": "img/anuncios/bike-houston-aro16/04-diagonal-traseira.webp",
+        "legenda": "Diagonal Traseira e Pneus"
+      }
+    ],
+    "atualizado_em": "2026-12-12"
+  },
+  {
     "id": "veiculo-onix-turbo-lt",
     "ativo": true,
     "categoria": "Veículos",
@@ -56,57 +108,5 @@
       }
     ],
     "atualizado_em": "2026-12-08"
-  },
-  {
-    "id": "bike-infantil-houston-aro-16-azul",
-    "ativo": true,
-    "categoria": "Infantil / Esporte",
-    "badge_topo": "OPORTUNIDADE • NATAL 🚲",
-    "selo_confianca": "🛡️ Procedência Verificada • Rede de Amigos",
-    "titulo": "Bicicleta Infantil Houston Aro 16",
-    "subtitulo": "Passeio V-Brake Azul • Ideal para crianças de 4 a 6 anos",
-    "descricao": "Bicicleta infantil Houston aro 16, ano 2022, cor azul, sem marchas (1 velocidade) e freios V-Brake dianteiro e traseiro. Bem conservada, pronta para rodar — motivo da venda: ficou pequena para o meu filho! Ótima opção para crianças entre 4 e 6 anos (altura recomendada de 110 cm a 130 cm).",
-    "preco": "R$ 399,00",
-    "destaques": [
-      "Aro 16",
-      "4 a 6 anos (110–130 cm)",
-      "Freios V-Brake",
-      "Sem marchas (1 vel.)",
-      "Ano 2022 • Conservada",
-      "Com Vídeo Real"
-    ],
-    "whatsapp_b64": "NTU2MTk4MTcwMDAwNQ==",
-    "whatsapp_mensagem": "Olá Alex! Vi o anúncio verificado da Bicicleta Infantil Houston Aro 16 Azul na Alle Store (Rede de Amigos) e tenho interesse. Ainda está disponível?",
-    "imagem_capa": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
-    "foto_posicao": "object-top",
-    "video": {
-      "url": "assets/bike-houston-aro16.mp4",
-      "poster": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
-      "destaque": true,
-      "legenda": "Vídeo real mostrando a Bicicleta Infantil Houston Aro 16 em detalhes."
-    },
-    "galeria": [
-      {
-        "url": "img/anuncios/bike-houston-aro16/05-lateral-direita.webp",
-        "legenda": "Lateral Direita"
-      },
-      {
-        "url": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
-        "legenda": "Bicicleta em uso (Proporção real)"
-      },
-      {
-        "url": "img/anuncios/bike-houston-aro16/03-lateral-esquerda.webp",
-        "legenda": "Lateral Esquerda"
-      },
-      {
-        "url": "img/anuncios/bike-houston-aro16/02-detalhe-quadro.webp",
-        "legenda": "Detalhe do Quadro, Guidão e Freios"
-      },
-      {
-        "url": "img/anuncios/bike-houston-aro16/04-diagonal-traseira.webp",
-        "legenda": "Diagonal Traseira e Pneus"
-      }
-    ],
-    "atualizado_em": "2026-12-09"
   }
 ]
