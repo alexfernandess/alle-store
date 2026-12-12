@@ -66,13 +66,74 @@ function atualizarIconesSeguro() {
   }
 }
 
-// ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID COM GUIAS + ROTAÇÃO) + SEÇÃO #rede-amigos =================
+// ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID COM GUIAS + ROTAÇÃO INTELIGENTE) + SEÇÃO #rede-amigos =================
 let anuncioDestaqueHero = null;
 let abaHeroRedeAmigos = "parceiros";
 let heroAnunciosLista = [];
 let heroAnuncioIndice = 0;
+let heroSlidesUnificados = [];
+let heroSlideAtual = 0;
 let heroAnuncioTimer = null;
 let heroAnuncioPausado = false;
+let heroAnuncioPausadoManual = false;
+
+function renderizarControlesTopoHero() {
+  const navEl = document.getElementById("heroOportunidadesNav");
+  if (!navEl) return;
+  const total = heroSlidesUnificados.length;
+  if (total <= 1) {
+    navEl.innerHTML = "";
+    return;
+  }
+  navEl.innerHTML = `
+    <button type="button" onclick="alternarSlideHeroUnificado(-1, true)" aria-label="Oportunidade anterior"
+      class="w-5 h-5 rounded-md bg-white/15 hover:bg-brand-yellow hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">‹</button>
+    <div class="flex items-center gap-1">
+      ${heroSlidesUnificados.map((_, idx) => `
+        <button type="button" onclick="irParaSlideHeroUnificado(${idx}, true)" aria-label="Ver oportunidade ${idx + 1}"
+          class="h-1.5 rounded-full transition-all ${idx === heroSlideAtual ? "w-3.5 bg-brand-yellow" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
+      `).join("")}
+    </div>
+    <button type="button" onclick="alternarSlideHeroUnificado(1, true)" aria-label="Próxima oportunidade"
+      class="w-5 h-5 rounded-md bg-white/15 hover:bg-brand-yellow hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">›</button>
+  `;
+}
+
+function exibirSlideHeroUnificado(idx) {
+  if (heroSlidesUnificados.length === 0) return;
+  heroSlideAtual = (idx + heroSlidesUnificados.length) % heroSlidesUnificados.length;
+  const slide = heroSlidesUnificados[heroSlideAtual];
+  if (slide.tipo === "parceiro") {
+    abaHeroRedeAmigos = "parceiros";
+    atualizarEstiloAbasHero();
+    renderizarHeroParceiro(slide.dados);
+  } else {
+    abaHeroRedeAmigos = "anuncios";
+    heroAnuncioIndice = heroAnunciosLista.findIndex(a => a.id === slide.dados.id);
+    if (heroAnuncioIndice < 0) heroAnuncioIndice = 0;
+    atualizarEstiloAbasHero();
+    renderizarHeroRedeAmigos(slide.dados);
+  }
+  renderizarControlesTopoHero();
+}
+
+function alternarSlideHeroUnificado(delta, interacaoManual = false) {
+  if (heroSlidesUnificados.length <= 1) return;
+  if (interacaoManual) {
+    heroAnuncioPausadoManual = true;
+    clearInterval(heroAnuncioTimer);
+  }
+  exibirSlideHeroUnificado(heroSlideAtual + delta);
+}
+
+function irParaSlideHeroUnificado(idx, interacaoManual = false) {
+  if (heroSlidesUnificados.length <= 1) return;
+  if (interacaoManual) {
+    heroAnuncioPausadoManual = true;
+    clearInterval(heroAnuncioTimer);
+  }
+  exibirSlideHeroUnificado(idx);
+}
 
 function atualizarEstiloAbasHero() {
   const tabAnuncios = document.getElementById("heroTabAnuncios");
@@ -90,15 +151,33 @@ function atualizarEstiloAbasHero() {
   }
 }
 
-function trocarAbaHeroRedeAmigos(aba) {
+function trocarAbaHeroRedeAmigos(aba, interacaoManual = true) {
+  if (interacaoManual) {
+    heroAnuncioPausadoManual = true;
+    clearInterval(heroAnuncioTimer);
+  }
   abaHeroRedeAmigos = aba === "parceiros" ? "parceiros" : "anuncios";
   atualizarEstiloAbasHero();
   if (abaHeroRedeAmigos === "parceiros") {
-    const primeiroParceiro = parceirosVerificados.find(p => p && p.ativo) || null;
-    renderizarHeroParceiro(primeiroParceiro);
+    const idxSlide = heroSlidesUnificados.findIndex(s => s.tipo === "parceiro");
+    if (idxSlide >= 0) {
+      heroSlideAtual = idxSlide;
+      renderizarHeroParceiro(heroSlidesUnificados[idxSlide].dados);
+    } else {
+      const primeiroParceiro = parceirosVerificados.find(p => p && p.ativo) || null;
+      renderizarHeroParceiro(primeiroParceiro);
+    }
   } else {
-    renderizarHeroRedeAmigos(anuncioDestaqueHero);
+    const idxSlide = heroSlidesUnificados.findIndex(s => s.tipo === "anuncio");
+    if (idxSlide >= 0) {
+      heroSlideAtual = idxSlide;
+      heroAnuncioIndice = 0;
+      renderizarHeroRedeAmigos(heroSlidesUnificados[idxSlide].dados);
+    } else {
+      renderizarHeroRedeAmigos(anuncioDestaqueHero);
+    }
   }
+  renderizarControlesTopoHero();
 }
 
 function renderizarHeroParceiro(parceiro) {
@@ -122,7 +201,7 @@ function renderizarHeroParceiro(parceiro) {
     : "https://instagram.com/";
 
   heroEl.innerHTML = `
-    <div class="space-y-3">
+    <div class="space-y-3 animate-fade-up">
       <a href="${instaSeguro}" target="_blank" rel="noopener noreferrer"
         class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">
         <div class="hidden w-full h-full flex items-center justify-center text-3xl font-black text-brand-yellow">${iniciais}</div>
@@ -196,32 +275,39 @@ function renderizarHeroParceiro(parceiro) {
 
 function iniciarRotacaoHeroRedeAmigos(ativos) {
   heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
+  const parceirosAtivos = parceirosVerificados.filter(p => p && p.ativo);
+  heroSlidesUnificados = [
+    ...parceirosAtivos.map(p => ({ tipo: "parceiro", dados: p })),
+    ...heroAnunciosLista.map(a => ({ tipo: "anuncio", dados: a }))
+  ];
   heroAnuncioIndice = 0;
+  heroSlideAtual = 0;
+  heroAnuncioPausadoManual = false;
   clearInterval(heroAnuncioTimer);
 
-  if (heroAnunciosLista.length === 0) {
-    if (abaHeroRedeAmigos === "anuncios") renderizarHeroRedeAmigos(null);
-    return;
-  }
-
-  if (abaHeroRedeAmigos === "anuncios") {
-    renderizarHeroRedeAmigos(heroAnunciosLista[0]);
-  } else {
+  if (heroAnunciosLista.length > 0) {
     anuncioDestaqueHero = heroAnunciosLista[0];
   }
 
-  if (heroAnunciosLista.length > 1) {
-    const heroEl = document.getElementById("heroRedeAmigosConteudo");
-    if (heroEl && heroEl.dataset.hoverBound !== "1") {
-      heroEl.dataset.hoverBound = "1";
-      heroEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
-      heroEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
+  if (heroSlidesUnificados.length === 0) {
+    renderizarHeroRedeAmigos(null);
+    renderizarControlesTopoHero();
+    return;
+  }
+
+  exibirSlideHeroUnificado(0);
+
+  if (heroSlidesUnificados.length > 1) {
+    const cardEl = document.getElementById("heroRedeAmigosCard") || document.getElementById("heroRedeAmigosConteudo");
+    if (cardEl && cardEl.dataset.hoverBound !== "1") {
+      cardEl.dataset.hoverBound = "1";
+      cardEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
+      cardEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
     }
 
     heroAnuncioTimer = setInterval(() => {
-      if (heroAnuncioPausado || abaHeroRedeAmigos !== "anuncios" || heroAnunciosLista.length <= 1) return;
-      heroAnuncioIndice = (heroAnuncioIndice + 1) % heroAnunciosLista.length;
-      renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
+      if (heroAnuncioPausado || heroAnuncioPausadoManual || heroSlidesUnificados.length <= 1) return;
+      exibirSlideHeroUnificado(heroSlideAtual + 1);
     }, 7000);
   }
 }
@@ -976,7 +1062,7 @@ function renderizarParceirosVerificados() {
 
 // Inicialização automática conforme a página
 document.addEventListener("DOMContentLoaded", () => {
-  trocarAbaHeroRedeAmigos("parceiros");
+  trocarAbaHeroRedeAmigos("parceiros", false);
   carregarAnunciosHome();
   renderizarParceirosVerificados();
   carregarDetalheAnuncio();

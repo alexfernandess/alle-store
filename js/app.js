@@ -3,7 +3,8 @@
 const ALLE_PRIV_CONFIG = window.ALLE_CONFIG || {};
 const WHATSAPP_ADMIN_B64_FALLBACK = "NTU2MTk4MTcwMDAwNQ==";
 const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
-const PIX_COPIA_COLA = ALLE_PRIV_CONFIG.PIX_COPIA_COLA || "00020126360014br.gov.bcb.pix0114+55619817000055204000053039865802BR5910Alex Alves6009Sao Paulo62220518daqr9020142726873263041F27";
+const PIX_COPIA_COLA_B64_FALLBACK = "MDAwMjAxMjYzNjAwMTRici5nb3YuYmNiLnBpeDAxMTQrNTU2MTk4MTcwMDAwNTUyMDQwMDAwNTMwMzk4NjU4MDJCUjU5MTBBbGV4IEFsdmVzNjAwOVNhbyBQYXVsbzYyMjIwNTE4ZGFxcjkwMjAxNDI3MjY4NzMyNjMwNDFGMjc=";
+const PIX_COPIA_COLA = ALLE_PRIV_CONFIG.PIX_COPIA_COLA || (() => { try { return atob(PIX_COPIA_COLA_B64_FALLBACK); } catch { return ""; } })();
 const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!";
 
 // Dicionário de identidade visual e botões por loja parceira
@@ -617,35 +618,166 @@ function extrairBadgeDescontoAmazon(p) {
     return "Oferta";
 }
 
-// Renderiza os 4 primeiros produtos na grade 2x2 e a faixa horizontal de Top Ofertas do Bento Grid
-function renderizarBentoGrid() {
+// Estado do carrossel paginado de "Destaques do Dia" (grade 2x2)
+let bentoPaginas = [];
+let bentoPaginaAtual = 0;
+let bentoTimer = null;
+let bentoPausadoHover = false;
+let bentoPausadoManual = false;
+
+function montarPaginasDestaques(produtos) {
+    if (!Array.isArray(produtos) || produtos.length === 0) return [];
+    const usados = new Set();
+    const paginas = [];
+
+    const pegarGrupo = (filtroFn, titulo) => {
+        const elegiveis = produtos.filter(p => !usados.has(p.id) && filtroFn(p));
+        while (elegiveis.length > 0) {
+            const bloco = elegiveis.splice(0, 4);
+            bloco.forEach(p => usados.add(p.id));
+            paginas.push({ titulo, itens: bloco });
+        }
+    };
+
+    // Página(s) 1: Achados até R$ 100
+    pegarGrupo(p => {
+        const pr = extrairPrecoNumerico(p);
+        return pr !== null && pr <= 100;
+    }, "Achados até R$ 100");
+
+    // Página(s) 2: Smartphones & Tech
+    pegarGrupo(p => p.categoria === "mobile" || p.categoria === "setup", "Smartphones & Tech");
+
+    // Página(s) 3+: Natal, Casa & Mais Ofertas (garante que 100% dos itens apareçam)
+    pegarGrupo(() => true, "Natal & Casa");
+
+    // Completa eventual última página com menos de 4 itens para manter a grade 2x2 simétrica
+    if (paginas.length > 1) {
+        const ultima = paginas[paginas.length - 1];
+        if (ultima.itens.length < 4) {
+            const idsUltima = new Set(ultima.itens.map(p => p.id));
+            for (const p of produtos) {
+                if (ultima.itens.length >= 4) break;
+                if (!idsUltima.has(p.id)) {
+                    ultima.itens.push(p);
+                    idsUltima.add(p.id);
+                }
+            }
+        }
+    }
+
+    return paginas;
+}
+
+function renderizarPaginaBento2x2() {
     const grid2x2 = document.getElementById("bentoGrid2x2");
-    if (grid2x2 && PRODUTOS.length > 0) {
-        const destaques = PRODUTOS.slice(0, 4);
-        grid2x2.innerHTML = destaques.map(p => {
-            const linkSeguro = sanitizarUrl(p.link);
-            const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
-            const badgeOff = extrairBadgeDescontoAmazon(p);
-            return `
+    const controlesEl = document.getElementById("bento2x2Controles");
+    const subtituloEl = document.getElementById("bento2x2Subtitulo");
+    if (!grid2x2 || bentoPaginas.length === 0) return;
+
+    const pagina = bentoPaginas[bentoPaginaAtual];
+    if (subtituloEl) {
+        subtituloEl.textContent = `${pagina.titulo} • ${bentoPaginaAtual + 1}/${bentoPaginas.length}`;
+    }
+
+    if (controlesEl) {
+        if (bentoPaginas.length > 1) {
+            controlesEl.innerHTML = `
+        <button type="button" onclick="mudarPaginaBento(-1, true)" aria-label="Página anterior de destaques"
+          class="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-brand-yellow hover:text-slate-950 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-black transition">‹</button>
+        <div class="flex items-center gap-1 px-0.5">
+          ${bentoPaginas.map((_, idx) => `
+            <button type="button" onclick="irParaPaginaBento(${idx}, true)" aria-label="Ir para página ${idx + 1}"
+              class="h-1.5 rounded-full transition-all ${idx === bentoPaginaAtual ? "w-3.5 bg-red-600 dark:bg-brand-yellow" : "w-1.5 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400"}"></button>
+          `).join("")}
+        </div>
+        <button type="button" onclick="mudarPaginaBento(1, true)" aria-label="Próxima página de destaques"
+          class="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-brand-yellow hover:text-slate-950 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-black transition">›</button>
+      `;
+        } else {
+            controlesEl.innerHTML = "";
+        }
+    }
+
+    grid2x2.classList.remove("animate-fade-up");
+    void grid2x2.offsetWidth;
+    grid2x2.classList.add("animate-fade-up");
+
+    grid2x2.innerHTML = pagina.itens.map(p => {
+        const linkSeguro = sanitizarUrl(p.link);
+        const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
+        const badgeOff = extrairBadgeDescontoAmazon(p);
+        return `
       <a href="${linkSeguro}" onclick="registrarClique('bento_2x2', '${p.id}')" target="_blank" rel="noopener noreferrer"
          class="group rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between hover:border-brand-yellow transition">
         <div class="relative w-full h-16 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
           <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" class="max-h-14 object-contain group-hover:scale-105 transition" />
         </div>
         <div class="mt-1.5 space-y-1 text-left">
-          <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-red-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+          <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
           <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
         </div>
       </a>
     `;
-        }).join("");
+    }).join("");
+}
+
+function mudarPaginaBento(delta, interacaoManual = false) {
+    if (bentoPaginas.length <= 1) return;
+    if (interacaoManual) {
+        bentoPausadoManual = true;
+        clearInterval(bentoTimer);
+    }
+    bentoPaginaAtual = (bentoPaginaAtual + delta + bentoPaginas.length) % bentoPaginas.length;
+    renderizarPaginaBento2x2();
+}
+
+function irParaPaginaBento(idx, interacaoManual = false) {
+    if (bentoPaginas.length <= 1) return;
+    if (interacaoManual) {
+        bentoPausadoManual = true;
+        clearInterval(bentoTimer);
+    }
+    bentoPaginaAtual = (idx + bentoPaginas.length) % bentoPaginas.length;
+    renderizarPaginaBento2x2();
+}
+
+function rolarTopOfertas(direcao) {
+    const strip = document.getElementById("bentoTopOfertasStrip");
+    if (!strip) return;
+    strip.scrollBy({ left: direcao * 340, behavior: "smooth" });
+}
+
+// Renderiza o carrossel paginado 2x2 e a faixa horizontal de Top Ofertas do Bento Grid
+function renderizarBentoGrid() {
+    const grid2x2 = document.getElementById("bentoGrid2x2");
+    if (grid2x2 && PRODUTOS.length > 0) {
+        bentoPaginas = montarPaginasDestaques(PRODUTOS);
+        bentoPaginaAtual = 0;
+        bentoPausadoManual = false;
+        clearInterval(bentoTimer);
+        renderizarPaginaBento2x2();
+
+        const cardEl = document.getElementById("bentoDestaquesCard");
+        if (cardEl && cardEl.dataset.hoverBound !== "1") {
+            cardEl.dataset.hoverBound = "1";
+            cardEl.addEventListener("mouseenter", () => { bentoPausadoHover = true; });
+            cardEl.addEventListener("mouseleave", () => { bentoPausadoHover = false; });
+        }
+
+        if (bentoPaginas.length > 1) {
+            bentoTimer = setInterval(() => {
+                if (bentoPausadoHover || bentoPausadoManual || bentoPaginas.length <= 1) return;
+                mudarPaginaBento(1, false);
+            }, 6000);
+        }
     }
 
-    // Mini-cards 3 a 7: 5 produtos dinâmicos na faixa horizontal "Continue explorando • Top Ofertas"
+    // Mini-cards dinâmicos na faixa horizontal "Continue explorando • Top Ofertas"
     const strip = document.getElementById("bentoTopOfertasStrip");
-    if (strip && PRODUTOS.length > 4) {
+    if (strip && PRODUTOS.length > 0) {
         strip.querySelectorAll(".bento-top-oferta-dinamica").forEach(el => el.remove());
-        const topOfertas = PRODUTOS.slice(4, 9);
+        const topOfertas = PRODUTOS.slice(0, 12);
         const rotulos = ["Top Oferta", "Oferta pra você", "Mais Vendido", "Achado do Dia", "Top Oferta"];
         const htmlExtras = topOfertas.map((p, i) => {
             const linkSeguro = sanitizarUrl(p.link);
@@ -662,7 +794,7 @@ function renderizarBentoGrid() {
         </div>
         <div class="space-y-1">
           <div class="flex items-center gap-1 flex-wrap">
-            <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-red-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+            <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
             ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
           </div>
           <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>

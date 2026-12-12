@@ -341,10 +341,13 @@
         <div class="absolute -right-12 -top-12 w-44 h-44 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none">
         </div>
         <div class="space-y-2.5 relative z-10">
-          <span
-            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-yellow text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
-            🛡️ REDE DE AMIGOS • VERIFICADO
-          </span>
+          <div class="flex items-center justify-between gap-2">
+            <span
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-yellow text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
+              🛡️ REDE DE AMIGOS • VERIFICADO
+            </span>
+            <div id="heroOportunidadesNav" class="flex items-center gap-1.5 shrink-0"></div>
+          </div>
           <div>
             <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-tight text-white">
               Oportunidades Verificadas
@@ -390,14 +393,19 @@
           <!-- B. LINHA SUPERIOR: 3 CARDS ESTILO AMAZON -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
 
-            <!-- Card 1 — Destaques do Dia (2x2 Ofertas pra você) -->
-            <div
+            <!-- Card 1 — Destaques do Dia (2x2 Carrossel Paginado) -->
+            <div id="bentoDestaquesCard"
               class="rounded-2xl glass bg-white/95 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between shadow-lg">
               <div>
-                <h2 class="font-extrabold text-sm tracking-tight mb-3 flex items-center justify-between">
-                  <span>🔥 Destaques do Dia</span>
-                  <span class="text-[10px] font-bold text-red-600 dark:text-amber-400">Ofertas pra você</span>
-                </h2>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <h2 class="font-extrabold text-sm tracking-tight flex items-center gap-1">
+                    <span>🔥 Destaques do Dia</span>
+                  </h2>
+                  <div id="bento2x2Controles" class="flex items-center gap-1 shrink-0"></div>
+                </div>
+                <p id="bento2x2Subtitulo" class="text-[10px] font-bold text-red-600 dark:text-amber-400 mb-2.5">
+                  Ofertas pra você
+                </p>
                 <div id="bentoGrid2x2" class="grid grid-cols-2 gap-2.5"></div>
               </div>
               <button type="button" onclick="filtrarCategoria('todos')"
@@ -486,10 +494,16 @@
               <h2 class="font-extrabold text-sm tracking-tight flex items-center gap-1.5">
                 <span>⚡ Continue explorando • Top Ofertas</span>
               </h2>
-              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Deslize →</span>
+              <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 md:hidden">Deslize →</span>
             </div>
 
-            <div id="bentoTopOfertasStrip" class="flex gap-3 overflow-x-auto pb-1.5 thin-scrollbar">
+            <div class="relative group/strip">
+              <button type="button" onclick="rolarTopOfertas(-1)" aria-label="Ofertas anteriores"
+                class="hidden md:flex absolute -left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-yellow hover:text-amber-600 dark:hover:text-brand-yellow items-center justify-center shadow-md transition opacity-90 hover:opacity-100">
+                <span class="text-base leading-none font-black">‹</span>
+              </button>
+
+              <div id="bentoTopOfertasStrip" class="flex gap-3 overflow-x-auto pb-1.5 thin-scrollbar scroll-smooth">
               <!-- Mini-card 1 (Fixo — Captação Rede de Amigos) -->
               <div
                 class="w-[156px] shrink-0 rounded-xl border-2 border-dashed border-emerald-500/45 bg-emerald-500/5 dark:bg-emerald-500/10 p-3 flex flex-col justify-between gap-2 text-center">
@@ -526,7 +540,13 @@
                 </button>
               </div>
 
-              <!-- Mini-cards 3 a 7 (Dinâmicos injetados por js/app.js) -->
+              <!-- Mini-cards 3+ (Dinâmicos injetados por js/app.js) -->
+            </div>
+
+              <button type="button" onclick="rolarTopOfertas(1)" aria-label="Próximas ofertas"
+                class="hidden md:flex absolute -right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-yellow hover:text-amber-600 dark:hover:text-brand-yellow items-center justify-center shadow-md transition opacity-90 hover:opacity-100">
+                <span class="text-base leading-none font-black">›</span>
+              </button>
             </div>
           </div>
         </div>
