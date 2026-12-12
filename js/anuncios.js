@@ -200,8 +200,10 @@ function renderizarHeroParceiro(parceiro) {
   const temInstagram = Boolean(parceiro.instagramUrl && /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl));
   const instaSeguro = temInstagram ? parceiro.instagramUrl : "";
   const temCupom = Boolean(parceiro.cupom);
+  const fotoFitCard = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
   const badgeSup = escaparTextoAnuncio(parceiro.badgeSuperior || `🛡️ ${parceiro.categoria || "Parceiro Verificado"}`);
   const badgeInf = escaparTextoAnuncio(parceiro.badgeInferior || `🌎 ${parceiro.abrangencia || "ONLINE"}`);
+  const fotoFitHero = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
   const mediaInner = temFoto
     ? `<div class="hidden w-full h-full flex items-center justify-center text-3xl font-black text-brand-yellow">${iniciais}</div>
         <span class="absolute top-2.5 left-2.5 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-600 text-white shadow">
@@ -212,7 +214,7 @@ function renderizarHeroParceiro(parceiro) {
         </span>
         <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)}"
           onerror="this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.previousElementSibling.classList.remove('hidden');"
-          class="w-full h-full object-cover ${fotoPos} group-hover:scale-105 transition duration-500" />`
+          class="w-full h-full ${fotoFitHero} group-hover:scale-105 transition duration-500" />`
     : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 flex flex-col items-center justify-center gap-1.5 px-4 text-center">
           <div class="w-14 h-14 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-2xl shadow-lg">🛡️</div>
           <p class="text-sm font-black tracking-wide uppercase text-white">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</p>
@@ -901,7 +903,8 @@ const parceirosVerificados = [
     credencial: "Atendimento 100% Online • Carro e Moto • DF e Entorno",
     descricao: "Resolva tudo online, zero dor de cabeça! Cotação gratuita e sem compromisso.",
     abrangencia: "100% Online • DF e Entorno",
-    foto: "",
+    foto: "img/parceiros/evogard-logo.png",
+    fotoFit: "object-contain bg-black p-1",
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
     whatsappMensagem: "Olá Gustavo! Vim pela indicação da Alle Store e gostaria de uma cotação de proteção veicular.",
     seloTopo: "Parceiro Oficial Alle Store • Cotação Grátis",
@@ -1005,6 +1008,7 @@ function criarCardParceiro(parceiro) {
   const temInstagram = Boolean(parceiro.instagramUrl && /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl));
   const instaSeguro = temInstagram ? parceiro.instagramUrl : "";
   const temCupom = Boolean(parceiro.cupom);
+  const fotoFitCard = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
 
   return `
     <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
@@ -1016,7 +1020,7 @@ function criarCardParceiro(parceiro) {
             </div>
             <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)} — ${escaparTextoAnuncio(parceiro.servico)}" loading="lazy"
               onerror="this.classList.add('hidden'); this.previousElementSibling.classList.remove('hidden');"
-              class="w-full h-full object-cover ${fotoPos} group-hover:scale-105 transition duration-500" />
+              class="w-full h-full ${fotoFitCard} group-hover:scale-105 transition duration-500" />
           ` : `
             <div class="w-full h-full flex flex-col items-center justify-center gap-2 px-5 text-center">
               <div class="w-16 h-16 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-3xl shadow-lg">🛡️</div>
