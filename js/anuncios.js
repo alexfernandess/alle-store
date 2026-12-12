@@ -13,7 +13,7 @@ function escaparTextoAnuncio(str) {
 
 function sanitizarImagemAnuncio(url) {
   const limpa = String(url || "").trim();
-  if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(limpa)) return limpa;
+  if (/^(https?:\/\/|\/|\.\/|img\/|assets\/)/i.test(limpa)) return limpa;
   return "https://via.placeholder.com/800x500?text=Alle+Store";
 }
 
@@ -254,6 +254,20 @@ function renderizarHeroRedeAmigos(item) {
   }
 
   const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
+  const temVideoDestaque = Boolean(item.video && item.video.url && item.video.destaque !== false);
+  const videoHeroUrl = temVideoDestaque ? sanitizarImagemAnuncio(item.video.url) : "";
+  const videoHeroPoster = temVideoDestaque ? sanitizarImagemAnuncio(item.video.poster || item.imagem_capa) : "";
+  const fotoPosicao = escaparTextoAnuncio(item.foto_posicao || "");
+  const midiaHeroHtml = temVideoDestaque
+    ? `<video autoplay muted loop playsinline preload="metadata" poster="${videoHeroPoster}"
+          class="w-full h-40 sm:h-44 object-cover ${fotoPosicao} bg-black">
+          <source src="${videoHeroUrl}" type="video/mp4" />
+        </video>
+        <span class="absolute bottom-2 right-2 z-10 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
+          🎬 Vídeo
+        </span>`
+    : `<img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}"
+          class="w-full h-40 sm:h-44 object-cover ${fotoPosicao} group-hover:scale-105 transition duration-500" />`;
   const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
   const chipsHtml = (Array.isArray(item.destaques) ? item.destaques : [])
     .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
@@ -289,8 +303,7 @@ function renderizarHeroRedeAmigos(item) {
             ${escaparTextoAnuncio(item.badge_topo)}
           </span>
         ` : ""}
-        <img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}"
-          class="w-full h-40 sm:h-44 object-cover group-hover:scale-105 transition duration-500" />
+        ${midiaHeroHtml}
       </a>
 
       <div class="space-y-1.5">
@@ -369,6 +382,20 @@ async function carregarAnunciosHome() {
         .join("");
 
       const imgCapa = sanitizarImagemAnuncio(item.imagem_capa);
+      const temVideoCard = Boolean(item.video && item.video.url && item.video.destaque !== false);
+      const videoCardUrl = temVideoCard ? sanitizarImagemAnuncio(item.video.url) : "";
+      const videoCardPoster = temVideoCard ? sanitizarImagemAnuncio(item.video.poster || item.imagem_capa) : "";
+      const fotoPosicaoCard = escaparTextoAnuncio(item.foto_posicao || "");
+      const midiaCardHtml = temVideoCard
+        ? `<video autoplay muted loop playsinline preload="metadata" poster="${videoCardPoster}"
+                class="w-full h-full object-cover ${fotoPosicaoCard} bg-black">
+                <source src="${videoCardUrl}" type="video/mp4" />
+              </video>
+              <span class="absolute bottom-2.5 right-2.5 z-10 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
+                🎬 Vídeo em destaque
+              </span>`
+        : `<img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}" loading="lazy"
+                class="w-full h-full object-cover ${fotoPosicaoCard} group-hover:scale-105 transition duration-500" />`;
       const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
 
       return `
@@ -385,8 +412,7 @@ async function carregarAnunciosHome() {
                   ${escaparTextoAnuncio(item.categoria)}
                 </span>
               ` : ""}
-              <img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}" loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              ${midiaCardHtml}
             </a>
 
             <div class="p-5 space-y-3">
@@ -571,9 +597,10 @@ async function carregarDetalheAnuncio() {
       `).join("");
 
     const temVideo = Boolean(item.video && item.video.url);
+    const videoEmDestaque = Boolean(temVideo && item.video.destaque !== false);
     const videoUrlSeguro = temVideo ? sanitizarImagemAnuncio(item.video.url) : "";
     const videoPosterSeguro = temVideo ? sanitizarImagemAnuncio(item.video.poster || item.imagem_capa) : "";
-    const videoHtml = temVideo ? `
+    const videoHtml = (temVideo && !videoEmDestaque) ? `
       <!-- VÍDEO REAL DO ANÚNCIO -->
       <section id="videoAnuncio" class="space-y-4 scroll-mt-24">
         <div class="flex items-center justify-between gap-2 flex-wrap">
@@ -596,12 +623,13 @@ async function carregarDetalheAnuncio() {
       </section>
     ` : "";
 
+    const fotoPosicaoDetalhe = escaparTextoAnuncio(item.foto_posicao || "");
     const galeriaHtml = galeriaAtual.map((foto, idx) => `
       <figure class="group cursor-pointer rounded-2xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-md hover:shadow-xl hover:border-brand-yellow/60 transition"
         data-lightbox-index="${idx}">
         <div class="relative aspect-[4/3] bg-slate-200 dark:bg-slate-900 overflow-hidden">
           <img src="${sanitizarImagemAnuncio(foto.url)}" alt="${escaparTextoAnuncio(foto.legenda || item.titulo)}" loading="lazy"
-            class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            class="w-full h-full object-cover ${fotoPosicaoDetalhe} group-hover:scale-105 transition duration-500" />
           <span class="absolute bottom-2 right-2 w-8 h-8 rounded-full bg-slate-950/70 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
             <i data-lucide="maximize-2" class="w-4 h-4"></i>
           </span>
@@ -616,17 +644,28 @@ async function carregarDetalheAnuncio() {
       <!-- HERO DO ANÚNCIO -->
       <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] bg-slate-200 dark:bg-slate-900 cursor-pointer group" id="heroCoverTrigger">
+          <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] ${videoEmDestaque ? "bg-black flex items-center justify-center" : "bg-slate-200 dark:bg-slate-900 cursor-pointer group"}" ${videoEmDestaque ? "" : 'id="heroCoverTrigger"'}>
             ${item.badge_topo ? `
               <span class="absolute top-4 left-4 z-10 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-brand-yellow text-slate-950 shadow-lg">
                 ${escaparTextoAnuncio(item.badge_topo)}
               </span>
             ` : ""}
-            <img src="${sanitizarImagemAnuncio(item.imagem_capa)}" alt="${escaparTextoAnuncio(item.titulo)}"
-              class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
-            <span class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-950/75 text-white backdrop-blur">
-              <i data-lucide="images" class="w-3.5 h-3.5"></i> ${galeriaAtual.length} fotos${temVideo ? " + vídeo" : ""}
-            </span>
+            ${videoEmDestaque ? `
+              <video controls autoplay muted loop playsinline preload="metadata" poster="${videoPosterSeguro}"
+                class="w-full h-full max-h-[540px] object-contain bg-black">
+                <source src="${videoUrlSeguro}" type="video/mp4" />
+                Seu navegador não suporta a reprodução de vídeo HTML5.
+              </video>
+              <span class="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-950/75 text-brand-yellow backdrop-blur">
+                🎬 Vídeo em destaque
+              </span>
+            ` : `
+              <img src="${sanitizarImagemAnuncio(item.imagem_capa)}" alt="${escaparTextoAnuncio(item.titulo)}"
+                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
+              <span class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-950/75 text-white backdrop-blur">
+                <i data-lucide="images" class="w-3.5 h-3.5"></i> ${galeriaAtual.length} fotos${temVideo ? " + vídeo" : ""}
+              </span>
+            `}
           </div>
 
           <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">

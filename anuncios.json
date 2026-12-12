@@ -78,19 +78,21 @@
     "whatsapp_b64": "NTU2MTk4MTcwMDAwNQ==",
     "whatsapp_mensagem": "Olá Alex! Vi o anúncio verificado da Bicicleta Infantil Houston Aro 16 Azul na Alle Store (Rede de Amigos) e tenho interesse. Ainda está disponível?",
     "imagem_capa": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+    "foto_posicao": "object-top",
     "video": {
-      "url": "img/anuncios/bike-houston-aro16/video.mp4",
+      "url": "assets/bike-houston-aro16.mp4",
       "poster": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+      "destaque": true,
       "legenda": "Vídeo real mostrando a Bicicleta Infantil Houston Aro 16 em detalhes."
     },
     "galeria": [
       {
-        "url": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
-        "legenda": "Bicicleta em uso (Proporção real)"
-      },
-      {
         "url": "img/anuncios/bike-houston-aro16/05-lateral-direita.webp",
         "legenda": "Lateral Direita"
+      },
+      {
+        "url": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+        "legenda": "Bicicleta em uso (Proporção real)"
       },
       {
         "url": "img/anuncios/bike-houston-aro16/03-lateral-esquerda.webp",

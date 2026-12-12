@@ -239,9 +239,30 @@ function calcularRestante(isoExpira) {
     };
 }
 
-// Gera o HTML do bloco de oferta/cupom relâmpago com cronômetro regressivo
+// Gera o HTML do bloco de oferta/preço (com ou sem cronômetro relâmpago)
 function criarBlocoCupomRelampago(p) {
-    if (!p.expiraEm) return "";
+    const linkSeguro = sanitizarUrl(p.link);
+
+    // Bloco de preço padrão com desconto em destaque verde e preço anterior riscado (quando não há expiraEm)
+    if (!p.expiraEm) {
+        if (!p.precoPor) return "";
+        return `
+    <a href="${linkSeguro}" onclick="registrarClique('produto_preco', '${p.id}')" target="_blank" rel="noopener noreferrer"
+       class="block rounded-xl bg-slate-50 dark:bg-slate-900/70 hover:bg-emerald-50/60 dark:hover:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 transition px-3 py-2">
+      ${p.precoDe ? `
+        <div class="text-[11px] text-slate-400 line-through leading-none">
+          R$ ${escaparHtml(p.precoDe)}${p.precoDeCentavos ? `,${escaparHtml(p.precoDeCentavos)}` : ""}
+        </div>
+      ` : ""}
+      <div class="flex items-center flex-wrap gap-1.5 mt-1">
+        <span class="text-lg font-black tracking-tight text-slate-950 dark:text-white leading-none">R$ ${escaparHtml(p.precoPor)}</span>
+        ${p.desconto ? `<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md leading-none shadow-sm">${escaparHtml(p.desconto)}</span>` : ""}
+      </div>
+      ${p.textoCupom ? `<p class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 mt-1 leading-tight">${escaparHtml(p.textoCupom)}</p>` : ""}
+    </a>
+  `;
+    }
+
     const t = calcularRestante(p.expiraEm);
     if (t.expirado) {
         return `
@@ -252,7 +273,6 @@ function criarBlocoCupomRelampago(p) {
     `;
     }
 
-    const linkSeguro = sanitizarUrl(p.link);
     const faixaPreco = (p.precoPor && p.precoDe) ? `
     <a href="${linkSeguro}" onclick="registrarClique('produto_cupom', '${p.id}')" target="_blank" rel="noopener noreferrer"
        class="block bg-[#FFFCE8] hover:bg-[#FFF7D1] transition px-2.5 py-1.5 text-slate-900">
@@ -261,7 +281,7 @@ function criarBlocoCupomRelampago(p) {
       </div>
       <div class="flex items-center flex-wrap gap-1.5 mt-0.5">
         <span class="text-lg font-extrabold tracking-tight text-slate-950 leading-none">R$ ${escaparHtml(p.precoPor)}</span>
-        ${p.desconto ? `<span class="bg-[#FFE600] text-slate-950 text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm leading-none">${escaparHtml(p.desconto)}</span>` : ""}
+        ${p.desconto ? `<span class="bg-emerald-600 text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-sm leading-none">${escaparHtml(p.desconto)}</span>` : ""}
         <span class="text-[10px] font-bold text-[#00A650] leading-none">${escaparHtml(p.textoCupom || "com Cupom ›")}</span>
       </div>
     </a>
