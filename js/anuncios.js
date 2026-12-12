@@ -227,11 +227,12 @@ function renderizarHeroParceiro(parceiro) {
           ${badgeInf}
         </span>`;
 
+  const heroMediaHeight = parceiro.fotoFit ? "h-56 bg-black" : "h-48 bg-slate-900/60";
   heroEl.innerHTML = `
     <div class="space-y-3 animate-fade-up">
       ${temInstagram
-        ? `<a href="${instaSeguro}" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">${mediaInner}</a>`
-        : `<div class="relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group h-48">${mediaInner}</div>`
+        ? `<a href="${instaSeguro}" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</a>`
+        : `<div class="relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</div>`
       }
 
       <div class="space-y-1.5">
@@ -904,7 +905,7 @@ const parceirosVerificados = [
     descricao: "Resolva tudo online, zero dor de cabeça! Cotação gratuita e sem compromisso.",
     abrangencia: "100% Online • DF e Entorno",
     foto: "img/parceiros/evogard-logo.png",
-    fotoFit: "object-contain bg-black p-1",
+    fotoFit: "object-contain bg-black pt-9 pb-8 px-2",
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
     whatsappMensagem: "Olá Gustavo! Vim pela indicação da Alle Store e gostaria de uma cotação de proteção veicular.",
     seloTopo: "Parceiro Oficial Alle Store • Cotação Grátis",
