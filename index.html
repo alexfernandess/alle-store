@@ -153,15 +153,121 @@
         height: 32px;
       }
     }
+
+    /* ================= TEMA DE NATAL MODULAR (body.tema-natal) =================
+       Para desativar após 25/12, basta remover a classe "tema-natal" da tag <body>. */
+    .natal-topbar {
+      display: none;
+    }
+
+    body.tema-natal {
+      --natal-bg-escuro: #0B2924;
+      --natal-bg-grad: #0E5A3E;
+      --natal-dourado: #E5B84B;
+      --natal-carmim: #A30B2E;
+      --natal-card-bg: #FFFFFF;
+      --natal-borda-dourada: rgba(229, 184, 75, 0.55);
+      background-color: #F4F7F5;
+    }
+
+    html.dark body.tema-natal {
+      background-color: var(--natal-bg-escuro);
+    }
+
+    /* Faixa fina no topo visível exclusivamente com .tema-natal */
+    body.tema-natal .natal-topbar {
+      display: flex;
+      background: linear-gradient(90deg, var(--natal-bg-escuro) 0%, var(--natal-bg-grad) 50%, var(--natal-bg-escuro) 100%);
+      border-bottom: 1px solid var(--natal-borda-dourada);
+      color: #FFFFFF;
+    }
+
+    body.tema-natal .natal-topbar strong {
+      color: var(--natal-dourado);
+    }
+
+    /* Hero escuro Verde-Esmeralda Profundo -> Médio + destaques dourados */
+    body.tema-natal #heroRedeAmigosCard {
+      background: linear-gradient(160deg, var(--natal-bg-escuro) 0%, var(--natal-bg-grad) 100%) !important;
+      border-color: var(--natal-borda-dourada) !important;
+      box-shadow: 0 20px 40px -15px rgba(11, 41, 36, 0.55);
+    }
+
+    body.tema-natal #heroRedeAmigosCard h1 {
+      color: var(--natal-dourado);
+    }
+
+    /* Faixa VIP secundária harmonizada em verde-esmeralda escuro */
+    body.tema-natal .faixa-vip-topo {
+      background: var(--natal-bg-escuro) !important;
+      border-bottom-color: rgba(229, 184, 75, 0.35) !important;
+    }
+
+    /* Títulos premium com contraste AA/AAA (esmeralda profundo no claro, dourado no escuro) */
+    body.tema-natal #vitrineTitulo,
+    body.tema-natal #rede-amigos h2,
+    body.tema-natal #parceiros-verificados h3 {
+      color: var(--natal-bg-escuro);
+    }
+
+    html.dark body.tema-natal #vitrineTitulo,
+    html.dark body.tema-natal #rede-amigos h2,
+    html.dark body.tema-natal #parceiros-verificados h3 {
+      color: var(--natal-dourado);
+    }
+
+    /* Selos de desconto e urgência (% OFF / Chega antes do Natal) em Vermelho Carmim (#A30B2E) com texto branco (7.6:1 AAA) */
+    body.tema-natal #produtosGrid article span.bg-emerald-600,
+    body.tema-natal #produtosGrid article span.bg-red-600,
+    body.tema-natal #bentoGrid2x2 a span.bg-emerald-600,
+    body.tema-natal #bentoGrid2x2 a span.bg-red-600,
+    body.tema-natal #bentoTopOfertasStrip a span.bg-emerald-600,
+    body.tema-natal #bentoTopOfertasStrip a span.bg-red-600 {
+      background-color: var(--natal-carmim) !important;
+      color: #FFFFFF !important;
+      border: 1px solid rgba(229, 184, 75, 0.4);
+    }
+
+    /* Cards de produto: fundo branco limpo e borda sutil dourada no hover/focus */
+    body.tema-natal #produtosGrid article {
+      background-color: var(--natal-card-bg);
+      border-color: rgba(11, 41, 36, 0.12);
+    }
+
+    html.dark body.tema-natal #produtosGrid article {
+      background-color: #10241F;
+      border-color: rgba(229, 184, 75, 0.22);
+    }
+
+    body.tema-natal #produtosGrid article:hover,
+    body.tema-natal #produtosGrid article:focus-within,
+    body.tema-natal #bentoGrid2x2 a:hover,
+    body.tema-natal #bentoGrid2x2 a:focus-visible,
+    body.tema-natal #bentoTopOfertasStrip a:hover,
+    body.tema-natal #bentoTopOfertasStrip a:focus-visible,
+    body.tema-natal #bentoDestaquesCard:hover {
+      border-color: var(--natal-dourado) !important;
+      box-shadow: 0 12px 26px -10px rgba(11, 41, 36, 0.22), 0 0 0 1px var(--natal-borda-dourada) !important;
+    }
+
+    /* Borda dourada sutil nos badges de destaque do header/seções */
+    body.tema-natal header {
+      border-bottom-color: rgba(229, 184, 75, 0.35);
+    }
   </style>
 </head>
 
 <body
-  class="bg-slate-100 text-slate-900 dark:bg-brand-dark dark:text-slate-100 min-h-screen pb-32 md:pb-16 transition-colors duration-300">
+  class="tema-natal bg-slate-100 text-slate-900 dark:bg-brand-dark dark:text-slate-100 min-h-screen pb-32 md:pb-16 transition-colors duration-300">
+
+  <!-- FAIXA FINA ESPECIAL DE NATAL (VISÍVEL APENAS COM body.tema-natal) -->
+  <div class="natal-topbar items-center justify-center text-center text-[11px] sm:text-xs font-semibold py-1.5 px-4 gap-1.5 flex-wrap">
+    <span>🎄 <strong>Especial de Natal AlleStore</strong> • Ofertas verificadas com entrega antes do dia 25</span>
+  </div>
 
   <!-- FAIXA SUPERIOR DE NOVIDADES / GRUPO VIP -->
   <div
-    class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-amber-500/30 text-white text-center text-xs font-semibold py-2 px-4 flex items-center justify-center gap-2 flex-wrap">
+    class="faixa-vip-topo bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 border-b border-amber-500/30 text-white text-center text-xs font-semibold py-2 px-4 flex items-center justify-center gap-2 flex-wrap">
     <span class="inline-flex items-center gap-1 text-brand-yellow font-extrabold">
       <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> NOVIDADE:
     </span>
