@@ -198,6 +198,7 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
     heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
     heroAnuncioIndice = 0;
     clearInterval(heroAnuncioTimer);
+    heroAnuncioTimer = null;
 
     if (heroAnunciosLista.length === 0) {
         if (abaHeroRedeAmigos === "anuncios") renderizarHeroRedeAmigos(null);
@@ -208,21 +209,6 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
         renderizarHeroRedeAmigos(heroAnunciosLista[0]);
     } else {
         anuncioDestaqueHero = heroAnunciosLista[0];
-    }
-
-    if (heroAnunciosLista.length > 1) {
-        const heroEl = document.getElementById("heroRedeAmigosConteudo");
-        if (heroEl && heroEl.dataset.hoverBound !== "1") {
-            heroEl.dataset.hoverBound = "1";
-            heroEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
-            heroEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
-        }
-
-        heroAnuncioTimer = setInterval(() => {
-            if (heroAnuncioPausado || abaHeroRedeAmigos !== "anuncios" || heroAnunciosLista.length <= 1) return;
-            heroAnuncioIndice = (heroAnuncioIndice + 1) % heroAnunciosLista.length;
-            renderizarHeroRedeAmigos(heroAnunciosLista[heroAnuncioIndice]);
-        }, 7000);
     }
 }
 
