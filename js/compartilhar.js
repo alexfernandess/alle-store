@@ -6,12 +6,38 @@
 
 const PUBLICACOES_SEMANA = [
   {
+    dia: "Destaque de Hoje",
+    tema: "Robô Aspirador WAP W90 • 39% OFF",
+    texto: [
+      "https://meli.la/2YcNuob",
+      "",
+      "🤖 *ROBÔ ASPIRADOR WAP ROBOT W90 — 1º MAIS VENDIDO!* 🎄",
+      "",
+      "Varre, aspira e passa pano sozinho pra você ganhar tempo neste fim de ano:",
+      "✅ *De R$ 514,14 por R$ 312,71 no Pix (39% OFF)*",
+      "✅ Ou R$ 339,90 em outros meios",
+      "✅ *Bivolt (127/220V)* • Sensor antiqueda e obstáculos",
+      "✅ *Frete Grátis FULL* • 🎁 *Chega antes do Natal!*",
+      "✅ Loja Oficial 123 Comprou! (+100 mil vendidos • 4.6★)",
+      "",
+      "👉 Mais achados verificados na vitrine:",
+      "https://alletechstore.com.br",
+      "",
+      "⚠️ _Preço e estoque sujeitos a alteração a qualquer momento._",
+      "",
+      "Curtiu? Reaja com ❤️ e compartilhe com quem tá precisando!"
+    ].join("\n")
+  },
+  {
     dia: "Segunda-feira",
     tema: "Vitrine de Natal + SP",
     texto: [
       "🎄 *VITRINE DE NATAL ALLESTORE — DF • RJ • Em breve em SP!* ✨",
       "",
-      "Começando a semana com duas ofertas de peso selecionadas na nossa curadoria:",
+      "Começando a semana com ofertas de peso selecionadas na nossa curadoria:",
+      "",
+      "🤖 *Robô Aspirador WAP Robot W90 (3 em 1 • Bivolt)*",
+      "💰 *R$ 312,71 no Pix (39% OFF)* • FULL • Chega antes do Natal",
       "",
       "📺 *Smart TV QLED Toshiba 50\" FHD com Alexa*",
       "💰 *R$ 1.790* no Pix (Oferta verificada!)",
