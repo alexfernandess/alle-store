@@ -4,9 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Alle Store | Curadoria Multi-Loja, Achados &amp; Lista de Presentes</title>
+  <title>AlleStore | Ofertas e Serviços Verificados</title>
   <meta name="description"
-    content="Achados reais, notebooks, suplementos, setup de TI, casa e esporte com desconto no Mercado Livre, Magalu, Shopee e Amazon. Monte sua lista de presentes grátis!" />
+    content="Ofertas verificadas da semana e HUB de Parceiros de confiança. DF • RJ • Em breve em SP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://alletechstore.com.br/" />
+  <meta property="og:title" content="AlleStore — Conectando Pessoas às Melhores Ofertas" />
+  <meta property="og:description"
+    content="Ofertas verificadas da semana e HUB de Parceiros de confiança. DF • RJ • Em breve em SP." />
 
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G945EWPX2V"></script>
@@ -171,13 +176,22 @@
   <header
     class="sticky top-0 z-30 glass bg-white/90 dark:bg-brand-dark/90 border-b border-slate-200 dark:border-slate-800/80 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#" onclick="resetarFiltros(); return false;" class="flex items-center gap-2.5 shrink-0">
+      <a href="#" onclick="resetarFiltros(); return false;" class="flex items-center gap-2.5 min-w-0 shrink">
         <span
-          class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-yellow to-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow">A</span>
-        <div class="leading-none">
-          <span class="font-extrabold text-lg tracking-tight block">Alle <span
-              class="text-amber-500 dark:text-brand-yellow">Store</span></span>
-          <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Curadoria &amp; Listas</span>
+          class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-yellow to-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow shrink-0">A</span>
+        <div class="leading-none min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="font-extrabold text-base sm:text-lg tracking-tight">Alle<span
+                class="text-amber-500 dark:text-brand-yellow">Store</span></span>
+            <span
+              class="inline-flex items-center text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+              DF • RJ • Em breve SP
+            </span>
+          </div>
+          <span
+            class="text-[10px] text-slate-500 dark:text-slate-400 font-medium block truncate max-w-[180px] sm:max-w-[280px] lg:max-w-none mt-0.5">
+            Conectando pessoas a ofertas reais e parceiros de confiança
+          </span>
         </div>
       </a>
 
@@ -370,7 +384,7 @@
               onclick="trocarAbaHeroRedeAmigos('parceiros')"
               class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-bold py-2 px-2 rounded-lg text-emerald-100/85 hover:text-white hover:bg-white/10">
               <span>🤝</span>
-              <span>Serviços</span>
+              <span>HUB de Parceiros</span>
             </button>
           </div>
 
@@ -658,16 +672,16 @@
 
       <div id="anunciosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <!-- SUBSEÇÃO: PARCEIROS & SERVIÇOS VERIFICADOS -->
+      <!-- SUBSEÇÃO: HUB DE PARCEIROS -->
       <div id="parceiros-verificados" class="pt-6 border-t border-slate-200 dark:border-slate-800/80 space-y-4">
         <div class="space-y-1">
           <span
             class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow border border-amber-500/30">
-            🤝 Indicações de Confiança
+            🤝 Indicações de Confiança • DF • RJ • Em breve SP
           </span>
-          <h3 class="text-lg md:text-xl font-black tracking-tight">Parceiros &amp; Serviços Verificados</h3>
+          <h3 class="text-lg md:text-xl font-black tracking-tight">HUB de Parceiros</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-            Profissionais e especialistas recomendados pela curadoria da Alle Store com atendimento direto e benefícios
+            Profissionais e especialistas recomendados pela curadoria da AlleStore com atendimento direto e benefícios
             exclusivos.
           </p>
         </div>

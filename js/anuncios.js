@@ -201,6 +201,11 @@ function renderizarHeroParceiro(parceiro) {
   const instaSeguro = temInstagram ? parceiro.instagramUrl : "";
   const temCupom = Boolean(parceiro.cupom);
   const fotoFitCard = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
+  const destaquesCardHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+    .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">✓ ${escaparTextoAnuncio(d)}</span>`)
+    .join("");
+  const labelBtnWaCard = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
+  const gridExtrasCard = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
   const badgeSup = escaparTextoAnuncio(parceiro.badgeSuperior || `🛡️ ${parceiro.categoria || "Parceiro Verificado"}`);
   const badgeInf = escaparTextoAnuncio(parceiro.badgeInferior || `🌎 ${parceiro.abrangencia || "ONLINE"}`);
   const fotoFitHero = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
@@ -216,7 +221,7 @@ function renderizarHeroParceiro(parceiro) {
           onerror="this.classList.add('hidden'); this.previousElementSibling.previousElementSibling.previousElementSibling.classList.remove('hidden');"
           class="w-full h-full ${fotoFitHero} group-hover:scale-105 transition duration-500" />`
     : `<div class="w-full h-full bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 flex flex-col items-center justify-center gap-1.5 px-4 text-center">
-          <div class="w-14 h-14 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-2xl shadow-lg">🛡️</div>
+          <div class="w-14 h-14 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-2xl shadow-lg">${escaparTextoAnuncio(parceiro.iconeBanner || "🛡️")}</div>
           <p class="text-sm font-black tracking-wide uppercase text-white">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</p>
           <p class="text-[11px] font-semibold text-emerald-200/90">${escaparTextoAnuncio(parceiro.servico)}</p>
         </div>
@@ -226,6 +231,12 @@ function renderizarHeroParceiro(parceiro) {
         <span class="absolute bottom-2 right-2 z-10 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
           ${badgeInf}
         </span>`;
+
+  const destaquesHeroHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">✓ ${escaparTextoAnuncio(d)}</span>`)
+    .join("");
+  const labelBtnWaHero = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
+  const gridExtrasHero = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
 
   const heroMediaHeight = parceiro.fotoFit ? "h-56 bg-black" : "h-48 bg-slate-900/60";
   heroEl.innerHTML = `
@@ -248,6 +259,8 @@ function renderizarHeroParceiro(parceiro) {
           "${escaparTextoAnuncio(parceiro.descricao)}"
         </p>
 
+        ${destaquesHeroHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${destaquesHeroHtml}</div>` : ""}
+
         ${parceiro.badgeCupom ? `
           <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-brand-yellow">
             ${temCupom ? "🎟️" : "🛡️"} ${escaparTextoAnuncio(parceiro.badgeCupom)}
@@ -264,11 +277,11 @@ function renderizarHeroParceiro(parceiro) {
             data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
             class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>Falar no WhatsApp</span>
+            <span>${labelBtnWaHero}</span>
           </button>
         ` : ""}
         ${(temInstagram || temCupom) ? `
-          <div class="grid grid-cols-2 gap-2 mt-2">
+          <div class="grid ${gridExtrasHero} gap-2 mt-2">
             ${temInstagram ? `
               <a href="${instaSeguro}"
                 onclick="if (typeof registrarClique === 'function') registrarClique('hero_parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
@@ -283,7 +296,7 @@ function renderizarHeroParceiro(parceiro) {
                 data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
                 class="btn-copiar-cupom-hero inline-flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-brand-yellow border border-white/25 font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copiar Cupom</span>
+                <span>Copiar Cupom ${escaparTextoAnuncio(parceiro.cupom)}</span>
               </button>
             ` : ""}
           </div>
@@ -890,45 +903,83 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "ArrowRight") navegarLightbox(1);
 });
 
-// ================= PARCEIROS & SERVIÇOS VERIFICADOS (DATA-DRIVEN • ZERO TELEFONE/WHATSAPP) =================
+// ================= HUB DE PARCEIROS (DATA-DRIVEN • ZERO TELEFONE EM TEXTO PLANO) =================
 const parceirosVerificados = [
   {
     id: "gustavo-veloso-evogard-protecao-veicular",
     ativo: true,
-    nome: "Gustavo Veloso — Evogard Proteção Veicular",
+    nome: "Evogard Proteção Veicular (Gustavo)",
     marcaBanner: "Evogard Proteção Veicular",
+    iconeBanner: "🛡️",
     servico: "Especialista em Proteção Veicular (Carro e Moto)",
     categoria: "Proteção Veicular",
     badgeSuperior: "🛡️ PROTEÇÃO VEICULAR",
     badgeInferior: "🌐 100% Online • DF e Entorno",
     credencial: "Atendimento 100% Online • Carro e Moto • DF e Entorno",
-    descricao: "Resolva tudo online, zero dor de cabeça! Cotação gratuita e sem compromisso.",
+    descricao: "Reduza em até 30% o seu seguro com 1ª parcela só para 30 dias! Cotação gratuita e sem compromisso.",
+    destaques: [
+      "Reduza em até 30% o seu seguro",
+      "1ª parcela só para 30 dias"
+    ],
     abrangencia: "100% Online • DF e Entorno",
     foto: "img/parceiros/evogard-logo.png",
     fotoFit: "object-contain bg-black pt-9 pb-8 px-2",
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
-    whatsappMensagem: "Olá Gustavo! Vim pela indicação da Alle Store e gostaria de uma cotação de proteção veicular.",
-    seloTopo: "Parceiro Oficial Alle Store • Cotação Grátis",
-    cupom: "",
-    badgeCupom: "Parceiro Oficial Alle Store • Cotação Grátis"
+    whatsappMensagem: "Olá Gustavo! Vim pela indicação da AlleStore (cupom ALLESTORE) e gostaria de uma cotação de proteção veicular.",
+    whatsappBtnLabel: "Falar no WhatsApp",
+    seloTopo: "Parceiro Oficial AlleStore • Cotação Grátis",
+    cupom: "ALLESTORE",
+    badgeCupom: "Parceiro Oficial AlleStore • Cupom: ALLESTORE"
   },
   {
     id: "kelvis-lima-consultoria-fitness",
     ativo: true,
-    nome: "Kelvis Lima — Consultoria Fitness ONLINE",
-    servico: "Nutrição e Treinamento Físico • Pós-Graduado • Online Brasil e Exterior",
+    nome: "Kelvis Lima — Personal Trainer & Nutrição Online",
+    iconeBanner: "💪",
+    servico: "Treino e Nutrição personalizados • Online Brasil e Exterior",
     categoria: "Saúde & Fitness",
-    credencial: "Pós-Graduado em Nutrição e Ed. Física • Rede de Amigos",
-    descricao: "Te ajudo a transformar seu corpo de forma rápida e eficiente.",
+    credencial: "Pós-Graduado em Nutrição e Ed. Física • HUB de Parceiros",
+    descricao: "Te ajudo a transformar seu corpo de forma rápida e eficiente com acompanhamento individualizado.",
+    destaques: [
+      "Treino e Nutrição personalizados",
+      "Acompanhamento Online"
+    ],
     abrangencia: "ONLINE • Brasil e Exterior",
     foto: "img/parceiros/kelvis-lima.jpg",
     fotoPosicao: "object-[center_36%]",
     whatsappBase64: "NTU2MTk4NDI4ODgyNg==",
+    whatsappBtnLabel: "Falar no WhatsApp",
     instagramHandle: "@kellvisslima",
     instagramUrl: "https://instagram.com/kellvisslima",
-    seloTopo: "Parceiro Verificado • Indicação Alle Store",
+    seloTopo: "Parceiro Verificado • HUB AlleStore",
     cupom: "ALLESTORE",
-    badgeCupom: "Indicação Alle Store • Cupom: ALLESTORE"
+    badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
+  },
+  {
+    id: "capital-das-chaves-chaveiro-df",
+    ativo: true,
+    nome: "Capital das Chaves",
+    marcaBanner: "Capital das Chaves",
+    iconeBanner: "🔑",
+    servico: "Chaveiro Automotivo e Residencial",
+    categoria: "Chaveiro",
+    badgeSuperior: "🔑 CHAVEIRO VERIFICADO",
+    badgeInferior: "📍 Brasília, DF e Entorno",
+    credencial: "Atendimento em Brasília, DF e Entorno",
+    descricao: "Chaves simples, portas e portões, chaves de veículos (diversos modelos).",
+    destaques: [
+      "Chaves simples",
+      "Portas e portões",
+      "Chaves de veículos (diversos modelos)"
+    ],
+    abrangencia: "Brasília, DF e Entorno",
+    foto: "",
+    whatsappBase64: "NTU2MTk2MjM2MTcx",
+    whatsappMensagem: "Olá! Vim pela AlleStore e gostaria de um orçamento.",
+    whatsappBtnLabel: "Entrar em Contato",
+    seloTopo: "Parceiro Verificado • HUB AlleStore",
+    cupom: "",
+    badgeCupom: "Atendimento Direto • Brasília, DF e Entorno"
   }
 ];
 
@@ -1010,6 +1061,11 @@ function criarCardParceiro(parceiro) {
   const instaSeguro = temInstagram ? parceiro.instagramUrl : "";
   const temCupom = Boolean(parceiro.cupom);
   const fotoFitCard = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
+  const destaquesCardHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+    .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">✓ ${escaparTextoAnuncio(d)}</span>`)
+    .join("");
+  const labelBtnWaCard = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
+  const gridExtrasCard = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
 
   return `
     <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
@@ -1024,7 +1080,7 @@ function criarCardParceiro(parceiro) {
               class="w-full h-full ${fotoFitCard} group-hover:scale-105 transition duration-500" />
           ` : `
             <div class="w-full h-full flex flex-col items-center justify-center gap-2 px-5 text-center">
-              <div class="w-16 h-16 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-3xl shadow-lg">🛡️</div>
+              <div class="w-16 h-16 rounded-2xl bg-brand-yellow/15 border border-brand-yellow/40 flex items-center justify-center text-3xl shadow-lg">${escaparTextoAnuncio(parceiro.iconeBanner || "🛡️")}</div>
               <p class="text-base font-black tracking-wide uppercase text-white">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</p>
               <p class="text-xs font-semibold text-emerald-200/90">${escaparTextoAnuncio(parceiro.servico)}</p>
             </div>
@@ -1066,6 +1122,8 @@ function criarCardParceiro(parceiro) {
             "${escaparTextoAnuncio(parceiro.descricao)}"
           </p>
 
+          ${destaquesCardHtml ? `<div class="flex flex-wrap gap-1.5">${destaquesCardHtml}</div>` : ""}
+
           ${parceiro.badgeCupom ? `
             <div class="inline-flex items-center gap-1.5 text-[11px] font-bold text-amber-800 dark:text-amber-200 bg-amber-500/15 border border-amber-500/30 px-2.5 py-1 rounded-xl">
               <span>${temCupom ? "🎟️" : "🛡️"}</span>
@@ -1084,11 +1142,11 @@ function criarCardParceiro(parceiro) {
             data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
             class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow-md">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>Falar no WhatsApp</span>
+            <span>${labelBtnWaCard}</span>
           </button>
         ` : ""}
         ${(temInstagram || temCupom) ? `
-          <div class="grid grid-cols-2 gap-2 mt-2">
+          <div class="grid ${gridExtrasCard} gap-2 mt-2">
             ${temInstagram ? `
               <a href="${instaSeguro}"
                 onclick="if (typeof registrarClique === 'function') registrarClique('parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
@@ -1103,7 +1161,7 @@ function criarCardParceiro(parceiro) {
                 data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
                 class="btn-copiar-cupom-parceiro inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-brand-yellow border border-slate-700 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow">
                 <i data-lucide="copy" class="w-4 h-4"></i>
-                <span>Copiar Cupom</span>
+                <span>Copiar Cupom ${escaparTextoAnuncio(parceiro.cupom)}</span>
               </button>
             ` : ""}
           </div>
