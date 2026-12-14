@@ -6,6 +6,29 @@
 
 const PUBLICACOES_SEMANA = [
   {
+    dia: "Oferta do Dia (Seg)",
+    tema: "Cadeira Ergonômica Begonia Mesh • 66% OFF",
+    texto: [
+      "https://meli.la/2i3xjEz",
+      "",
+      "🪑 *CADEIRA ESCRITÓRIO ERGONÔMICA BEGONIA MESH — 66% OFF!* 🔥",
+      "",
+      "1º lugar em Cadeiras para Escritório em *Oferta do Dia* na Loja Oficial:",
+      "✅ *De R$ 299,99 por apenas R$ 100,99 (66% OFF)*",
+      "✅ Ou *12x de R$ 9,98*",
+      "✅ Encosto em tela Mesh respirável + base giratória cromada",
+      "✅ *+10 mil vendidos • 4.6★ (1.008 avaliações)*",
+      "✅ Entrega prevista antes do Natal (confira seu CEP)",
+      "",
+      "👉 Mais achados verificados na vitrine:",
+      "https://alletechstore.com.br",
+      "",
+      "⚠️ _Oferta do Dia: preço e estoque sujeitos a alteração a qualquer momento._",
+      "",
+      "Curtiu? Reaja com ❤️ e compartilhe com quem tá precisando!"
+    ].join("\n")
+  },
+  {
     dia: "Destaque de Hoje",
     tema: "Robô Aspirador WAP W90 • 39% OFF",
     texto: [
@@ -133,19 +156,32 @@ function escaparHtmlCompartilhar(texto) {
     .replace(/'/g, "&#39;");
 }
 
+function isModoAdminCompartilhar() {
+  try {
+    return new URLSearchParams(window.location.search).get("admin") === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
 function renderizarCentralCompartilhamentos() {
   const container = document.getElementById("shareHubLista");
   if (!container) return;
 
+  const mostrarDias = isModoAdminCompartilhar();
+
   container.innerHTML = PUBLICACOES_SEMANA.map((item, idx) => {
     const waHref = "https://wa.me/?text=" + encodeURIComponent(item.texto);
+    const badgeDiaHtml = mostrarDias
+      ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-brand-yellow/20 dark:text-brand-yellow">
+            📅 ${escaparHtmlCompartilhar(item.dia)}
+          </span>`
+      : "";
     return `
       <article class="rounded-2xl border border-slate-200 dark:border-slate-700/80 bg-white dark:bg-slate-900/90 p-4 shadow-sm space-y-3 min-w-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 dark:bg-brand-yellow/20 dark:text-brand-yellow">
-            📅 ${escaparHtmlCompartilhar(item.dia)}
-          </span>
-          <span class="text-xs font-bold text-slate-600 dark:text-slate-300 truncate">
+          ${badgeDiaHtml}
+          <span class="text-xs font-extrabold text-slate-800 dark:text-slate-100 truncate">
             ${escaparHtmlCompartilhar(item.tema)}
           </span>
         </div>
