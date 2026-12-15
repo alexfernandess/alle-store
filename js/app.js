@@ -845,6 +845,7 @@ function renderizarVitrine() {
     const contadorEl = document.getElementById("contadorResultados");
     const bentoSection = document.getElementById("bentoSection");
     const natalSection = document.getElementById("natalCardSection");
+    const destaqueDFSection = document.getElementById("destaqueOportunidadesDF");
     const filtroBar = document.getElementById("filtroAtivoBar");
     const filtroResumo = document.getElementById("filtroAtivoResumo");
 
@@ -859,6 +860,7 @@ function renderizarVitrine() {
     if (modoListaCompartilhada) {
         if (bentoSection) bentoSection.classList.add("hidden");
         if (natalSection) natalSection.classList.add("hidden");
+        if (destaqueDFSection) destaqueDFSection.classList.add("hidden");
         if (filtroBar) filtroBar.classList.add("hidden");
         filtrados = modoListaCompartilhada.itens
             .map(id => PRODUTOS.find(p => p.id === id))
@@ -866,6 +868,7 @@ function renderizarVitrine() {
         if (tituloEl) tituloEl.textContent = "Itens escolhidos na lista";
     } else {
         if (bentoSection) bentoSection.classList.toggle("hidden", temBuscaOuFiltro);
+        if (destaqueDFSection) destaqueDFSection.classList.toggle("hidden", temBuscaOuFiltro);
         const buscaNorm = normalizarTextoBusca(termoBusca);
         filtrados = PRODUTOS.filter(p => {
             const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;

@@ -313,14 +313,39 @@ function renderizarHeroParceiro(parceiro) {
 }
 
 function iniciarRotacaoHeroRedeAmigos(ativos) {
-  heroAnunciosLista = Array.isArray(ativos) ? ativos : [];
-  const parceirosAtivos = parceirosVerificados.filter(p => p && p.ativo);
-  // Ordem estratégica: Slide 1 = 1º Veículo/Bem (Bike Aro 16), Slides 2–3 = Serviços (Evogard, Kelvis), Slide 4+ = Demais Veículos/Bens
-  heroSlidesUnificados = [
-    ...(heroAnunciosLista.length > 0 ? [{ tipo: "anuncio", dados: heroAnunciosLista[0] }] : []),
-    ...parceirosAtivos.map(p => ({ tipo: "parceiro", dados: p })),
-    ...heroAnunciosLista.slice(1).map(a => ({ tipo: "anuncio", dados: a }))
+  const ordemAnuncios = [
+    "veiculo-onix-turbo-lt",
+    "bike-infantil-houston-aro-16-azul"
   ];
+  const listaBruta = Array.isArray(ativos) ? ativos : [];
+  heroAnunciosLista = [...listaBruta].sort((a, b) => {
+    const ia = ordemAnuncios.indexOf(a.id);
+    const ib = ordemAnuncios.indexOf(b.id);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+
+  const parceirosAtivos = parceirosVerificados.filter(p => p && p.ativo);
+  const buscarAnuncio = (id) => heroAnunciosLista.find(a => a.id === id);
+  const buscarParceiro = (id) => parceirosAtivos.find(p => p.id === id);
+
+  // Ordem estratégica exata (6 slides sem duplicidade):
+  // 1) Chevrolet Onix 2023 | 2) Evogard | 3) MH InfoStore | 4) Capital das Chaves | 5) Bike Houston Aro 16 | 6) Kelvis Lima
+  const slidesPrioritarios = [
+    { tipo: "anuncio", dados: buscarAnuncio("veiculo-onix-turbo-lt") },
+    { tipo: "parceiro", dados: buscarParceiro("gustavo-veloso-evogard-protecao-veicular") },
+    { tipo: "parceiro", dados: buscarParceiro("mh-infostore") },
+    { tipo: "parceiro", dados: buscarParceiro("capital-das-chaves-chaveiro-df") },
+    { tipo: "anuncio", dados: buscarAnuncio("bike-infantil-houston-aro-16-azul") },
+    { tipo: "parceiro", dados: buscarParceiro("kelvis-lima-consultoria-fitness") }
+  ].filter(s => Boolean(s.dados));
+
+  const idsIncluidos = new Set(slidesPrioritarios.map(s => `${s.tipo}:${s.dados.id}`));
+  const slidesExtras = [
+    ...heroAnunciosLista.map(a => ({ tipo: "anuncio", dados: a })),
+    ...parceirosAtivos.map(p => ({ tipo: "parceiro", dados: p }))
+  ].filter(s => !idsIncluidos.has(`${s.tipo}:${s.dados.id}`));
+
+  heroSlidesUnificados = [...slidesPrioritarios, ...slidesExtras];
   heroAnuncioIndice = 0;
   heroSlideAtual = 0;
   heroAnuncioPausadoManual = false;
@@ -336,6 +361,7 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
     return;
   }
 
+  // Abre sempre no Slide 1 (Chevrolet Onix 2023)
   exibirSlideHeroUnificado(0);
 
   if (heroSlidesUnificados.length > 1) {
@@ -344,6 +370,23 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
       cardEl.dataset.hoverBound = "1";
       cardEl.addEventListener("mouseenter", () => { heroAnuncioPausado = true; });
       cardEl.addEventListener("mouseleave", () => { heroAnuncioPausado = false; });
+
+      // Suporte nativo a swipe horizontal no mobile/touch
+      let touchStartX = 0;
+      let touchStartY = 0;
+      cardEl.addEventListener("touchstart", (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+      cardEl.addEventListener("touchend", (e) => {
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > Math.abs(dy)) {
+          alternarSlideHeroUnificado(dx < 0 ? 1 : -1, true);
+        }
+      }, { passive: true });
     }
 
     heroAnuncioTimer = setInterval(() => {
@@ -499,6 +542,7 @@ async function carregarAnunciosHome() {
     if (!resp.ok) throw new Error("Falha ao carregar anuncios.json");
     const lista = await resp.json();
     const ativos = Array.isArray(lista) ? lista.filter(item => item && item.ativo) : [];
+    _anunciosAtivosCache = ativos;
 
     iniciarRotacaoHeroRedeAmigos(ativos);
     if (!grid) return;
@@ -566,22 +610,38 @@ async function carregarAnunciosHome() {
               <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
                 ${escaparTextoAnuncio(item.descricao)}
               </p>
+
+              ${item.id === "veiculo-onix-turbo-lt" ? `
+                <button type="button" onclick="irParaEvogardOnix()"
+                  class="w-full text-left flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/35 text-[11px] font-bold text-amber-900 dark:text-amber-200 transition">
+                  <span>🛡️ Simule a Proteção Veicular Evogard para este Onix com cupom <strong>ALLESTORE</strong></span>
+                  <span class="shrink-0 font-black">→</span>
+                </button>
+              ` : ""}
             </div>
           </div>
 
-          <div class="px-5 pb-5 pt-1 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="px-5 pb-5 pt-1 space-y-2">
             <a href="${detalheUrl}"
-              class="inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-brand-yellow hover:bg-slate-800 dark:hover:bg-yellow-300 text-white dark:text-slate-950 font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow">
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-brand-yellow hover:bg-slate-800 dark:hover:bg-yellow-300 text-white dark:text-slate-950 font-extrabold text-xs py-2.5 px-3.5 rounded-xl transition shadow">
               <i data-lucide="images" class="w-4 h-4"></i>
               <span>Ver Galeria e Detalhes</span>
             </a>
-            <button type="button"
-              data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
-              data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
-              class="btn-wa-codificado inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow">
-              <i data-lucide="message-circle" class="w-4 h-4"></i>
-              <span>Tenho Interesse</span>
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button"
+                data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
+                data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
+                class="btn-wa-codificado inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Tenho Interesse</span>
+              </button>
+              <button type="button"
+                onclick="indicarAnuncioPorId('${escaparTextoAnuncio(item.id)}')"
+                class="inline-flex items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">
+                <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                <span>Indicar no Zap</span>
+              </button>
+            </div>
           </div>
         </article>
       `;
@@ -908,28 +968,28 @@ const parceirosVerificados = [
   {
     id: "gustavo-veloso-evogard-protecao-veicular",
     ativo: true,
-    nome: "Evogard Proteção Veicular (Gustavo)",
+    nome: "Evogard • Proteção Veicular Verificada",
     marcaBanner: "Evogard Proteção Veicular",
     iconeBanner: "🛡️",
-    servico: "Especialista em Proteção Veicular (Carro e Moto)",
+    servico: "Proteção Veicular (Carro e Moto) • 1ª parcela só para 30 dias",
     categoria: "Proteção Veicular",
     badgeSuperior: "🛡️ PROTEÇÃO VEICULAR",
     badgeInferior: "🌐 100% Online • DF e Entorno",
     credencial: "Atendimento 100% Online • Carro e Moto • DF e Entorno",
-    descricao: "Reduza em até 30% o seu seguro com 1ª parcela só para 30 dias! Cotação gratuita e sem compromisso.",
+    descricao: "A parcela do seu seguro aumentou? Envie a placa do seu veículo e descubra quanto você pode economizar. Valor personalizado por veículo, cotação gratuita e 1ª parcela só para 30 dias.",
     destaques: [
-      "Reduza em até 30% o seu seguro",
+      "Valor personalizado por veículo",
+      "Cotação gratuita e sem compromisso",
       "1ª parcela só para 30 dias"
     ],
     abrangencia: "100% Online • DF e Entorno",
     foto: "img/parceiros/evogard-logo.png",
     fotoFit: "object-contain bg-black pt-9 pb-8 px-2",
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
-    whatsappMensagem: "Olá Gustavo! Vim pela indicação da AlleStore (cupom ALLESTORE) e gostaria de uma cotação de proteção veicular.",
+    whatsappMensagem: "Olá Gustavo! Vim pela indicação da AlleStore e gostaria de enviar a placa do meu veículo para fazer uma cotação gratuita de proteção veicular.",
     whatsappBtnLabel: "Falar no WhatsApp",
     seloTopo: "Parceiro Oficial AlleStore • Cotação Grátis",
-    cupom: "ALLESTORE",
-    badgeCupom: "Parceiro Oficial AlleStore • Cupom: ALLESTORE"
+    badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   },
   {
     id: "kelvis-lima-consultoria-fitness",
@@ -980,8 +1040,136 @@ const parceirosVerificados = [
     seloTopo: "Parceiro Verificado • HUB AlleStore",
     cupom: "",
     badgeCupom: "Atendimento Direto • Brasília, DF e Entorno"
+  },
+  {
+    id: "mh-infostore",
+    ativo: true,
+    nome: "MH InfoStore (Edgar)",
+    marcaBanner: "MH InfoStore",
+    iconeBanner: "💻",
+    servico: "Assistência Técnica de Notebooks & Serviços Digitais • Brasília, DF",
+    categoria: "Assistência & Serviços Digitais",
+    badgeSuperior: "🛡️ PARCEIRO VERIFICADO • HUB ALLESTORE",
+    badgeInferior: "📍 Atendimento Presencial & WhatsApp • Brasília, DF",
+    credencial: "Atendimento Presencial & WhatsApp • Brasília, DF",
+    descricao: "Impressões rápidas pelo WhatsApp, emissão de documentos, certidões, currículos, plastificação, acessórios e manutenção/formatação de notebooks com atendimento ágil de confiança.",
+    destaques: [
+      "Assistência técnica e formatação (a partir de R$ 80)",
+      "Impressões via WhatsApp, xerox, plastificação e encadernação",
+      "2ª via CPF, Nada Consta (TJDF/PCDF/PF), currículos e contratos"
+    ],
+    abrangencia: "Atendimento Presencial & WhatsApp • Brasília, DF",
+    foto: "",
+    whatsappBase64: "NTU2MTk4MjE3MjgwOA==",
+    whatsappMensagem: "Olá, Edgar! Vim pelo portal AlleStore e gostaria de um atendimento.",
+    whatsappBtnLabel: "Falar no WhatsApp",
+    indicarMensagem: "💻📄 Olha essa indicação de confiança aqui no DF: *MH InfoStore* (manutenção de notebooks, formatação, impressões via WhatsApp e documentos). Vi no HUB de Parceiros da AlleStore: https://alletechstore.com.br/#hub-parceiros",
+    seloTopo: "PARCEIRO VERIFICADO • HUB ALLESTORE",
+    cupom: "ALLESTORE",
+    badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   }
 ];
+
+let _anunciosAtivosCache = [];
+
+async function indicarNoWhatsApp(titulo, textoMensagem, urlAncora, trackingId = "indicacao") {
+  if (typeof registrarClique === "function") {
+    registrarClique("indicar_zap", trackingId);
+  }
+  const msgFinal = String(textoMensagem || "").trim();
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: titulo || "AlleStore — Indicação Verificada",
+        text: msgFinal,
+        url: urlAncora || "https://alletechstore.com.br"
+      });
+      return;
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+    }
+  }
+  const waUrl = `https://wa.me/?text=${encodeURIComponent(msgFinal)}`;
+  window.open(waUrl, "_blank", "noopener,noreferrer");
+}
+
+function indicarOnixDestaque() {
+  const texto = [
+    "🚗🔥 *OPORTUNIDADE VERIFICADA NO DF — CHEVROLET ONIX 2023!* 🛡️",
+    "",
+    "Olha esse carro de procedência na *Rede de Amigos da AlleStore*:",
+    "• *Chevrolet Onix 2023 1.0 Turbo LT Automático*",
+    "• *BAIXOU:* de ~R$ 71.990~ por *R$ 69.900,00*",
+    "• *Única dona* • *52.584 km* • *IPVA 2026 Pago*",
+    "• *Garantia de fábrica de 10 anos na correia dentada*",
+    "",
+    "👉 Veja fotos e detalhes direto no portal:",
+    "https://alletechstore.com.br/#rede-amigos"
+  ].join("\n");
+  indicarNoWhatsApp("Chevrolet Onix 2023 — Rede de Amigos AlleStore", texto, "https://alletechstore.com.br/#rede-amigos", "onix_destaque");
+}
+
+function indicarAnuncioPorId(anuncioId) {
+  if (anuncioId === "veiculo-onix-turbo-lt") {
+    indicarOnixDestaque();
+    return;
+  }
+  const item = _anunciosAtivosCache.find(a => a && a.id === anuncioId);
+  const titulo = item ? item.titulo : "Oportunidade Verificada";
+  const preco = item && item.preco ? ` por *${item.preco}*` : "";
+  const subtitulo = item && item.subtitulo ? `\n• ${item.subtitulo}` : "";
+  const texto = [
+    `🛡️ *INDICAÇÃO REDE DE AMIGOS • ALLESTORE!*`,
+    "",
+    `Dá uma olhada nessa oportunidade verificada:${subtitulo}`,
+    `✅ *${titulo}*${preco}`,
+    "",
+    "👉 Veja fotos, vídeo e detalhes no portal:",
+    "https://alletechstore.com.br/#rede-amigos"
+  ].join("\n");
+  indicarNoWhatsApp(`${titulo} — AlleStore`, texto, "https://alletechstore.com.br/#rede-amigos", anuncioId || "anuncio");
+}
+
+function indicarParceiroPorId(parceiroId) {
+  const parceiro = parceirosVerificados.find(p => p && p.id === parceiroId);
+  const nome = parceiro ? parceiro.nome : "Parceiro Verificado";
+  const servico = parceiro ? parceiro.servico : "Serviço verificado no DF";
+  const texto = (parceiro && parceiro.indicarMensagem) || [
+    `🤝 *INDICAÇÃO VERIFICADA — HUB DE PARCEIROS ALLESTORE!* 🛡️`,
+    "",
+    `Te recomendo conhecer *${nome}*:`,
+    `✅ ${servico}`,
+    `🎟️ Fale que veio pela *AlleStore* (cupom *ALLESTORE*)`,
+    "",
+    "👉 Fale direto pelo portal:",
+    "https://alletechstore.com.br/#hub-parceiros"
+  ].join("\n");
+  indicarNoWhatsApp(`${nome} — HUB de Parceiros AlleStore`, texto, "https://alletechstore.com.br/#hub-parceiros", parceiroId || "parceiro");
+}
+
+function irParaEvogardOnix() {
+  if (typeof registrarClique === "function") {
+    registrarClique("cross_sell_onix_evogard", "veiculo-onix-turbo-lt");
+  }
+  const cardEvogard = document.querySelector('[data-parceiro-card="gustavo-veloso-evogard-protecao-veicular"]');
+  if (cardEvogard) {
+    cardEvogard.scrollIntoView({ behavior: "smooth", block: "center" });
+    cardEvogard.classList.add("ring-4", "ring-brand-yellow", "ring-offset-2", "dark:ring-offset-slate-950");
+    setTimeout(() => {
+      cardEvogard.classList.remove("ring-4", "ring-brand-yellow", "ring-offset-2", "dark:ring-offset-slate-950");
+    }, 2600);
+    return;
+  }
+  const evogard = parceirosVerificados.find(p => p.id === "gustavo-veloso-evogard-protecao-veicular");
+  if (evogard && evogard.whatsappBase64) {
+    abrirWhatsAppParceiro(
+      evogard.whatsappBase64,
+      evogard.nome,
+      "ALLESTORE",
+      "Olá Gustavo! Vi o Chevrolet Onix 2023 na Rede de Amigos da AlleStore (cupom ALLESTORE) e gostaria de simular a proteção veicular Evogard para ele."
+    );
+  }
+}
 
 function abrirWhatsAppParceiro(base64, nomeParceiro, cupom, mensagemPersonalizada = "") {
   if (!base64) return;
@@ -1068,7 +1256,7 @@ function criarCardParceiro(parceiro) {
   const gridExtrasCard = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
 
   return `
-    <article class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
+    <article data-parceiro-card="${escaparTextoAnuncio(parceiro.id)}" class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
       <div>
         <div class="relative h-56 bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 overflow-hidden">
           ${temFoto ? `
@@ -1134,17 +1322,25 @@ function criarCardParceiro(parceiro) {
       </div>
 
       <div class="px-5 pb-5 pt-1">
-        ${parceiro.whatsappBase64 ? `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          ${parceiro.whatsappBase64 ? `
+            <button type="button"
+              data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
+              data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
+              data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+              data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
+              class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>${labelBtnWaCard}</span>
+            </button>
+          ` : ""}
           <button type="button"
-            data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
-            data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
-            data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-            data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
-            class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-3 px-3.5 rounded-xl transition shadow-md">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>${labelBtnWaCard}</span>
+            onclick="indicarParceiroPorId('${escaparTextoAnuncio(parceiro.id)}')"
+            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Indicar no Zap</span>
           </button>
-        ` : ""}
+        </div>
         ${(temInstagram || temCupom) ? `
           <div class="grid ${gridExtrasCard} gap-2 mt-2">
             ${temInstagram ? `
@@ -1188,6 +1384,7 @@ function renderizarParceirosVerificados() {
 // Inicialização automática conforme a página
 document.addEventListener("DOMContentLoaded", () => {
   atualizarEstiloAbasHero();
+  vincularBotoesWhatsAppParceiro(document);
   carregarAnunciosHome();
   renderizarParceirosVerificados();
   carregarDetalheAnuncio();
