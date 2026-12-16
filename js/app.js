@@ -899,7 +899,7 @@ function renderizarVitrine() {
             setup: "💻 Notebooks & Setup",
             suplementos: "💪 Suplementos",
             casa: "🏠 Casa & Decor",
-            esporte: "⚽ Esporte",
+            esporte: "🥊 Esporte & Lutas",
             mobile: "📱 Smartphones"
         };
         const baseTitulo = nomesCat[categoriaAtual] || "Catálogo de Achados";
