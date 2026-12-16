@@ -11,23 +11,23 @@ const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda
 const LOJAS_CONFIG = {
     ml: {
         nome: "Mercado Livre",
-        badgeClass: "bg-yellow-400 text-slate-950",
-        btnClass: "bg-green-600 hover:bg-green-500 text-white"
+        badgeClass: "bg-[#EAD7A1] text-slate-900 border border-[#D8C080]",
+        btnClass: "bg-[#3F7F6B] hover:bg-[#346B5A] text-white"
     },
     magalu: {
         nome: "Magalu",
-        badgeClass: "bg-blue-600 text-white",
-        btnClass: "bg-blue-600 hover:bg-blue-500 text-white"
+        badgeClass: "bg-[#4A688A] text-white",
+        btnClass: "bg-[#4A688A] hover:bg-[#3E5775] text-white"
     },
     shopee: {
         nome: "Shopee",
-        badgeClass: "bg-orange-600 text-white",
-        btnClass: "bg-orange-600 hover:bg-orange-500 text-white"
+        badgeClass: "bg-[#B06B52] text-white",
+        btnClass: "bg-[#B06B52] hover:bg-[#9A5C46] text-white"
     },
     amazon: {
         nome: "Amazon",
-        badgeClass: "bg-slate-900 text-amber-400 border border-amber-400/40",
-        btnClass: "bg-amber-500 hover:bg-amber-400 text-slate-950"
+        badgeClass: "bg-slate-800 text-[#EAD7A1] border border-[#D8B86A]/35",
+        btnClass: "bg-[#D8B86A] hover:bg-[#C6A558] text-slate-900"
     }
 };
 

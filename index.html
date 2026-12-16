@@ -40,11 +40,11 @@
         extend: {
           colors: {
             brand: {
-              yellow: '#E5B84B',
-              amber: '#D4A336',
-              dark: '#0B1120',
-              panel: '#111827',
-              card: '#131C31'
+              yellow: '#D8B86A',
+              amber: '#C6A558',
+              dark: '#0F1622',
+              panel: '#151D2B',
+              card: '#182232'
             }
           }
         }
@@ -154,31 +154,97 @@
       }
     }
 
-    /* ================= DESIGN SYSTEM ALLESTORE (PALETA SUAVIZADA & CONFORTÁVEL) ================= */
+    /* ================= DESIGN SYSTEM ALLESTORE (PALETA DESSATURADA & DESCANSADA) ================= */
     :root {
-      --ds-nav-bg: #131921;
-      --ds-subnav-bg: #1E293B;
-      --ds-gold: #E5B84B;
-      --ds-gold-hover: #D4A336;
-      --ds-gold-soft-bg: rgba(229, 184, 75, 0.14);
-      --ds-gold-soft-text: #F6DC8C;
-      --ds-gold-soft-border: rgba(229, 184, 75, 0.26);
-      --ds-search-btn: #E5B84B;
-      --ds-search-btn-hover: #D4A336;
-      --ds-deal-red: #BE4B62;
-      --ds-emerald-action: #2FA87C;
-      --ds-emerald-action-hover: #248F68;
-      --ds-page-bg: #F6F7F9;
+      --ds-nav-bg: #1B222C;
+      --ds-subnav-bg: #252E3B;
+      --ds-gold: #D8B86A;
+      --ds-gold-hover: #C6A558;
+      --ds-gold-soft-bg: rgba(216, 184, 106, 0.14);
+      --ds-gold-soft-text: #EAD7A1;
+      --ds-gold-soft-border: rgba(216, 184, 106, 0.24);
+      --ds-search-btn: #D8B86A;
+      --ds-search-btn-hover: #C6A558;
+      --ds-deal-red: #9E4F5D;
+      --ds-deal-red-hover: #8A4350;
+      --ds-blue-muted: #4A688A;
+      --ds-blue-muted-hover: #3E5775;
+      --ds-orange-muted: #B06B52;
+      --ds-emerald-action: #3F7F6B;
+      --ds-emerald-action-hover: #346B5A;
+      --ds-page-bg: #F5F6F8;
       --ds-card-bg: #FFFFFF;
-      /* 4 Cards da Primeira Dobra: tons ainda mais suaves, foscos e acinzentados */
-      --ds-bento-hub-from: #243B34;
-      --ds-bento-hub-to: #1E312B;
-      --ds-bento-magenta-from: #613845;
-      --ds-bento-magenta-to: #502D38;
-      --ds-bento-green-from: #264740;
-      --ds-bento-green-to: #1F3B35;
-      --ds-bento-royal-from: #293D57;
-      --ds-bento-royal-to: #213248;
+      /* 4 Cards da Primeira Dobra: baixa saturação (tons ardósia-foscos suaves) */
+      --ds-bento-hub-from: #2B3B36;
+      --ds-bento-hub-to: #23302C;
+      --ds-bento-magenta-from: #4E3840;
+      --ds-bento-magenta-to: #3E2C33;
+      --ds-bento-green-from: #2F433E;
+      --ds-bento-green-to: #263632;
+      --ds-bento-royal-from: #2D3B4A;
+      --ds-bento-royal-to: #24303C;
+    }
+
+    /* Suavização global de classes utilitárias saturadas (verde, vermelho, azul, laranja, amarelo) */
+    .bg-green-600,
+    .bg-green-500,
+    .bg-emerald-600,
+    .bg-emerald-500,
+    .bg-\[\#10B981\],
+    .bg-\[\#059669\] {
+      background-color: var(--ds-emerald-action) !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-green-600:hover,
+    .bg-emerald-600:hover,
+    .bg-emerald-500:hover,
+    .bg-\[\#10B981\]:hover,
+    .bg-\[\#059669\]:hover {
+      background-color: var(--ds-emerald-action-hover) !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-red-600,
+    .bg-red-700 {
+      background-color: var(--ds-deal-red) !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-blue-600,
+    .bg-blue-500 {
+      background-color: var(--ds-blue-muted) !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-orange-600,
+    .bg-orange-500 {
+      background-color: var(--ds-orange-muted) !important;
+      color: #FFFFFF !important;
+    }
+
+    .bg-amber-500,
+    .bg-\[\#EAB308\] {
+      background-color: var(--ds-gold) !important;
+      color: #0F172A !important;
+    }
+
+    .text-red-600 {
+      color: var(--ds-deal-red) !important;
+    }
+
+    .text-emerald-700,
+    .text-green-600 {
+      color: #346B5A !important;
+    }
+
+    .text-blue-700,
+    .text-blue-600 {
+      color: var(--ds-blue-muted) !important;
+    }
+
+    .text-orange-600 {
+      color: #9A5C46 !important;
     }
 
     /* Header Double-Deck Escuro Estilo Amazon */
@@ -301,7 +367,7 @@
     .btn-wa-parceiro,
     .btn-acao-verde-suave {
       background-color: var(--ds-emerald-action) !important;
-      color: #052E16 !important;
+      color: #FFFFFF !important;
       transition: background-color 0.2s ease, transform 0.15s ease !important;
     }
 
@@ -327,12 +393,12 @@
     }
 
     body.tema-natal {
-      --natal-bg-escuro: #0B2924;
-      --natal-bg-grad: #0E5A3E;
-      --natal-dourado: #E5B84B;
-      --natal-carmim: #CC0C39;
+      --natal-bg-escuro: #23302C;
+      --natal-bg-grad: #2C3E39;
+      --natal-dourado: #D8B86A;
+      --natal-carmim: #9E4F5D;
       --natal-card-bg: #FFFFFF;
-      --natal-borda-dourada: rgba(229, 184, 75, 0.55);
+      --natal-borda-dourada: rgba(216, 184, 106, 0.35);
       background-color: var(--ds-page-bg);
     }
 
@@ -878,9 +944,9 @@
 
     <!-- ================= CARD DE NATAL ESTILO AMAZON (PANETONES & PRESENTES ATÉ R$ 100) ================= -->
     <section id="natalCardSection"
-      class="relative overflow-hidden rounded-3xl bg-white dark:bg-brand-card border-2 border-red-500/25 dark:border-red-500/30 shadow-xl">
+      class="relative overflow-hidden rounded-3xl bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-800 shadow-md">
       <div
-        class="bg-gradient-to-r from-red-700 via-red-600 to-emerald-700 px-5 py-4 text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
+        class="bg-gradient-to-r from-[#4E3840] via-[#3B383E] to-[#2B3B36] px-5 py-4 text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="space-y-1">
           <span
             class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-amber-200">
@@ -954,7 +1020,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         <!-- Destaque Rede de Amigos: Chevrolet Onix 2023 -->
         <article id="destaqueOnixCard"
-          class="lg:col-span-6 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#0b2239] via-[#0d2f36] to-[#0f3d2e] text-white border border-emerald-400/30 shadow-xl p-4 sm:p-5 flex flex-col justify-between gap-4">
+          class="lg:col-span-6 relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#2B3642] via-[#28383A] to-[#273833] text-white border border-slate-400/20 shadow-md p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div class="space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <span
@@ -1623,8 +1689,8 @@
 
   <script src="js/wishlist.js?v=20261204c"></script>
   <script src="js/bot.js?v=20261204c"></script>
-  <script src="js/app.js?v=20261215c"></script>
-  <script src="js/anuncios.js?v=20261215e"></script>
+  <script src="js/app.js?v=20261215d"></script>
+  <script src="js/anuncios.js?v=20261215f"></script>
   <script src="js/compartilhar.js?v=20261215d"></script>
 </body>
 

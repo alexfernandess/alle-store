@@ -205,7 +205,7 @@ function renderizarHeroParceiro(parceiro) {
       .join("");
 
     heroEl.innerHTML = `
-      <div class="animate-fade-up rounded-2xl bg-gradient-to-b from-[#0D3222]/95 via-[#0A2619]/95 to-[#081F14]/95 border border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_14px_30px_rgba(0,0,0,0.32)] p-4 sm:p-5 space-y-4">
+      <div class="animate-fade-up rounded-2xl bg-gradient-to-b from-[#2B3B36]/95 to-[#23302C]/95 border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.22)] p-4 sm:p-5 space-y-4">
         <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
           <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
           <span>${escaparTextoAnuncio(parceiro.seloTopo || "PARCEIRO VERIFICADO • ALLESTORE")}</span>
@@ -364,7 +364,7 @@ function renderizarHeroParceiro(parceiro) {
               <a href="${instaSeguro}"
                 onclick="if (typeof registrarClique === 'function') registrarClique('hero_parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
                 target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
+                class="inline-flex items-center justify-center gap-1.5 bg-[#7A5268] hover:bg-[#684558] text-white font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-sm">
                 <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
                 <span>Instagram</span>
               </a>
@@ -1333,7 +1333,7 @@ function criarCardParceiro(parceiro) {
 
     return `
       <article data-parceiro-card="${escaparTextoAnuncio(parceiro.id)}"
-        class="rounded-3xl bg-gradient-to-b from-[#0D3222] via-[#0A2619] to-[#081F14] border border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_16px_32px_rgba(0,0,0,0.22)] p-5 sm:p-6 flex flex-col justify-between gap-5 text-white">
+        class="rounded-3xl bg-gradient-to-b from-[#2B3B36] to-[#23302C] border border-slate-700/50 shadow-md p-5 sm:p-6 flex flex-col justify-between gap-5 text-white">
         <div class="space-y-4">
           <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
             <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
@@ -1508,7 +1508,7 @@ function criarCardParceiro(parceiro) {
               <a href="${instaSeguro}"
                 onclick="if (typeof registrarClique === 'function') registrarClique('parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
                 target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:brightness-110 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+                class="inline-flex items-center justify-center gap-1.5 bg-[#7A5268] hover:bg-[#684558] text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
                 <i data-lucide="instagram" class="w-4 h-4"></i>
                 <span>Instagram</span>
               </a>
