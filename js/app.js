@@ -707,6 +707,10 @@ function renderizarPaginaBento2x2() {
         const linkSeguro = sanitizarUrl(p.link);
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
         const badgeOff = extrairBadgeDescontoAmazon(p);
+        const precoNum = extrairPrecoNumerico(p);
+        const precoTxt = p.precoPor
+            ? `R$ ${p.precoPor}`
+            : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : "");
         return `
       <a href="${linkSeguro}" onclick="registrarClique('bento_2x2', '${p.id}')" target="_blank" rel="noopener noreferrer"
          class="group rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between hover:border-brand-yellow transition">
@@ -714,7 +718,10 @@ function renderizarPaginaBento2x2() {
           <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" class="max-h-14 object-contain group-hover:scale-105 transition" />
         </div>
         <div class="mt-1.5 space-y-1 text-left">
-          <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+          <div class="flex items-center flex-wrap gap-1">
+            <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+            ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[11px] font-black text-slate-900 dark:text-white leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+          </div>
           <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
         </div>
       </a>
