@@ -40,8 +40,8 @@
         extend: {
           colors: {
             brand: {
-              yellow: '#FFE600',
-              amber: '#F59E0B',
+              yellow: '#EAB308',
+              amber: '#D97706',
               dark: '#0B1120',
               panel: '#111827',
               card: '#131C31'
@@ -154,21 +154,31 @@
       }
     }
 
-    /* ================= DESIGN SYSTEM ALLESTORE (INSPIRAÇÃO BENTO AMAZON) ================= */
+    /* ================= DESIGN SYSTEM ALLESTORE (PALETA SUAVIZADA & CONFORTÁVEL) ================= */
     :root {
       --ds-nav-bg: #131921;
-      --ds-subnav-bg: #232F3E;
-      --ds-search-btn: #FEBD69;
-      --ds-search-btn-hover: #F3A847;
-      --ds-deal-red: #CC0C39;
+      --ds-subnav-bg: #1E293B;
+      --ds-gold: #EAB308;
+      --ds-gold-hover: #CA8A04;
+      --ds-gold-soft-bg: rgba(234, 179, 8, 0.16);
+      --ds-gold-soft-text: #FDE047;
+      --ds-gold-soft-border: rgba(234, 179, 8, 0.30);
+      --ds-search-btn: #EAB308;
+      --ds-search-btn-hover: #CA8A04;
+      --ds-deal-red: #B91C3C;
+      --ds-emerald-action: #10B981;
+      --ds-emerald-action-hover: #059669;
       --ds-page-bg: #F3F5F7;
       --ds-card-bg: #FFFFFF;
-      --ds-bento-magenta-from: #A30B52;
-      --ds-bento-magenta-to: #7E083E;
-      --ds-bento-green-from: #006B4E;
-      --ds-bento-green-to: #054A36;
-      --ds-bento-royal-from: #003B95;
-      --ds-bento-royal-to: #00215C;
+      /* 4 Cards da Primeira Dobra: tons profundos, foscos e levemente dessaturados */
+      --ds-bento-hub-from: #122B22;
+      --ds-bento-hub-to: #0D2019;
+      --ds-bento-magenta-from: #3B1622;
+      --ds-bento-magenta-to: #2C101A;
+      --ds-bento-green-from: #11332B;
+      --ds-bento-green-to: #0C251F;
+      --ds-bento-royal-from: #13233A;
+      --ds-bento-royal-to: #0D192B;
     }
 
     /* Header Double-Deck Escuro Estilo Amazon */
@@ -186,23 +196,49 @@
 
     /* Garante contraste branco nítido nos botões da sub-barra mesmo após atualizarBotoesFiltro() */
     .subnav-amazon .cat-btn:not(.bg-brand-yellow) {
-      color: #F1F5F9 !important;
+      color: #E2E8F0 !important;
     }
 
     .subnav-amazon .cat-btn:not(.bg-brand-yellow):hover {
-      background-color: rgba(255, 255, 255, 0.12) !important;
+      background-color: rgba(255, 255, 255, 0.10) !important;
       color: #FFFFFF !important;
     }
 
     .subnav-amazon .cat-btn.bg-brand-yellow {
-      background-color: var(--ds-search-btn) !important;
+      background-color: var(--ds-gold) !important;
       color: #0F172A !important;
     }
 
-    /* Card 1 Bento (2x2 "Pra você") — Fundo Vinho/Magenta com 4 subcards brancos e badges #CC0C39 */
+    /* Contraste corrigido para "Presentes até R$ 100" na barra superior escura */
+    .subnav-amazon .price-filter-btn {
+      background-color: rgba(244, 63, 94, 0.16) !important;
+      color: #FFE4E6 !important;
+      border: 1px solid rgba(244, 63, 94, 0.34) !important;
+    }
+
+    .subnav-amazon .price-filter-btn:hover {
+      background-color: rgba(244, 63, 94, 0.26) !important;
+      color: #FFFFFF !important;
+    }
+
+    .subnav-amazon .price-filter-btn.bg-red-600 {
+      background-color: rgba(225, 29, 72, 0.85) !important;
+      color: #FFFFFF !important;
+      border-color: rgba(251, 113, 133, 0.55) !important;
+    }
+
+    /* Selos secundários dourados suaves */
+    .badge-dourado-suave {
+      background-color: var(--ds-gold-soft-bg) !important;
+      color: var(--ds-gold-soft-text) !important;
+      border: 1px solid var(--ds-gold-soft-border) !important;
+    }
+
+    /* Card 1 Bento (2x2 "Ofertas do Natal • Pra você") — Bordô/Vinho fosco e descansado */
     #bentoDestaquesCard {
       background: linear-gradient(160deg, var(--ds-bento-magenta-from) 0%, var(--ds-bento-magenta-to) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(244, 114, 182, 0.18) !important;
+      box-shadow: 0 14px 28px -12px rgba(28, 9, 16, 0.42) !important;
       color: #FFFFFF !important;
     }
 
@@ -211,27 +247,27 @@
     }
 
     #bentoDestaquesCard #bento2x2Subtitulo {
-      color: #FDE7F0 !important;
+      color: #FBCFE8 !important;
     }
 
     #bentoDestaquesCard #bento2x2Controles button {
-      background-color: rgba(255, 255, 255, 0.22) !important;
+      background-color: rgba(255, 255, 255, 0.14) !important;
       color: #FFFFFF !important;
     }
 
     #bentoDestaquesCard #bento2x2Controles button:hover {
-      background-color: var(--ds-search-btn) !important;
+      background-color: var(--ds-gold) !important;
       color: #0F172A !important;
     }
 
     #bentoDestaquesCard #bento2x2Controles .w-3\.5 {
-      background-color: #FFFFFF !important;
+      background-color: #FDE047 !important;
     }
 
     #bentoDestaquesCard #bentoGrid2x2 > a {
       background-color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.9) !important;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+      border-color: rgba(255, 255, 255, 0.85) !important;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
     #bentoDestaquesCard #bentoGrid2x2 > a span.line-clamp-2 {
@@ -246,20 +282,36 @@
       border-radius: 0.375rem;
     }
 
-    /* Card 2 Bento (Natal & Até R$ 100) — Fundo Verde Pinheiro vibrante */
+    /* Card 2 Bento (Natal & Até R$ 100) — Verde-Esmeralda profundo e fosco */
     #bentoNatalCard {
       background: linear-gradient(160deg, var(--ds-bento-green-from) 0%, var(--ds-bento-green-to) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      border: 1px solid rgba(52, 211, 153, 0.18) !important;
+      box-shadow: 0 14px 28px -12px rgba(7, 24, 19, 0.42) !important;
     }
 
-    /* Card 3 Bento (Lojas Oficiais & VIP) — Fundo Azul Royal vibrante */
+    /* Card 3 Bento (Lojas Oficiais & VIP) — Azul-Marinho profundo e fosco */
     #bentoLojasCard {
       background: linear-gradient(160deg, var(--ds-bento-royal-from) 0%, var(--ds-bento-royal-to) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      border: 1px solid rgba(96, 165, 250, 0.18) !important;
+      box-shadow: 0 14px 28px -12px rgba(9, 18, 32, 0.42) !important;
       color: #FFFFFF !important;
     }
 
-    /* Badges de desconto estilo Amazon (#CC0C39) em toda a faixa Top Ofertas e Vitrine */
+    /* Suavização harmônica dos botões verdes de ação (WhatsApp e Grupo VIP) */
+    .btn-wa-parceiro,
+    .btn-acao-verde-suave {
+      background-color: var(--ds-emerald-action) !important;
+      color: #052E16 !important;
+      transition: background-color 0.2s ease, transform 0.15s ease !important;
+    }
+
+    .btn-wa-parceiro:hover,
+    .btn-acao-verde-suave:hover {
+      background-color: var(--ds-emerald-action-hover) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Badges de desconto suavizados (#B91C3C) na faixa Top Ofertas e Vitrine */
     #bentoTopOfertasStrip a span.bg-emerald-600,
     #bentoTopOfertasStrip a span.bg-red-600,
     #produtosGrid article span.bg-emerald-600,
@@ -300,15 +352,15 @@
       color: var(--natal-dourado);
     }
 
-    /* Hero escuro Verde-Esmeralda Profundo -> Médio + destaques dourados */
+    /* Hero HUB de Parceiros: Verde-Floresta profundo e fosco (#122B22) */
     body.tema-natal #heroRedeAmigosCard {
-      background: linear-gradient(160deg, var(--natal-bg-escuro) 0%, var(--natal-bg-grad) 100%) !important;
-      border-color: var(--natal-borda-dourada) !important;
-      box-shadow: 0 20px 40px -15px rgba(11, 41, 36, 0.55);
+      background: linear-gradient(160deg, var(--ds-bento-hub-from) 0%, var(--ds-bento-hub-to) 100%) !important;
+      border: 1px solid rgba(52, 211, 153, 0.18) !important;
+      box-shadow: 0 14px 28px -12px rgba(7, 20, 15, 0.45) !important;
     }
 
     body.tema-natal #heroRedeAmigosCard h1 {
-      color: var(--natal-dourado);
+      color: #FFFFFF;
     }
 
     /* Faixa VIP secundária harmonizada em verde-esmeralda escuro */
@@ -428,13 +480,13 @@
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <a href="#" onclick="resetarFiltros(); return false;" class="flex items-center gap-2.5 min-w-0 shrink text-white">
         <span
-          class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FEBD69] to-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow shrink-0">A</span>
+          class="w-9 h-9 rounded-xl bg-[#EAB308] text-slate-950 font-black flex items-center justify-center text-lg shadow shrink-0">A</span>
         <div class="leading-none min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Alle<span
-                class="text-[#FEBD69]">Store</span></span>
+                class="text-[#EAB308]">Store</span></span>
             <span
-              class="inline-flex items-center text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-white/10 text-[#FEBD69] border border-[#FEBD69]/35 whitespace-nowrap">
+              class="badge-dourado-suave inline-flex items-center text-[9px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap">
               DF • RJ • Em breve SP
             </span>
           </div>
@@ -446,7 +498,7 @@
       </a>
 
       <div
-        class="hidden md:flex flex-1 max-w-2xl items-stretch rounded-lg overflow-hidden border border-transparent bg-white text-slate-900 shadow-sm focus-within:ring-2 focus-within:ring-[#FEBD69]">
+        class="hidden md:flex flex-1 max-w-2xl items-stretch rounded-lg overflow-hidden border border-transparent bg-white text-slate-900 shadow-sm focus-within:ring-2 focus-within:ring-[#EAB308]">
         <select id="storeSelectDesktop" aria-label="Filtrar loja"
           class="bg-[#E6E6E6] hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 border-r border-slate-300 focus:outline-none cursor-pointer transition">
           <option value="todas">Todos</option>
@@ -465,7 +517,7 @@
           </button>
         </div>
         <button id="btnSearchDesktop" type="button" onclick="executarBuscaPassiva(event)" aria-label="Buscar"
-          class="px-4 bg-[#FEBD69] hover:bg-[#F3A847] text-slate-950 font-bold flex items-center justify-center transition">
+          class="px-4 bg-[#EAB308] hover:bg-[#CA8A04] text-slate-950 font-bold flex items-center justify-center transition">
           <i data-lucide="search" class="w-4 h-4"></i>
         </button>
       </div>
@@ -473,28 +525,28 @@
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="abrirWishlist()" aria-label="Abrir Minha Lista de Presentes"
           class="relative inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold px-3 py-2 rounded-lg transition">
-          <i data-lucide="gift" class="w-4 h-4 text-[#FEBD69]"></i>
+          <i data-lucide="gift" class="w-4 h-4 text-[#EAB308]"></i>
           <span class="hidden sm:inline">Minha Lista</span>
           <span id="wishlistBadge"
-            class="bg-[#FEBD69] text-slate-950 font-black text-[11px] px-1.5 py-0.2 rounded-full leading-tight">0</span>
+            class="bg-[#EAB308] text-slate-950 font-black text-[11px] px-1.5 py-0.2 rounded-full leading-tight">0</span>
         </button>
 
         <button onclick="abrirBot()"
-          class="hidden sm:inline-flex items-center gap-1.5 bg-[#FEBD69] hover:bg-[#F3A847] text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg transition shadow">
+          class="hidden sm:inline-flex items-center gap-1.5 bg-[#EAB308] hover:bg-[#CA8A04] text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg transition shadow">
           <i data-lucide="bot" class="w-4 h-4"></i>
           <span>Alle Bot</span>
         </button>
 
         <button id="headerWhatsApp" type="button"
           onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!')"
-          class="hidden lg:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow">
+          class="hidden lg:inline-flex items-center gap-1.5 bg-[#059669] hover:bg-[#10B981] text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Ajuda no Zap</span>
         </button>
 
         <button id="themeToggle" aria-label="Alternar tema"
-          class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center hover:ring-2 hover:ring-[#FEBD69] transition">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-[#FEBD69]"></i>
+          class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center hover:ring-2 hover:ring-[#EAB308] transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-[#EAB308]"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-100"></i>
         </button>
       </div>
@@ -505,7 +557,7 @@
         <button data-cat="todos" id="btnTodos"
           class="cat-btn shrink-0 px-3 py-1 rounded-md font-bold transition">☰ Todos</button>
         <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
-          class="price-filter-btn shrink-0 px-3 py-1 rounded-full font-extrabold transition bg-white text-[#CC0C39] hover:bg-slate-100 shadow-sm">🎁
+          class="price-filter-btn shrink-0 px-3 py-1 rounded-full font-bold transition">🎁
           Presentes até R$ 100</button>
         <button data-cat="natal" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🎄 Natal &amp;
           Panetones</button>
@@ -599,34 +651,34 @@
     <!-- ================= HERO BENTO GRID ASSIMÉTRICO (ESTILO HOME AMAZON) ================= -->
     <section id="bentoSection" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
 
-      <!-- A. COLUNA ESQUERDA: DESTAQUE VERTICAL REDE DE AMIGOS (4 COLUNAS / 2 LINHAS NO DESKTOP) -->
+      <!-- A. COLUNA ESQUERDA: DESTAQUE VERTICAL HUB DE PARCEIROS (4 COLUNAS / 2 LINHAS NO DESKTOP) -->
       <div id="heroRedeAmigosCard"
-        class="lg:col-span-4 relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#0b2239] via-[#0d2e36] to-[#0f3d2e] border border-emerald-400/25 p-5 pb-6 text-white flex flex-col justify-between gap-3 shadow-2xl">
-        <div class="absolute -right-12 -top-12 w-44 h-44 bg-brand-yellow/10 rounded-full blur-3xl pointer-events-none">
+        class="lg:col-span-4 relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#122B22] to-[#0D2019] border border-emerald-400/20 p-5 pb-6 text-white flex flex-col justify-between gap-3 shadow-xl">
+        <div class="absolute -right-12 -top-12 w-44 h-44 bg-emerald-400/5 rounded-full blur-3xl pointer-events-none">
         </div>
         <div class="space-y-2.5 relative z-10">
           <div class="flex items-center justify-between gap-2">
             <span
-              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-yellow text-slate-950 text-[10px] font-black uppercase tracking-wider shadow">
-              🛡️ REDE DE AMIGOS • VERIFICADO
+              class="badge-dourado-suave inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
+              🛡️ HUB DE PARCEIROS • VERIFICADOS
             </span>
             <div id="heroOportunidadesNav" class="flex items-center gap-1.5 shrink-0"></div>
           </div>
           <div>
             <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-tight text-white">
-              Oportunidades Verificadas
+              HUB de Parceiros
             </h1>
-            <p class="text-xs text-emerald-100/85 mt-1 leading-relaxed">
-              Negociação direta com amigos e profissionais de confiança.
+            <p class="text-xs text-emerald-100/80 mt-1 leading-relaxed">
+              Negociação direta com parceiros verificados e oportunidades de confiança.
             </p>
           </div>
 
-          <!-- Guias internas do Card Rede de Amigos -->
+          <!-- Guias internas do Card HUB de Parceiros -->
           <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/25 border border-white/10" role="tablist"
-            aria-label="Guias Rede de Amigos">
+            aria-label="Guias HUB de Parceiros">
             <button type="button" id="heroTabAnuncios" role="tab" aria-selected="true"
               onclick="trocarAbaHeroRedeAmigos('anuncios')"
-              class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-extrabold py-2 px-2 rounded-lg bg-brand-yellow text-slate-950 shadow">
+              class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-extrabold py-2 px-2 rounded-lg bg-[#EAB308] text-slate-950 shadow">
               <span>🚗</span>
               <span>Veículos &amp; Bens</span>
             </button>
@@ -639,15 +691,15 @@
           </div>
 
           <div id="heroRedeAmigosConteudo" class="pt-0.5">
-            <div class="rounded-xl bg-white/10 border border-white/15 p-6 text-center text-xs text-emerald-100/80">
-              Carregando oportunidades verificadas...
+            <div class="rounded-xl bg-white/5 border border-white/10 p-6 text-center text-xs text-emerald-100/80">
+              Carregando parceiros e oportunidades verificadas...
             </div>
           </div>
         </div>
 
         <a href="#rede-amigos"
-          class="relative z-10 mt-2 pt-3 pb-0.5 border-t border-white/15 text-xs font-bold text-brand-yellow hover:text-yellow-200 hover:underline inline-flex items-center gap-1 transition">
-          Ver todos os anúncios e parceiros →
+          class="relative z-10 mt-2 pt-3 pb-0.5 border-t border-white/10 text-xs font-bold text-[#FDE047] hover:text-amber-200 hover:underline inline-flex items-center gap-1 transition">
+          Ver todos os parceiros e oportunidades →
         </a>
       </div>
 
@@ -717,7 +769,7 @@
                 </div>
               </div>
               <button type="button" onclick="ativarFiltroAte100()"
-                class="relative z-10 mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-[#FEBD69] hover:bg-[#F3A847] text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+                class="relative z-10 mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-[#EAB308] hover:bg-[#CA8A04] text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
                 🎁 Ver Natal &amp; Até R$ 100
               </button>
             </div>
@@ -748,12 +800,12 @@
               <div class="mt-3 space-y-1.5">
                 <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'bento_vip')" target="_blank"
                   rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl transition shadow">
+                  class="btn-acao-verde-suave w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
                   📲 Entrar no Grupo VIP
                 </a>
                 <button type="button" onclick="abrirBot()"
-                  class="w-full inline-flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs py-2 px-3 rounded-xl transition">
-                  <i data-lucide="bot" class="w-3.5 h-3.5 text-[#FEBD69]"></i> Pedir ao Alle Bot
+                  class="w-full inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-xs py-2 px-3 rounded-xl transition">
+                  <i data-lucide="bot" class="w-3.5 h-3.5 text-[#FDE047]"></i> Pedir ao Alle Bot
                 </button>
               </div>
             </div>
@@ -891,7 +943,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold">
           <a href="#rede-amigos" class="text-emerald-700 dark:text-emerald-400 hover:underline">
-            Ver Rede de Amigos →
+            Ver HUB de Parceiros →
           </a>
           <a href="#hub-parceiros" class="text-amber-700 dark:text-brand-yellow hover:underline">
             Ver HUB de Parceiros →
@@ -911,7 +963,7 @@
               </span>
               <span
                 class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/10 border border-white/20 text-emerald-200">
-                Rede de Amigos • DF
+                HUB de Parceiros • DF
               </span>
             </div>
 
@@ -1165,7 +1217,7 @@
             class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
             🛡️ Procedência Garantida
           </span>
-          <h2 class="text-xl md:text-2xl font-black tracking-tight">Anúncios Verificados: Rede de Amigos</h2>
+          <h2 class="text-xl md:text-2xl font-black tracking-tight">HUB de Parceiros &amp; Oportunidades Verificadas</h2>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
             Bens de valor anunciados diretamente por amigos e colegas próximos — negociação direta e transparente.
           </p>
@@ -1277,7 +1329,7 @@
 
     <div
       class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-center text-[11px] text-slate-500 dark:text-slate-400">
-      alle.store • Alle Tech © 2026 • Curadoria Multi-Loja &amp; Rede de Amigos
+      alle.store • Alle Tech © 2026 • Curadoria Multi-Loja &amp; HUB de Parceiros
     </div>
   </footer>
 
