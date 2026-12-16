@@ -154,6 +154,120 @@
       }
     }
 
+    /* ================= DESIGN SYSTEM ALLESTORE (INSPIRAÇÃO BENTO AMAZON) ================= */
+    :root {
+      --ds-nav-bg: #131921;
+      --ds-subnav-bg: #232F3E;
+      --ds-search-btn: #FEBD69;
+      --ds-search-btn-hover: #F3A847;
+      --ds-deal-red: #CC0C39;
+      --ds-page-bg: #F3F5F7;
+      --ds-card-bg: #FFFFFF;
+      --ds-bento-magenta-from: #A30B52;
+      --ds-bento-magenta-to: #7E083E;
+      --ds-bento-green-from: #006B4E;
+      --ds-bento-green-to: #054A36;
+      --ds-bento-royal-from: #003B95;
+      --ds-bento-royal-to: #00215C;
+    }
+
+    /* Header Double-Deck Escuro Estilo Amazon */
+    .header-amazon {
+      background-color: var(--ds-nav-bg) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+      color: #FFFFFF;
+    }
+
+    .subnav-amazon {
+      background-color: var(--ds-subnav-bg) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+      color: #FFFFFF;
+    }
+
+    /* Garante contraste branco nítido nos botões da sub-barra mesmo após atualizarBotoesFiltro() */
+    .subnav-amazon .cat-btn:not(.bg-brand-yellow) {
+      color: #F1F5F9 !important;
+    }
+
+    .subnav-amazon .cat-btn:not(.bg-brand-yellow):hover {
+      background-color: rgba(255, 255, 255, 0.12) !important;
+      color: #FFFFFF !important;
+    }
+
+    .subnav-amazon .cat-btn.bg-brand-yellow {
+      background-color: var(--ds-search-btn) !important;
+      color: #0F172A !important;
+    }
+
+    /* Card 1 Bento (2x2 "Pra você") — Fundo Vinho/Magenta com 4 subcards brancos e badges #CC0C39 */
+    #bentoDestaquesCard {
+      background: linear-gradient(160deg, var(--ds-bento-magenta-from) 0%, var(--ds-bento-magenta-to) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+      color: #FFFFFF !important;
+    }
+
+    #bentoDestaquesCard h2 {
+      color: #FFFFFF !important;
+    }
+
+    #bentoDestaquesCard #bento2x2Subtitulo {
+      color: #FDE7F0 !important;
+    }
+
+    #bentoDestaquesCard #bento2x2Controles button {
+      background-color: rgba(255, 255, 255, 0.22) !important;
+      color: #FFFFFF !important;
+    }
+
+    #bentoDestaquesCard #bento2x2Controles button:hover {
+      background-color: var(--ds-search-btn) !important;
+      color: #0F172A !important;
+    }
+
+    #bentoDestaquesCard #bento2x2Controles .w-3\.5 {
+      background-color: #FFFFFF !important;
+    }
+
+    #bentoDestaquesCard #bentoGrid2x2 > a {
+      background-color: #FFFFFF !important;
+      border-color: rgba(255, 255, 255, 0.9) !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    }
+
+    #bentoDestaquesCard #bentoGrid2x2 > a span.line-clamp-2 {
+      color: #0F172A !important;
+    }
+
+    #bentoDestaquesCard #bentoGrid2x2 > a span.bg-emerald-600,
+    #bentoDestaquesCard #bentoGrid2x2 > a span.bg-red-600 {
+      background-color: var(--ds-deal-red) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 0.375rem;
+    }
+
+    /* Card 2 Bento (Natal & Até R$ 100) — Fundo Verde Pinheiro vibrante */
+    #bentoNatalCard {
+      background: linear-gradient(160deg, var(--ds-bento-green-from) 0%, var(--ds-bento-green-to) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    }
+
+    /* Card 3 Bento (Lojas Oficiais & VIP) — Fundo Azul Royal vibrante */
+    #bentoLojasCard {
+      background: linear-gradient(160deg, var(--ds-bento-royal-from) 0%, var(--ds-bento-royal-to) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.18) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Badges de desconto estilo Amazon (#CC0C39) em toda a faixa Top Ofertas e Vitrine */
+    #bentoTopOfertasStrip a span.bg-emerald-600,
+    #bentoTopOfertasStrip a span.bg-red-600,
+    #produtosGrid article span.bg-emerald-600,
+    #produtosGrid article span.bg-red-600 {
+      background-color: var(--ds-deal-red) !important;
+      color: #FFFFFF !important;
+    }
+
     /* ================= TEMA DE NATAL MODULAR (body.tema-natal) =================
        Para desativar após 25/12, basta remover a classe "tema-natal" da tag <body>. */
     .natal-topbar {
@@ -164,10 +278,10 @@
       --natal-bg-escuro: #0B2924;
       --natal-bg-grad: #0E5A3E;
       --natal-dourado: #E5B84B;
-      --natal-carmim: #A30B2E;
+      --natal-carmim: #CC0C39;
       --natal-card-bg: #FFFFFF;
       --natal-borda-dourada: rgba(229, 184, 75, 0.55);
-      background-color: #F4F7F5;
+      background-color: var(--ds-page-bg);
     }
 
     html.dark body.tema-natal {
@@ -308,34 +422,34 @@
     </a>
   </div>
 
-  <!-- ================= HEADER DUPLO ================= -->
+  <!-- ================= HEADER DUPLO (ESTILO AMAZON) ================= -->
   <header
-    class="sticky top-0 z-30 glass bg-white/90 dark:bg-brand-dark/90 border-b border-slate-200 dark:border-slate-800/80 shadow-sm">
+    class="header-amazon sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
-      <a href="#" onclick="resetarFiltros(); return false;" class="flex items-center gap-2.5 min-w-0 shrink">
+      <a href="#" onclick="resetarFiltros(); return false;" class="flex items-center gap-2.5 min-w-0 shrink text-white">
         <span
-          class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-yellow to-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow shrink-0">A</span>
+          class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FEBD69] to-amber-500 text-slate-950 font-black flex items-center justify-center text-lg shadow shrink-0">A</span>
         <div class="leading-none min-w-0">
           <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="font-extrabold text-base sm:text-lg tracking-tight">Alle<span
-                class="text-amber-500 dark:text-brand-yellow">Store</span></span>
+            <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">Alle<span
+                class="text-[#FEBD69]">Store</span></span>
             <span
-              class="inline-flex items-center text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 whitespace-nowrap">
+              class="inline-flex items-center text-[9px] font-extrabold px-1.5 py-0.5 rounded-full bg-white/10 text-[#FEBD69] border border-[#FEBD69]/35 whitespace-nowrap">
               DF • RJ • Em breve SP
             </span>
           </div>
           <span
-            class="text-[10px] text-slate-500 dark:text-slate-400 font-medium block truncate max-w-[180px] sm:max-w-[280px] lg:max-w-none mt-0.5">
+            class="text-[10px] text-slate-300 font-medium block truncate max-w-[180px] sm:max-w-[280px] lg:max-w-none mt-0.5">
             Conectando pessoas a ofertas reais e parceiros de confiança
           </span>
         </div>
       </a>
 
       <div
-        class="hidden md:flex flex-1 max-w-2xl items-stretch rounded-xl overflow-hidden border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/90 focus-within:ring-2 focus-within:ring-brand-yellow">
+        class="hidden md:flex flex-1 max-w-2xl items-stretch rounded-lg overflow-hidden border border-transparent bg-white text-slate-900 shadow-sm focus-within:ring-2 focus-within:ring-[#FEBD69]">
         <select id="storeSelectDesktop" aria-label="Filtrar loja"
-          class="bg-slate-200/90 dark:bg-slate-900 text-slate-700 dark:text-slate-200 text-xs font-bold px-3 border-r border-slate-300 dark:border-slate-700 focus:outline-none cursor-pointer">
-          <option value="todas">Todas as Lojas</option>
+          class="bg-[#E6E6E6] hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 border-r border-slate-300 focus:outline-none cursor-pointer transition">
+          <option value="todas">Todos</option>
           <option value="ml">Mercado Livre</option>
           <option value="magalu">Magalu</option>
           <option value="shopee">Shopee</option>
@@ -343,93 +457,93 @@
         </select>
         <div class="relative flex-1 flex items-center">
           <input id="searchDesktop" type="text" autocomplete="off"
-            placeholder="Buscar achados (ex: copo, panetone, whey, tênis, Galaxy)..."
-            class="w-full pl-4 pr-8 py-2 bg-transparent text-sm focus:outline-none" />
+            placeholder="Pesquisar na AlleStore (ex: robô aspirador, cadeira, TV, Galaxy)..."
+            class="w-full pl-4 pr-8 py-2 bg-white text-slate-900 placeholder:text-slate-500 text-sm focus:outline-none" />
           <button id="clearSearchDesktop" type="button" onclick="limparBusca()" aria-label="Limpar busca"
-            class="hidden absolute right-2 w-6 h-6 rounded-full bg-slate-300/80 dark:bg-slate-700 hover:bg-slate-400/80 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center justify-center transition">
+            class="hidden absolute right-2 w-6 h-6 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-black flex items-center justify-center transition">
             &times;
           </button>
         </div>
         <button id="btnSearchDesktop" type="button" onclick="executarBuscaPassiva(event)" aria-label="Buscar"
-          class="px-4 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-bold flex items-center justify-center transition">
+          class="px-4 bg-[#FEBD69] hover:bg-[#F3A847] text-slate-950 font-bold flex items-center justify-center transition">
           <i data-lucide="search" class="w-4 h-4"></i>
         </button>
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
         <button onclick="abrirWishlist()" aria-label="Abrir Minha Lista de Presentes"
-          class="relative inline-flex items-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 text-xs font-bold px-3 py-2 rounded-xl transition shadow">
-          <i data-lucide="gift" class="w-4 h-4 text-brand-yellow"></i>
+          class="relative inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold px-3 py-2 rounded-lg transition">
+          <i data-lucide="gift" class="w-4 h-4 text-[#FEBD69]"></i>
           <span class="hidden sm:inline">Minha Lista</span>
           <span id="wishlistBadge"
-            class="bg-brand-yellow text-slate-950 font-black text-[11px] px-1.5 py-0.2 rounded-full leading-tight">0</span>
+            class="bg-[#FEBD69] text-slate-950 font-black text-[11px] px-1.5 py-0.2 rounded-full leading-tight">0</span>
         </button>
 
         <button onclick="abrirBot()"
-          class="hidden sm:inline-flex items-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 text-xs font-extrabold px-3 py-2 rounded-xl transition shadow">
+          class="hidden sm:inline-flex items-center gap-1.5 bg-[#FEBD69] hover:bg-[#F3A847] text-slate-950 text-xs font-extrabold px-3 py-2 rounded-lg transition shadow">
           <i data-lucide="bot" class="w-4 h-4"></i>
           <span>Alle Bot</span>
         </button>
 
         <button id="headerWhatsApp" type="button"
           onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!')"
-          class="hidden lg:inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-500 text-white text-xs font-bold px-3 py-2 rounded-xl transition shadow">
+          class="hidden lg:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-2 rounded-lg transition shadow">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Ajuda no Zap</span>
         </button>
 
         <button id="themeToggle" aria-label="Alternar tema"
-          class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center hover:ring-2 hover:ring-brand-yellow transition">
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-brand-yellow"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-700"></i>
+          class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-white flex items-center justify-center hover:ring-2 hover:ring-[#FEBD69] transition">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-[#FEBD69]"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-slate-100"></i>
         </button>
       </div>
     </div>
 
-    <div class="bg-slate-200/70 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800/80">
+    <div class="subnav-amazon">
       <div class="max-w-7xl mx-auto px-4 h-10 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
         <button data-cat="todos" id="btnTodos"
-          class="cat-btn shrink-0 px-3 py-1 rounded-lg font-bold transition">Tudo</button>
-        <button data-cat="natal" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">🎄 Natal &amp;
-          Panetones</button>
+          class="cat-btn shrink-0 px-3 py-1 rounded-md font-bold transition">☰ Todos</button>
         <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
-          class="price-filter-btn shrink-0 px-3 py-1 rounded-lg font-bold transition border border-red-500/30 bg-red-600/10 text-red-700 dark:text-red-300 hover:bg-red-600/20">🎁
+          class="price-filter-btn shrink-0 px-3 py-1 rounded-full font-extrabold transition bg-white text-[#CC0C39] hover:bg-slate-100 shadow-sm">🎁
           Presentes até R$ 100</button>
-        <button data-cat="setup" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">💻 Notebooks
+        <button data-cat="natal" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🎄 Natal &amp;
+          Panetones</button>
+        <button data-cat="setup" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">💻 Notebooks
           &amp; Setup</button>
-        <button data-cat="suplementos" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">💪
+        <button data-cat="suplementos" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">💪
           Suplementos</button>
-        <button data-cat="casa" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">🏠 Casa &amp;
+        <button data-cat="casa" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏠 Casa &amp;
           Decor</button>
-        <button data-cat="esporte" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">⚽
+        <button data-cat="esporte" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">⚽
           Esporte</button>
-        <button data-cat="mobile" class="cat-btn shrink-0 px-3 py-1 rounded-lg font-semibold transition">📱
+        <button data-cat="mobile" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">📱
           Smartphones &amp; Tech</button>
-        <span class="text-slate-400 dark:text-slate-700">|</span>
+        <span class="text-white/25">|</span>
         <button onclick="abrirWishlist()"
-          class="shrink-0 px-2.5 py-1 rounded-lg font-bold text-amber-700 dark:text-brand-yellow hover:bg-amber-500/10 transition flex items-center gap-1">
+          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-[#FEBD69] hover:bg-white/10 transition flex items-center gap-1">
           <i data-lucide="heart" class="w-3.5 h-3.5"></i> Criar Lista de Presentes
         </button>
       </div>
     </div>
 
     <div id="mobileSearchBar"
-      class="hidden md:hidden px-4 py-2.5 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+      class="hidden md:hidden px-4 py-2.5 bg-[#131921] border-t border-white/10">
       <div class="flex gap-2">
         <select id="storeSelectMobile" aria-label="Loja mobile"
-          class="bg-slate-200 dark:bg-slate-800 text-xs font-bold px-2.5 rounded-xl border border-slate-300 dark:border-slate-700">
-          <option value="todas">Lojas</option>
+          class="bg-[#E6E6E6] text-slate-900 text-xs font-bold px-2.5 rounded-lg border border-slate-300">
+          <option value="todas">Todos</option>
           <option value="ml">ML</option>
           <option value="magalu">Magalu</option>
           <option value="shopee">Shopee</option>
           <option value="amazon">Amazon</option>
         </select>
         <div class="relative flex-1">
-          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input id="searchMobile" type="text" autocomplete="off" placeholder="Buscar produto com desconto..."
-            class="w-full pl-9 pr-9 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-yellow" />
+          <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500"></i>
+          <input id="searchMobile" type="text" autocomplete="off" placeholder="Pesquisar produto com desconto..."
+            class="w-full pl-9 pr-9 py-2 rounded-lg bg-white text-slate-900 placeholder:text-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-[#FEBD69]" />
           <button id="clearSearchMobile" type="button" onclick="limparBusca()" aria-label="Limpar busca"
-            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-300/80 dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-black flex items-center justify-center transition">
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-slate-200 text-slate-700 text-xs font-black flex items-center justify-center transition">
             &times;
           </button>
         </div>
@@ -543,43 +657,49 @@
           <!-- B. LINHA SUPERIOR: 3 CARDS ESTILO AMAZON -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
 
-            <!-- Card 1 — Destaques do Dia (2x2 Carrossel Paginado) -->
+            <!-- Card 1 — Destaques do Dia (2x2 Carrossel Paginado — Estilo Bento Magenta Amazon) -->
             <div id="bentoDestaquesCard"
-              class="rounded-2xl glass bg-white/95 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between shadow-lg">
+              class="rounded-2xl p-4 flex flex-col justify-between shadow-lg">
               <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <h2 class="font-extrabold text-sm tracking-tight flex items-center gap-1">
-                    <span>🔥 Destaques do Dia</span>
-                  </h2>
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <div>
+                    <p class="text-[10px] font-bold uppercase tracking-wider text-pink-100/90 leading-none mb-0.5">Ofertas do Natal</p>
+                    <h2 class="font-black text-base tracking-tight flex items-center gap-1 leading-tight">
+                      <span>Pra você</span>
+                    </h2>
+                  </div>
                   <div id="bento2x2Controles" class="flex items-center gap-1 shrink-0"></div>
                 </div>
-                <p id="bento2x2Subtitulo" class="text-[10px] font-bold text-red-600 dark:text-amber-400 mb-2.5">
+                <p id="bento2x2Subtitulo" class="text-[10px] font-bold text-pink-100 mb-2.5">
                   Ofertas pra você
                 </p>
                 <div id="bentoGrid2x2" class="grid grid-cols-2 gap-2.5"></div>
               </div>
               <button type="button" onclick="filtrarCategoria('todos')"
-                class="mt-3 text-left text-xs font-bold text-amber-600 dark:text-brand-yellow hover:underline">
+                class="mt-3 text-left text-xs font-extrabold text-white/95 hover:text-[#FEBD69] hover:underline">
                 Ver todos os achados →
               </button>
             </div>
 
-            <!-- Card 2 — Especial de Natal & Presentes até R$ 100 -->
-            <div
-              class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-900 via-emerald-800 to-red-900 border border-emerald-400/25 p-4 text-white flex flex-col justify-between shadow-lg">
+            <!-- Card 2 — Especial de Natal & Presentes até R$ 100 (Verde Pinheiro Amazon) -->
+            <div id="bentoNatalCard"
+              class="relative overflow-hidden rounded-2xl p-4 text-white flex flex-col justify-between shadow-lg">
               <div
                 class="absolute -right-8 -bottom-8 w-32 h-32 bg-amber-400/15 rounded-full blur-2xl pointer-events-none">
               </div>
               <div class="space-y-2.5 relative z-10">
-                <span
-                  class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/15 border border-white/25 text-amber-200">
-                  🎄 Especial de Fim de Ano
+                <span class="block text-[11px] font-bold text-emerald-100/95">
+                  🎄 Natal AlleStore
                 </span>
-                <h2 class="font-black text-base tracking-tight leading-snug">
-                  Natal &amp; Presentes até R$ 100
+                <h2 class="font-black text-lg tracking-tight leading-tight">
+                  Até 66% off para celebrar
                 </h2>
-                <p class="text-xs text-emerald-50/90 leading-relaxed">
-                  Panetones Lindt &amp; Bauducco, amigo oculto e achados verificados abaixo de R$ 100.
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded bg-white text-slate-950 shadow-sm">Frete GRÁTIS*</span>
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded bg-white text-slate-950 shadow-sm">Até R$ 100</span>
+                </div>
+                <p class="text-xs text-emerald-50/90 leading-relaxed pt-0.5">
+                  Panetones, amigo oculto e achados verificados com entrega antes do Natal.
                 </p>
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   <button type="button" onclick="filtrarCategoria('natal')"
@@ -597,41 +717,43 @@
                 </div>
               </div>
               <button type="button" onclick="ativarFiltroAte100()"
-                class="relative z-10 mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+                class="relative z-10 mt-4 w-full inline-flex items-center justify-center gap-1.5 bg-[#FEBD69] hover:bg-[#F3A847] text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
                 🎁 Ver Natal &amp; Até R$ 100
               </button>
             </div>
 
-            <!-- Card 3 — Lojas Oficiais, Alle Bot & Grupo VIP -->
-            <div
-              class="rounded-2xl glass bg-white/95 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 flex flex-col justify-between shadow-lg">
+            <!-- Card 3 — Lojas Oficiais, Alle Bot & Grupo VIP (Azul Royal) -->
+            <div id="bentoLojasCard"
+              class="rounded-2xl p-4 text-white flex flex-col justify-between shadow-lg">
               <div class="space-y-2.5">
-                <h2 class="font-extrabold text-sm tracking-tight">Lojas Oficiais &amp; VIP</h2>
-                <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+                <div>
+                  <span class="block text-[11px] font-bold text-blue-200">Curadoria Multi-Loja</span>
+                  <h2 class="font-black text-base tracking-tight leading-tight text-white">Lojas Oficiais &amp; VIP</h2>
+                </div>
+                <p class="text-[11px] text-blue-100/90 leading-relaxed">
                   Filtre por loja parceira ou receba alertas relâmpago no Grupo VIP.
                 </p>
-                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-bold">
+                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-extrabold">
                   <button type="button" onclick="filtrarLoja('ml')"
-                    class="p-2 rounded-xl bg-yellow-400/15 text-amber-700 dark:text-brand-yellow border border-yellow-400/30 hover:bg-yellow-400/25 transition">Mercado
+                    class="p-2 rounded-xl bg-white hover:bg-amber-50 text-slate-900 shadow-sm transition">Mercado
                     Livre</button>
+                  <button type="button" onclick="filtrarLoja('amazon')"
+                    class="p-2 rounded-xl bg-white hover:bg-amber-50 text-slate-900 shadow-sm transition">Amazon</button>
                   <button type="button" onclick="filtrarLoja('magalu')"
-                    class="p-2 rounded-xl bg-blue-500/15 text-blue-600 dark:text-blue-400 border border-blue-500/30 hover:bg-blue-500/25 transition">Magalu</button>
+                    class="p-2 rounded-xl bg-white hover:bg-blue-50 text-blue-700 shadow-sm transition">Magalu</button>
                   <button type="button" onclick="filtrarLoja('shopee')"
-                    class="p-2 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-400 border border-orange-500/30 hover:bg-orange-500/25 transition">Shopee</button>
-                  <button type="button" onclick="filtrarLoja('todas')"
-                    class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Ver
-                    Todas</button>
+                    class="p-2 rounded-xl bg-white hover:bg-orange-50 text-orange-600 shadow-sm transition">Shopee</button>
                 </div>
               </div>
               <div class="mt-3 space-y-1.5">
                 <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'bento_vip')" target="_blank"
                   rel="noopener noreferrer"
-                  class="w-full inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow">
+                  class="w-full inline-flex items-center justify-center gap-1.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs py-2.5 px-3 rounded-xl transition shadow">
                   📲 Entrar no Grupo VIP
                 </a>
                 <button type="button" onclick="abrirBot()"
-                  class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-brand-yellow border border-slate-700 font-bold text-xs py-2 px-3 rounded-xl transition">
-                  <i data-lucide="bot" class="w-3.5 h-3.5"></i> Pedir ao Alle Bot
+                  class="w-full inline-flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold text-xs py-2 px-3 rounded-xl transition">
+                  <i data-lucide="bot" class="w-3.5 h-3.5 text-[#FEBD69]"></i> Pedir ao Alle Bot
                 </button>
               </div>
             </div>
