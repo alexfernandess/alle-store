@@ -15,6 +15,59 @@ const BLOCOS_COMPARTILHAMENTO = [
     corBadge: "bg-emerald-600 text-white",
     itens: [
       {
+        id: "creatina-dark-lab-1kg",
+        tipo: "produto",
+        ativo: true,
+        produto_id: "ml-creatina-monohidratada-1kg-100-pura-dark-lab",
+        titulo: "Creatina Monohidratada 1 kg 100% Pura Dark Lab",
+        categoria: "Suplementos • Loja Oficial",
+        horario: "09h00–10h30 • Pico da Manhã",
+        preco_antigo: 159.90,
+        preco_atual: 68.99,
+        parcelamento: "12x de R$ 6,79",
+        selo: "56% OFF • +750 MIL VENDIDOS • FULL",
+        url_destino: "https://meli.la/1xnxN5B",
+        copy_whatsapp:
+          "https://meli.la/1xnxN5B\n\n⚡ *CREATINA MONOHIDRATADA 1 KG 100% PURA DARK LAB — 56% OFF!* 🔥\n\nPreço de pote pequeno no pacote de *1 KG* direto da Loja Oficial:\n✅ *De R$ 159,90 por apenas R$ 68,99 (56% OFF)*\n✅ Ou *12x de R$ 6,79*\n✅ *+750 mil vendidos • Nota 4.9★ (594.629 avaliações!)*\n✅ *Loja Oficial Dark Lab* • *Envio FULL* • 🎁 *Chega antes do Natal!*\n\n👉 Mais achados verificados na vitrine:\nhttps://alletechstore.com.br\n\n*Curtiu? Reaja com ❤️ e compartilhe com quem treina!*",
+        copy_status:
+          "⚡ *1 KG de Creatina 100% Pura Dark Lab* por *R$ 68,99 (56% OFF)* na Loja Oficial com envio FULL antes do Natal! 👉 https://meli.la/1xnxN5B"
+      },
+      {
+        id: "power-bank-20000mah-bahrein",
+        tipo: "produto",
+        ativo: true,
+        produto_id: "ml-carregador-portatil-power-bank-20000mah-bahrein-cabos",
+        titulo: "Power Bank 20.000mAh Carga Rápida c/ Cabos Integrados",
+        categoria: "Smartphones & Tech • Até R$ 100",
+        horario: "10h30–12h00 • Viagens & Natal",
+        preco_antigo: 108.90,
+        preco_atual: 69.90,
+        parcelamento: "12x de R$ 6,88",
+        selo: "35% OFF • CABOS INTEGRADOS • FULL",
+        url_destino: "https://meli.la/1Tmy7ux",
+        copy_whatsapp:
+          "https://meli.la/1Tmy7ux\n\n🔋 *POWER BANK 20.000mAh CARGA RÁPIDA + CABOS INTEGRADOS — 35% OFF!* 🎄\n\nCompatível com iPhone, Samsung, Xiaomi e Motorola sem precisar carregar fio solto:\n✅ *De R$ 108,90 por R$ 69,90 (35% OFF)*\n✅ *20.000mAh* com display + 4 cabos embutidos\n✅ *+10 mil vendidos (4.7★)* • *Envio FULL* • 🎁 *Chega antes do Natal!*\n\n👉 Confira todos os presentes até R$ 100 na vitrine:\nhttps://alletechstore.com.br\n\n*Curtiu? Reaja com ❤️ e encaminhe pra quem vai viajar!*",
+        copy_status:
+          "🔋 *Power Bank 20.000mAh c/ cabos embutidos (iPhone/Android)* por *R$ 69,90 (35% OFF)* — FULL antes do Natal! 👉 https://meli.la/1Tmy7ux"
+      },
+      {
+        id: "ventilador-teto-led-bivolt",
+        tipo: "produto",
+        ativo: true,
+        produto_id: "ml-ventilador-teto-led-52cm-controle-remoto-bivolt-soquete-e27",
+        titulo: "Ventilador de Teto LED 52 cm c/ Controle Remoto (Bivolt)",
+        categoria: "Casa & Decor • Até R$ 100",
+        horario: "10h30–15h30 • Casa & Praticidade",
+        preco_atual: 69.98,
+        parcelamento: "12x de R$ 6,89",
+        selo: "BIVOLT • CONTROLE REMOTO • FULL",
+        url_destino: "https://meli.la/13334dX",
+        copy_whatsapp:
+          "https://meli.la/13334dX\n\n🌬️ *VENTILADOR DE TETO 52 CM COM LED + CONTROLE REMOTO — BIVOLT!* 💡🎄\n\nInstalação fácil direto no soquete comum (acompanha haste extensora e controle remoto):\n✅ *R$ 69,98* (ou *12x de R$ 6,89*)\n✅ *Bivolt (127/220V)* • Silencioso • 3 tons de luz LED\n✅ *+5 mil vendidos (4.7★)* • *Envio FULL* • 🎁 *Chega antes do Natal!*\n\n👉 Veja mais achados na vitrine:\nhttps://alletechstore.com.br\n\n*Curtiu? Reaja com ❤️ e compartilhe!*",
+        copy_status:
+          "🌬️💡 *Ventilador de Teto c/ LED e Controle Remoto (Bivolt)* — rosqueia no bocal comum! Só *R$ 69,98* no FULL 👉 https://meli.la/13334dX"
+      },
+      {
         id: "wap-w90",
         tipo: "produto",
         ativo: true,
@@ -128,6 +181,21 @@ const BLOCOS_COMPARTILHAMENTO = [
     corBadge: "bg-indigo-600 text-white",
     itens: [
       {
+        id: "atualizacoes-portal-esporte-lutas",
+        tipo: "resumo",
+        ativo: true,
+        titulo: "Últimas Atualizações do Portal — 56 Achados + Esporte & Lutas",
+        subtitulo: "Creatina 1kg R$ 68,99 + Power Bank R$ 69,90 + Ventilador LED R$ 69,98 + Nova Aba Esporte & Lutas",
+        categoria: "Novidades do Portal • Vitrine Atualizada",
+        horario: "18h30 • Divulgação Geral",
+        selo: "VITRINE ATUALIZADA • +15 NOVOS ACHADOS",
+        url_destino: "https://alletechstore.com.br",
+        copy_whatsapp:
+          "🚀✨ *VITRINE ALLESTORE ATUALIZADA — NOVOS ACHADOS VERIFICADOS NO AR!* 🎄\n\nAcabamos de subir uma leva pesada de ofertas com entrega *FULL* e selo *Chega antes do Natal* (além da nova categoria *🥊 Esporte & Lutas*!):\n\n⚡ *Top 4 Campeões abaixo de R$ 70:*\n• *Creatina 1 kg 100% Pura Dark Lab (Loja Oficial):* *R$ 68,99* (56% OFF)\n• *Power Bank 20.000mAh c/ Cabos Integrados:* *R$ 69,90* (35% OFF)\n• *Ventilador de Teto LED c/ Controle Remoto Bivolt:* *R$ 69,98*\n• *Kit 4 Camisetas Dry-Fit Sandrini (+250 mil vendidos):* *R$ 69,99* (~R$ 17,50 cada!)\n\n🥊 *Nova Aba Esporte & Lutas (Kit Luta & Academia em Casa):*\n• Suporte de Parede Aço BARRAFIXA 95 kg (*R$ 54,99*) + Sacos de Pancada (*a partir de R$ 89,90*) + Luvas Adidas/MMA + Rash Guard (*R$ 39,80*) e Bermuda No-Gi (*R$ 59,90*)\n• Halteres Sextavados RMG8 (*4.9★*), Barra de Porta Inox (*R$ 69,99*) e Kits Ajustáveis 3 em 1 de 15 kg (*R$ 197,90*) e 20 kg c/ Kettlebell (*R$ 237,40*)\n\n🤝 *HUB de Parceiros Verificados (DF • RJ • Em breve SP):*\n• Evogard Proteção Veicular, MH InfoStore, Capital das Chaves e Kelvis Lima (cupom *ALLESTORE*).\n\n👉 Explore tudo com 1 clique no portal:\nhttps://alletechstore.com.br\n\n*Curtiu? Reaja com ❤️ e encaminhe nos grupos da família e da academia!*",
+        copy_status:
+          "🚀 *Portal AlleStore atualizado!* Creatina 1kg Dark Lab *R$ 68,99*, Power Bank 20.000mAh *R$ 69,90*, Kit 4 Camisetas Dry-Fit *R$ 69,99* + nova aba *🥊 Esporte & Lutas*! Confira 👉 https://alletechstore.com.br"
+      },
+      {
         id: "fechamento-dia-resumo",
         tipo: "resumo",
         ativo: true,
@@ -148,6 +216,86 @@ const BLOCOS_COMPARTILHAMENTO = [
 ];
 
 const PUBLICACOES_SEMANA = [
+  {
+    dia: "Novidade — Portal Atualizado",
+    tema: "Últimas Atualizações AlleStore • Aba Esporte & Lutas + Achados até R$ 70",
+    texto: [
+      "🚀✨ *VITRINE ALLESTORE ATUALIZADA — NOVOS ACHADOS VERIFICADOS NO AR!* 🎄",
+      "",
+      "Acabamos de subir uma leva especial com entrega *FULL* antes do Natal e estrear a aba *🥊 Esporte & Lutas*:",
+      "",
+      "⚡ *Campeões de venda abaixo de R$ 70:*",
+      "• *Creatina 1 kg Dark Lab (Loja Oficial):* *R$ 68,99* (56% OFF) 👉 https://meli.la/1xnxN5B",
+      "• *Power Bank 20.000mAh c/ Cabos Integrados:* *R$ 69,90* (35% OFF) 👉 https://meli.la/1Tmy7ux",
+      "• *Ventilador de Teto LED Bivolt c/ Controle:* *R$ 69,98* 👉 https://meli.la/13334dX",
+      "• *Kit 4 Camisetas Dry-Fit Sandrini:* *R$ 69,99* (~R$ 17,50 cada) 👉 https://meli.la/1JXeSGf",
+      "",
+      "🥊 *Kit Luta & Academia em Casa:*",
+      "• *Rash Guard Jiu-Jitsu:* *R$ 39,80* 👉 https://meli.la/1KA7Q73",
+      "• *Suporte Parede Aço BARRAFIXA 95 kg:* *R$ 54,99* 👉 https://meli.la/1PTZbwW",
+      "• *Bermuda Jiu-Jitsu No-Gi Inspira:* *R$ 59,90* 👉 https://meli.la/2caVQJK",
+      "• *Saco de Pancada Gladiator 70cm:* *R$ 89,90* 👉 https://meli.la/2uvDxzN",
+      "• *Luva de Boxe Adidas Speed 50:* *R$ 239,41* (6x s/ juros) 👉 https://meli.la/2S1Uk3A",
+      "• *Kit Halteres & Barra 3 em 1 (15 kg):* *R$ 197,90* (64% OFF) 👉 https://meli.la/33Drdnk",
+      "",
+      "🌐 *Veja o catálogo completo + HUB de Parceiros:*",
+      "https://alletechstore.com.br",
+      "",
+      "Curtiu? Reaja com ❤️ e compartilhe com quem tá precisando!"
+    ].join("\n")
+  },
+  {
+    dia: "Especial — Esporte & Lutas",
+    tema: "🥊 Kit Luta em Casa (Boxe, Muay Thai & Jiu-Jitsu)",
+    texto: [
+      "🥊 *MONTE SEU TREINO DE LUTA EM CASA — SELEÇÃO VERIFICADA ALLESTORE!* 🥋🔥",
+      "",
+      "Itens campeões de avaliação com entrega rápida pelo Mercado Livre:",
+      "",
+      "🔩 *Suporte de Parede Aço BARRAFIXA (até 95 kg • FULL)* — *R$ 54,99* (29% OFF)",
+      "👉 https://meli.la/1PTZbwW",
+      "",
+      "🥊 *Saco de Pancada Gladiator 70cm* — *R$ 89,90* | *Profissional Gorilla 160cm* — *R$ 188,69*",
+      "👉 Compacto: https://meli.la/2uvDxzN | Profissional: https://meli.la/2w4xCVX",
+      "",
+      "✨ *Luva de Boxe Adidas Speed 50 (4.9★)* — *R$ 239,41* (6x s/ juros) | *Luva MMA FULL* — *R$ 62,00*",
+      "👉 Adidas: https://meli.la/2S1Uk3A | MMA: https://meli.la/2ALpnmX",
+      "",
+      "🥋 *Conjunto Jiu-Jitsu & No-Gi:* Rash Guard *R$ 39,80* + Bermuda Inspira *R$ 59,90*",
+      "👉 Rash Guard: https://meli.la/1KA7Q73 | Bermuda: https://meli.la/2caVQJK",
+      "",
+      "🌐 Veja tudo agrupado na aba *🥊 Esporte & Lutas*:",
+      "https://alletechstore.com.br",
+      "",
+      "Curtiu? Reaja com ❤️ e compartilhe no grupo do treino!"
+    ].join("\n")
+  },
+  {
+    dia: "Especial — Academia em Casa",
+    tema: "🏋️ Musculação & Fitness em Casa (Halteres, Barra & Dry-Fit)",
+    texto: [
+      "🏋️‍♂️ *ACADEMIA EM CASA SEM DESCULPA — OFERTAS COM ENVIO FULL!* 💪⚡",
+      "",
+      "👕 *Kit 4 Camisetas Dry-Fit Sandrini (+250 mil vendidos)* — *R$ 69,99* (~R$ 17,50 cada!)",
+      "👉 https://meli.la/1JXeSGf",
+      "",
+      "💪 *Barra Fixa de Porta Ajustável Aço Inox (FULL)* — *R$ 69,99*",
+      "👉 https://meli.la/22A73Uw",
+      "",
+      "🏋️ *Halteres Sextavados Emborrachados RMG8 (1º mais vendido • 4.9★):*",
+      "• Par 3 kg (2 un.): *R$ 76,90* 👉 https://meli.la/2pgTJh8",
+      "• Unidade 5 kg: *R$ 69,90* 👉 https://meli.la/2pc5LB2",
+      "",
+      "🔥 *Estações Ajustáveis 3 em 1 (Halteres + Barra):*",
+      "• Kit 15 kg FAMILAR (64% OFF • FULL 2 dias): *R$ 197,90* 👉 https://meli.la/33Drdnk",
+      "• Kit 20 kg + Kettlebell (22 peças • Nota 5.0★): *R$ 237,40 no Pix* 👉 https://meli.la/2HWZw9R",
+      "• Kit 20 kg Ahead Sports (Loja Oficial): *R$ 289,90* 👉 https://meli.la/1hDiQoH",
+      "",
+      "🌐 Confira toda a vitrine em: https://alletechstore.com.br",
+      "",
+      "Curtiu? Reaja com ❤️ e compartilhe com quem tá focado no treino!"
+    ].join("\n")
+  },
   {
     dia: "Curadoria TI — Divulgação",
     tema: "Notebooks para TI • Acer 16GB + Dell i5 + Lista ML",
