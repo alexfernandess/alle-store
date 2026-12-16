@@ -193,6 +193,84 @@ function renderizarHeroParceiro(parceiro) {
     return;
   }
 
+  if (parceiro.layoutUnificado) {
+    const servicosCapsulas = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+      .slice(0, 3)
+      .map(d => `
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-emerald-50/95 leading-snug">
+          <span class="text-emerald-400 font-black">✓</span>
+          <span>${escaparTextoAnuncio(d)}</span>
+        </div>
+      `)
+      .join("");
+
+    heroEl.innerHTML = `
+      <div class="animate-fade-up rounded-2xl bg-gradient-to-b from-[#0D3222]/95 via-[#0A2619]/95 to-[#081F14]/95 border border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_14px_30px_rgba(0,0,0,0.32)] p-4 sm:p-5 space-y-4">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+          <span>${escaparTextoAnuncio(parceiro.seloTopo || "PARCEIRO VERIFICADO • ALLESTORE")}</span>
+        </div>
+
+        <div class="flex items-start gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-emerald-600/10 border border-emerald-400/40 shadow-[0_0_20px_rgba(16,185,129,0.22)] flex items-center justify-center shrink-0">
+            <i data-lucide="laptop" class="w-6 h-6 text-emerald-300"></i>
+          </div>
+          <div class="min-w-0 space-y-1">
+            <h2 class="text-lg sm:text-xl font-black tracking-wide uppercase text-white leading-tight">
+              ${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}
+            </h2>
+            <p class="text-xs font-bold text-amber-300 leading-snug">
+              ${escaparTextoAnuncio(parceiro.servico)}
+            </p>
+            ${parceiro.credencial ? `
+              <p class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-100/80 pt-0.5 leading-snug">
+                <span>${escaparTextoAnuncio(parceiro.credencial)}</span>
+              </p>
+            ` : ""}
+          </div>
+        </div>
+
+        <p class="text-xs text-emerald-50/90 leading-relaxed">
+          ${escaparTextoAnuncio(parceiro.descricao)}
+        </p>
+
+        ${servicosCapsulas ? `
+          <div class="flex flex-col items-start gap-2">
+            ${servicosCapsulas}
+          </div>
+        ` : ""}
+
+        ${parceiro.badgeCupom ? `
+          <button type="button"
+            data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+            class="btn-copiar-cupom-hero inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/45 text-amber-300 transition">
+            <span>🎟️</span>
+            <span>${escaparTextoAnuncio(parceiro.badgeCupom)}</span>
+          </button>
+        ` : ""}
+
+        ${parceiro.whatsappBase64 ? `
+          <button type="button"
+            data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
+            data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
+            data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+            data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
+            class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-[#059669] text-slate-950 font-black text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-lg shadow-emerald-500/20">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>${escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp")}</span>
+          </button>
+        ` : ""}
+      </div>
+    `;
+
+    vincularBotoesWhatsAppParceiro(heroEl);
+    heroEl.querySelectorAll(".btn-copiar-cupom-hero").forEach(btn => {
+      btn.addEventListener("click", () => copiarCupomParceiro(btn.dataset.copiarCupom || "", btn));
+    });
+    atualizarIconesSeguro();
+    return;
+  }
+
   const temFoto = Boolean(parceiro.foto);
   const fotoSegura = temFoto ? sanitizarImagemAnuncio(parceiro.foto) : "";
   const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
@@ -1044,27 +1122,28 @@ const parceirosVerificados = [
   {
     id: "mh-infostore",
     ativo: true,
-    nome: "MH InfoStore (Edgar)",
-    marcaBanner: "MH InfoStore",
+    layoutUnificado: true,
+    nome: "MH INFOSTORE",
+    marcaBanner: "MH INFOSTORE",
     iconeBanner: "💻",
-    servico: "Assistência Técnica de Notebooks & Serviços Digitais • Brasília, DF",
+    servico: "Edgar • Assistência Técnica & Serviços Digitais",
     categoria: "Assistência & Serviços Digitais",
-    badgeSuperior: "🛡️ PARCEIRO VERIFICADO • HUB ALLESTORE",
-    badgeInferior: "📍 Atendimento Presencial & WhatsApp • Brasília, DF",
-    credencial: "Atendimento Presencial & WhatsApp • Brasília, DF",
-    descricao: "Impressões rápidas pelo WhatsApp, emissão de documentos, certidões, currículos, plastificação, acessórios e manutenção/formatação de notebooks com atendimento ágil de confiança.",
+    badgeSuperior: "PARCEIRO VERIFICADO • ALLESTORE",
+    badgeInferior: "📍 Brasília, DF • Atendimento Presencial & WhatsApp",
+    credencial: "📍 Brasília, DF • Atendimento Presencial & WhatsApp",
+    descricao: "Manutenção ágil de notebooks, emissão de documentos, impressões e acessórios com atendimento de confiança.",
     destaques: [
-      "Assistência técnica e formatação (a partir de R$ 80)",
-      "Impressões via WhatsApp, xerox, plastificação e encadernação",
-      "2ª via CPF, Nada Consta (TJDF/PCDF/PF), currículos e contratos"
+      "Manutenção & Formatação (a partir de R$ 80)",
+      "Impressões, Plastificação & Xerox",
+      "2ª Via de Documentos, Contratos & Currículos"
     ],
-    abrangencia: "Atendimento Presencial & WhatsApp • Brasília, DF",
+    abrangencia: "Brasília, DF • Atendimento Presencial & WhatsApp",
     foto: "",
     whatsappBase64: "NTU2MTk4MjE3MjgwOA==",
     whatsappMensagem: "Olá, Edgar! Vim pelo portal AlleStore e gostaria de um atendimento.",
     whatsappBtnLabel: "Falar no WhatsApp",
     indicarMensagem: "💻📄 Olha essa indicação de confiança aqui no DF: *MH InfoStore* (manutenção de notebooks, formatação, impressões via WhatsApp e documentos). Vi no HUB de Parceiros da AlleStore: https://alletechstore.com.br/#hub-parceiros",
-    seloTopo: "PARCEIRO VERIFICADO • HUB ALLESTORE",
+    seloTopo: "PARCEIRO VERIFICADO • ALLESTORE",
     cupom: "ALLESTORE",
     badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   }
@@ -1241,6 +1320,88 @@ async function copiarCupomParceiro(codigo, btnEl) {
 }
 
 function criarCardParceiro(parceiro) {
+  if (parceiro.layoutUnificado) {
+    const servicosCapsulas = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+      .slice(0, 3)
+      .map(d => `
+        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-emerald-50/95 leading-snug">
+          <span class="text-emerald-400 font-black">✓</span>
+          <span>${escaparTextoAnuncio(d)}</span>
+        </div>
+      `)
+      .join("");
+
+    return `
+      <article data-parceiro-card="${escaparTextoAnuncio(parceiro.id)}"
+        class="rounded-3xl bg-gradient-to-b from-[#0D3222] via-[#0A2619] to-[#081F14] border border-emerald-400/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_16px_32px_rgba(0,0,0,0.22)] p-5 sm:p-6 flex flex-col justify-between gap-5 text-white">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
+            <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+            <span>${escaparTextoAnuncio(parceiro.seloTopo || "PARCEIRO VERIFICADO • ALLESTORE")}</span>
+          </div>
+
+          <div class="flex items-start gap-3.5">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-emerald-600/10 border border-emerald-400/40 shadow-[0_0_20px_rgba(16,185,129,0.22)] flex items-center justify-center shrink-0">
+              <i data-lucide="laptop" class="w-6 h-6 text-emerald-300"></i>
+            </div>
+            <div class="min-w-0 space-y-1">
+              <h3 class="text-lg sm:text-xl font-black tracking-wide uppercase text-white leading-tight">
+                ${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}
+              </h3>
+              <p class="text-xs font-bold text-amber-300 leading-snug">
+                ${escaparTextoAnuncio(parceiro.servico)}
+              </p>
+              ${parceiro.credencial ? `
+                <p class="text-[11px] font-medium text-emerald-100/80 pt-0.5 leading-snug">
+                  ${escaparTextoAnuncio(parceiro.credencial)}
+                </p>
+              ` : ""}
+            </div>
+          </div>
+
+          <p class="text-xs text-emerald-50/90 leading-relaxed">
+            ${escaparTextoAnuncio(parceiro.descricao)}
+          </p>
+
+          ${servicosCapsulas ? `
+            <div class="flex flex-col items-start gap-2">
+              ${servicosCapsulas}
+            </div>
+          ` : ""}
+
+          ${parceiro.badgeCupom ? `
+            <button type="button"
+              data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+              class="btn-copiar-cupom-parceiro inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/45 text-amber-300 transition">
+              <span>🎟️</span>
+              <span>${escaparTextoAnuncio(parceiro.badgeCupom)}</span>
+            </button>
+          ` : ""}
+        </div>
+
+        <div class="space-y-2 pt-1">
+          ${parceiro.whatsappBase64 ? `
+            <button type="button"
+              data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
+              data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
+              data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+              data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
+              class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-[#059669] text-slate-950 font-black text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-lg shadow-emerald-500/20">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>${escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp")}</span>
+            </button>
+          ` : ""}
+          <button type="button"
+            onclick="indicarParceiroPorId('${escaparTextoAnuncio(parceiro.id)}')"
+            class="w-full inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 text-emerald-100 border border-white/15 font-bold text-xs py-2 px-3 rounded-xl transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+            <span>Indicar no Zap</span>
+          </button>
+        </div>
+      </article>
+    `;
+  }
+
   const temFoto = Boolean(parceiro.foto);
   const fotoSegura = temFoto ? sanitizarImagemAnuncio(parceiro.foto) : "";
   const fotoPos = escaparTextoAnuncio(parceiro.fotoPosicao || "object-[center_35%]");
