@@ -1046,19 +1046,18 @@ const parceirosVerificados = [
   {
     id: "gustavo-veloso-evogard-protecao-veicular",
     ativo: true,
-    nome: "Evogard • Proteção Veicular Verificada",
+    nome: "Evogard Proteção Veicular",
     marcaBanner: "Evogard Proteção Veicular",
     iconeBanner: "🛡️",
-    servico: "Proteção Veicular (Carro e Moto) • 1ª parcela só para 30 dias",
+    servico: "Carro e Moto • Gustavo Veloso",
     categoria: "Proteção Veicular",
     badgeSuperior: "🛡️ PROTEÇÃO VEICULAR",
     badgeInferior: "🌐 100% Online • DF e Entorno",
-    credencial: "Atendimento 100% Online • Carro e Moto • DF e Entorno",
-    descricao: "A parcela do seu seguro aumentou? Envie a placa do seu veículo e descubra quanto você pode economizar. Valor personalizado por veículo, cotação gratuita e 1ª parcela só para 30 dias.",
+    credencial: "",
+    descricao: "Envie sua placa e faça sua cotação gratuita em minutos.",
     destaques: [
-      "Valor personalizado por veículo",
-      "Cotação gratuita e sem compromisso",
-      "1ª parcela só para 30 dias"
+      "Até 30% de economia",
+      "1ª parcela só p/ 30 dias"
     ],
     abrangencia: "100% Online • DF e Entorno",
     foto: "img/parceiros/evogard-logo.png",
@@ -1066,8 +1065,9 @@ const parceirosVerificados = [
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
     whatsappMensagem: "Olá Gustavo! Vim pela indicação da AlleStore e gostaria de enviar a placa do meu veículo para fazer uma cotação gratuita de proteção veicular.",
     whatsappBtnLabel: "Falar no WhatsApp",
-    seloTopo: "Parceiro Oficial AlleStore • Cotação Grátis",
-    badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
+    seloTopo: "Parceiro Oficial AlleStore",
+    cupom: "ALLESTORE",
+    badgeCupom: "Cupom: ALLESTORE"
   },
   {
     id: "kelvis-lima-consultoria-fitness",
