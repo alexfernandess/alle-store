@@ -5,6 +5,21 @@
  * cópia rápida ("Copiado! ✓") e Web Share API / download automático da arte.
  * ============================================================================ */
 
+const DESTAQUES_PROPRIOS_SHARE = [
+  {
+    id: "bike-infantil-houston-aro-16-azul",
+    titulo: "Bicicleta Infantil Houston Aro 16 (Azul • DF)",
+    preco: 349.00,
+    precoPor: "349,00",
+    desconto: "BAIXOU! De R$ 399",
+    campanha: "natal",
+    imagem_card: "assets/ofertas/bike-houston-aro16-natal.jpg",
+    imagem: "assets/ofertas/bike-houston-aro16-natal.jpg",
+    link: "https://alletechstore.com.br/anuncio.html?id=bike-infantil-houston-aro-16-azul",
+    copy: "🚲🎄 *BAIXOU PRA SAIR ANTES DO NATAL — BICICLETA INFANTIL HOUSTON ARO 16 (DF)!* 🔥\n\nPresentão de Natal já montado, conservado e com *mais de R$ 200 de economia* em relação a uma nova:\n\n✅ *Bicicleta Infantil Houston Aro 16 (Azul • Ano 2022)*\n✅ Ideal para crianças de *4 a 6 anos* (altura de 110 cm a 130 cm)\n✅ *Rodas Aero* + *Freios V-Brake* dianteiro e traseiro\n✅ *Motivo real da venda:* ficou pequena para o meu filho!\n🔥 *De ~R$ 399~ por apenas R$ 349,00!*\n\n🎬 Veja o *vídeo real*, todas as fotos e chame direto no WhatsApp:\n👉 https://alletechstore.com.br/anuncio.html?id=bike-infantil-houston-aro-16-azul\n\n*Conhece algum pai ou mãe procurando bike infantil pro Natal no DF? Encaminha essa!* ❤️"
+  }
+];
+
 let _produtosShareCache = null;
 let _filtroCampanhaShare = "todas"; // "todas" | "natal"
 let _mapaOfertasShare = {};
@@ -69,22 +84,22 @@ async function carregarOfertasCompartilhar() {
     if (resp.ok) {
       const lista = await resp.json();
       if (Array.isArray(lista)) {
-        _produtosShareCache = lista;
-        return lista;
+        _produtosShareCache = [...DESTAQUES_PROPRIOS_SHARE, ...lista];
+        return _produtosShareCache;
       }
     }
   } catch (e) {
     // Fallback para variável global caso carregada por app.js
   }
   if (Array.isArray(window.produtos) && window.produtos.length > 0) {
-    _produtosShareCache = window.produtos;
-    return window.produtos;
+    _produtosShareCache = [...DESTAQUES_PROPRIOS_SHARE, ...window.produtos];
+    return _produtosShareCache;
   }
   if (typeof PRODUTOS !== "undefined" && Array.isArray(PRODUTOS) && PRODUTOS.length > 0) {
-    _produtosShareCache = PRODUTOS;
-    return PRODUTOS;
+    _produtosShareCache = [...DESTAQUES_PROPRIOS_SHARE, ...PRODUTOS];
+    return _produtosShareCache;
   }
-  return [];
+  return [...DESTAQUES_PROPRIOS_SHARE];
 }
 
 function copiarTextoCompartilhar(texto, onSuccess) {

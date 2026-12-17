@@ -316,34 +316,24 @@ function renderizarHeroParceiro(parceiro) {
   const labelBtnWaHero = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
   const gridExtrasHero = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
 
-  const heroMediaHeight = parceiro.fotoFit ? "h-56 bg-black" : "h-48 bg-slate-900/60";
+  const destaquesHeroCurtoHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques.slice(0, 2) : [])
+    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-200">✓ ${escaparTextoAnuncio(d)}</span>`)
+    .join("");
+  const detalheParceiroUrl = `anuncio.html?parceiro=${encodeURIComponent(parceiro.id)}`;
+  const heroMediaHeight = parceiro.fotoFit ? "h-52 bg-black" : "h-48 bg-slate-900/60";
   heroEl.innerHTML = `
-    <div class="space-y-3 animate-fade-up">
-      ${temInstagram
-        ? `<a href="${instaSeguro}" target="_blank" rel="noopener noreferrer" class="block relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</a>`
-        : `<div class="relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</div>`
-      }
+    <div class="space-y-2.5 animate-fade-up">
+      <a href="${detalheParceiroUrl}" class="block relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</a>
 
       <div class="space-y-1.5">
         <div>
-          <h2 class="text-lg font-black tracking-tight text-white leading-tight">
+          <h2 class="text-base font-black tracking-tight text-[#F8FAFC] leading-tight line-clamp-1">
             ${escaparTextoAnuncio(parceiro.nome)}
           </h2>
-          <p class="text-xs font-bold text-brand-yellow">${escaparTextoAnuncio(parceiro.servico)}</p>
-          ${parceiro.credencial ? `<p class="text-[11px] text-emerald-100/80 mt-0.5">${escaparTextoAnuncio(parceiro.credencial)}</p>` : ""}
+          <p class="text-xs font-bold text-[#EAB308] line-clamp-1">${escaparTextoAnuncio(parceiro.servico)}</p>
         </div>
 
-        <p class="text-xs text-emerald-50/90 leading-relaxed">
-          "${escaparTextoAnuncio(parceiro.descricao)}"
-        </p>
-
-        ${destaquesHeroHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${destaquesHeroHtml}</div>` : ""}
-
-        ${parceiro.badgeCupom ? `
-          <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/35 text-brand-yellow">
-            ${temCupom ? "🎟️" : "🛡️"} ${escaparTextoAnuncio(parceiro.badgeCupom)}
-          </div>
-        ` : ""}
+        ${destaquesHeroCurtoHtml ? `<div class="flex flex-wrap gap-1.5">${destaquesHeroCurtoHtml}</div>` : ""}
       </div>
 
       <div class="pt-1">
@@ -353,7 +343,7 @@ function renderizarHeroParceiro(parceiro) {
             data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
             data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
             data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
-            class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+            class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
             <span>${labelBtnWaHero}</span>
           </button>
@@ -364,7 +354,7 @@ function renderizarHeroParceiro(parceiro) {
               <a href="${instaSeguro}"
                 onclick="if (typeof registrarClique === 'function') registrarClique('hero_parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
                 target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-[#7A5268] hover:bg-[#684558] text-white font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-sm">
+                class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-[#F8FAFC] border border-white/15 font-extrabold text-xs py-2 px-3 rounded-xl transition">
                 <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
                 <span>Instagram</span>
               </a>
@@ -372,9 +362,9 @@ function renderizarHeroParceiro(parceiro) {
             ${temCupom ? `
               <button type="button"
                 data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-                class="btn-copiar-cupom-hero inline-flex items-center justify-center gap-1.5 bg-white/15 hover:bg-white/25 text-brand-yellow border border-white/25 font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
+                class="btn-copiar-cupom-hero inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-[#EAB308] border border-white/15 font-extrabold text-xs py-2 px-3 rounded-xl transition">
                 <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Copiar Cupom ${escaparTextoAnuncio(parceiro.cupom)}</span>
+                <span>Cupom ${escaparTextoAnuncio(parceiro.cupom)}</span>
               </button>
             ` : ""}
           </div>
@@ -814,11 +804,399 @@ function atualizarLightbox() {
   if (countEl) countEl.textContent = `${lightboxIndice + 1} / ${galeriaAtual.length}`;
 }
 
+async function renderizarDetalheParceiro(parceiroId, container) {
+  const parceiro = parceirosVerificados.find(p => p && p.id === parceiroId && p.ativo);
+  if (!parceiro) {
+    document.title = "Serviço não encontrado • Alle Store";
+    container.innerHTML = `
+      <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-10 text-center max-w-xl mx-auto space-y-4 shadow-xl">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 text-amber-600 dark:text-brand-yellow flex items-center justify-center">
+          <i data-lucide="search-x" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-2xl font-black tracking-tight">Serviço não encontrado</h1>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Este serviço pode ter sido atualizado ou removido. Confira nossos Serviços de Confiança na página inicial!
+        </p>
+        <a href="index.html#hub-parceiros"
+          class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition shadow">
+          ← Voltar para a Alle Store
+        </a>
+      </section>
+    `;
+    atualizarIconesSeguro();
+    return;
+  }
+
+  document.title = `${parceiro.nome} • ${parceiro.servico} | Alle Store`;
+  const fotoSegura = parceiro.foto ? sanitizarImagemAnuncio(parceiro.foto) : "";
+  const temInstagram = Boolean(parceiro.instagramUrl && /^https:\/\/(www\.)?instagram\.com\//i.test(parceiro.instagramUrl));
+  const temCupom = Boolean(parceiro.cupom);
+  const labelBtnWa = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
+
+  const destaquesHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+    .map(d => `
+      <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-500"></i>
+        ${escaparTextoAnuncio(d)}
+      </span>
+    `).join("");
+
+  const galeriaParceiro = Array.isArray(parceiro.galeria) ? parceiro.galeria : [];
+  galeriaAtual = galeriaParceiro;
+
+  const loc = parceiro.localizacao;
+  const mapaHtml = loc ? `
+    <section id="localizacaoServico" class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <span class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow border border-amber-500/30">
+              📍 Atendimento Presencial &amp; Contato
+            </span>
+            <div>
+              <h2 class="text-2xl font-black tracking-tight text-slate-900 dark:text-white">
+                ${escaparTextoAnuncio(loc.nomeLocal || parceiro.nome)}
+              </h2>
+              ${loc.avaliacao ? `<p class="text-xs font-bold text-amber-600 dark:text-brand-yellow mt-1">⭐ ${escaparTextoAnuncio(loc.avaliacao)}</p>` : ""}
+            </div>
+
+            <div class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Endereço</p>
+                  <p>${escaparTextoAnuncio(loc.endereco)}</p>
+                </div>
+              </div>
+              ${loc.horario ? `
+                <div class="flex items-start gap-2.5">
+                  <i data-lucide="clock" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                  <div>
+                    <p class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Atendimento</p>
+                    <p>${escaparTextoAnuncio(loc.horario)}</p>
+                  </div>
+                </div>
+              ` : ""}
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i>
+                <div>
+                  <p class="font-bold text-slate-900 dark:text-white text-xs uppercase tracking-wider">Contato Direto</p>
+                  <p>Envie documentos, dúvidas ou orçamentos direto pelo botão de WhatsApp abaixo (protegido contra spam).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
+            ${loc.rotasUrl ? `
+              <a href="${escaparTextoAnuncio(loc.rotasUrl)}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-brand-yellow hover:bg-slate-800 dark:hover:bg-yellow-300 text-white dark:text-slate-950 font-extrabold text-xs py-3 px-4 rounded-xl transition shadow">
+                <i data-lucide="navigation" class="w-4 h-4"></i>
+                <span>Abrir Rotas no Maps</span>
+              </a>
+            ` : ""}
+            ${parceiro.whatsappBase64 ? `
+              <button type="button"
+                data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
+                data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
+                data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+                data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
+                class="btn-wa-parceiro inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition shadow">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>Chamar no WhatsApp</span>
+              </button>
+            ` : ""}
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 min-h-[320px] sm:min-h-[380px] bg-slate-200 dark:bg-slate-900">
+          <iframe
+            title="Mapa — ${escaparTextoAnuncio(loc.nomeLocal || parceiro.nome)}"
+            src="${escaparTextoAnuncio(loc.mapaEmbedUrl)}"
+            class="w-full h-full min-h-[320px] sm:min-h-[380px] border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+  ` : "";
+
+  const galeriaHtml = galeriaParceiro.length > 0 ? `
+    <section id="galeria" class="space-y-4 scroll-mt-24">
+      <div class="flex items-end justify-between gap-2 flex-wrap">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black tracking-tight">📸 Galeria &amp; Material Oficial</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Toque em qualquer imagem para ampliar em tela cheia.</p>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        ${galeriaParceiro.map((foto, idx) => `
+          <figure class="group cursor-pointer rounded-2xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-md hover:shadow-xl hover:border-brand-yellow/60 transition"
+            data-lightbox-index="${idx}">
+            <div class="relative aspect-[4/3] bg-slate-900 overflow-hidden flex items-center justify-center">
+              <img src="${sanitizarImagemAnuncio(foto.url)}" alt="${escaparTextoAnuncio(foto.legenda || parceiro.nome)}" loading="lazy"
+                class="w-full h-full object-contain group-hover:scale-105 transition duration-500" />
+            </div>
+            <figcaption class="px-3.5 py-2.5 text-xs font-bold text-slate-700 dark:text-slate-200 text-center">
+              ${escaparTextoAnuncio(foto.legenda || parceiro.nome)}
+            </figcaption>
+          </figure>
+        `).join("")}
+      </div>
+    </section>
+  ` : "";
+
+  container.innerHTML = `
+    <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] bg-slate-900 flex items-center justify-center overflow-hidden">
+          ${parceiro.categoria ? `
+            <span class="absolute top-4 left-4 z-10 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-brand-yellow text-slate-950 shadow-lg">
+              ${escaparTextoAnuncio(parceiro.categoria)}
+            </span>
+          ` : ""}
+          ${fotoSegura ? `
+            <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)}"
+              class="w-full h-full ${parceiro.fotoFit ? "object-contain bg-black p-6" : "object-cover"} max-h-[520px]" />
+          ` : `
+            <div class="p-10 text-center text-white space-y-2">
+              <div class="text-5xl">${escaparTextoAnuncio(parceiro.iconeBanner || "🛡️")}</div>
+              <p class="text-xl font-black">${escaparTextoAnuncio(parceiro.nome)}</p>
+            </div>
+          `}
+        </div>
+
+        <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-full">
+              🛡️ ${escaparTextoAnuncio(parceiro.seloTopo || "Indicações Verificadas • Serviços de Confiança")}
+            </div>
+
+            <div>
+              <h1 class="text-3xl sm:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                ${escaparTextoAnuncio(parceiro.nome)}
+              </h1>
+              <p class="text-base font-bold text-amber-600 dark:text-brand-yellow mt-1">
+                ${escaparTextoAnuncio(parceiro.servico)}
+              </p>
+              ${parceiro.credencial ? `<p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mt-1">${escaparTextoAnuncio(parceiro.credencial)}</p>` : ""}
+            </div>
+
+            ${destaquesHtml ? `<div class="flex flex-wrap gap-2">${destaquesHtml}</div>` : ""}
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+              ${escaparTextoAnuncio(parceiro.descricao)}
+            </p>
+
+            ${parceiro.badgeCupom ? `
+              <div class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800 dark:text-brand-yellow bg-amber-500/15 border border-amber-500/30 px-3 py-1.5 rounded-xl">
+                <span>${temCupom ? "🎟️" : "🛡️"}</span>
+                <span>${escaparTextoAnuncio(parceiro.badgeCupom)}</span>
+              </div>
+            ` : ""}
+          </div>
+
+          <div class="space-y-2.5 pt-2">
+            ${parceiro.whatsappBase64 ? `
+              <button type="button"
+                data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
+                data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
+                data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+                data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
+                class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition shadow-lg">
+                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                <span>${labelBtnWa}</span>
+              </button>
+            ` : ""}
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" onclick="indicarParceiroPorId('${escaparTextoAnuncio(parceiro.id)}')"
+                class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition border border-slate-700">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>Indicar no Zap</span>
+              </button>
+              ${temCupom ? `
+                <button type="button" data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom)}"
+                  class="btn-copiar-cupom-parceiro inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-3 px-4 rounded-xl transition shadow">
+                  <i data-lucide="copy" class="w-4 h-4"></i>
+                  <span>Copiar Cupom ${escaparTextoAnuncio(parceiro.cupom)}</span>
+                </button>
+              ` : (temInstagram ? `
+                <a href="${parceiro.instagramUrl}" target="_blank" rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition shadow">
+                  <i data-lucide="instagram" class="w-4 h-4"></i>
+                  <span>Instagram</span>
+                </a>
+              ` : (loc ? `
+                <a href="#localizacaoServico"
+                  class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-3 px-4 rounded-xl transition shadow">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                  <span>Ver Mapa e Endereço</span>
+                </a>
+              ` : ""))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    ${mapaHtml}
+    ${galeriaHtml}
+  `;
+
+  vincularBotoesWhatsAppParceiro(container);
+  container.querySelectorAll(".btn-copiar-cupom-parceiro").forEach(btn => {
+    btn.addEventListener("click", () => copiarCupomParceiro(btn.dataset.copiarCupom || "", btn));
+  });
+  container.querySelectorAll("[data-lightbox-index]").forEach(fig => {
+    fig.addEventListener("click", () => abrirLightbox(Number(fig.dataset.lightboxIndex)));
+  });
+
+  const floatBtn = document.getElementById("floatingWaAnuncio");
+  if (floatBtn && parceiro.whatsappBase64) {
+    floatBtn.classList.remove("hidden");
+    floatBtn.onclick = () => abrirWhatsAppParceiro(
+      parceiro.whatsappBase64,
+      parceiro.nome,
+      parceiro.cupom || "",
+      parceiro.whatsappMensagem || ""
+    );
+  }
+  atualizarIconesSeguro();
+}
+
+async function renderizarDetalheProduto(produtoId, container) {
+  try {
+    const resp = await fetch(`produtos.json?v=${Date.now()}`, { cache: "no-store" });
+    if (!resp.ok) throw new Error("Falha ao carregar produtos.json");
+    const lista = await resp.json();
+    const prod = Array.isArray(lista) ? lista.find(p => p && p.id === produtoId) : null;
+
+    if (!prod) {
+      document.title = "Oferta não encontrada • Alle Store";
+      container.innerHTML = `
+        <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-10 text-center max-w-xl mx-auto space-y-4 shadow-xl">
+          <h1 class="text-2xl font-black tracking-tight">Oferta não encontrada</h1>
+          <p class="text-sm text-slate-600 dark:text-slate-300">Esta oferta pode ter encerrado ou sido atualizada. Veja as ofertas ativas na vitrine!</p>
+          <a href="index.html" class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition shadow">
+            ← Voltar para Ofertas
+          </a>
+        </section>
+      `;
+      atualizarIconesSeguro();
+      return;
+    }
+
+    document.title = `${prod.titulo} | Alle Store`;
+    const imgPrincipal = sanitizarImagemAnuncio(prod.imagem_card || prod.imagem);
+    const linkValido = /^https?:\/\//i.test(String(prod.link || "").trim()) ? prod.link.trim() : "";
+    const precoDeFmt = prod.precoDe ? `R$ ${prod.precoDe}${prod.precoDeCentavos ? "," + prod.precoDeCentavos : ",00"}` : "";
+    const precoPorFmt = prod.precoPor ? `R$ ${prod.precoPor}` : (typeof prod.preco === "number" ? prod.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "");
+    const lojaLabel = prod.loja === "amazon" ? "Amazon" : prod.loja === "magalu" ? "Magalu" : prod.loja === "shopee" ? "Shopee" : "Mercado Livre";
+    const copyPronta = prod.copy || `🔥 *${prod.titulo}*\n💰 *${precoPorFmt}*${prod.desconto ? ` (${prod.desconto})` : ""}\n\n👇 Confira na loja:\n${linkValido || "https://alletechstore.com.br"}`;
+
+    container.innerHTML = `
+      <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <div class="lg:col-span-6 relative min-h-[320px] sm:min-h-[420px] bg-[#0F172A] flex items-center justify-center p-4 overflow-hidden">
+            <img src="${imgPrincipal}" alt="${escaparTextoAnuncio(prod.titulo)}"
+              style="object-fit: contain; width: 100%; height: 100%; max-height: 520px; image-rendering: auto;" />
+          </div>
+
+          <div class="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow border border-amber-500/30">
+                  🛍️ ${escaparTextoAnuncio(lojaLabel)} • Oferta Verificada
+                </span>
+                ${prod.desconto ? `
+                  <span class="text-xs font-black uppercase px-3 py-1 rounded-full bg-emerald-600 text-white">
+                    ${escaparTextoAnuncio(prod.desconto)}
+                  </span>
+                ` : ""}
+              </div>
+
+              <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900 dark:text-white leading-tight">
+                ${escaparTextoAnuncio(prod.titulo)}
+              </h1>
+
+              <div class="space-y-1">
+                <div class="flex items-baseline gap-2.5 flex-wrap">
+                  ${precoDeFmt ? `<span class="text-sm font-bold text-slate-400 line-through">${escaparTextoAnuncio(precoDeFmt)}</span>` : ""}
+                  <p class="text-3xl sm:text-4xl font-black tracking-tight text-emerald-600 dark:text-emerald-400">
+                    ${escaparTextoAnuncio(precoPorFmt)}
+                  </p>
+                </div>
+                ${prod.textoCupom ? `<p class="text-xs font-bold text-amber-600 dark:text-brand-yellow">${escaparTextoAnuncio(prod.textoCupom)}</p>` : ""}
+              </div>
+
+              ${prod.opiniao ? `
+                <div class="rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 p-4 space-y-1">
+                  <p class="text-[11px] font-black uppercase tracking-wider text-amber-600 dark:text-brand-yellow">✨ Curadoria AlleStore</p>
+                  <p class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">${escaparTextoAnuncio(prod.opiniao)}</p>
+                </div>
+              ` : ""}
+
+              ${prod.alerta ? `
+                <p class="text-xs font-semibold text-slate-500 dark:text-slate-400">${escaparTextoAnuncio(prod.alerta)}</p>
+              ` : ""}
+            </div>
+
+            <div class="space-y-2.5 pt-2">
+              ${linkValido ? `
+                <a href="${escaparTextoAnuncio(linkValido)}" target="_blank" rel="noopener noreferrer"
+                  onclick="if (typeof registrarClique === 'function') registrarClique('detalhe_produto_loja', '${escaparTextoAnuncio(prod.id)}')"
+                  class="w-full inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-black text-sm py-3.5 px-5 rounded-xl transition shadow-lg">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                  <span>Ver Oferta na ${escaparTextoAnuncio(lojaLabel)}</span>
+                </a>
+              ` : ""}
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <button type="button" id="btnIndicarProdutoDetalhe"
+                  class="inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition shadow">
+                  <i data-lucide="share-2" class="w-4 h-4"></i>
+                  <span>Indicar no Zap</span>
+                </button>
+                <a href="index.html"
+                  class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition border border-slate-700">
+                  ← Ver mais ofertas
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    `;
+
+    const btnIndicar = document.getElementById("btnIndicarProdutoDetalhe");
+    if (btnIndicar) {
+      btnIndicar.addEventListener("click", () => {
+        indicarNoWhatsApp(prod.titulo, copyPronta, window.location.href, prod.id);
+      });
+    }
+    const floatBtn = document.getElementById("floatingWaAnuncio");
+    if (floatBtn) floatBtn.classList.add("hidden");
+    atualizarIconesSeguro();
+  } catch (err) {
+    console.error("Erro ao carregar detalhes do produto:", err);
+  }
+}
+
 async function carregarDetalheAnuncio() {
   const container = document.getElementById("anuncioDetalheRoot");
   if (!container) return;
 
   const params = new URLSearchParams(window.location.search);
+  const parceiroParam = params.get("parceiro");
+  if (parceiroParam) {
+    await renderizarDetalheParceiro(parceiroParam, container);
+    return;
+  }
+  const produtoParam = params.get("produto");
+  if (produtoParam) {
+    await renderizarDetalheProduto(produtoParam, container);
+    return;
+  }
   const idParam = params.get("id");
 
   try {
@@ -1060,8 +1438,18 @@ const parceirosVerificados = [
       "1ª parcela só p/ 30 dias"
     ],
     abrangencia: "100% Online • DF e Entorno",
-    foto: "assets/parceiros/evogard-logo.png",
-    fotoFit: "object-contain bg-black pt-9 pb-8 px-2",
+    foto: "assets/parceiros/evogard-protecao-card.jpg",
+    fotoPosicao: "object-center",
+    galeria: [
+      {
+        url: "assets/parceiros/evogard-logo.png",
+        legenda: "Evogard Proteção Veicular • Cotação Gratuita (Gustavo Veloso)"
+      },
+      {
+        url: "assets/parceiros/evogard-15122026.jpeg",
+        legenda: "Material Oficial — Proteção Veicular DF e Entorno"
+      }
+    ],
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
     whatsappMensagem: "Olá Gustavo! Vim pela indicação da AlleStore e gostaria de enviar a placa do meu veículo para fazer uma cotação gratuita de proteção veicular.",
     whatsappBtnLabel: "Falar no WhatsApp",
@@ -1076,20 +1464,26 @@ const parceirosVerificados = [
     iconeBanner: "💪",
     servico: "Treino e Nutrição personalizados • Online Brasil e Exterior",
     categoria: "Saúde & Fitness",
-    credencial: "Pós-Graduado em Nutrição e Ed. Física • HUB de Parceiros",
+    credencial: "Pós-Graduado em Nutrição e Ed. Física • Indicações Verificadas",
     descricao: "Te ajudo a transformar seu corpo de forma rápida e eficiente com acompanhamento individualizado.",
     destaques: [
       "Treino e Nutrição personalizados",
       "Acompanhamento Online"
     ],
     abrangencia: "ONLINE • Brasil e Exterior",
-    foto: "assets/parceiros/kelvis-lima.jpg",
-    fotoPosicao: "object-[center_36%]",
+    foto: "assets/parceiros/kelvis-nutricao-fitness.jpg",
+    fotoPosicao: "object-center",
+    galeria: [
+      {
+        url: "assets/parceiros/kelvis-lima.jpg",
+        legenda: "Kelvis Lima — Personal Trainer & Nutrição Online"
+      }
+    ],
     whatsappBase64: "NTU2MTk4NDI4ODgyNg==",
     whatsappBtnLabel: "Falar no WhatsApp",
     instagramHandle: "@kellvisslima",
     instagramUrl: "https://instagram.com/kellvisslima",
-    seloTopo: "Parceiro Verificado • HUB AlleStore",
+    seloTopo: "Indicações Verificadas • Serviços de Confiança",
     cupom: "ALLESTORE",
     badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   },
@@ -1111,24 +1505,30 @@ const parceirosVerificados = [
       "Chaves de veículos (diversos modelos)"
     ],
     abrangencia: "Brasília, DF e Entorno",
-    foto: "",
+    foto: "assets/parceiros/capital-das-chaves-card.jpg",
+    fotoPosicao: "object-center",
+    galeria: [
+      {
+        url: "assets/parceiros/capital-das-chaves-15122026.jpeg",
+        legenda: "Capital das Chaves — Chaveiro Automotivo e Residencial (DF e Entorno)"
+      }
+    ],
     whatsappBase64: "NTU2MTk2MjM2MTcx",
     whatsappMensagem: "Olá! Vim pela AlleStore e gostaria de um orçamento.",
     whatsappBtnLabel: "Entrar em Contato",
-    seloTopo: "Parceiro Verificado • HUB AlleStore",
+    seloTopo: "Indicações Verificadas • Serviços de Confiança",
     cupom: "",
     badgeCupom: "Atendimento Direto • Brasília, DF e Entorno"
   },
   {
     id: "mh-infostore",
     ativo: true,
-    layoutUnificado: true,
     nome: "MH INFOSTORE",
     marcaBanner: "MH INFOSTORE",
     iconeBanner: "💻",
     servico: "Edgar • Assistência Técnica & Serviços Digitais",
     categoria: "Assistência & Serviços Digitais",
-    badgeSuperior: "PARCEIRO VERIFICADO • ALLESTORE",
+    badgeSuperior: "INDICAÇÕES VERIFICADAS • SERVIÇOS DE CONFIANÇA",
     badgeInferior: "📍 Brasília, DF • Atendimento Presencial & WhatsApp",
     credencial: "📍 Brasília, DF • Atendimento Presencial & WhatsApp",
     descricao: "Manutenção ágil de notebooks, emissão de documentos, impressões e acessórios com atendimento de confiança.",
@@ -1138,12 +1538,27 @@ const parceirosVerificados = [
       "2ª Via de Documentos, Contratos & Currículos"
     ],
     abrangencia: "Brasília, DF • Atendimento Presencial & WhatsApp",
-    foto: "",
+    foto: "assets/parceiros/mh-infostore-card.jpg",
+    fotoPosicao: "object-center",
+    galeria: [
+      {
+        url: "assets/parceiros/mh-infostore.jpeg",
+        legenda: "MH InfoStore — Assistência Técnica & Serviços Digitais (Brasília, DF)"
+      }
+    ],
+    localizacao: {
+      nomeLocal: "MH InfoStore / MH Lan House",
+      endereco: "St. L Norte EQNL 21/23 CL — Taguatinga, Brasília - DF",
+      horario: "Atendimento Presencial e via WhatsApp",
+      avaliacao: "4,5 ★ no Google (Serviços no local)",
+      mapaEmbedUrl: "https://www.google.com/maps?q=St.+L+Norte+EQNL+21%2F23+CL+Taguatinga+Bras%C3%ADlia+DF&output=embed",
+      rotasUrl: "https://www.google.com/maps/search/?api=1&query=St.+L+Norte+EQNL+21%2F23+CL+Taguatinga+Bras%C3%ADlia+DF"
+    },
     whatsappBase64: "NTU2MTk4MjE3MjgwOA==",
     whatsappMensagem: "Olá, Edgar! Vim pelo portal AlleStore e gostaria de um atendimento.",
     whatsappBtnLabel: "Falar no WhatsApp",
-    indicarMensagem: "💻📄 Olha essa indicação de confiança aqui no DF: *MH InfoStore* (manutenção de notebooks, formatação, impressões via WhatsApp e documentos). Vi no HUB de Parceiros da AlleStore: https://alletechstore.com.br/#hub-parceiros",
-    seloTopo: "PARCEIRO VERIFICADO • ALLESTORE",
+    indicarMensagem: "💻📄 Olha essa indicação de confiança aqui no DF: *MH InfoStore* (manutenção de notebooks, formatação, impressões via WhatsApp e documentos). Vi em Serviços de Confiança da AlleStore: https://alletechstore.com.br/#hub-parceiros",
+    seloTopo: "INDICAÇÕES VERIFICADAS • SERVIÇOS DE CONFIANÇA",
     cupom: "ALLESTORE",
     badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   }
@@ -1214,7 +1629,7 @@ function indicarParceiroPorId(parceiroId) {
   const nome = parceiro ? parceiro.nome : "Parceiro Verificado";
   const servico = parceiro ? parceiro.servico : "Serviço verificado no DF";
   const texto = (parceiro && parceiro.indicarMensagem) || [
-    `🤝 *INDICAÇÃO VERIFICADA — HUB DE PARCEIROS ALLESTORE!* 🛡️`,
+    `🤝 *INDICAÇÃO VERIFICADA — SERVIÇOS DE CONFIANÇA ALLESTORE!* 🛡️`,
     "",
     `Te recomendo conhecer *${nome}*:`,
     `✅ ${servico}`,
@@ -1223,7 +1638,7 @@ function indicarParceiroPorId(parceiroId) {
     "👉 Fale direto pelo portal:",
     "https://alletechstore.com.br/#hub-parceiros"
   ].join("\n");
-  indicarNoWhatsApp(`${nome} — HUB de Parceiros AlleStore`, texto, "https://alletechstore.com.br/#hub-parceiros", parceiroId || "parceiro");
+  indicarNoWhatsApp(`${nome} — Serviços de Confiança AlleStore`, texto, "https://alletechstore.com.br/#hub-parceiros", parceiroId || "parceiro");
 }
 
 function irParaEvogardOnix() {
@@ -1416,10 +1831,11 @@ function criarCardParceiro(parceiro) {
   const labelBtnWaCard = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
   const gridExtrasCard = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
 
+  const detalheParceiroUrl = `anuncio.html?parceiro=${encodeURIComponent(parceiro.id)}`;
   return `
     <article data-parceiro-card="${escaparTextoAnuncio(parceiro.id)}" class="group flex flex-col justify-between rounded-3xl glass bg-white/85 dark:bg-brand-card/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-amber-500/50 transition duration-300">
       <div>
-        <div class="relative h-56 bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 overflow-hidden">
+        <a href="${detalheParceiroUrl}" class="block relative h-56 bg-gradient-to-br from-slate-900 via-emerald-950 to-sky-950 overflow-hidden">
           ${temFoto ? `
             <div class="parceiro-fallback hidden w-full h-full flex items-center justify-center text-4xl font-black tracking-tight text-brand-yellow/90 select-none">
               ${iniciais}
@@ -1449,12 +1865,12 @@ function criarCardParceiro(parceiro) {
               ${escaparTextoAnuncio(parceiro.badgeInferior || `🌎 ${parceiro.abrangencia}`)}
             </span>
           ` : ""}
-        </div>
+        </a>
 
         <div class="p-5 space-y-3">
           <div>
             <h4 class="text-lg font-black tracking-tight text-slate-900 dark:text-white leading-tight">
-              ${escaparTextoAnuncio(parceiro.nome)}
+              <a href="${detalheParceiroUrl}" class="hover:text-amber-600 dark:hover:text-brand-yellow transition">${escaparTextoAnuncio(parceiro.nome)}</a>
             </h4>
             <p class="text-xs font-extrabold text-amber-600 dark:text-brand-yellow mt-0.5">
               ${escaparTextoAnuncio(parceiro.servico)}

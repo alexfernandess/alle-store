@@ -360,12 +360,14 @@ function extrairPrecoNumerico(p) {
 
 // Rola suavemente até a seção da vitrine (apenas quando o Bento Grid está visível)
 function rolarParaVitrine() {
-    const bentoSection = document.getElementById("bentoSection");
-    if (bentoSection && bentoSection.classList.contains("hidden")) {
+    requestAnimationFrame(() => {
+        const vitrineEl = document.getElementById("vitrine");
+        if (vitrineEl) {
+            vitrineEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-    }
-    document.getElementById("vitrine")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 }
 
 // Alterna visibilidade dos botões "×" dentro dos campos de busca
@@ -485,7 +487,8 @@ function abrirProdutoNaVitrine(produtoId, categoria) {
         atualizarBotaoLimparBusca();
     }
     registrarClique("bento_abrir_vitrine", produtoId || categoriaAtual);
-    renderizar();
+    atualizarBotoesFiltro();
+    renderizarVitrine();
     rolarParaVitrine();
 }
 
@@ -1024,14 +1027,21 @@ function renderizarVitrine() {
               </span>
             ` : ""}
 
-            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}"
-              onerror="this.style.display='none';"
-              class="relative z-10 ${p.imagemCheia ? "w-full h-full object-contain" : "max-h-40 object-contain"} group-hover:scale-105 transition duration-300" />
+            <a href="anuncio.html?produto=${encodeURIComponent(p.id)}"
+              aria-label="Ver detalhes de ${escaparHtml(p.titulo)}"
+              class="relative z-10 w-full h-full flex items-center justify-center">
+              <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}"
+                onerror="this.style.display='none';"
+                style="image-rendering: auto;"
+                class="${p.imagemCheia ? "w-full h-full object-contain" : "max-h-40 max-w-full w-auto h-auto object-contain"} group-hover:scale-105 transition duration-300" />
+            </a>
           </div>
 
           <div class="p-3.5 space-y-2.5">
             ${criarBlocoCupomRelampago(p)}
-            <h2 class="font-extrabold text-sm leading-snug line-clamp-2">${escaparHtml(p.titulo)}</h2>
+            <h2 class="font-extrabold text-sm leading-snug line-clamp-2">
+              <a href="anuncio.html?produto=${encodeURIComponent(p.id)}" class="hover:text-amber-600 dark:hover:text-brand-yellow transition">${escaparHtml(p.titulo)}</a>
+            </h2>
             <div class="rounded-2xl bg-slate-100 dark:bg-slate-800/60 p-3 border border-slate-200/70 dark:border-slate-700/50">
               <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-brand-yellow mb-1">Curadoria Alle Store</p>
               <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escaparHtml(p.opiniao)}</p>
