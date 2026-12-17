@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AlleStore | Ofertas e Serviços Verificados</title>
   <meta name="description"
-    content="Ofertas verificadas da semana e Serviços de Confiança (Indicações Verificadas). DF • RJ • Em breve em SP." />
+    content="Ofertas verificadas da semana e Parceiros de Confiança (Indicações Verificadas). DF • RJ • Em breve em SP." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alletechstore.com.br/" />
   <meta property="og:title" content="AlleStore — Conectando Pessoas às Melhores Ofertas" />
   <meta property="og:description"
-    content="Ofertas verificadas da semana e Serviços de Confiança (Indicações Verificadas). DF • RJ • Em breve em SP." />
+    content="Ofertas verificadas da semana e Parceiros de Confiança (Indicações Verificadas). DF • RJ • Em breve em SP." />
 
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G945EWPX2V"></script>
@@ -651,6 +651,10 @@
           class="shrink-0 px-2.5 py-1 rounded-md font-bold text-[#FEBD69] hover:bg-white/10 transition flex items-center gap-1">
           <i data-lucide="heart" class="w-3.5 h-3.5"></i> Criar Lista de Presentes
         </button>
+        <a href="#destaqueOportunidadesDF"
+          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-emerald-300 hover:bg-white/10 transition flex items-center gap-1">
+          🛡️ Parceiros de Confiança
+        </a>
       </div>
     </div>
 
@@ -725,61 +729,8 @@
   <main class="max-w-7xl mx-auto px-4 pt-6 space-y-8">
     <!-- ================= HERO BENTO GRID ASSIMÉTRICO (ESTILO HOME AMAZON) ================= -->
     <section id="bentoSection" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-
-      <!-- A. COLUNA ESQUERDA: DESTAQUE VERTICAL SERVIÇOS DE CONFIANÇA (VISÍVEL NO DESKTOP; NO MOBILE FICA NA ÁREA DEDICADA ABAIXO DOS PRODUTOS) -->
-      <div id="heroRedeAmigosCard"
-        class="hidden lg:flex lg:order-1 lg:col-span-4 relative overflow-hidden rounded-2xl bg-gradient-to-b from-[#1E293B] to-[#0F172A] border border-white/10 p-5 pb-6 text-[#F8FAFC] flex-col justify-between gap-3 shadow-xl">
-        <div class="absolute -right-12 -top-12 w-44 h-44 bg-[#EAB308]/5 rounded-full blur-3xl pointer-events-none">
-        </div>
-        <div class="space-y-2.5 relative z-10">
-          <div class="flex items-center justify-between gap-2">
-            <span
-              class="badge-dourado-suave inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">
-              🛡️ INDICAÇÕES VERIFICADAS
-            </span>
-            <div id="heroOportunidadesNav" class="flex items-center gap-1.5 shrink-0"></div>
-          </div>
-          <div>
-            <h1 class="text-xl sm:text-2xl font-black tracking-tight leading-tight text-[#F8FAFC]">
-              Serviços de Confiança
-            </h1>
-            <p class="text-xs text-[#94A3B8] mt-1 leading-relaxed">
-              Indicações verificadas — negociação direta com profissionais e oportunidades de confiança.
-            </p>
-          </div>
-
-          <!-- Guias internas do Card Serviços de Confiança -->
-          <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-black/25 border border-white/10" role="tablist"
-            aria-label="Guias Serviços de Confiança">
-            <button type="button" id="heroTabAnuncios" role="tab" aria-selected="true"
-              onclick="trocarAbaHeroRedeAmigos('anuncios')"
-              class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-extrabold py-2 px-2 rounded-lg bg-[#EAB308] text-slate-950 shadow">
-              <span>🚗</span>
-              <span>Veículos &amp; Bens</span>
-            </button>
-            <button type="button" id="heroTabParceiros" role="tab" aria-selected="false"
-              onclick="trocarAbaHeroRedeAmigos('parceiros')"
-              class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[11px] leading-none font-bold py-2 px-2 rounded-lg text-slate-200 hover:text-white hover:bg-white/10">
-              <span>🤝</span>
-              <span>Serviços de Confiança</span>
-            </button>
-          </div>
-
-          <div id="heroRedeAmigosConteudo" class="pt-0.5">
-            <div class="rounded-xl bg-white/5 border border-white/10 p-6 text-center text-xs text-[#94A3B8]">
-              Carregando serviços e oportunidades verificadas...
-            </div>
-          </div>
-        </div>
-
-        <a href="#rede-amigos"
-          class="relative z-10 mt-2 pt-3 pb-0.5 border-t border-white/10 text-xs font-bold text-[#EAB308] hover:text-yellow-300 hover:underline inline-flex items-center gap-1 transition">
-          Ver todos os serviços e oportunidades →
-        </a>
-      </div>
-
-      <!-- B + C. ÁREA DIREITA (8 COLUNAS NO DESKTOP; PRIMEIRO NO MOBILE ACIMA DE SERVIÇOS DE CONFIANÇA) -->
-        <div class="order-1 lg:order-2 lg:col-span-8 flex flex-col gap-4 min-w-0">
+      <!-- HERO 100% PRODUTOS & OFERTAS (DESKTOP E MOBILE) -->
+      <div class="lg:col-span-12 flex flex-col gap-4 min-w-0">
 
           <!-- B. LINHA SUPERIOR: 3 CARDS ESTILO AMAZON -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
@@ -950,12 +901,12 @@
           </div>
         </div>
 
-      <!-- Atalho compacto mobile para Serviços de Confiança (sem ocupar a primeira dobra de produtos) -->
+      <!-- Atalho compacto mobile para Parceiros de Confiança (sem ocupar a primeira dobra de produtos) -->
       <a href="#destaqueOportunidadesDF"
         class="lg:hidden order-2 flex items-center justify-between gap-3 rounded-2xl bg-[#1E293B] border border-white/10 px-4 py-3 text-xs font-extrabold text-[#F8FAFC] shadow-md">
         <span class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-full bg-[#EAB308]/20 text-[#EAB308] text-[10px] font-black uppercase">🛡️ DF</span>
-          <span>Serviços de Confiança &amp; Veículos Verificados</span>
+          <span>Parceiros de Confiança &amp; Veículos Verificados</span>
         </span>
         <span class="text-[#EAB308] shrink-0">Ver →</span>
       </a>
@@ -1014,6 +965,42 @@
       </div>
     </section>
 
+    <section id="vitrine" class="space-y-5 scroll-mt-24">
+      <div id="filtroAtivoBar"
+        class="hidden rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-amber-500/35 px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
+        <p id="filtroAtivoResumo" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100"></p>
+        <button type="button" onclick="resetarFiltros()"
+          class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
+          <span>&times;</span>
+          <span>Limpar filtro</span>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-3 flex-wrap">
+        <div class="flex items-center gap-2 flex-wrap">
+          <h2 id="vitrineTitulo" class="text-lg md:text-xl font-black tracking-tight">Catálogo de Achados</h2>
+          <span id="contadorResultados"
+            class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0
+            itens</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
+          <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
+            class="price-filter-pill px-3 py-1.5 rounded-xl font-extrabold transition shrink-0">🎁 Até R$ 100</button>
+          <button data-store="todas" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Todas</button>
+          <button data-store="ml" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Mercado Livre</button>
+          <button data-store="magalu" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Magalu</button>
+          <button data-store="shopee" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Shopee</button>
+          <button data-store="amazon" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Amazon</button>
+        </div>
+      </div>
+
+      <div id="produtosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+      <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 pt-1">
+        Preços e condições sujeitos a alteração pelo Mercado Livre.
+      </p>
+    </section>
+
     <!-- ================= VITRINE DE DESTAQUE IMEDIATO: OPORTUNIDADES & SERVIÇOS VERIFICADOS NO DF ================= -->
     <section id="destaqueOportunidadesDF" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1031,7 +1018,7 @@
             Ver Oportunidades →
           </a>
           <a href="#hub-parceiros" class="text-amber-700 dark:text-brand-yellow hover:underline">
-            Ver Serviços de Confiança →
+            Ver Parceiros de Confiança →
           </a>
         </div>
       </div>
@@ -1111,13 +1098,13 @@
           </div>
         </article>
 
-        <!-- Faixa Rápida Serviços de Confiança -->
+        <!-- Faixa Rápida Parceiros de Confiança -->
         <div id="destaqueHubRapido"
           class="lg:col-span-6 rounded-3xl glass bg-white/95 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-xl flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h3 class="text-sm sm:text-base font-black text-slate-900 dark:text-white flex items-center gap-1.5">
-                <span>🤝 Faixa Rápida • Serviços de Confiança</span>
+                <span>🤝 Faixa Rápida • Parceiros de Confiança</span>
               </h3>
               <p class="text-[11px] text-slate-500 dark:text-slate-400">
                 Acesso direto no WhatsApp com profissionais verificados no DF
@@ -1258,42 +1245,6 @@
       </div>
     </section>
 
-    <section id="vitrine" class="space-y-5 scroll-mt-24">
-      <div id="filtroAtivoBar"
-        class="hidden rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-amber-500/35 px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
-        <p id="filtroAtivoResumo" class="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-100"></p>
-        <button type="button" onclick="resetarFiltros()"
-          class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition">
-          <span>&times;</span>
-          <span>Limpar filtro</span>
-        </button>
-      </div>
-
-      <div class="flex items-center justify-between gap-3 flex-wrap">
-        <div class="flex items-center gap-2 flex-wrap">
-          <h2 id="vitrineTitulo" class="text-lg md:text-xl font-black tracking-tight">Catálogo de Achados</h2>
-          <span id="contadorResultados"
-            class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">0
-            itens</span>
-        </div>
-
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs">
-          <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
-            class="price-filter-pill px-3 py-1.5 rounded-xl font-extrabold transition shrink-0">🎁 Até R$ 100</button>
-          <button data-store="todas" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Todas</button>
-          <button data-store="ml" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Mercado Livre</button>
-          <button data-store="magalu" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Magalu</button>
-          <button data-store="shopee" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Shopee</button>
-          <button data-store="amazon" class="store-pill px-3 py-1.5 rounded-xl font-bold transition">Amazon</button>
-        </div>
-      </div>
-
-      <div id="produtosGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
-      <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 pt-1">
-        Preços e condições sujeitos a alteração pelo Mercado Livre.
-      </p>
-    </section>
-
     <!-- ================= ANÚNCIOS VERIFICADOS: REDE DE AMIGOS ================= -->
     <section id="rede-amigos" class="space-y-5 scroll-mt-24 pt-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
@@ -1302,7 +1253,7 @@
             class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
             🛡️ Procedência Garantida
           </span>
-          <h2 class="text-xl md:text-2xl font-black tracking-tight">Serviços de Confiança &amp; Oportunidades Verificadas</h2>
+          <h2 class="text-xl md:text-2xl font-black tracking-tight">Parceiros de Confiança &amp; Oportunidades Verificadas</h2>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
             Bens de valor anunciados diretamente por amigos e colegas próximos — negociação direta e transparente.
           </p>
@@ -1311,7 +1262,7 @@
 
       <div id="anunciosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-      <!-- SUBSEÇÃO: SERVIÇOS DE CONFIANÇA -->
+      <!-- SUBSEÇÃO: PARCEIROS DE CONFIANÇA -->
       <div id="hub-parceiros" class="scroll-mt-24"></div>
       <div id="parceiros-verificados" class="pt-6 border-t border-slate-200 dark:border-slate-800/80 space-y-4">
         <div class="space-y-1">
@@ -1319,7 +1270,7 @@
             class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow border border-amber-500/30">
             🤝 INDICAÇÕES VERIFICADAS • DF • RJ • Em breve SP
           </span>
-          <h3 class="text-lg md:text-xl font-black tracking-tight">Serviços de Confiança</h3>
+          <h3 class="text-lg md:text-xl font-black tracking-tight">Parceiros de Confiança</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
             Profissionais e especialistas recomendados pela curadoria da AlleStore com atendimento direto e benefícios
             exclusivos.
@@ -1414,7 +1365,7 @@
 
     <div
       class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800/80 text-center text-[11px] text-slate-500 dark:text-slate-400">
-      alle.store • Alle Tech © 2026 • Curadoria Multi-Loja &amp; Serviços de Confiança
+      alle.store • Alle Tech © 2026 • Curadoria Multi-Loja &amp; Parceiros de Confiança
     </div>
   </footer>
 
@@ -1708,9 +1659,9 @@
 
   <script src="js/wishlist.js?v=20261204c"></script>
   <script src="js/bot.js?v=20261204c"></script>
-  <script src="js/app.js?v=20261217e"></script>
-  <script src="js/anuncios.js?v=20261217f"></script>
-  <script src="js/compartilhar.js?v=20261217f"></script>
+  <script src="js/app.js?v=20261217g"></script>
+  <script src="js/anuncios.js?v=20261217g"></script>
+  <script src="js/compartilhar.js?v=20261217g"></script>
 </body>
 
 </html>

@@ -58,20 +58,30 @@ function formatarPrecoCompartilhar(item) {
   return "Confira a oferta";
 }
 
+function obterLinkGanchoPortal(item) {
+  if (!item || !item.id) return "https://alletechstore.com.br";
+  if (item.link && /^https:\/\/alletechstore\.com\.br\//i.test(item.link)) {
+    return item.link;
+  }
+  return `https://alletechstore.com.br/?produto=${encodeURIComponent(item.id)}`;
+}
+
 function montarCopyOfertaCompartilhar(item) {
+  const linkGancho = obterLinkGanchoPortal(item);
   if (item && typeof item.copy === "string" && item.copy.trim()) {
-    return item.copy.trim();
+    const base = item.copy.trim();
+    if (base.includes("alletechstore.com.br")) return base;
+    return `${base}\n\n🌐 _Veja este e outros achados no portal AlleStore:_\n${linkGancho}`;
   }
   const titulo = item?.titulo || "Oferta Verificada AlleStore";
   const preco = formatarPrecoCompartilhar(item);
   const desconto = item?.desconto ? ` (${item.desconto})` : "";
-  const link = sanitizarUrlCompartilhar(item?.link) || "https://alletechstore.com.br";
   return [
     `🔥 *${titulo}*`,
     `💰 *${preco}*${desconto}`,
     "",
-    "👇 _Confira a oferta verificada:_",
-    link
+    "👇 _Confira esta oferta e outros achados no portal AlleStore:_",
+    linkGancho
   ].join("\n");
 }
 
@@ -150,6 +160,17 @@ function copiarCopyCard(chave, btnEl) {
       registrarClique("share_hub_copiar_copy", dados.id);
     }
     mostrarFeedbackBotaoShare(btnEl, "Copiado! ✓", "📋 Copiar Copy", 2000);
+  });
+}
+
+function copiarLinkGanchoCard(chave, btnEl) {
+  const dados = _mapaOfertasShare[chave];
+  if (!dados || !dados.linkGancho) return;
+  copiarTextoCompartilhar(dados.linkGancho, () => {
+    if (typeof registrarClique === "function") {
+      registrarClique("share_hub_copiar_link_gancho", dados.id);
+    }
+    mostrarFeedbackBotaoShare(btnEl, "Link copiado! ✓", "🔗 Link Gancho", 2000);
   });
 }
 
@@ -243,6 +264,7 @@ function renderizarCardOfertaShare(item, idx) {
   const desconto = item.desconto || "";
   const copy = montarCopyOfertaCompartilhar(item);
   const linkValido = sanitizarUrlCompartilhar(item.link);
+  const linkGancho = obterLinkGanchoPortal(item);
   const isNatal = item.campanha === "natal";
 
   _mapaOfertasShare[chave] = {
@@ -250,7 +272,8 @@ function renderizarCardOfertaShare(item, idx) {
     titulo,
     imagem,
     copy,
-    link: linkValido
+    link: linkValido,
+    linkGancho
   };
 
   const temArtePromocional = Boolean(item.imagem_card && sanitizarImagemCompartilhar(item.imagem_card));
@@ -323,20 +346,28 @@ function renderizarCardOfertaShare(item, idx) {
             </button>
           </div>
 
-          ${linkValido ? `
-            <a
-              href="${escaparHtmlCompartilhar(linkValido)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="if (typeof registrarClique === 'function') registrarClique('share_hub_abrir_oferta', '${escaparHtmlCompartilhar(item.id || chave)}')"
-              class="w-full inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 hover:text-[#F8FAFC] bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700/80 transition">
-              🔗 Abrir Oferta
-            </a>
-          ` : `
-            <span class="w-full inline-flex items-center justify-center px-3 py-1.5 rounded-xl text-[11px] font-semibold text-amber-300/90 bg-amber-500/10 border border-amber-500/30">
-              ⚠️ Link pendente de atualização
-            </span>
-          `}
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="copiarLinkGanchoCard('${chave}', this)"
+              class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-[#EAB308] hover:text-yellow-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 transition">
+              🔗 Link Gancho
+            </button>
+            ${linkValido ? `
+              <a
+                href="${escaparHtmlCompartilhar(linkValido)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                onclick="if (typeof registrarClique === 'function') registrarClique('share_hub_abrir_oferta', '${escaparHtmlCompartilhar(item.id || chave)}')"
+                class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 hover:text-[#F8FAFC] bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700/80 transition">
+                🛒 Abrir na Loja
+              </a>
+            ` : `
+              <span class="w-full inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-amber-300/90 bg-amber-500/10 border border-amber-500/30">
+                ⚠️ Link pendente
+              </span>
+            `}
+          </div>
         </div>
       </div>
     </article>

@@ -815,7 +815,7 @@ async function renderizarDetalheParceiro(parceiroId, container) {
         </div>
         <h1 class="text-2xl font-black tracking-tight">Serviço não encontrado</h1>
         <p class="text-sm text-slate-600 dark:text-slate-300">
-          Este serviço pode ter sido atualizado ou removido. Confira nossos Serviços de Confiança na página inicial!
+          Este serviço pode ter sido atualizado ou removido. Confira nossos Parceiros de Confiança na página inicial!
         </p>
         <a href="index.html#hub-parceiros"
           class="inline-flex items-center justify-center gap-2 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-sm px-6 py-3 rounded-xl transition shadow">
@@ -970,7 +970,7 @@ async function renderizarDetalheParceiro(parceiroId, container) {
         <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
           <div class="space-y-4">
             <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 rounded-full">
-              🛡️ ${escaparTextoAnuncio(parceiro.seloTopo || "Indicações Verificadas • Serviços de Confiança")}
+              🛡️ ${escaparTextoAnuncio(parceiro.seloTopo || "Indicações Verificadas • Parceiros de Confiança")}
             </div>
 
             <div>
@@ -1095,6 +1095,77 @@ async function renderizarDetalheProduto(produtoId, container) {
     const lojaLabel = prod.loja === "amazon" ? "Amazon" : prod.loja === "magalu" ? "Magalu" : prod.loja === "shopee" ? "Shopee" : "Mercado Livre";
     const copyPronta = prod.copy || `🔥 *${prod.titulo}*\n💰 *${precoPorFmt}*${prod.desconto ? ` (${prod.desconto})` : ""}\n\n👇 Confira na loja:\n${linkValido || "https://alletechstore.com.br"}`;
 
+    const relacionados = (Array.isArray(lista) ? lista : [])
+      .filter(p => p && p.id !== prod.id && p.categoria === prod.categoria)
+      .slice(0, 6);
+
+    const relacionadosHtml = relacionados.length > 0 ? `
+      <section class="space-y-4">
+        <div class="flex items-end justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight">🔥 Mais ofertas na mesma categoria</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Quem viu este item também aproveitou estes achados verificados.</p>
+          </div>
+          <a href="index.html?produto=${encodeURIComponent(prod.id)}" class="text-xs font-extrabold text-amber-600 dark:text-brand-yellow hover:underline">
+            Ver todos na vitrine →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${relacionados.map(r => {
+            const rImg = sanitizarImagemAnuncio(r.imagem_card || r.imagem);
+            const rPreco = r.precoPor ? `R$ ${r.precoPor}` : (typeof r.preco === "number" ? r.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }) : "");
+            return `
+              <a href="anuncio.html?produto=${encodeURIComponent(r.id)}"
+                class="group rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow hover:shadow-xl hover:border-brand-yellow/60 transition flex flex-col justify-between">
+                <div class="h-44 bg-[#0F172A] flex items-center justify-center p-3 overflow-hidden">
+                  <img src="${rImg}" alt="${escaparTextoAnuncio(r.titulo)}" loading="lazy"
+                    style="object-fit: contain; width: 100%; height: 100%; image-rendering: auto;"
+                    class="group-hover:scale-105 transition duration-300" />
+                </div>
+                <div class="p-3.5 space-y-1.5">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    ${rPreco ? `<span class="text-base font-black text-emerald-600 dark:text-emerald-400">${escaparTextoAnuncio(rPreco)}</span>` : ""}
+                    ${r.desconto ? `<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-amber-400 text-slate-950">${escaparTextoAnuncio(r.desconto)}</span>` : ""}
+                  </div>
+                  <h3 class="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2 leading-snug">${escaparTextoAnuncio(r.titulo)}</h3>
+                </div>
+              </a>
+            `;
+          }).join("")}
+        </div>
+      </section>
+    ` : "";
+
+    const parceirosAtivosStrip = parceirosVerificados.filter(p => p && p.ativo).slice(0, 4);
+    const parceirosStripHtml = parceirosAtivosStrip.length > 0 ? `
+      <section class="space-y-4">
+        <div class="flex items-end justify-between gap-2 flex-wrap">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-black tracking-tight">🛡️ Parceiros de Confiança no DF</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Indicações verificadas com atendimento direto pela AlleStore.</p>
+          </div>
+          <a href="index.html#hub-parceiros" class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400 hover:underline">
+            Ver todos os parceiros →
+          </a>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          ${parceirosAtivosStrip.map(p => `
+            <a href="anuncio.html?parceiro=${encodeURIComponent(p.id)}"
+              class="group rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow hover:border-brand-yellow/60 transition flex flex-col">
+              <div class="h-28 bg-slate-900 overflow-hidden">
+                <img src="${sanitizarImagemAnuncio(p.foto)}" alt="${escaparTextoAnuncio(p.nome)}" loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+              </div>
+              <div class="p-3 space-y-0.5">
+                <h3 class="text-xs font-black text-slate-900 dark:text-white line-clamp-1">${escaparTextoAnuncio(p.nome)}</h3>
+                <p class="text-[11px] font-semibold text-amber-600 dark:text-brand-yellow line-clamp-1">${escaparTextoAnuncio(p.servico)}</p>
+              </div>
+            </a>
+          `).join("")}
+        </div>
+      </section>
+    ` : "";
+
     container.innerHTML = `
       <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
         <div class="grid grid-cols-1 lg:grid-cols-12">
@@ -1157,15 +1228,18 @@ async function renderizarDetalheProduto(produtoId, container) {
                   <i data-lucide="share-2" class="w-4 h-4"></i>
                   <span>Indicar no Zap</span>
                 </button>
-                <a href="index.html"
+                <a href="index.html?produto=${encodeURIComponent(prod.id)}"
                   class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition border border-slate-700">
-                  ← Ver mais ofertas
+                  ← Ver categoria na vitrine
                 </a>
               </div>
             </div>
           </div>
         </div>
       </section>
+
+      ${relacionadosHtml}
+      ${parceirosStripHtml}
     `;
 
     const btnIndicar = document.getElementById("btnIndicarProdutoDetalhe");
@@ -1483,7 +1557,7 @@ const parceirosVerificados = [
     whatsappBtnLabel: "Falar no WhatsApp",
     instagramHandle: "@kellvisslima",
     instagramUrl: "https://instagram.com/kellvisslima",
-    seloTopo: "Indicações Verificadas • Serviços de Confiança",
+    seloTopo: "Indicações Verificadas • Parceiros de Confiança",
     cupom: "ALLESTORE",
     badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   },
@@ -1516,7 +1590,7 @@ const parceirosVerificados = [
     whatsappBase64: "NTU2MTk2MjM2MTcx",
     whatsappMensagem: "Olá! Vim pela AlleStore e gostaria de um orçamento.",
     whatsappBtnLabel: "Entrar em Contato",
-    seloTopo: "Indicações Verificadas • Serviços de Confiança",
+    seloTopo: "Indicações Verificadas • Parceiros de Confiança",
     cupom: "",
     badgeCupom: "Atendimento Direto • Brasília, DF e Entorno"
   },
@@ -1528,7 +1602,7 @@ const parceirosVerificados = [
     iconeBanner: "💻",
     servico: "Edgar • Assistência Técnica & Serviços Digitais",
     categoria: "Assistência & Serviços Digitais",
-    badgeSuperior: "INDICAÇÕES VERIFICADAS • SERVIÇOS DE CONFIANÇA",
+    badgeSuperior: "INDICAÇÕES VERIFICADAS • PARCEIROS DE CONFIANÇA",
     badgeInferior: "📍 Brasília, DF • Atendimento Presencial & WhatsApp",
     credencial: "📍 Brasília, DF • Atendimento Presencial & WhatsApp",
     descricao: "Manutenção ágil de notebooks, emissão de documentos, impressões e acessórios com atendimento de confiança.",
@@ -1557,8 +1631,8 @@ const parceirosVerificados = [
     whatsappBase64: "NTU2MTk4MjE3MjgwOA==",
     whatsappMensagem: "Olá, Edgar! Vim pelo portal AlleStore e gostaria de um atendimento.",
     whatsappBtnLabel: "Falar no WhatsApp",
-    indicarMensagem: "💻📄 Olha essa indicação de confiança aqui no DF: *MH InfoStore* (manutenção de notebooks, formatação, impressões via WhatsApp e documentos). Vi em Serviços de Confiança da AlleStore: https://alletechstore.com.br/#hub-parceiros",
-    seloTopo: "INDICAÇÕES VERIFICADAS • SERVIÇOS DE CONFIANÇA",
+    indicarMensagem: "💻📄 Olha essa indicação de confiança aqui no DF: *MH InfoStore* (manutenção de notebooks, formatação, impressões via WhatsApp e documentos). Vi em Parceiros de Confiança da AlleStore: https://alletechstore.com.br/#hub-parceiros",
+    seloTopo: "INDICAÇÕES VERIFICADAS • PARCEIROS DE CONFIANÇA",
     cupom: "ALLESTORE",
     badgeCupom: "Indicação AlleStore • Cupom: ALLESTORE"
   }
@@ -1629,7 +1703,7 @@ function indicarParceiroPorId(parceiroId) {
   const nome = parceiro ? parceiro.nome : "Parceiro Verificado";
   const servico = parceiro ? parceiro.servico : "Serviço verificado no DF";
   const texto = (parceiro && parceiro.indicarMensagem) || [
-    `🤝 *INDICAÇÃO VERIFICADA — SERVIÇOS DE CONFIANÇA ALLESTORE!* 🛡️`,
+    `🤝 *INDICAÇÃO VERIFICADA — PARCEIROS DE CONFIANÇA ALLESTORE!* 🛡️`,
     "",
     `Te recomendo conhecer *${nome}*:`,
     `✅ ${servico}`,
@@ -1638,7 +1712,7 @@ function indicarParceiroPorId(parceiroId) {
     "👉 Fale direto pelo portal:",
     "https://alletechstore.com.br/#hub-parceiros"
   ].join("\n");
-  indicarNoWhatsApp(`${nome} — Serviços de Confiança AlleStore`, texto, "https://alletechstore.com.br/#hub-parceiros", parceiroId || "parceiro");
+  indicarNoWhatsApp(`${nome} — Parceiros de Confiança AlleStore`, texto, "https://alletechstore.com.br/#hub-parceiros", parceiroId || "parceiro");
 }
 
 function irParaEvogardOnix() {

@@ -1170,6 +1170,15 @@ async function carregarCatalogo() {
         renderizarBentoGrid();
         renderizarVitrine();
         atualizarIcones();
+
+        // Suporte ao Link-Gancho (?produto=ID): abre a vitrine já filtrada pela categoria com o item em 1º lugar
+        const produtoUrlId = new URLSearchParams(window.location.search).get("produto");
+        if (produtoUrlId && !modoListaCompartilhada) {
+            const prodAlvo = PRODUTOS.find(p => p && p.id === produtoUrlId);
+            if (prodAlvo) {
+                abrirProdutoNaVitrine(prodAlvo.id, prodAlvo.categoria);
+            }
+        }
     } catch (err) {
         console.error("Erro ao carregar catálogo:", err);
     }
