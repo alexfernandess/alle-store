@@ -407,13 +407,13 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
   const buscarParceiro = (id) => parceirosAtivos.find(p => p.id === id);
 
   // Ordem estratégica exata (6 slides sem duplicidade):
-  // 1) Chevrolet Onix 2023 | 2) Evogard | 3) MH InfoStore | 4) Capital das Chaves | 5) Bike Houston Aro 16 | 6) Kelvis Lima
+  // 1) Veículo (Onix 2023) | 2) Seguro (Evogard) | 3) Capital das Chaves | 4) Bike Infantil | 5) MH InfoStore | 6) Kelvis Lima
   const slidesPrioritarios = [
     { tipo: "anuncio", dados: buscarAnuncio("veiculo-onix-turbo-lt") },
     { tipo: "parceiro", dados: buscarParceiro("gustavo-veloso-evogard-protecao-veicular") },
-    { tipo: "parceiro", dados: buscarParceiro("mh-infostore") },
     { tipo: "parceiro", dados: buscarParceiro("capital-das-chaves-chaveiro-df") },
     { tipo: "anuncio", dados: buscarAnuncio("bike-infantil-houston-aro-16-azul") },
+    { tipo: "parceiro", dados: buscarParceiro("mh-infostore") },
     { tipo: "parceiro", dados: buscarParceiro("kelvis-lima-consultoria-fitness") }
   ].filter(s => Boolean(s.dados));
 
