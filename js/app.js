@@ -86,7 +86,7 @@ function escaparHtml(str) {
 // Valida e sanitiza URLs para evitar protocolos inválidos (ex: javascript:) em href/src
 function sanitizarUrl(url, fallback = "#") {
     const limpa = String(url || "").trim();
-    if (/^(https?:\/\/|\/|\.\/|img\/)/i.test(limpa)) {
+    if (/^(https?:\/\/|\/|\.\/|img\/|assets\/)/i.test(limpa)) {
         return limpa;
     }
     return fallback;
@@ -437,6 +437,7 @@ function abrirWishlistNatal() {
 
 // Limpa categoria, loja, faixa de preço e busca textual, sincronizando inputs e selects
 function resetarFiltros() {
+    produtoDestaqueId = null;
     categoriaAtual = "todos";
     lojaAtual = "todas";
     termoBusca = "";
@@ -463,8 +464,34 @@ function normalizarTextoBusca(str) {
         .trim();
 }
 
+let produtoDestaqueId = null;
+
+// Abre a vitrine já filtrada pela categoria do item clicado, fixando o item selecionado em 1º lugar
+function abrirProdutoNaVitrine(produtoId, categoria) {
+    produtoDestaqueId = produtoId || null;
+    categoriaAtual = categoria || "todos";
+    filtroAte100 = false;
+    lojaAtual = "todas";
+    termoBusca = "";
+    ["searchDesktop", "searchMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+    });
+    ["storeSelectDesktop", "storeSelectMobile"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "todas";
+    });
+    if (typeof atualizarBotaoLimparBusca === "function") {
+        atualizarBotaoLimparBusca();
+    }
+    registrarClique("bento_abrir_vitrine", produtoId || categoriaAtual);
+    renderizar();
+    rolarParaVitrine();
+}
+
 // Filtra a vitrine por categoria, registra evento no GA4 e rola até o catálogo
 function filtrarCategoria(cat) {
+    produtoDestaqueId = null;
     categoriaAtual = cat;
     if (cat === "todos") {
         filtroAte100 = false;
@@ -712,10 +739,10 @@ function renderizarPaginaBento2x2() {
             ? `R$ ${p.precoPor}`
             : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : "");
         return `
-      <a href="${linkSeguro}" onclick="registrarClique('bento_2x2', '${p.id}')" target="_blank" rel="noopener noreferrer"
-         class="group rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between hover:border-brand-yellow transition">
+      <button type="button" onclick="abrirProdutoNaVitrine('${p.id}', '${p.categoria || "todos"}')"
+         class="group w-full rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between hover:border-brand-yellow transition cursor-pointer text-left">
         <div class="relative w-full h-16 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" class="max-h-14 object-contain group-hover:scale-105 transition" />
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-14 w-auto h-auto object-contain group-hover:scale-105 transition" />
         </div>
         <div class="mt-1.5 space-y-1 text-left">
           <div class="flex items-center flex-wrap gap-1">
@@ -724,7 +751,7 @@ function renderizarPaginaBento2x2() {
           </div>
           <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
         </div>
-      </a>
+      </button>
     `;
     }).join("");
 }
@@ -793,11 +820,11 @@ function renderizarBentoGrid() {
             const precoNum = extrairPrecoNumerico(p);
             const precoTxt = precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : "";
             return `
-      <a href="${linkSeguro}" onclick="registrarClique('bento_strip', '${p.id}')" target="_blank" rel="noopener noreferrer"
-         class="bento-top-oferta-dinamica group w-[156px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition">
+      <button type="button" onclick="abrirProdutoNaVitrine('${p.id}', '${p.categoria || "todos"}')"
+         class="bento-top-oferta-dinamica group w-[156px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left">
         <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow">${rotulos[i % rotulos.length]}</span>
         <div class="w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" class="max-h-16 object-contain group-hover:scale-105 transition" />
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
         </div>
         <div class="space-y-1">
           <div class="flex items-center gap-1 flex-wrap">
@@ -806,7 +833,7 @@ function renderizarBentoGrid() {
           </div>
           <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
         </div>
-      </a>
+      </button>
     `;
         }).join("");
         strip.insertAdjacentHTML("beforeend", htmlExtras);
@@ -894,8 +921,16 @@ function renderizarVitrine() {
         if (categoriaAtual === "todos") {
             filtrados = intercalarCategorias(filtrados);
         }
+        if (produtoDestaqueId) {
+            const idxDestaque = filtrados.findIndex(p => p.id === produtoDestaqueId);
+            if (idxDestaque > 0) {
+                const [itemPin] = filtrados.splice(idxDestaque, 1);
+                filtrados.unshift(itemPin);
+            }
+        }
         const nomesCat = {
             natal: "🎄 Natal & Panetones",
+            presentes: "🎁 Presentes",
             setup: "💻 Notebooks & Setup",
             suplementos: "💪 Suplementos",
             casa: "🏠 Casa & Decor",
@@ -968,8 +1003,9 @@ function renderizarVitrine() {
 
         const msgPresenteZap = encodeURIComponent(`Oi! Vi a lista de presentes na Alle Store e quero avisar que vou dar o item: *${p.titulo}* 🎁`);
 
+        const ehSelecionado = Boolean(produtoDestaqueId && p.id === produtoDestaqueId);
         return `
-      <article class="group flex flex-col justify-between rounded-3xl bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-800 overflow-hidden shadow-lg hover:shadow-2xl hover:border-brand-yellow/60 transition duration-300">
+      <article class="group flex flex-col justify-between rounded-3xl bg-white dark:bg-brand-card border ${ehSelecionado ? "border-brand-yellow ring-2 ring-brand-yellow shadow-2xl" : "border-slate-200 dark:border-slate-800 shadow-lg"} overflow-hidden hover:shadow-2xl hover:border-brand-yellow/60 transition duration-300">
         <div>
           <div class="relative h-48 ${p.imagemCheia ? "bg-slate-950 p-0" : "bg-white p-4"} flex items-center justify-center overflow-hidden">
             <span class="absolute top-3 left-3 z-20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg shadow ${lojaInfo.badgeClass}">

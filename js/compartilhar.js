@@ -238,34 +238,30 @@ function renderizarCardOfertaShare(item, idx) {
     link: linkValido
   };
 
+  const temArtePromocional = Boolean(item.imagem_card && sanitizarImagemCompartilhar(item.imagem_card));
+
   return `
-    <article class="rounded-2xl bg-[#1E293B] border border-slate-700/80 overflow-hidden shadow-lg flex flex-col justify-between min-w-0">
-      <div class="relative bg-slate-900 overflow-hidden" style="aspect-ratio: 4 / 5;">
+    <article class="rounded-2xl bg-[#1E293B] border border-white/10 overflow-hidden shadow-lg flex flex-col justify-between min-w-0">
+      <div class="relative overflow-hidden flex items-center justify-center" style="aspect-ratio: 4 / 5; width: 100%; height: auto; background: #0F172A;">
         ${imagem ? `
           <img
             src="${escaparHtmlCompartilhar(imagem)}"
             alt="${escaparHtmlCompartilhar(titulo)}"
             loading="lazy"
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
-            class="w-full h-full object-cover" />
-          <div class="hidden w-full h-full flex items-center justify-center p-4 text-center text-xs text-slate-400">
+            style="object-fit: contain; width: 100%; height: 100%; image-rendering: auto;" />
+          <div class="hidden w-full h-full flex items-center justify-center p-4 text-center text-xs text-[#94A3B8]">
             Arte em breve (${escaparHtmlCompartilhar(imagem.split("/").pop() || "")})
           </div>
         ` : `
-          <div class="w-full h-full flex items-center justify-center p-4 text-center text-xs text-slate-400">
+          <div class="w-full h-full flex items-center justify-center p-4 text-center text-xs text-[#94A3B8]">
             Sem imagem cadastrada
           </div>
         `}
 
-        ${desconto ? `
+        ${!temArtePromocional && desconto ? `
           <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wide bg-[#EAB308] text-slate-950 shadow">
             ${escaparHtmlCompartilhar(desconto)}
-          </span>
-        ` : ""}
-
-        ${isNatal ? `
-          <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wide bg-[#10B981] text-slate-950 shadow">
-            🎄 Natal
           </span>
         ` : ""}
       </div>
@@ -275,9 +271,21 @@ function renderizarCardOfertaShare(item, idx) {
           <h3 class="text-sm font-extrabold text-[#F8FAFC] leading-snug line-clamp-2">
             ${escaparHtmlCompartilhar(titulo)}
           </h3>
-          <p class="text-lg font-black text-[#10B981] leading-none">
-            ${escaparHtmlCompartilhar(precoFmt)}
-          </p>
+          <div class="flex items-center flex-wrap gap-2">
+            <p class="text-lg font-black text-[#10B981] leading-none">
+              ${escaparHtmlCompartilhar(precoFmt)}
+            </p>
+            ${desconto ? `
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wide bg-[#EAB308] text-slate-950 leading-none">
+                ${escaparHtmlCompartilhar(desconto)}
+              </span>
+            ` : ""}
+            ${isNatal ? `
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase tracking-wide bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/35 leading-none">
+                🎄 Natal
+              </span>
+            ` : ""}
+          </div>
         </div>
 
         <div class="rounded-xl bg-[#0F172A] border border-slate-700/70 p-2.5 text-[11px] leading-relaxed text-slate-300 whitespace-pre-line break-words max-h-28 overflow-y-auto">

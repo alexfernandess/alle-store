@@ -154,35 +154,39 @@
       }
     }
 
-    /* ================= DESIGN SYSTEM ALLESTORE (PALETA DESSATURADA & DESCANSADA) ================= */
+    /* ================= DESIGN SYSTEM ALLESTORE (IDENTIDADE MODERNA UNIFICADA) ================= */
     :root {
-      --ds-nav-bg: #1B222C;
-      --ds-subnav-bg: #252E3B;
-      --ds-gold: #D8B86A;
-      --ds-gold-hover: #C6A558;
-      --ds-gold-soft-bg: rgba(216, 184, 106, 0.14);
-      --ds-gold-soft-text: #EAD7A1;
-      --ds-gold-soft-border: rgba(216, 184, 106, 0.24);
-      --ds-search-btn: #D8B86A;
-      --ds-search-btn-hover: #C6A558;
-      --ds-deal-red: #9E4F5D;
-      --ds-deal-red-hover: #8A4350;
-      --ds-blue-muted: #4A688A;
-      --ds-blue-muted-hover: #3E5775;
-      --ds-orange-muted: #B06B52;
-      --ds-emerald-action: #3F7F6B;
-      --ds-emerald-action-hover: #346B5A;
-      --ds-page-bg: #F5F6F8;
+      --ds-nav-bg: #0F172A;
+      --ds-subnav-bg: #1E293B;
+      --ds-gold: #EAB308;
+      --ds-gold-hover: #CA8A04;
+      --ds-gold-soft-bg: rgba(234, 179, 8, 0.16);
+      --ds-gold-soft-text: #FDE047;
+      --ds-gold-soft-border: rgba(234, 179, 8, 0.34);
+      --ds-search-btn: #EAB308;
+      --ds-search-btn-hover: #CA8A04;
+      --ds-deal-red: #E11D48;
+      --ds-deal-red-hover: #BE123C;
+      --ds-blue-muted: #2563EB;
+      --ds-blue-muted-hover: #1D4ED8;
+      --ds-orange-muted: #EA6A2A;
+      --ds-emerald-action: #10B981;
+      --ds-emerald-action-hover: #059669;
+      --ds-page-bg: #F4F6FA;
       --ds-card-bg: #FFFFFF;
-      /* 4 Cards da Primeira Dobra: baixa saturação (tons ardósia-foscos suaves) */
-      --ds-bento-hub-from: #2B3B36;
-      --ds-bento-hub-to: #23302C;
-      --ds-bento-magenta-from: #4E3840;
-      --ds-bento-magenta-to: #3E2C33;
-      --ds-bento-green-from: #2F433E;
-      --ds-bento-green-to: #263632;
-      --ds-bento-royal-from: #2D3B4A;
-      --ds-bento-royal-to: #24303C;
+      /* 4 Cards da Primeira Dobra unificados no padrão moderno AlleStore (#1E293B sobre #0F172A) */
+      --ds-bento-hub-from: #1E293B;
+      --ds-bento-hub-to: #0F172A;
+      --ds-bento-magenta-from: #1E293B;
+      --ds-bento-magenta-to: #0F172A;
+      --ds-bento-green-from: #1E293B;
+      --ds-bento-green-to: #0F172A;
+      --ds-bento-royal-from: #1E293B;
+      --ds-bento-royal-to: #0F172A;
+    }
+
+    img {
+      image-rendering: auto;
     }
 
     /* Suavização global de classes utilitárias saturadas (verde, vermelho, azul, laranja, amarelo) */
@@ -235,7 +239,7 @@
 
     .text-emerald-700,
     .text-green-600 {
-      color: #346B5A !important;
+      color: #15803D !important;
     }
 
     .text-blue-700,
@@ -300,25 +304,25 @@
       border: 1px solid var(--ds-gold-soft-border) !important;
     }
 
-    /* Card 1 Bento (2x2 "Ofertas do Natal • Pra você") — Bordô/Vinho fosco e descansado */
+    /* Cards Superiores da Home unificados: superfície #1E293B -> #0F172A, borda sutil rgba(255,255,255,0.08) */
     #bentoDestaquesCard {
       background: linear-gradient(160deg, var(--ds-bento-magenta-from) 0%, var(--ds-bento-magenta-to) 100%) !important;
-      border: 1px solid rgba(244, 114, 182, 0.18) !important;
-      box-shadow: 0 14px 28px -12px rgba(28, 9, 16, 0.42) !important;
-      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.45) !important;
+      color: #F8FAFC !important;
     }
 
     #bentoDestaquesCard h2 {
-      color: #FFFFFF !important;
+      color: #F8FAFC !important;
     }
 
     #bentoDestaquesCard #bento2x2Subtitulo {
-      color: #FBCFE8 !important;
+      color: #94A3B8 !important;
     }
 
     #bentoDestaquesCard #bento2x2Controles button {
-      background-color: rgba(255, 255, 255, 0.14) !important;
-      color: #FFFFFF !important;
+      background-color: rgba(255, 255, 255, 0.10) !important;
+      color: #F8FAFC !important;
     }
 
     #bentoDestaquesCard #bento2x2Controles button:hover {
@@ -327,40 +331,45 @@
     }
 
     #bentoDestaquesCard #bento2x2Controles .w-3\.5 {
-      background-color: #FDE047 !important;
+      background-color: #EAB308 !important;
     }
 
-    #bentoDestaquesCard #bentoGrid2x2 > a {
+    #bentoDestaquesCard #bentoGrid2x2 > a,
+    #bentoDestaquesCard #bentoGrid2x2 > button {
       background-color: #FFFFFF !important;
       border-color: rgba(255, 255, 255, 0.85) !important;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
     }
 
-    #bentoDestaquesCard #bentoGrid2x2 > a span.line-clamp-2 {
+    #bentoDestaquesCard #bentoGrid2x2 > a span.line-clamp-2,
+    #bentoDestaquesCard #bentoGrid2x2 > button span.line-clamp-2 {
       color: #0F172A !important;
     }
 
     #bentoDestaquesCard #bentoGrid2x2 > a span.bg-emerald-600,
-    #bentoDestaquesCard #bentoGrid2x2 > a span.bg-red-600 {
-      background-color: var(--ds-deal-red) !important;
+    #bentoDestaquesCard #bentoGrid2x2 > a span.bg-red-600,
+    #bentoDestaquesCard #bentoGrid2x2 > button span.bg-emerald-600,
+    #bentoDestaquesCard #bentoGrid2x2 > button span.bg-red-600 {
+      background-color: #10B981 !important;
       color: #FFFFFF !important;
       border: none !important;
       border-radius: 0.375rem;
     }
 
-    /* Card 2 Bento (Natal & Até R$ 100) — Verde-Esmeralda profundo e fosco */
+    /* Card 2 Bento (Natal & Até R$ 100) — Unificado #1E293B -> #0F172A */
     #bentoNatalCard {
       background: linear-gradient(160deg, var(--ds-bento-green-from) 0%, var(--ds-bento-green-to) 100%) !important;
-      border: 1px solid rgba(52, 211, 153, 0.18) !important;
-      box-shadow: 0 14px 28px -12px rgba(7, 24, 19, 0.42) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.45) !important;
+      color: #F8FAFC !important;
     }
 
-    /* Card 3 Bento (Lojas Oficiais & VIP) — Azul-Marinho profundo e fosco */
+    /* Card 3 Bento (Lojas Oficiais & VIP) — Unificado #1E293B -> #0F172A */
     #bentoLojasCard {
       background: linear-gradient(160deg, var(--ds-bento-royal-from) 0%, var(--ds-bento-royal-to) 100%) !important;
-      border: 1px solid rgba(96, 165, 250, 0.18) !important;
-      box-shadow: 0 14px 28px -12px rgba(9, 18, 32, 0.42) !important;
-      color: #FFFFFF !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.45) !important;
+      color: #F8FAFC !important;
     }
 
     /* Suavização harmônica dos botões verdes de ação (WhatsApp e Grupo VIP) */
@@ -1689,9 +1698,9 @@
 
   <script src="js/wishlist.js?v=20261204c"></script>
   <script src="js/bot.js?v=20261204c"></script>
-  <script src="js/app.js?v=20261215e"></script>
+  <script src="js/app.js?v=20261217b"></script>
   <script src="js/anuncios.js?v=20261216a"></script>
-  <script src="js/compartilhar.js?v=20261217a"></script>
+  <script src="js/compartilhar.js?v=20261217b"></script>
 </body>
 
 </html>
