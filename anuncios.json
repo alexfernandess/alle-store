@@ -19,33 +19,33 @@
     ],
     "whatsapp_b64": "NTU2MTk4MTcwMDAwNQ==",
     "whatsapp_mensagem": "Olá Alex! Vi o anúncio verificado da Bicicleta Infantil Houston Aro 16 Azul na Alle Store (Rede de Amigos) e tenho interesse. Ainda está disponível?",
-    "imagem_capa": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+    "imagem_capa": "assets/anuncios/bike-houston-aro16/01-em-uso.webp",
     "foto_posicao": "object-top",
     "video": {
       "url": "assets/bike-houston-aro16.mp4",
-      "poster": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+      "poster": "assets/anuncios/bike-houston-aro16/01-em-uso.webp",
       "destaque": true,
       "legenda": "Vídeo real mostrando a Bicicleta Infantil Houston Aro 16 em detalhes."
     },
     "galeria": [
       {
-        "url": "img/anuncios/bike-houston-aro16/05-lateral-direita.webp",
+        "url": "assets/anuncios/bike-houston-aro16/05-lateral-direita.webp",
         "legenda": "Lateral Direita"
       },
       {
-        "url": "img/anuncios/bike-houston-aro16/01-em-uso.webp",
+        "url": "assets/anuncios/bike-houston-aro16/01-em-uso.webp",
         "legenda": "Bicicleta em uso (Proporção real)"
       },
       {
-        "url": "img/anuncios/bike-houston-aro16/03-lateral-esquerda.webp",
+        "url": "assets/anuncios/bike-houston-aro16/03-lateral-esquerda.webp",
         "legenda": "Lateral Esquerda"
       },
       {
-        "url": "img/anuncios/bike-houston-aro16/02-detalhe-quadro.webp",
+        "url": "assets/anuncios/bike-houston-aro16/02-detalhe-quadro.webp",
         "legenda": "Detalhe do Quadro, Guidão e Freios"
       },
       {
-        "url": "img/anuncios/bike-houston-aro16/04-diagonal-traseira.webp",
+        "url": "assets/anuncios/bike-houston-aro16/04-diagonal-traseira.webp",
         "legenda": "Diagonal Traseira e Pneus"
       }
     ],

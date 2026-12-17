@@ -587,7 +587,7 @@ function renderizarHeroRedeAmigos(item) {
             <span>Tenho Interesse</span>
           </button>
           <span class="avatar-wa-selo" title="Atendimento direto com Alle Tech">
-            <img src="img/avatar-alle-tech-natal.jpg" alt="Avatar Alle Tech Natalino" loading="lazy" />
+            <img src="assets/geral/avatar-alle-tech-natal.jpg" alt="Avatar Alle Tech Natalino" loading="lazy" />
           </span>
         </div>
       </div>
@@ -1060,7 +1060,7 @@ const parceirosVerificados = [
       "1ª parcela só p/ 30 dias"
     ],
     abrangencia: "100% Online • DF e Entorno",
-    foto: "img/parceiros/evogard-logo.png",
+    foto: "assets/parceiros/evogard-logo.png",
     fotoFit: "object-contain bg-black pt-9 pb-8 px-2",
     whatsappBase64: "NTU2MTk5OTQyMTA0NQ==",
     whatsappMensagem: "Olá Gustavo! Vim pela indicação da AlleStore e gostaria de enviar a placa do meu veículo para fazer uma cotação gratuita de proteção veicular.",
@@ -1083,7 +1083,7 @@ const parceirosVerificados = [
       "Acompanhamento Online"
     ],
     abrangencia: "ONLINE • Brasil e Exterior",
-    foto: "img/parceiros/kelvis-lima.jpg",
+    foto: "assets/parceiros/kelvis-lima.jpg",
     fotoPosicao: "object-[center_36%]",
     whatsappBase64: "NTU2MTk4NDI4ODgyNg==",
     whatsappBtnLabel: "Falar no WhatsApp",

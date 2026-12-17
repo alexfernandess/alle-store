@@ -79,7 +79,7 @@ const BLOCOS_COMPARTILHAMENTO = [
         preco_atual: 339.90,
         parcelamento: "12x de R$ 33,25",
         selo: "33% OFF • ENTREGA FULL ANTES DO NATAL",
-        imagem_status: "img/Gemini_Generated_Image_wq3tnzwq3tnzwqt7.jpeg",
+        imagem_status: "assets/ofertas/Gemini_Generated_Image_wq3tnzwq3tnzwqt7.jpeg",
         url_destino: "https://alletechstore.com.br",
         copy_whatsapp:
           "🤖🔥 *OFERTA DO DIA • ALLESTORE!*\n\nPresentão de Natal (ou pra dar folga na limpeza da casa) com entrega *FULL* garantida antes do dia 25:\n\n🧹 *Robô Aspirador WAP Robot W90 (3 em 1 • 30W)*\n✅ Varre, aspira e passa pano automaticamente\n✅ Compacto — limpa embaixo de camas e sofás\n✅ *Entrega FULL • Chega antes do Natal!*\n\n🔥 De R$ 514,14 por apenas *R$ 339,90 (33% OFF)* *(ou 12x de R$ 33,25)*\n\n✨ *Produtos e Serviços de Qualidade — Tudo em um só lugar!*\n\n👉 Garanta o seu direto pelo nosso portal:\nhttps://alletechstore.com.br\n\n*Curtiu? Reaja com ❤️ e encaminhe pra quem vai amar ganhar tempo em casa!*",
