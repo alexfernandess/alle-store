@@ -170,7 +170,7 @@ function copiarLinkGanchoCard(chave, btnEl) {
     if (typeof registrarClique === "function") {
       registrarClique("share_hub_copiar_link_gancho", dados.id);
     }
-    mostrarFeedbackBotaoShare(btnEl, "Link copiado! ✓", "🔗 Link Gancho", 2000);
+    mostrarFeedbackBotaoShare(btnEl, "Copiado! ✓", "🔗 Gancho", 2000);
   });
 }
 
@@ -187,7 +187,7 @@ function baixarImagemDireto(url, nomeArquivo) {
 async function compartilharArteCard(chave, btnEl) {
   const dados = _mapaOfertasShare[chave];
   if (!dados) return;
-  const labelOriginal = "📲 Compartilhar Arte";
+  const labelOriginal = "🖼️ Arte";
   const slug = String(dados.id || "oferta-allestore").replace(/[^a-z0-9-_]/gi, "-");
   const nomeArquivo = `${slug}.jpg`;
 
@@ -338,20 +338,28 @@ function renderizarCardOfertaShare(item, idx) {
               class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#EAB308] hover:bg-yellow-400 text-slate-950 transition shadow-sm">
               📋 Copiar Copy
             </button>
+            <a
+              href="https://wa.me/?text=${encodeURIComponent(copy)}"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="if (typeof registrarClique === 'function') registrarClique('share_hub_enviar_whatsapp', '${escaparHtmlCompartilhar(item.id || chave)}')"
+              class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#10B981] hover:bg-emerald-400 text-slate-950 transition shadow-sm">
+              📲 Enviar no Zap
+            </a>
+          </div>
+
+          <div class="grid grid-cols-3 gap-1.5">
             <button
               type="button"
               onclick="compartilharArteCard('${chave}', this)"
-              class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#10B981] hover:bg-emerald-400 text-slate-950 transition shadow-sm">
-              📲 Compartilhar Arte
+              class="w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-bold text-[#F8FAFC] bg-slate-800/85 hover:bg-slate-700 border border-slate-700/80 transition">
+              🖼️ Arte
             </button>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2">
             <button
               type="button"
               onclick="copiarLinkGanchoCard('${chave}', this)"
-              class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-[#EAB308] hover:text-yellow-300 bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700/80 transition">
-              🔗 Link Gancho
+              class="w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-bold text-[#EAB308] hover:text-yellow-300 bg-slate-800/85 hover:bg-slate-700 border border-slate-700/80 transition">
+              🔗 Gancho
             </button>
             ${linkValido ? `
               <a
@@ -359,12 +367,12 @@ function renderizarCardOfertaShare(item, idx) {
                 target="_blank"
                 rel="noopener noreferrer"
                 onclick="if (typeof registrarClique === 'function') registrarClique('share_hub_abrir_oferta', '${escaparHtmlCompartilhar(item.id || chave)}')"
-                class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 hover:text-[#F8FAFC] bg-slate-800/70 hover:bg-slate-700/80 border border-slate-700/80 transition">
-                🛒 Abrir na Loja
+                class="w-full inline-flex items-center justify-center gap-1 px-2 py-1.5 rounded-xl text-[11px] font-bold text-slate-300 hover:text-[#F8FAFC] bg-slate-800/85 hover:bg-slate-700 border border-slate-700/80 transition">
+                🛒 Loja
               </a>
             ` : `
-              <span class="w-full inline-flex items-center justify-center px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-amber-300/90 bg-amber-500/10 border border-amber-500/30">
-                ⚠️ Link pendente
+              <span class="w-full inline-flex items-center justify-center px-2 py-1.5 rounded-xl text-[10px] font-semibold text-amber-300/90 bg-amber-500/10 border border-amber-500/30">
+                ⚠️ Pendente
               </span>
             `}
           </div>
