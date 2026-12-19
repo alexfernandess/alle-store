@@ -5,8 +5,8 @@ const ALLE_PRIV_CONFIG = window.ALLE_CONFIG || {};
 const ALLE_WA_CIPHER_KEY = "AlleStore#LGPD2026";
 const ALLE_WA_CIPHER_TOKEN = ALLE_PRIV_CONFIG.WHATSAPP_TOKEN || "dFlaVGpMXkVVE3x3ZQ==";
 const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
-const PIX_COPIA_COLA_B64_FALLBACK = "MDAwMjAxMjYzNjAwMTRici5nb3YuYmNiLnBpeDAxMTQrNTU2MTk4MTcwMDAwNTUyMDQwMDAwNTMwMzk4NjU4MDJCUjU5MTBBbGV4IEFsdmVzNjAwOVNhbyBQYXVsbzYyMjIwNTE4ZGFxcjkwMjAxNDI3MjY4NzMyNjMwNDFGMjc=";
-const PIX_COPIA_COLA = ALLE_PRIV_CONFIG.PIX_COPIA_COLA || (() => { try { return atob(PIX_COPIA_COLA_B64_FALLBACK); } catch { return ""; } })();
+const PIX_KEY = ALLE_PRIV_CONFIG.PIX_KEY || "contato@alletechstore.com.br";
+const PIX_RECEIVER = ALLE_PRIV_CONFIG.PIX_RECEIVER || "AlleStore / Alle Tech";
 const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!";
 
 function decodificarContatoSeguro(token = ALLE_WA_CIPHER_TOKEN) {
@@ -85,12 +85,17 @@ const WA_URL = "#";
 document.querySelectorAll("[data-link-vip]").forEach(el => {
     el.href = GRUPO_VIP_URL;
 });
-const pixEl = document.getElementById("pixCopiaCola");
-if (pixEl && PIX_COPIA_COLA) {
-    pixEl.value = PIX_COPIA_COLA;
+const pixChaveEl = document.getElementById("pixChaveInput");
+if (pixChaveEl && PIX_KEY) {
+    pixChaveEl.value = PIX_KEY;
 }
-if (new URLSearchParams(window.location.search).get("cafe") === "1") {
-    setTimeout(() => abrirModalCafe(), 250);
+const pixReceiverEl = document.getElementById("pixReceiverLabel");
+if (pixReceiverEl && PIX_RECEIVER) {
+    pixReceiverEl.textContent = PIX_RECEIVER;
+}
+const paramsUrlPix = new URLSearchParams(window.location.search);
+if (paramsUrlPix.get("pix") === "1" || paramsUrlPix.get("cafe") === "1") {
+    setTimeout(() => abrirModalPix(), 250);
 }
 
 // Escapa caracteres especiais para evitar quebra de HTML ou XSS ao renderizar strings dinâmicas
@@ -212,37 +217,47 @@ function gerarBlocoJson(btnEl = null) {
     });
 }
 
-// ================= PAY ME A COFFEE =================
-// Abre o modal de apoio via Pix Copia e Cola e registra evento no GA4
-function abrirModalCafe() {
-    registrarClique("apoio", "abrir_pay_me_a_coffee");
-    document.getElementById("modalCafe")?.classList.remove("hidden");
+// ================= APOIE COM PIX (LGPD-SAFE • SEM CPF) =================
+function abrirModalPix() {
+    registrarClique("apoio", "abrir_apoie_com_pix");
+    const chaveEl = document.getElementById("pixChaveInput");
+    if (chaveEl) chaveEl.value = PIX_KEY;
+    const recEl = document.getElementById("pixReceiverLabel");
+    if (recEl) recEl.textContent = PIX_RECEIVER;
+    document.getElementById("modalPix")?.classList.remove("hidden");
 }
 
-// Fecha o modal Pix e esconde a mensagem de confirmação
-function fecharModalCafe() {
-    document.getElementById("modalCafe")?.classList.add("hidden");
+function fecharModalPix() {
+    document.getElementById("modalPix")?.classList.add("hidden");
     document.getElementById("statusCopiaPix")?.classList.add("hidden");
 }
 
-// Copia o código Pix para a área de transferência (com fallback para execCommand em navegadores antigos)
-async function copiarPixCafe() {
-    const codigo = document.getElementById("pixCopiaCola").value.trim();
-    registrarClique("apoio", "copiar_pix_cafe");
+async function copiarChavePix() {
+    const chave = String(PIX_KEY || "").trim();
+    if (!chave) return;
+    registrarClique("apoio", "copiar_chave_pix");
     try {
-        await navigator.clipboard.writeText(codigo);
-        document.getElementById("statusCopiaPix").classList.remove("hidden");
-    } catch (e) {
-        const textarea = document.getElementById("pixCopiaCola");
-        textarea.select();
-        document.execCommand("copy");
-        document.getElementById("statusCopiaPix").classList.remove("hidden");
+        await navigator.clipboard.writeText(chave);
+    } catch {
+        const input = document.getElementById("pixChaveInput");
+        if (input) {
+            input.select();
+            document.execCommand("copy");
+        }
     }
+    const statusEl = document.getElementById("statusCopiaPix");
+    if (statusEl) statusEl.classList.remove("hidden");
+    const btnEl = document.getElementById("btnCopiarChavePix");
+    if (btnEl) mostrarFeedbackBotao(btnEl, "✅ Chave copiada!", 2200);
 }
 
-// Fecha o modal Pix ao clicar fora da caixa interna (no backdrop escuro)
-document.getElementById("modalCafe")?.addEventListener("click", (e) => {
-    if (e.target.id === "modalCafe") fecharModalCafe();
+// Aliases de retrocompatibilidade
+const abrirModalCafe = abrirModalPix;
+const fecharModalCafe = fecharModalPix;
+const copiarPixCafe = copiarChavePix;
+
+document.getElementById("modalPix")?.addEventListener("click", (e) => {
+    if (e.target.id === "modalPix") fecharModalPix();
 });
 
 // ================= CUPOM RELÂMPAGO =================
@@ -1253,6 +1268,15 @@ function configurarLinksWhatsAppPortal() {
             e.preventDefault();
             registrarClique("gran_cursos_aviso", "whatsapp_cta");
             abrirContatoAlleSeguro("Olá, Alle! Quero ser avisado no WhatsApp assim que a vitrine oficial do Gran Cursos (Algoritmo da Aprovação) for liberada no portal alletechstore.com.br!");
+        });
+    }
+    const quemSomosBtn = document.getElementById("btnQuemSomosWhatsApp");
+    if (quemSomosBtn && quemSomosBtn.dataset.waBound !== "1") {
+        quemSomosBtn.dataset.waBound = "1";
+        quemSomosBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            registrarClique("quem_somos_whatsapp", "falar_com_alle");
+            abrirContatoAlleSeguro("Olá, Alle! Vi a seção Quem Somos no portal alletechstore.com.br e gostaria de conversar!");
         });
     }
 }
