@@ -459,7 +459,18 @@ function abrirWishlistNatal() {
     if (typeof abrirWishlist === "function") abrirWishlist();
 }
 
-// Limpa categoria, loja, faixa de preço e busca textual, sincronizando inputs e selects
+// Compartilha qualquer produto diretamente no WhatsApp (usado na Home e na Vitrine)
+function compartilharProdutoWhatsApp(produtoId) {
+    const p = PRODUTOS.find(item => item && item.id === produtoId);
+    if (!p) return;
+    const linkSeguro = sanitizarUrl(p.link);
+    const precoShare = p.preco_por || (p.precoPor ? `R$ ${p.precoPor}` : "");
+    const texto = `${linkSeguro}\n\n🔥 Olha esse achado na AlleStore:\n*${p.titulo}*${precoShare ? `\n💰 ${precoShare}` : ""}\n\n👉 Mais ofertas verificadas: https://alletechstore.com.br`;
+    registrarClique("produto_compartilhar_wa", p.id);
+    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+}
+
+// Limpa categoria, loja, faixa de preço e busca textual, sincronizando inputs e voltando ao topo da Home
 function resetarFiltros() {
     produtoDestaqueId = null;
     categoriaAtual = "todos";
@@ -474,9 +485,17 @@ function resetarFiltros() {
         const el = document.getElementById(id);
         if (el) el.value = "todas";
     });
+    try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("produto")) {
+            url.searchParams.delete("produto");
+            window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+        }
+    } catch { }
     atualizarBotoesLimparBusca();
     atualizarBotoesFiltro();
     renderizarVitrine();
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // Normaliza texto removendo acentos e espaços extras para busca mais tolerante
@@ -535,7 +554,11 @@ function filtrarCategoria(cat) {
     registrarClique("categoria", cat);
     atualizarBotoesFiltro();
     renderizarVitrine();
-    rolarParaVitrine();
+    if (cat === "todos") {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+        rolarParaVitrine();
+    }
 }
 
 // Filtra a vitrine por loja parceira, sincroniza os seletores e rola até o catálogo
@@ -756,27 +779,36 @@ function renderizarPaginaBento2x2() {
     grid2x2.classList.add("animate-fade-up");
 
     grid2x2.innerHTML = pagina.itens.map(p => {
-        const linkSeguro = sanitizarUrl(p.link);
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
         const badgeOff = extrairBadgeDescontoAmazon(p);
         const precoNum = extrairPrecoNumerico(p);
-        const precoTxt = p.precoPor
-            ? `R$ ${p.precoPor}`
-            : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : "");
+        const precoTxt = p.preco_por
+            || (p.precoPor ? `R$ ${p.precoPor}` : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : ""));
         return `
-      <button type="button" onclick="abrirProdutoNaVitrine('${p.id}', '${p.categoria || "todos"}')"
-         class="group w-full rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between hover:border-brand-yellow transition cursor-pointer text-left">
-        <div class="relative w-full h-16 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-14 w-auto h-auto object-contain group-hover:scale-105 transition" />
-        </div>
-        <div class="mt-1.5 space-y-1 text-left">
-          <div class="flex items-center flex-wrap gap-1">
-            <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
-            ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[11px] font-black text-slate-900 dark:text-white leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+      <div role="button" tabindex="0"
+         onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
+         class="group w-full rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between gap-1.5 hover:border-brand-yellow transition cursor-pointer text-left">
+        <div>
+          <div class="relative w-full h-16 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-14 w-auto h-auto object-contain group-hover:scale-105 transition" />
           </div>
-          <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+          <div class="mt-1.5 space-y-1 text-left">
+            <div class="flex items-center flex-wrap gap-1">
+              <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+              ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-black text-slate-900 dark:text-white leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+            </div>
+            <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+          </div>
         </div>
-      </button>
+        <button type="button"
+          onclick="event.stopPropagation(); compartilharProdutoWhatsApp('${p.id}')"
+          aria-label="Compartilhar ${escaparHtml(p.titulo)} no WhatsApp"
+          class="w-full inline-flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg bg-emerald-500/15 hover:bg-[#10B981] text-emerald-700 dark:text-emerald-300 hover:text-white text-[9.5px] font-extrabold transition">
+          <span>📲</span>
+          <span>Compartilhar</span>
+        </button>
+      </div>
     `;
     }).join("");
 }
@@ -839,26 +871,37 @@ function renderizarBentoGrid() {
         const topOfertas = PRODUTOS.slice(0, 12);
         const rotulos = ["Top Oferta", "Oferta pra você", "Mais Vendido", "Achado do Dia", "Top Oferta"];
         const htmlExtras = topOfertas.map((p, i) => {
-            const linkSeguro = sanitizarUrl(p.link);
             const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
             const badgeOff = extrairBadgeDescontoAmazon(p);
             const precoNum = extrairPrecoNumerico(p);
-            const precoTxt = precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : "";
+            const precoTxt = p.preco_por
+                || (p.precoPor ? `R$ ${p.precoPor}` : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : ""));
             return `
-      <button type="button" onclick="abrirProdutoNaVitrine('${p.id}', '${p.categoria || "todos"}')"
-         class="bento-top-oferta-dinamica group w-[156px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left">
-        <span class="text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow">${rotulos[i % rotulos.length]}</span>
-        <div class="w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
-        </div>
-        <div class="space-y-1">
-          <div class="flex items-center gap-1 flex-wrap">
-            <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
-            ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+      <div role="button" tabindex="0"
+         onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
+         class="bento-top-oferta-dinamica group w-[160px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left">
+        <div class="space-y-2">
+          <span class="block text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow">${rotulos[i % rotulos.length]}</span>
+          <div class="w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
           </div>
-          <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+          <div class="space-y-1">
+            <div class="flex items-center gap-1 flex-wrap">
+              <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+              ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+            </div>
+            <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+          </div>
         </div>
-      </button>
+        <button type="button"
+          onclick="event.stopPropagation(); compartilharProdutoWhatsApp('${p.id}')"
+          aria-label="Compartilhar ${escaparHtml(p.titulo)} no WhatsApp"
+          class="w-full inline-flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg bg-emerald-500/15 hover:bg-[#10B981] text-emerald-700 dark:text-emerald-300 hover:text-white text-[10px] font-extrabold transition">
+          <span>📲</span>
+          <span>Compartilhar</span>
+        </button>
+      </div>
     `;
         }).join("");
         strip.insertAdjacentHTML("beforeend", htmlExtras);
