@@ -1,11 +1,32 @@
-// ================= CONFIGURAÇÃO PRINCIPAL =================
-// Valores padrão de produção (sem números de telefone em texto plano)
+// ================= CONFIGURAÇÃO PRINCIPAL (LGPD — ZERO TELEFONE EM TEXTO PLANO) =================
+// Token ofuscado (XOR + Base64) decodificado em memória apenas no evento de clique humano.
+// Para sobrescrita local sem versionar no Git, use .config.js (ignorado no .gitignore).
 const ALLE_PRIV_CONFIG = window.ALLE_CONFIG || {};
-const WHATSAPP_ADMIN_B64_FALLBACK = "NTU2MTk4MTcwMDAwNQ==";
+const ALLE_WA_CIPHER_KEY = "AlleStore#LGPD2026";
+const ALLE_WA_CIPHER_TOKEN = ALLE_PRIV_CONFIG.WHATSAPP_TOKEN || "dFlaVGpMXkVVE3x3ZQ==";
 const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
 const PIX_COPIA_COLA_B64_FALLBACK = "MDAwMjAxMjYzNjAwMTRici5nb3YuYmNiLnBpeDAxMTQrNTU2MTk4MTcwMDAwNTUyMDQwMDAwNTMwMzk4NjU4MDJCUjU5MTBBbGV4IEFsdmVzNjAwOVNhbyBQYXVsbzYyMjIwNTE4ZGFxcjkwMjAxNDI3MjY4NzMyNjMwNDFGMjc=";
 const PIX_COPIA_COLA = ALLE_PRIV_CONFIG.PIX_COPIA_COLA || (() => { try { return atob(PIX_COPIA_COLA_B64_FALLBACK); } catch { return ""; } })();
 const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!";
+
+function decodificarContatoSeguro(token = ALLE_WA_CIPHER_TOKEN) {
+    try {
+        const raw = atob(String(token || "").trim());
+        let out = "";
+        for (let i = 0; i < raw.length; i++) {
+            out += String.fromCharCode(raw.charCodeAt(i) ^ ALLE_WA_CIPHER_KEY.charCodeAt(i % ALLE_WA_CIPHER_KEY.length));
+        }
+        return out.replace(/\D/g, "");
+    } catch {
+        return "";
+    }
+}
+
+function abrirContatoAlleSeguro(mensagem = WHATSAPP_MSG_PADRAO) {
+    const numero = decodificarContatoSeguro();
+    if (!numero || numero.length < 10) return;
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`, "_blank", "noopener,noreferrer");
+}
 
 // Dicionário de identidade visual e botões por loja parceira
 const LOJAS_CONFIG = {
@@ -47,14 +68,12 @@ function obterInfoLoja(p) {
     return { chave, ...LOJAS_CONFIG[chave] };
 }
 
-// Abre o WhatsApp do administrador via Base64 apenas no clique (sem expor telefone em href estático)
+// Abre o WhatsApp do administrador via decodificação em runtime apenas no clique (LGPD)
 function abrirZapAdmin(textoExtra = "") {
     const msg = textoExtra
         ? `Fala Alle Store! Procurei por "${textoExtra}" na vitrine, preciso de ajuda pra escolher!`
         : WHATSAPP_MSG_PADRAO;
-    if (typeof abrirWhatsAppCodificado === "function") {
-        abrirWhatsAppCodificado(typeof ADMIN_WHATSAPP_B64 !== "undefined" ? ADMIN_WHATSAPP_B64 : WHATSAPP_ADMIN_B64_FALLBACK, msg);
-    }
+    abrirContatoAlleSeguro(msg);
 }
 
 // Mantém compatibilidade com links legados sem expor telefone em texto plano
@@ -244,22 +263,25 @@ function calcularRestante(isoExpira) {
 function criarBlocoCupomRelampago(p) {
     const linkSeguro = sanitizarUrl(p.link);
 
-    // Bloco de preço padrão com desconto em destaque verde e preço anterior riscado (quando não há expiraEm)
+    // Bloco de preço padrão suportando schema novo (preco_de / preco_por / parcelamento) e legado
     if (!p.expiraEm) {
-        if (!p.precoPor) return "";
+        const precoPorVal = p.preco_por || (p.precoPor ? `R$ ${p.precoPor}` : "");
+        if (!precoPorVal) return "";
+        const precoDeVal = p.preco_de || (p.precoDe ? `R$ ${p.precoDe}${p.precoDeCentavos ? `,${p.precoDeCentavos}` : ""}` : "");
+        const parcelamentoVal = p.parcelamento || p.textoCupom || "";
         return `
     <a href="${linkSeguro}" onclick="registrarClique('produto_preco', '${p.id}')" target="_blank" rel="noopener noreferrer"
-       class="block rounded-xl bg-slate-50 dark:bg-slate-900/70 hover:bg-emerald-50/60 dark:hover:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/60 transition px-3 py-2">
-      ${p.precoDe ? `
+       class="block rounded-xl bg-slate-50 dark:bg-[#0F172A]/85 hover:bg-emerald-50/60 dark:hover:bg-slate-800/90 border border-slate-200/80 dark:border-slate-700/70 transition px-3 py-2.5">
+      ${precoDeVal ? `
         <div class="text-[11px] text-slate-400 line-through leading-none">
-          R$ ${escaparHtml(p.precoDe)}${p.precoDeCentavos ? `,${escaparHtml(p.precoDeCentavos)}` : ""}
+          De ${escaparHtml(precoDeVal)}
         </div>
       ` : ""}
       <div class="flex items-center flex-wrap gap-1.5 mt-1">
-        <span class="text-lg font-black tracking-tight text-slate-950 dark:text-white leading-none">R$ ${escaparHtml(p.precoPor)}</span>
+        <span class="text-base sm:text-lg font-black tracking-tight text-[#10B981] leading-tight">${escaparHtml(precoPorVal)}</span>
         ${p.desconto ? `<span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-md leading-none shadow-sm">${escaparHtml(p.desconto)}</span>` : ""}
       </div>
-      ${p.textoCupom ? `<p class="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 mt-1 leading-tight">${escaparHtml(p.textoCupom)}</p>` : ""}
+      ${parcelamentoVal ? `<p class="text-[11px] font-semibold text-slate-600 dark:text-slate-300 mt-1 leading-tight">${escaparHtml(parcelamentoVal)}</p>` : ""}
     </a>
   `;
     }
@@ -932,6 +954,11 @@ function renderizarVitrine() {
             }
         }
         const nomesCat = {
+            "Casa & Cozinha": "🏠 Casa & Cozinha",
+            "Esporte & Fitness": "🏋️ Esporte & Fitness",
+            "Beleza": "✨ Beleza",
+            "Infantil": "🧸 Infantil",
+            "Estudos & Ferramentas": "🛠️ Estudos & Ferramentas",
             natal: "🎄 Natal & Panetones",
             presentes: "🎁 Presentes",
             setup: "💻 Notebooks & Setup",
@@ -1005,12 +1032,16 @@ function renderizarVitrine() {
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/400");
 
         const msgPresenteZap = encodeURIComponent(`Oi! Vi a lista de presentes na Alle Store e quero avisar que vou dar o item: *${p.titulo}* 🎁`);
+        const precoShare = p.preco_por || (p.precoPor ? `R$ ${p.precoPor}` : "");
+        const msgCompartilharProduto = encodeURIComponent(
+            `${linkSeguro}\n\n🔥 Olha esse achado na AlleStore:\n*${p.titulo}*${precoShare ? `\n💰 ${precoShare}` : ""}\n\n👉 Mais ofertas verificadas: https://alletechstore.com.br`
+        );
 
         const ehSelecionado = Boolean(produtoDestaqueId && p.id === produtoDestaqueId);
         return `
-      <article class="group flex flex-col justify-between rounded-3xl bg-white dark:bg-brand-card border ${ehSelecionado ? "border-brand-yellow ring-2 ring-brand-yellow shadow-2xl" : "border-slate-200 dark:border-slate-800 shadow-lg"} overflow-hidden hover:shadow-2xl hover:border-brand-yellow/60 transition duration-300">
+      <article class="group flex flex-col justify-between rounded-3xl bg-white dark:bg-[#1E293B] border ${ehSelecionado ? "border-[#EAB308] ring-2 ring-[#EAB308] shadow-2xl" : "border-slate-200 dark:border-slate-700/70 shadow-lg"} overflow-hidden hover:shadow-2xl hover:border-[#EAB308]/60 transition duration-300">
         <div>
-          <div class="relative h-48 ${p.imagemCheia ? "bg-slate-950 p-0" : "bg-white p-4"} flex items-center justify-center overflow-hidden">
+          <div class="relative h-52 ${p.imagemCheia ? "bg-slate-950 p-0" : "bg-white p-4"} flex items-center justify-center overflow-hidden">
             <span class="absolute top-3 left-3 z-20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-lg shadow ${lojaInfo.badgeClass}">
               ${lojaInfo.nome}
             </span>
@@ -1022,46 +1053,54 @@ function renderizarVitrine() {
             </button>
 
             ${mostrarBadge ? `
-              <span class="absolute bottom-2.5 left-3 z-20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow ${p.badgeCor}">
+              <span class="absolute bottom-2.5 left-3 z-20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full shadow ${p.badgeCor || "bg-[#EAB308] text-slate-950"}">
                 ${escaparHtml(p.badge)}
               </span>
             ` : ""}
 
-            <a href="anuncio.html?produto=${encodeURIComponent(p.id)}"
-              aria-label="Ver detalhes de ${escaparHtml(p.titulo)}"
+            <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer"
+              aria-label="Ver oferta de ${escaparHtml(p.titulo)}"
               class="relative z-10 w-full h-full flex items-center justify-center">
-              <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}"
-                onerror="this.style.display='none';"
+              <div class="hidden fallback-bento-img w-full h-full bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] flex-col items-center justify-center gap-1.5 px-4 text-center rounded-xl">
+                <span class="text-2xl">🛍️</span>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-[#EAB308]">${escaparHtml(p.categoria || "Oferta Verificada")}</span>
+                <span class="text-[10px] text-slate-300 line-clamp-2">${escaparHtml(p.titulo)}</span>
+              </div>
+              <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy"
+                onerror="this.classList.add('hidden'); const fb = this.previousElementSibling; if (fb && fb.classList.contains('fallback-bento-img')) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
                 style="image-rendering: auto;"
-                class="${p.imagemCheia ? "w-full h-full object-contain" : "max-h-40 max-w-full w-auto h-auto object-contain"} group-hover:scale-105 transition duration-300" />
+                class="${p.imagemCheia ? "w-full h-full object-cover" : "max-h-44 max-w-full w-auto h-auto object-contain"} group-hover:scale-105 transition duration-300" />
             </a>
           </div>
 
           <div class="p-3.5 space-y-2.5">
-            ${criarBlocoCupomRelampago(p)}
-            <h2 class="font-extrabold text-sm leading-snug line-clamp-2">
-              <a href="anuncio.html?produto=${encodeURIComponent(p.id)}" class="hover:text-amber-600 dark:hover:text-brand-yellow transition">${escaparHtml(p.titulo)}</a>
-            </h2>
-            <div class="rounded-2xl bg-slate-100 dark:bg-slate-800/60 p-3 border border-slate-200/70 dark:border-slate-700/50">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-brand-yellow mb-1">Curadoria Alle Store</p>
-              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escaparHtml(p.opiniao)}</p>
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="font-bold text-slate-500 dark:text-slate-400 truncate">${escaparHtml(p.categoria || "")}</span>
+              ${p.avaliacao ? `<span class="shrink-0 font-extrabold text-amber-600 dark:text-[#EAB308]">★ ${escaparHtml(p.avaliacao)}</span>` : ""}
             </div>
+            <h2 class="font-extrabold text-sm leading-snug line-clamp-2 text-slate-900 dark:text-white">
+              <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="hover:text-amber-600 dark:hover:text-[#EAB308] transition">${escaparHtml(p.titulo)}</a>
+            </h2>
+            ${criarBlocoCupomRelampago(p)}
           </div>
         </div>
 
         <div class="px-3.5 pb-4 pt-1 space-y-2">
-          ${!p.precoPor || expirou ? `
-            <p class="text-xs font-bold text-amber-600 dark:text-brand-yellow flex items-center gap-1.5">
-              <i data-lucide="tag" class="w-3.5 h-3.5 shrink-0"></i>
-              <span>${escaparHtml(textoAlerta)}</span>
-            </p>
-          ` : ""}
-
           <a href="${linkSeguro}" onclick="registrarClique('produto_${lojaInfo.chave}', '${p.id}')" target="_blank" rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2 ${lojaInfo.btnClass} font-bold text-xs py-3 px-4 rounded-xl transition shadow-md">
-            Ver oferta na ${lojaInfo.nome}
+            class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition shadow-md">
+            ${lojaInfo.chave === "ml" ? "Ver oferta no ML" : `Ver oferta na ${lojaInfo.nome}`}
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
+
+          <a href="https://wa.me/?text=${msgCompartilharProduto}" onclick="registrarClique('produto_compartilhar_wa', '${p.id}')" target="_blank" rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 dark:bg-[#0F172A]/90 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-slate-700 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5 text-[#10B981]"></i>
+            <span>Compartilhar no WhatsApp</span>
+          </a>
+
+          <p class="text-[10px] text-center text-slate-500 dark:text-slate-400 leading-tight">
+            Preço e estoque sujeitos a alteração pelo Mercado Livre.
+          </p>
 
           ${modoListaCompartilhada ? `
             <a href="https://wa.me/?text=${msgPresenteZap}" target="_blank" rel="noopener noreferrer"
@@ -1153,15 +1192,42 @@ document.getElementById("themeToggle")?.addEventListener("click", () => {
     localStorage.setItem("theme", html.classList.contains("dark") ? "dark" : "light");
 });
 
+// Vincula eventos de clique nos botões de WhatsApp sem gravar número no DOM (LGPD)
+function configurarLinksWhatsAppPortal() {
+    const fab = document.getElementById("btnWhatsAppFlutuante");
+    if (fab && fab.dataset.waBound !== "1") {
+        fab.dataset.waBound = "1";
+        fab.addEventListener("click", (e) => {
+            e.preventDefault();
+            registrarClique("whatsapp_flutuante", "falar_com_alle");
+            abrirContatoAlleSeguro("Olá, Alle! Vim pelo portal alletechstore.com.br e queria tirar uma dúvida sobre uma oferta.");
+        });
+    }
+    const granBtn = document.getElementById("btnGranCursosWhatsApp");
+    if (granBtn && granBtn.dataset.waBound !== "1") {
+        granBtn.dataset.waBound = "1";
+        granBtn.addEventListener("click", (e) => {
+            e.preventDefault();
+            registrarClique("gran_cursos_aviso", "whatsapp_cta");
+            abrirContatoAlleSeguro("Olá, Alle! Quero ser avisado no WhatsApp assim que a vitrine oficial do Gran Cursos (Algoritmo da Aprovação) for liberada no portal alletechstore.com.br!");
+        });
+    }
+}
+
 // Carrega produtos.json sem cache agressivo e inicializa a aplicação
 async function carregarCatalogo() {
     try {
+        configurarLinksWhatsAppPortal();
         const resp = await fetch(`produtos.json?v=${Date.now()}`);
         if (!resp.ok) throw new Error("Falha ao carregar produtos.json");
-        PRODUTOS = await resp.json();
+        const todosCarregados = await resp.json();
+        // Exibe no portal apenas produtos com status "ativo" (ou sem campo status)
+        PRODUTOS = Array.isArray(todosCarregados)
+            ? todosCarregados.filter(p => p && (!p.status || p.status === "ativo"))
+            : [];
 
         const btnTodos = document.getElementById("btnTodos");
-        if (btnTodos) btnTodos.textContent = `Tudo (${PRODUTOS.length})`;
+        if (btnTodos) btnTodos.textContent = `Todos (${PRODUTOS.length})`;
 
         carregarWishlistLocal();
         verificarUrlListaCompartilhada();

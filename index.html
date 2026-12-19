@@ -624,26 +624,18 @@
       <div class="max-w-7xl mx-auto px-4 h-10 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
         <button data-cat="todos" id="btnTodos"
           class="cat-btn shrink-0 px-3 py-1 rounded-md font-bold transition">☰ Todos</button>
+        <button data-cat="Casa & Cozinha" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏠 Casa &amp; Cozinha</button>
+        <button data-cat="Esporte & Fitness" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏋️ Esporte &amp; Fitness</button>
+        <button data-cat="Beleza" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">✨ Beleza</button>
+        <button data-cat="Infantil" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🧸 Infantil</button>
+        <button data-cat="Estudos & Ferramentas" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🛠️ Estudos &amp; Ferramentas</button>
         <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
-          class="price-filter-btn shrink-0 px-3 py-1 rounded-full font-bold transition">🎁
-          Presentes até R$ 100</button>
-        <button data-cat="natal" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🎄 Natal &amp;
-          Panetones</button>
-        <button data-cat="setup" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">💻 Notebooks
-          &amp; Setup</button>
-        <button data-cat="suplementos" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">💪
-          Suplementos</button>
-        <button data-cat="casa" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏠 Casa &amp;
-          Decor</button>
-        <button data-cat="esporte" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🥊
-          Esporte &amp; Lutas</button>
-        <button data-cat="mobile" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">📱
-          Smartphones &amp; Tech</button>
+          class="price-filter-btn shrink-0 px-3 py-1 rounded-full font-bold transition">🎁 Até R$ 100</button>
         <span class="text-white/25">|</span>
-        <button onclick="abrirWishlist()"
-          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-[#FEBD69] hover:bg-white/10 transition flex items-center gap-1">
-          <i data-lucide="heart" class="w-3.5 h-3.5"></i> Criar Lista de Presentes
-        </button>
+        <a href="#bentoLojasCard"
+          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-[#EAB308] hover:bg-white/10 transition flex items-center gap-1">
+          🎓 Concursos (Em breve)
+        </a>
         <a href="#destaqueOportunidadesDF"
           class="shrink-0 px-2.5 py-1 rounded-md font-bold text-emerald-300 hover:bg-white/10 transition flex items-center gap-1">
           🛡️ Parceiros de Confiança
@@ -793,38 +785,47 @@
               </button>
             </div>
 
-            <!-- Card 3 — Lojas Oficiais, Alle Bot & Grupo VIP (Azul Royal) -->
+            <!-- Card 3 — Educação & Concursos • Em breve (Gran Cursos / Algoritmo da Aprovação) -->
             <div id="bentoLojasCard"
               class="rounded-2xl p-4 text-white flex flex-col justify-between shadow-lg">
               <div class="space-y-2.5">
-                <div>
-                  <span class="block text-[11px] font-bold text-blue-200">Curadoria Multi-Loja</span>
-                  <h2 class="font-black text-base tracking-tight leading-tight text-white">Lojas Oficiais &amp; VIP</h2>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EAB308] text-slate-950 shadow-sm">
+                    ✨ NOVIDADE • EM BREVE
+                  </span>
+                  <span class="text-[10px] font-bold text-slate-300">Gran Cursos</span>
                 </div>
-                <p class="text-[11px] text-blue-100/90 leading-relaxed">
-                  Filtre por loja parceira ou receba alertas relâmpago no Grupo VIP.
-                </p>
-                <div class="grid grid-cols-2 gap-1.5 text-[11px] font-extrabold">
-                  <button type="button" onclick="filtrarLoja('ml')"
-                    class="p-2 rounded-xl bg-white hover:bg-amber-50 text-slate-900 shadow-sm transition">Mercado
-                    Livre</button>
-                  <button type="button" onclick="filtrarLoja('amazon')"
-                    class="p-2 rounded-xl bg-white hover:bg-amber-50 text-slate-900 shadow-sm transition">Amazon</button>
-                  <button type="button" onclick="filtrarLoja('magalu')"
-                    class="p-2 rounded-xl bg-white hover:bg-blue-50 text-blue-700 shadow-sm transition">Magalu</button>
-                  <button type="button" onclick="filtrarLoja('shopee')"
-                    class="p-2 rounded-xl bg-white hover:bg-orange-50 text-orange-600 shadow-sm transition">Shopee</button>
+                <div>
+                  <h2 class="font-black text-base tracking-tight leading-tight text-white">🎓 Educação &amp; Concursos</h2>
+                  <p class="text-[11px] text-slate-200/90 leading-snug mt-0.5">
+                    Curadoria <strong class="text-[#EAB308]">Algoritmo da Aprovação</strong> • DF e carreiras bancárias.
+                  </p>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 text-[10px]">
+                  <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
+                    <span class="block font-black text-white leading-tight">Operação PCDF</span>
+                    <span class="block text-[#10B981] font-bold">a partir de R$ 39,92</span>
+                  </div>
+                  <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
+                    <span class="block font-black text-white leading-tight">DETRAN-DF</span>
+                    <span class="block text-[#10B981] font-bold">R$ 87,92 (12x)</span>
+                  </div>
+                  <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
+                    <span class="block font-black text-white leading-tight">CLDF Consultor</span>
+                    <span class="block text-[#10B981] font-bold">R$ 87,92 (12x)</span>
+                  </div>
+                  <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
+                    <span class="block font-black text-white leading-tight">Banco do Brasil</span>
+                    <span class="block text-[#10B981] font-bold">R$ 87,92 (12x)</span>
+                  </div>
                 </div>
               </div>
-              <div class="mt-3 space-y-1.5">
-                <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'bento_vip')" target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn-acao-verde-suave w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-[#059669] text-slate-950 hover:text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
-                  📲 Entrar no Grupo VIP
-                </a>
-                <button type="button" onclick="abrirBot()"
-                  class="w-full inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/15 text-white border border-white/20 font-bold text-xs py-2 px-3 rounded-xl transition">
-                  <i data-lucide="bot" class="w-3.5 h-3.5 text-[#FDE047]"></i> Pedir ao Alle Bot
+              <div class="mt-3">
+                <button id="btnGranCursosWhatsApp"
+                  type="button"
+                  class="btn-acao-verde-suave w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
+                  <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                  <span>Quero ser avisado no WhatsApp</span>
                 </button>
               </div>
             </div>
@@ -992,6 +993,56 @@
       <p class="text-[11px] text-center text-slate-500 dark:text-slate-400 pt-1">
         Preços e condições sujeitos a alteração pelo Mercado Livre.
       </p>
+    </section>
+
+    <!-- ================= FAIXA ESTRATÉGICA: LOJAS OFICIAIS, ALLE BOT & GRUPO VIP ================= -->
+    <section id="faixaLojasOficiais" class="scroll-mt-24">
+      <div class="rounded-3xl bg-[#0F172A] border border-slate-700/70 shadow-xl p-5 sm:p-6 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-xl">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
+            🏪 Curadoria Multi-Loja • Links Verificados
+          </span>
+          <h2 class="text-lg sm:text-xl font-black tracking-tight text-white">
+            Lojas Oficiais &amp; Grupo VIP
+          </h2>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Filtre o catálogo direto pela loja parceira de sua preferência ou entre no Grupo VIP para receber alertas relâmpago antes de esgotar.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-extrabold">
+            <button type="button" onclick="filtrarLoja('ml')"
+              class="px-3.5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-600/70 text-[#EAB308] transition shadow-sm">
+              Mercado Livre
+            </button>
+            <button type="button" onclick="filtrarLoja('amazon')"
+              class="px-3.5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-600/70 text-white transition shadow-sm">
+              Amazon
+            </button>
+            <button type="button" onclick="filtrarLoja('magalu')"
+              class="px-3.5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-600/70 text-sky-300 transition shadow-sm">
+              Magalu
+            </button>
+            <button type="button" onclick="filtrarLoja('shopee')"
+              class="px-3.5 py-2.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 border border-slate-600/70 text-orange-300 transition shadow-sm">
+              Shopee
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'faixa_lojas_vip')" target="_blank"
+              rel="noopener noreferrer"
+              class="btn-acao-verde-suave flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl transition shadow-md">
+              📲 Grupo VIP
+            </a>
+            <button type="button" onclick="abrirBot()"
+              class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs py-2.5 px-3.5 rounded-xl transition">
+              <i data-lucide="bot" class="w-3.5 h-3.5 text-[#EAB308]"></i> Alle Bot
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- ================= VITRINE DE DESTAQUE IMEDIATO: OPORTUNIDADES & SERVIÇOS VERIFICADOS NO DF ================= -->
@@ -1601,15 +1652,14 @@
     </div>
   </div>
 
-  <!-- BOTÃO FLUTUANTE — CENTRAL DE COMPARTILHAMENTOS -->
+  <!-- BOTÃO FLUTUANTE DE WHATSAPP — FALAR COM O ALLE (LGPD: SEM TELEFONE NO DOM) -->
   <button
-    id="btnCentralCompartilhar"
+    id="btnWhatsAppFlutuante"
     type="button"
-    onclick="abrirCentralCompartilhamentos()"
-    aria-label="Abrir Central de Compartilhamentos"
-    class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-slate-900 hover:bg-slate-800 dark:bg-brand-yellow dark:hover:bg-yellow-300 text-white dark:text-slate-950 border border-slate-700/80 dark:border-amber-300 shadow-xl transition active:scale-95">
-    <span aria-hidden="true">📣</span>
-    <span>Compartilhar</span>
+    aria-label="Falar com o Alle no WhatsApp"
+    class="fixed bottom-24 right-4 md:bottom-6 md:right-6 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold bg-[#10B981] hover:bg-emerald-500 text-white shadow-xl border border-emerald-300/30 transition active:scale-95">
+    <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+    <span>Falar com o Alle</span>
   </button>
 
   <!-- BOTTOM SHEET / MODAL — CENTRAL DE COMPARTILHAMENTOS -->
@@ -1652,7 +1702,7 @@
 
   <script src="js/wishlist.js?v=20261204c"></script>
   <script src="js/bot.js?v=20261204c"></script>
-  <script src="js/app.js?v=20261217g"></script>
+  <script src="js/app.js?v=20261219c"></script>
   <script src="js/anuncios.js?v=20261217g"></script>
   <script src="js/compartilhar.js?v=20261218a"></script>
 </body>
