@@ -1,0 +1,98 @@
+{
+  "assinatura_ilimitada": {
+    "id": "assinatura-ilimitada-gran",
+    "status": "em_breve",
+    "link_afiliado": "",
+    "badge": "CARRO-CHEFE • MAIS DESEJADA",
+    "titulo": "Assinatura Ilimitada Gran Cursos",
+    "subtitulo": "Acesso completo a milhares de cursos preparatórios, videoaulas, PDFs atualizados, banco de questões e atualização pós-edital em um só lugar.",
+    "badges_internos": [
+      "📚 +30 mil cursos",
+      "🎯 Atualização pós-edital",
+      "📱 Estude no PC ou celular"
+    ]
+  },
+  "cursos": [
+    {
+      "id": "pcdf-operacao",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Foco DF",
+      "badge": "PORTA DE ENTRADA",
+      "titulo": "Operação PCDF – Polícia Civil do DF",
+      "destaque_preco": "A partir de R$ 39,92 (7x R$ 5,70)"
+    },
+    {
+      "id": "detran-df",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Foco DF",
+      "badge": "ALTA PROCURA NO DF",
+      "titulo": "DETRAN-DF – Departamento de Trânsito",
+      "destaque_preco": "R$ 87,92 (12x R$ 7,33)"
+    },
+    {
+      "id": "cldf-consultor",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Foco DF",
+      "badge": "CONCURSO-DESEJO DF",
+      "titulo": "CLDF – Câmara Legislativa do DF",
+      "destaque_preco": "R$ 87,92 (12x R$ 7,33)"
+    },
+    {
+      "id": "anvisa-modulos",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Foco DF",
+      "badge": "SEDE EM BRASÍLIA",
+      "titulo": "ANVISA – Agência Nacional de Vigilância Sanitária",
+      "destaque_preco": "A partir de R$ 63,99 (12x R$ 5,33)"
+    },
+    {
+      "id": "banco-do-brasil",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Policiais & Bancárias",
+      "badge": "MAIS VENDIDO",
+      "titulo": "Banco do Brasil (BB) – Escriturário / TI",
+      "destaque_preco": "R$ 87,92 (12x R$ 7,33)"
+    },
+    {
+      "id": "inss-tecnico",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "MAIS AGUARDADO",
+      "titulo": "INSS – Técnico do Seguro Social",
+      "destaque_preco": "Preparação completa pré-edital"
+    },
+    {
+      "id": "policia-federal-prf",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Policiais & Bancárias",
+      "badge": "CARREIRA POLICIAL",
+      "titulo": "Polícia Federal (PF) & PRF",
+      "destaque_preco": "Combo e cursos específicos"
+    },
+    {
+      "id": "tribunais-tre-trt-tjdft",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "TRIBUNAIS",
+      "titulo": "Carreira de Tribunais (TRE, TRT e TJDFT)",
+      "destaque_preco": "Técnico e Analista Judiciário"
+    },
+    {
+      "id": "receita-federal-fiscal",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "ÁREA FISCAL",
+      "titulo": "Receita Federal & Área Fiscal",
+      "destaque_preco": "Preparação de alto nível"
+    }
+  ]
+}
