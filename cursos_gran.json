@@ -50,6 +50,15 @@
       "destaque_preco": "A partir de R$ 63,99 (12x R$ 5,33)"
     },
     {
+      "id": "cfa-df-administracao",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Foco DF",
+      "badge": "FOCO DF • CONSELHO",
+      "titulo": "CFA-DF – Conselho Federal de Administração",
+      "destaque_preco": "A partir de R$ 63,99 (12x R$ 5,33)"
+    },
+    {
       "id": "banco-do-brasil",
       "status": "em_breve",
       "link_afiliado": "",
@@ -93,6 +102,78 @@
       "badge": "ÁREA FISCAL",
       "titulo": "Receita Federal & Área Fiscal",
       "destaque_preco": "Preparação de alto nível"
+    },
+    {
+      "id": "pc-rj-policia-civil",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Policiais & Bancárias",
+      "badge": "POLÍCIA CIVIL • RJ",
+      "titulo": "PC-RJ – Polícia Civil do Estado do Rio de Janeiro",
+      "destaque_preco": "A partir de R$ 295,84 (12x R$ 24,65)"
+    },
+    {
+      "id": "pc-rr-pr-policia-civil",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Policiais & Bancárias",
+      "badge": "CARREIRA POLICIAL",
+      "titulo": "PC-RR / PC-PR – Polícia Civil Estadual",
+      "destaque_preco": "R$ 207,84 (12x R$ 17,32)"
+    },
+    {
+      "id": "cpcrc-pa-pericias",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Policiais & Bancárias",
+      "badge": "PERÍCIA CRIMINAL",
+      "titulo": "CPCRC-PA – Centro de Perícias Renato Chaves",
+      "destaque_preco": "R$ 351,84 (12x R$ 29,32)"
+    },
+    {
+      "id": "tre-ms-eleitoral",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "TRIBUNAIS • ELEITORAL",
+      "titulo": "TRE-MS – Tribunal Regional Eleitoral",
+      "destaque_preco": "R$ 103,92 (12x R$ 8,66)"
+    },
+    {
+      "id": "emserh-saude",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "ÁREA DA SAÚDE",
+      "titulo": "EMSERH – Serviços Hospitalares",
+      "destaque_preco": "R$ 215,84 (12x R$ 17,99)"
+    },
+    {
+      "id": "ses-am-saude",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "EDITAL IMINENTE • SAÚDE",
+      "titulo": "SES-AM – Secretaria de Saúde do Amazonas",
+      "destaque_preco": "R$ 199,84 (12x R$ 16,65)"
+    },
+    {
+      "id": "susam-saude",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "ÁREA DA SAÚDE",
+      "titulo": "SUSAM – Secretaria de Estado de Saúde",
+      "destaque_preco": "A partir de R$ 95,84 (12x R$ 7,99)"
+    },
+    {
+      "id": "camara-aripuana-mt",
+      "status": "em_breve",
+      "link_afiliado": "",
+      "categoria": "Nacionais",
+      "badge": "LEGISLATIVO MUNICIPAL",
+      "titulo": "Câmara Municipal de Aripuanã – MT",
+      "destaque_preco": "R$ 159,92 (12x R$ 13,33)"
     }
   ]
 }
