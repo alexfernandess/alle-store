@@ -480,7 +480,7 @@ function compartilharProdutoWhatsApp(produtoId) {
     if (!p) return;
     const linkSeguro = sanitizarUrl(p.link);
     const precoShare = p.preco_por || (p.precoPor ? `R$ ${p.precoPor}` : "");
-    const texto = `${linkSeguro}\n\n🔥 Olha esse achado na AlleStore:\n*${p.titulo}*${precoShare ? `\n💰 ${precoShare}` : ""}\n\n👉 Mais ofertas verificadas: https://alletechstore.com.br`;
+    const texto = `${linkSeguro}\n\n🔥 Olha esse achado na AlleStore:\n*${p.titulo}*${precoShare ? `\n💰 ${precoShare}` : ""}\n\n👉 Mais oportunidades verificadas: https://alletechstore.com.br`;
     registrarClique("produto_compartilhar_wa", p.id);
     window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
 }
@@ -884,7 +884,7 @@ function renderizarBentoGrid() {
     if (strip && PRODUTOS.length > 0) {
         strip.querySelectorAll(".bento-top-oferta-dinamica").forEach(el => el.remove());
         const topOfertas = PRODUTOS.slice(0, 12);
-        const rotulos = ["Top Oferta", "Oferta pra você", "Mais Vendido", "Achado do Dia", "Top Oferta"];
+        const rotulos = ["Top Oportunidade", "Oportunidade pra você", "Mais Vendido", "Achado do Dia", "Top Oportunidade"];
         const htmlExtras = topOfertas.map((p, i) => {
             const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
             const badgeOff = extrairBadgeDescontoAmazon(p);
@@ -1092,7 +1092,7 @@ function renderizarVitrine() {
         const msgPresenteZap = encodeURIComponent(`Oi! Vi a lista de presentes na Alle Store e quero avisar que vou dar o item: *${p.titulo}* 🎁`);
         const precoShare = p.preco_por || (p.precoPor ? `R$ ${p.precoPor}` : "");
         const msgCompartilharProduto = encodeURIComponent(
-            `${linkSeguro}\n\n🔥 Olha esse achado na AlleStore:\n*${p.titulo}*${precoShare ? `\n💰 ${precoShare}` : ""}\n\n👉 Mais ofertas verificadas: https://alletechstore.com.br`
+            `${linkSeguro}\n\n🔥 Olha esse achado na AlleStore:\n*${p.titulo}*${precoShare ? `\n💰 ${precoShare}` : ""}\n\n👉 Mais oportunidades verificadas: https://alletechstore.com.br`
         );
 
         const ehSelecionado = Boolean(produtoDestaqueId && p.id === produtoDestaqueId);
@@ -1146,7 +1146,7 @@ function renderizarVitrine() {
         <div class="px-3.5 pb-4 pt-1 space-y-2">
           <a href="${linkSeguro}" onclick="registrarClique('produto_${lojaInfo.chave}', '${p.id}')" target="_blank" rel="noopener noreferrer"
             class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition shadow-md">
-            ${lojaInfo.chave === "ml" ? "Ver oferta no ML" : `Ver oferta na ${lojaInfo.nome}`}
+            ${lojaInfo.chave === "ml" ? "Ver oportunidade no ML" : `Ver oportunidade na ${lojaInfo.nome}`}
             <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
           </a>
 

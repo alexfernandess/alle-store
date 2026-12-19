@@ -7,6 +7,11 @@
 
 let GRAN_DATA = { assinatura_ilimitada: null, cursos: [] };
 let granCategoriaAtual = "Todos";
+let granHeroPaginas = [];
+let granHeroPaginaAtual = 0;
+let granHeroTimer = null;
+let granHeroPausadoHover = false;
+let granHeroPausadoManual = false;
 
 const GRAN_CATEGORIAS = ["Todos", "Foco DF", "Nacionais", "Policiais & Bancárias"];
 
@@ -210,6 +215,99 @@ function vincularBotoesProvocativosGran() {
   });
 }
 
+function montarPaginasGranHero(cursos) {
+  const paginas = [];
+  for (let i = 0; i < cursos.length; i += 6) {
+    paginas.push(cursos.slice(i, i + 6));
+  }
+  return paginas;
+}
+
+function renderizarPaginaGranHero() {
+  const grid = document.getElementById("granHeroMiniGrid");
+  const controles = document.getElementById("granHeroControles");
+  const sub = document.getElementById("granHeroSubtitulo");
+  if (!grid || granHeroPaginas.length === 0) return;
+
+  const itens = granHeroPaginas[granHeroPaginaAtual] || [];
+  if (sub) {
+    sub.innerHTML = `Curadoria <strong class="text-[#EAB308]">Algoritmo da Aprovação</strong> • ${GRAN_DATA.cursos.length} cursos (${granHeroPaginaAtual + 1}/${granHeroPaginas.length})`;
+  }
+
+  if (controles && granHeroPaginas.length > 1) {
+    controles.innerHTML = `
+      <button type="button" onclick="mudarPaginaGranHero(-1, true)" aria-label="Cursos anteriores"
+        class="w-5 h-5 rounded-md bg-white/15 hover:bg-[#EAB308] hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">‹</button>
+      <div class="flex items-center gap-1 px-0.5">
+        ${granHeroPaginas.map((_, idx) => `
+          <button type="button" onclick="irParaPaginaGranHero(${idx}, true)" aria-label="Página ${idx + 1} de cursos"
+            class="h-1.5 rounded-full transition-all ${idx === granHeroPaginaAtual ? "w-3.5 bg-[#EAB308]" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
+        `).join("")}
+      </div>
+      <button type="button" onclick="mudarPaginaGranHero(1, true)" aria-label="Próximos cursos"
+        class="w-5 h-5 rounded-md bg-white/15 hover:bg-[#EAB308] hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">›</button>
+    `;
+  }
+
+  grid.classList.remove("animate-fade-up");
+  void grid.offsetWidth;
+  grid.classList.add("animate-fade-up");
+
+  grid.innerHTML = itens.map((c) => {
+    const tituloCurto = String(c.titulo || "").split("–")[0].trim();
+    return `
+      <a href="#educacao-concursos"
+        onclick="definirCategoriaGran('${escaparGranHtml(c.categoria)}')"
+        class="block rounded-xl bg-[#0F172A]/70 hover:bg-[#0F172A] border border-white/10 hover:border-[#EAB308]/55 p-2 space-y-0.5 transition">
+        <span class="block font-black text-white leading-tight truncate">${escaparGranHtml(tituloCurto)}</span>
+        <span class="block text-[#10B981] font-bold leading-tight truncate">${escaparGranHtml(c.destaque_preco)}</span>
+      </a>
+    `;
+  }).join("");
+}
+
+function mudarPaginaGranHero(delta, manual = false) {
+  if (granHeroPaginas.length <= 1) return;
+  if (manual) {
+    granHeroPausadoManual = true;
+    clearInterval(granHeroTimer);
+  }
+  granHeroPaginaAtual = (granHeroPaginaAtual + delta + granHeroPaginas.length) % granHeroPaginas.length;
+  renderizarPaginaGranHero();
+}
+
+function irParaPaginaGranHero(idx, manual = false) {
+  if (granHeroPaginas.length <= 1) return;
+  if (manual) {
+    granHeroPausadoManual = true;
+    clearInterval(granHeroTimer);
+  }
+  granHeroPaginaAtual = (idx + granHeroPaginas.length) % granHeroPaginas.length;
+  renderizarPaginaGranHero();
+}
+
+function iniciarCarrosselGranHero() {
+  granHeroPaginas = montarPaginasGranHero(GRAN_DATA.cursos);
+  granHeroPaginaAtual = 0;
+  granHeroPausadoManual = false;
+  clearInterval(granHeroTimer);
+  renderizarPaginaGranHero();
+
+  const cardEl = document.getElementById("bentoLojasCard");
+  if (cardEl && cardEl.dataset.granHoverBound !== "1") {
+    cardEl.dataset.granHoverBound = "1";
+    cardEl.addEventListener("mouseenter", () => { granHeroPausadoHover = true; });
+    cardEl.addEventListener("mouseleave", () => { granHeroPausadoHover = false; });
+  }
+
+  if (granHeroPaginas.length > 1) {
+    granHeroTimer = setInterval(() => {
+      if (granHeroPausadoHover || granHeroPausadoManual) return;
+      mudarPaginaGranHero(1, false);
+    }, 6500);
+  }
+}
+
 async function inicializarSecaoGranCursos() {
   vincularBotoesProvocativosGran();
   try {
@@ -220,6 +318,7 @@ async function inicializarSecaoGranCursos() {
       assinatura_ilimitada: dados?.assinatura_ilimitada || null,
       cursos: Array.isArray(dados?.cursos) ? dados.cursos : []
     };
+    iniciarCarrosselGranHero();
     renderizarHeroAssinaturaGran();
     renderizarFiltrosGran();
     renderizarCardsCursosGran();
