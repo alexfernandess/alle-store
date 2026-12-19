@@ -1,5 +1,36 @@
 [
   {
+    "id": "triciclo-drift-eletrico-350w",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Infantil",
+    "imagemCheia": true,
+    "badge": "15% OFF • FRETE GRÁTIS FULL",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Triciclo Drift Elétrico Infantil Grande 350W 36V com LED",
+    "preco": 1869.99,
+    "preco_de": "R$ 2.199,99",
+    "preco_por": "R$ 1.869,99",
+    "parcelamento": "ou 12x de R$ 179,74 • Frete Grátis FULL (entrega pós-Natal)",
+    "avaliacao": "4.5 (72)",
+    "link": "https://meli.la/2Dg5Uqr",
+    "imagem": "img/produtos/triciclo-drift-eletrico-350w.jpg",
+    "alerta": "De R$ 2.199,99 por R$ 1.869,99 • 15% OFF • Ideal para Férias (entrega após o Natal)",
+    "opiniao": "Sucesso absoluto para as férias escolares! Motor 350W 36V (até 25 km/h), farol e laterais em LED, idade mínima 3 anos e envio FULL com frete grátis (+100 vendidos, MercadoLíder). Atenção: entrega prevista após o Natal (28–29/dez).",
+    "keywords": [
+      "triciclo",
+      "drift",
+      "eletrico",
+      "infantil",
+      "350w",
+      "36v",
+      "moto eletrica",
+      "crianca",
+      "ferias",
+      "brinquedo"
+    ]
+  },
+  {
     "id": "bicicleta-eletrica-1000w-ramtor",
     "status": "ativo",
     "loja": "ml",

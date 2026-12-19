@@ -719,11 +719,13 @@ function montarPaginasDestaques(produtos) {
     if (!Array.isArray(produtos) || produtos.length === 0) return [];
     const usados = new Set();
     const paginas = [];
+    // 3 produtos por página + 1 slot reservado (4ª posição) para Anúncios & Parceiros Verificados
+    const ITENS_POR_PAGINA = 3;
 
     const pegarGrupo = (filtroFn, titulo) => {
         const elegiveis = produtos.filter(p => !usados.has(p.id) && filtroFn(p));
         while (elegiveis.length > 0) {
-            const bloco = elegiveis.splice(0, 4);
+            const bloco = elegiveis.splice(0, ITENS_POR_PAGINA);
             bloco.forEach(p => usados.add(p.id));
             paginas.push({ titulo, itens: bloco });
         }
@@ -738,25 +740,98 @@ function montarPaginasDestaques(produtos) {
     // Página(s) 2: Smartphones & Tech
     pegarGrupo(p => p.categoria === "mobile" || p.categoria === "setup", "Smartphones & Tech");
 
-    // Página(s) 3+: Natal, Casa & Mais Ofertas (garante que 100% dos itens apareçam)
+    // Página(s) 3+: Natal, Casa & Mais Oportunidades (garante que 100% dos itens apareçam)
     pegarGrupo(() => true, "Natal & Casa");
 
-    // Completa eventual última página com menos de 4 itens para manter a grade 2x2 simétrica
-    if (paginas.length > 1) {
-        const ultima = paginas[paginas.length - 1];
-        if (ultima.itens.length < 4) {
-            const idsUltima = new Set(ultima.itens.map(p => p.id));
-            for (const p of produtos) {
-                if (ultima.itens.length >= 4) break;
-                if (!idsUltima.has(p.id)) {
-                    ultima.itens.push(p);
-                    idsUltima.add(p.id);
+    // Completa eventual página com menos de 3 produtos para manter a grade 2x2 (3 produtos + 1 Verificado) sempre simétrica
+    if (produtos.length >= ITENS_POR_PAGINA) {
+        paginas.forEach(pag => {
+            if (pag.itens.length < ITENS_POR_PAGINA) {
+                const idsPag = new Set(pag.itens.map(p => p.id));
+                for (const p of produtos) {
+                    if (pag.itens.length >= ITENS_POR_PAGINA) break;
+                    if (!idsPag.has(p.id)) {
+                        pag.itens.push(p);
+                        idsPag.add(p.id);
+                    }
                 }
             }
-        }
+        });
     }
 
     return paginas;
+}
+
+function renderizarSlotReservadoVerificado(paginaIdx) {
+    const slides = typeof window.obterSlidesVerificadosAlle === "function"
+        ? window.obterSlidesVerificadosAlle()
+        : [];
+
+    if (!Array.isArray(slides) || slides.length === 0) {
+        return `
+      <a href="#destaqueOportunidadesDF"
+         class="group w-full rounded-xl bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-[#EAB308]/60 hover:border-[#EAB308] p-2 flex flex-col justify-between gap-1.5 transition cursor-pointer text-left">
+        <div>
+          <div class="relative w-full h-16 rounded-lg bg-[#0F172A]/80 border border-[#EAB308]/30 flex flex-col items-center justify-center text-[#EAB308]">
+            <span class="text-xl leading-none">🛡️</span>
+            <span class="text-[8.5px] font-black uppercase tracking-wider mt-0.5">Verificados DF</span>
+          </div>
+          <div class="mt-1.5 space-y-1 text-left">
+            <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-[#EAB308] text-slate-950 leading-none">⭐ ESPAÇO VERIFICADO</span>
+            <span class="block text-[10px] font-bold leading-snug line-clamp-2 text-white">Anúncios & Parceiros de Confiança</span>
+          </div>
+        </div>
+        <span class="w-full inline-flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg bg-[#EAB308] group-hover:bg-amber-400 text-slate-950 text-[9.5px] font-black transition">
+          <span>Conhecer →</span>
+        </span>
+      </a>
+    `;
+    }
+
+    const slideIdx = paginaIdx % slides.length;
+    const slide = slides[slideIdx];
+    const d = slide.dados || {};
+    const isAnuncio = slide.tipo === "anuncio";
+
+    const imgBruta = isAnuncio ? d.imagem_capa : d.foto;
+    const imgSegura = imgBruta ? sanitizarUrl(imgBruta, "") : "";
+    const posFoto = isAnuncio ? (d.foto_posicao || "object-center") : (d.fotoPosicao || "object-center");
+    const icone = d.iconeBanner || (isAnuncio ? "🛡️" : "🤝");
+
+    const badgeTipo = isAnuncio ? "🛡️ ANÚNCIO" : "⭐ PARCEIRO";
+    const destaqueCurto = isAnuncio
+        ? (d.preco || "Verificado DF")
+        : (d.cupom ? `Cupom ${d.cupom}` : (d.categoria || "DF e Entorno"));
+    const tituloCard = isAnuncio
+        ? (d.titulo || "Oportunidade Verificada")
+        : (d.marcaBanner || d.nome || "Parceiro Verificado");
+    const ctaTexto = isAnuncio ? "Ver anúncio →" : "Ver parceiro →";
+
+    return `
+      <div role="button" tabindex="0"
+         onclick="if(typeof window.abrirSlideVerificadoDoBento==='function'){window.abrirSlideVerificadoDoBento(${slideIdx});}else{const el=document.getElementById('destaqueOportunidadesDF');if(el)el.scrollIntoView({behavior:'smooth'});}"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(typeof window.abrirSlideVerificadoDoBento==='function'){window.abrirSlideVerificadoDoBento(${slideIdx});}}"
+         class="group w-full rounded-xl bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-[#EAB308]/65 hover:border-[#EAB308] p-2 flex flex-col justify-between gap-1.5 transition cursor-pointer text-left shadow-sm">
+        <div>
+          <div class="relative w-full h-16 rounded-lg overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center">
+            ${imgSegura
+                ? `<img src="${imgSegura}" alt="${escaparHtml(tituloCard)}" loading="lazy" class="w-full h-full object-cover ${escaparHtml(posFoto)} group-hover:scale-105 transition" />`
+                : `<div class="flex flex-col items-center justify-center text-[#EAB308]"><span class="text-xl leading-none">${escaparHtml(icone)}</span><span class="text-[8px] font-black uppercase tracking-wider mt-0.5 text-slate-300">Verificado</span></div>`
+            }
+          </div>
+          <div class="mt-1.5 space-y-1 text-left">
+            <div class="flex items-center flex-wrap gap-1">
+              <span class="inline-block text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded bg-[#EAB308] text-slate-950 leading-none">${badgeTipo}</span>
+              <span class="text-[9.5px] font-black text-emerald-400 leading-none truncate max-w-[92px]">${escaparHtml(destaqueCurto)}</span>
+            </div>
+            <span class="block text-[10px] font-bold leading-snug line-clamp-2 text-white">${escaparHtml(tituloCard)}</span>
+          </div>
+        </div>
+        <span class="w-full inline-flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg bg-[#EAB308] group-hover:bg-amber-400 text-slate-950 text-[9.5px] font-black transition">
+          <span>${ctaTexto}</span>
+        </span>
+      </div>
+    `;
 }
 
 function renderizarPaginaBento2x2() {
@@ -793,7 +868,7 @@ function renderizarPaginaBento2x2() {
     void grid2x2.offsetWidth;
     grid2x2.classList.add("animate-fade-up");
 
-    grid2x2.innerHTML = pagina.itens.map(p => {
+    const cardsProdutosHtml = pagina.itens.map(p => {
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
         const badgeOff = extrairBadgeDescontoAmazon(p);
         const precoNum = extrairPrecoNumerico(p);
@@ -826,7 +901,10 @@ function renderizarPaginaBento2x2() {
       </div>
     `;
     }).join("");
+
+    grid2x2.innerHTML = cardsProdutosHtml + renderizarSlotReservadoVerificado(bentoPaginaAtual);
 }
+window.renderizarPaginaBento2x2 = renderizarPaginaBento2x2;
 
 function mudarPaginaBento(delta, interacaoManual = false) {
     if (bentoPaginas.length <= 1) return;
@@ -1258,7 +1336,7 @@ function configurarLinksWhatsAppPortal() {
         fab.addEventListener("click", (e) => {
             e.preventDefault();
             registrarClique("whatsapp_flutuante", "falar_com_alle");
-            abrirContatoAlleSeguro("Olá, Alle! Vim pelo portal alletechstore.com.br e queria tirar uma dúvida sobre uma oferta.");
+            abrirContatoAlleSeguro("Olá, Alle! Vim pelo portal alletechstore.com.br e queria tirar uma dúvida.");
         });
     }
     const granBtn = document.getElementById("btnGranCursosWhatsApp");
@@ -1294,7 +1372,7 @@ async function carregarCatalogo() {
             : [];
 
         const btnTodos = document.getElementById("btnTodos");
-        if (btnTodos) btnTodos.textContent = `Todos (${PRODUTOS.length})`;
+        if (btnTodos) btnTodos.textContent = `☰ Oportunidades (${PRODUTOS.length})`;
 
         carregarWishlistLocal();
         verificarUrlListaCompartilhada();

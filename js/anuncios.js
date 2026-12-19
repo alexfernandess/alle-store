@@ -432,6 +432,11 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
   // Abre sempre no Slide 1 (Chevrolet Onix 2023)
   exibirSlideHeroUnificado(0);
 
+  // Atualiza o slot reservado de Anúncios & Parceiros no 1º card Bento 2x2
+  if (typeof window.renderizarPaginaBento2x2 === "function") {
+    window.renderizarPaginaBento2x2();
+  }
+
   if (heroSlidesUnificados.length > 1) {
     const cardEl = document.getElementById("heroRedeAmigosCard") || document.getElementById("heroRedeAmigosConteudo");
     if (cardEl && cardEl.dataset.hoverBound !== "1") {
@@ -2031,6 +2036,26 @@ function renderizarParceirosVerificados() {
   });
   atualizarIconesSeguro();
 }
+
+// Expõe a lista unificada de Anúncios & Parceiros Verificados para o slot reservado do 1º card Bento 2x2
+window.obterSlidesVerificadosAlle = function () {
+  if (Array.isArray(heroSlidesUnificados) && heroSlidesUnificados.length > 0) {
+    return heroSlidesUnificados;
+  }
+  return parceirosVerificados
+    .filter(p => p && p.ativo)
+    .map(p => ({ tipo: "parceiro", dados: p }));
+};
+
+window.abrirSlideVerificadoDoBento = function (idx) {
+  if (Array.isArray(heroSlidesUnificados) && heroSlidesUnificados.length > 0) {
+    irParaSlideHeroUnificado(idx, true);
+  }
+  const alvo = document.getElementById("produtosServicosDF") || document.getElementById("destaqueOportunidadesDF") || document.getElementById("rede-amigos");
+  if (alvo) {
+    alvo.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+};
 
 // Inicialização automática conforme a página
 document.addEventListener("DOMContentLoaded", () => {
