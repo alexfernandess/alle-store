@@ -1,176 +1,447 @@
-// ================= LÓGICA DO ALLE TECH BOT (DRAWER MULTI-LOJA) =================
+/* ============================================================================
+ * ALLE BOT — Guia Interativo de Aquisição Gran Cursos Online (100% Frontend)
+ * Zero custo de API • Mobile-First • LGPD-safe (sem telefone exposto no DOM)
+ * ============================================================================ */
+
+const ALLE_BOT_AVATAR = "assets/geral/avatar-alle-tech-natal.jpg";
+const ALLE_BOT_CUPOM = "alexfernandess";
+const ALLE_BOT_LINK_ILIMITADA = "https://mais.app/fUzlTV";
+
+const ALLE_BOT_LINKS_DF = [
+  { nome: "SES-DF (Especialista em Saúde)", url: "https://mais.app/H3p9F9" },
+  { nome: "PCDF, DETRAN-DF, CLDF e outros", url: "https://mais.app/iTKTMt" }
+];
+
+const ALLE_BOT_LINKS_NACIONAIS = [
+  { nome: "INSS", url: "https://mais.app/KzPjCk" },
+  { nome: "PRF", url: "https://mais.app/buHteC" },
+  { nome: "OAB", url: "https://mais.app/zvwW0K" },
+  { nome: "Receita Federal (RFB)", url: "https://mais.app/3bY5Iq" },
+  { nome: "BACEN", url: "https://mais.app/W6TojA" },
+  { nome: "ANPD", url: "https://mais.app/5JhjXN" },
+  { nome: "TRT-23", url: "https://mais.app/WIZMhf" },
+  { nome: "TJ-SP", url: "https://mais.app/IKHZGq" }
+];
+
 const botDrawer = document.getElementById("botDrawer");
 const chat = document.getElementById("chatContainer");
+const botQuickChips = document.getElementById("botQuickChips");
 let botIniciado = false;
 
-function abrirBot() {
-    registrarClique("bot", "abriu_alle_bot");
-    botDrawer?.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-    if (!botIniciado) {
-        botIniciado = true;
-        adicionarMsgBot(`
-      <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl rounded-tl-sm shadow-sm space-y-2.5 text-sm">
-        <p class="font-bold">Fala! Bem-vindo ao Alle Tech Bot 🤖</p>
-        <p class="text-slate-600 dark:text-slate-300 text-xs leading-relaxed">Busco achados reais no Mercado Livre, Magalu, Shopee e Amazon. Digite o que procura ou toque nos atalhos abaixo!</p>
-        <button type="button" onclick="registrarClique('whatsapp', 'bot_boas_vindas'); abrirZapAdmin()"
-          class="w-full inline-flex items-center justify-center gap-2 bg-green-600/15 hover:bg-green-600/25 border border-green-500/40 text-green-700 dark:text-green-400 font-bold text-xs py-2.5 px-3 rounded-xl transition">
-          <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
-          Precisa de ajuda pra escolher? Chame grátis no Zap!
-        </button>
-      </div>
-    `);
-    }
-    setTimeout(() => document.getElementById("userInput")?.focus(), 150);
+function botEscaparHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
 }
 
-function fecharBot() {
-    botDrawer?.classList.add("hidden");
-    document.body.style.overflow = "";
+function botRegistrar(acao, detalhe) {
+  if (typeof registrarClique === "function") {
+    registrarClique(acao, detalhe);
+  }
 }
 
-botDrawer?.addEventListener("click", (e) => {
-    if (e.target === botDrawer) fecharBot();
-});
+function botAbrirWhatsApp(mensagem, tag = "alle_bot_wa") {
+  botRegistrar("whatsapp", tag);
+  if (typeof abrirContatoAlleSeguro === "function") {
+    abrirContatoAlleSeguro(mensagem);
+    return;
+  }
+  if (typeof abrirZapAdmin === "function") {
+    abrirZapAdmin();
+  }
+}
+window.botAbrirWhatsApp = botAbrirWhatsApp;
+
+function botCopiarCupom(btnEl) {
+  botRegistrar("bot_cupom", ALLE_BOT_CUPOM);
+  const feedback = () => {
+    if (!btnEl) return;
+    const original = btnEl.dataset.originalHtml || btnEl.innerHTML;
+    btnEl.dataset.originalHtml = original;
+    btnEl.innerHTML = "✅ Copiado!";
+    clearTimeout(btnEl._t);
+    btnEl._t = setTimeout(() => {
+      btnEl.innerHTML = original;
+    }, 2000);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(ALLE_BOT_CUPOM).then(feedback).catch(feedback);
+  } else {
+    const tmp = document.createElement("textarea");
+    tmp.value = ALLE_BOT_CUPOM;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(tmp);
+    feedback();
+  }
+}
+window.botCopiarCupom = botCopiarCupom;
 
 function rolarChat() {
-    if (chat) chat.scrollTop = chat.scrollHeight;
+  if (!chat) return;
+  requestAnimationFrame(() => {
+    chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
+  });
+}
+
+function renderizarChipsInferiores(chips) {
+  if (!botQuickChips) return;
+  if (!Array.isArray(chips) || chips.length === 0) {
+    botQuickChips.innerHTML = "";
+    return;
+  }
+  botQuickChips.innerHTML = chips.map((c) => {
+    const destaque = c.destaque
+      ? "bg-[#10B981]/15 hover:bg-[#10B981] text-emerald-300 hover:text-white border-[#10B981]/45"
+      : "bg-[#1E293B] hover:bg-[#EAB308] text-[#F8FAFC] hover:text-slate-950 border-slate-700 hover:border-[#EAB308]";
+    return `
+      <button type="button" onclick="executarOpcaoBot('${botEscaparHtml(c.acao)}', '${botEscaparHtml(c.label)}')"
+        class="text-left text-[11.5px] font-bold px-3 py-2 rounded-xl border transition shadow-sm ${destaque}">
+        ${botEscaparHtml(c.label)}
+      </button>
+    `;
+  }).join("");
 }
 
 function adicionarMsgUsuario(texto) {
-    const div = document.createElement("div");
-    div.className = "flex justify-end animate-fade-up";
-    div.innerHTML = `
-    <div class="max-w-[82%] bg-brand-yellow text-slate-950 font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-2xl rounded-tr-sm shadow">
-      ${escaparHtml(texto)}
+  if (!chat) return;
+  const div = document.createElement("div");
+  div.className = "flex justify-end animate-fade-up";
+  div.innerHTML = `
+    <div class="max-w-[85%] bg-[#EAB308] text-[#0F172A] font-extrabold text-xs sm:text-sm px-3.5 py-2.5 rounded-2xl rounded-tr-sm shadow">
+      ${botEscaparHtml(texto)}
     </div>
   `;
-    chat.appendChild(div);
-    rolarChat();
+  chat.appendChild(div);
+  rolarChat();
 }
 
 function mostrarDigitando() {
-    const div = document.createElement("div");
-    div.id = "typingIndicator";
-    div.className = "flex items-start gap-2.5 animate-fade-up";
-    div.innerHTML = `
-    <div class="w-7 h-7 rounded-full bg-brand-yellow text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-1">A</div>
-    <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm flex gap-1">
-      <span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce"></span>
-      <span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0.15s"></span>
-      <span class="w-2 h-2 rounded-full bg-slate-400 animate-bounce" style="animation-delay: 0.3s"></span>
+  if (!chat) return;
+  removerDigitando();
+  const div = document.createElement("div");
+  div.id = "typingIndicator";
+  div.className = "flex items-start gap-2.5 animate-fade-up";
+  div.innerHTML = `
+    <img src="${ALLE_BOT_AVATAR}" alt="Alle Bot" class="w-8 h-8 rounded-full object-cover border border-[#EAB308]/50 shrink-0 mt-0.5 shadow" />
+    <div class="bg-[#1E293B] border border-slate-700/80 px-4 py-3 rounded-2xl rounded-tl-sm shadow-sm flex gap-1.5">
+      <span class="w-2 h-2 rounded-full bg-[#10B981] animate-bounce"></span>
+      <span class="w-2 h-2 rounded-full bg-[#10B981] animate-bounce" style="animation-delay: 0.15s"></span>
+      <span class="w-2 h-2 rounded-full bg-[#10B981] animate-bounce" style="animation-delay: 0.3s"></span>
     </div>
   `;
-    chat.appendChild(div);
-    rolarChat();
+  chat.appendChild(div);
+  rolarChat();
 }
 
 function removerDigitando() {
-    document.getElementById("typingIndicator")?.remove();
+  document.getElementById("typingIndicator")?.remove();
 }
 
 function adicionarMsgBot(htmlConteudo) {
-    const div = document.createElement("div");
-    div.className = "flex items-start gap-2.5 animate-fade-up";
-    div.innerHTML = `
-    <div class="w-7 h-7 rounded-full bg-brand-yellow text-slate-950 font-black text-xs flex items-center justify-center shrink-0 mt-1 shadow">A</div>
-    <div class="max-w-[88%] space-y-3 w-full">
+  if (!chat) return;
+  const div = document.createElement("div");
+  div.className = "flex items-start gap-2.5 animate-fade-up";
+  div.innerHTML = `
+    <img src="${ALLE_BOT_AVATAR}" alt="Alle Bot" class="w-8 h-8 rounded-full object-cover border border-[#EAB308]/50 shrink-0 mt-0.5 shadow" />
+    <div class="max-w-[88%] w-full space-y-2.5">
       ${htmlConteudo}
     </div>
   `;
-    chat.appendChild(div);
-    atualizarIcones();
-    rolarChat();
+  chat.appendChild(div);
+  if (typeof atualizarIcones === "function") atualizarIcones();
+  rolarChat();
 }
 
-function criarCardBot(p) {
-    const lojaInfo = obterInfoLoja(p);
-    return `
-    <article class="rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 overflow-hidden shadow-md">
-      <div class="relative h-36 bg-white p-3 flex items-center justify-center overflow-hidden">
-        <span class="absolute top-2 left-2 z-20 text-[10px] font-extrabold px-2 py-0.5 rounded-md ${lojaInfo.badgeClass}">
-          ${lojaInfo.nome}
-        </span>
-        <img src="${p.imagem}" alt="${escaparHtml(p.titulo)}" class="max-h-28 object-contain" />
-      </div>
-      <div class="p-3 space-y-2">
-        <h3 class="font-bold text-xs sm:text-sm leading-snug">${escaparHtml(p.titulo)}</h3>
-        <p class="text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-100 dark:bg-slate-900/70 p-2 rounded-xl">
-          <strong class="text-amber-600 dark:text-brand-yellow">Curadoria:</strong> ${escaparHtml(p.opiniao)}
-        </p>
-        <p class="text-[11px] font-bold text-amber-600 dark:text-brand-yellow">${escaparHtml(p.alerta || "")}</p>
-        <a href="${p.link}" onclick="registrarClique('produto_bot', '${p.id}')" target="_blank" rel="noopener noreferrer"
-          class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-xs py-2.5 px-3 rounded-xl transition shadow">
-          Ver oferta na ${lojaInfo.nome}
-          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-        </a>
-      </div>
-    </article>
+const OPCOES_INICIAIS = [
+  { acao: "fluxo_ilimitada", label: "⭐ Quero estudar para mais de 1 concurso (Assinatura Ilimitada 11)" },
+  { acao: "fluxo_edital", label: "🎯 Quero um edital específico (DF ou Nacional)" },
+  { acao: "fluxo_social", label: "🤝 Quero saber sobre a Assinatura Social" },
+  { acao: "fluxo_cupom", label: "🎟️ Como usar o cupom e garantir o desconto?" },
+  { acao: "fluxo_whatsapp", label: "💬 Falar direto com o Alle no WhatsApp", destaque: true }
+];
+
+function iniciarSaudacaoBot() {
+  if (!chat) return;
+  chat.innerHTML = "";
+  adicionarMsgBot(`
+    <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-2 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+      <p>Olá! Sou o <strong class="text-[#EAB308]">Alle Bot</strong> 🤖 Vou te ajudar a escolher o melhor caminho no <strong class="text-[#10B981]">Gran Cursos</strong> sem perder tempo.</p>
+      <p class="font-bold text-white">Qual é o seu momento hoje?</p>
+    </div>
+  `);
+  renderizarChipsInferiores(OPCOES_INICIAIS);
+}
+
+function blocoUpsellIlimitadaHtml() {
+  return `
+    <div class="rounded-2xl bg-[#0F172A]/85 border border-[#EAB308]/40 p-3.5 space-y-2.5 text-xs text-slate-200">
+      <p class="leading-relaxed">
+        <strong class="text-[#EAB308]">💡 Dica:</strong> se o curso avulso passar de <strong>R$ 400</strong>, vale comparar com a <strong>Assinatura Ilimitada 11</strong> — por um valor próximo você libera todos os editais.
+      </p>
+      <a href="${ALLE_BOT_LINK_ILIMITADA}" target="_blank" rel="noopener noreferrer"
+        onclick="botRegistrar('bot_upsell_ilimitada', 'fluxo_edital')"
+        class="w-full inline-flex items-center justify-center gap-1.5 bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-xs py-2.5 px-3 rounded-xl transition shadow">
+        <span>⭐ Ver Ilimitada 11</span>
+        <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+      </a>
+    </div>
   `;
 }
 
-function responderBot(tipoOuTexto) {
-    mostrarDigitando();
-    setTimeout(() => {
-        removerDigitando();
-        const q = tipoOuTexto.toLowerCase();
+function executarOpcaoBot(acao, labelUsuario) {
+  botRegistrar("bot_fluxo", acao);
 
-        if (q === "whatsapp" || q.includes("zap") || q.includes("ajuda")) {
-            adicionarMsgBot(`
-        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl rounded-tl-sm shadow-sm space-y-3 text-xs sm:text-sm">
-          <p><strong>Se precisa de ajuda e não sabe o que comprar, ajudo grátis no Zap!!!</strong></p>
-          <button type="button" onclick="registrarClique('whatsapp', 'bot_comando'); abrirZapAdmin()"
-            class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-xs py-3 px-4 rounded-xl transition">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Chamar no Zap agora
-          </button>
+  if (acao === "fluxo_whatsapp") {
+    adicionarMsgUsuario(labelUsuario || "💬 Falar direto com o Alle no WhatsApp");
+    botAbrirWhatsApp(
+      "Olá, Alle! Vim pelo Alle Bot no portal alletechstore.com.br e gostaria de ajuda para escolher meu curso ou assinatura no Gran Cursos.",
+      "bot_direto_whatsapp"
+    );
+    return;
+  }
+
+  if (labelUsuario) adicionarMsgUsuario(labelUsuario);
+  mostrarDigitando();
+
+  setTimeout(() => {
+    removerDigitando();
+
+    // FLUXO 1 — ASSINATURA ILIMITADA 11
+    if (acao === "fluxo_ilimitada") {
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-2.5 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <p>Excelente escolha! A <strong class="text-[#EAB308]">Assinatura Ilimitada 11</strong> libera <strong>+30 mil cursos</strong>, PDFs, videoaulas, banco de questões e atualização pós-edital (a partir de <strong class="text-[#10B981]">R$ 2,67/dia</strong> ou <strong>12x de R$ 79,90</strong>).</p>
+          <p class="font-bold text-white">Qual perfil combina mais com você?</p>
         </div>
       `);
-            return;
-        }
+      renderizarChipsInferiores([
+        { acao: "ilimitada_1ano", label: "📅 1 Ano (Ilimitada 11)" },
+        { acao: "ilimitada_pro", label: "🚀 Pro (Máxima Performance)" },
+        { acao: "ilimitada_vitalicia", label: "♾️ Vitalícia" },
+        { acao: "fluxo_cupom", label: "🎟️ Como finalizar com desconto?" }
+      ]);
+      return;
+    }
 
-        let encontrados = [];
-        if (q === "todos" || q.includes("tudo")) {
-            encontrados = PRODUTOS;
-        } else if (["natal", "suplementos", "casa", "setup", "mobile", "esporte"].includes(q)) {
-            encontrados = PRODUTOS.filter(p => p.categoria === q);
-        } else {
-            encontrados = PRODUTOS.filter(p =>
-                p.titulo.toLowerCase().includes(q) ||
-                (p.keywords && p.keywords.some(k => q.includes(k)))
-            );
+    if (acao === "ilimitada_1ano" || acao === "ilimitada_pro" || acao === "ilimitada_vitalicia") {
+      const perfis = {
+        ilimitada_1ano: {
+          titulo: "1 Ano (Ilimitada 11)",
+          texto: "É o <strong>melhor custo-benefício</strong> para focar firme em 2027, com acesso total a todos os cursos, PDFs, questões e atualizações pós-edital.",
+          cta: "Garantir Assinatura Ilimitada 11"
+        },
+        ilimitada_pro: {
+          titulo: "Pro (Máxima Performance)",
+          texto: "Inclui <strong>recursos extras de mentoria e acompanhamento</strong> estratégico para acelerar sua evolução até a aprovação.",
+          cta: "Ver Assinatura Pro"
+        },
+        ilimitada_vitalicia: {
+          titulo: "Vitalícia",
+          texto: "Garante <strong>acesso contínuo sem precisar renovar</strong> — ideal para quem mira múltiplos concursos ou carreira de longo prazo.",
+          cta: "Ver Assinatura Vitalícia"
         }
-
-        if (encontrados.length > 0) {
-            const intro = `<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 px-3.5 py-2.5 rounded-2xl rounded-tl-sm shadow-sm text-xs sm:text-sm">
-        Separei <strong>${encontrados.length} ${encontrados.length === 1 ? "item" : "itens"}</strong> da nossa curadoria 👇
-      </div>`;
-            adicionarMsgBot(intro + encontrados.map(criarCardBot).join(""));
-        } else {
-            const termoBotLimpo = escaparHtml(tipoOuTexto).replace(/'/g, "");
-            adicionarMsgBot(`
-        <div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 rounded-2xl rounded-tl-sm shadow-sm space-y-3 text-xs sm:text-sm">
-          <p>Ainda não coloquei <strong>"${escaparHtml(tipoOuTexto)}"</strong> na vitrine, mas posso garimpar pra você no Zap!</p>
-          <button type="button" onclick="registrarClique('whatsapp', 'bot_nao_encontrado'); abrirZapAdmin('${termoBotLimpo}')"
-            class="w-full inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition">
-            <i data-lucide="message-circle" class="w-4 h-4"></i> Pedir "${escaparHtml(tipoOuTexto)}" no Zap
-          </button>
+      };
+      const p = perfis[acao];
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/40">
+            ⭐ ${p.titulo}
+          </span>
+          <p>${p.texto}</p>
+          <div class="space-y-2 pt-1">
+            <a href="${ALLE_BOT_LINK_ILIMITADA}" target="_blank" rel="noopener noreferrer"
+              onclick="botRegistrar('bot_cta_gran', '${acao}')"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-3 px-4 rounded-xl transition shadow-md">
+              <span>${p.cta}</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            </a>
+            <button type="button" onclick="executarOpcaoBot('fluxo_cupom', 'Como finalizar com desconto?')"
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-[#0F172A]/80 hover:bg-[#EAB308] text-[#EAB308] hover:text-slate-950 border border-[#EAB308]/45 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">
+              <span>🎟️ Como finalizar com desconto?</span>
+            </button>
+          </div>
         </div>
       `);
-        }
-    }, 350);
-}
+      renderizarChipsInferiores([
+        { acao: "fluxo_ilimitada", label: "↩️ Ver outros perfis da Ilimitada" },
+        { acao: "fluxo_cupom", label: "🎟️ Como finalizar com desconto?" },
+        { acao: "fluxo_whatsapp", label: "💬 Tirar dúvida no WhatsApp", destaque: true }
+      ]);
+      return;
+    }
 
-function enviarComando(chave, label) {
-    adicionarMsgUsuario(label);
-    responderBot(chave);
-}
+    // FLUXO 2 — EDITAL ESPECÍFICO
+    if (acao === "fluxo_edital") {
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-2 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <p>Boa! Escolha o grupo do seu concurso para eu te entregar o <strong class="text-[#10B981]">link verificado</strong>:</p>
+        </div>
+      `);
+      renderizarChipsInferiores([
+        { acao: "edital_df", label: "🏛️ Foco DF" },
+        { acao: "edital_nacionais", label: "🇧🇷 Concursos Nacionais" },
+        { acao: "edital_nao_achei", label: "🔎 Não achei meu concurso", destaque: true }
+      ]);
+      return;
+    }
 
-document.getElementById("chatForm")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const input = document.getElementById("userInput");
-    const val = input.value.trim();
-    if (!val) return;
-    adicionarMsgUsuario(val);
-    input.value = "";
-    responderBot(val);
+    if (acao === "edital_df" || acao === "edital_nacionais") {
+      const ehDF = acao === "edital_df";
+      const lista = ehDF ? ALLE_BOT_LINKS_DF : ALLE_BOT_LINKS_NACIONAIS;
+      const tituloGrupo = ehDF ? "🏛️ Links Verificados — Foco DF" : "🇧🇷 Links Verificados — Concursos Nacionais";
+
+      const linksHtml = lista.map((item) => `
+        <a href="${item.url}" target="_blank" rel="noopener noreferrer"
+          onclick="botRegistrar('bot_link_curso', '${botEscaparHtml(item.nome)}')"
+          class="flex items-center justify-between gap-2 rounded-xl bg-[#0F172A]/85 hover:bg-[#10B981]/20 border border-slate-700 hover:border-[#10B981] px-3 py-2.5 text-xs font-bold text-[#F8FAFC] transition">
+          <span>${botEscaparHtml(item.nome)}</span>
+          <span class="text-[#10B981] font-black shrink-0">Acessar ↗</span>
+        </a>
+      `).join("");
+
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC]">
+          <p class="font-black text-[#EAB308]">${tituloGrupo}</p>
+          <div class="space-y-1.5">${linksHtml}</div>
+          ${blocoUpsellIlimitadaHtml()}
+        </div>
+      `);
+      renderizarChipsInferiores([
+        { acao: ehDF ? "edital_nacionais" : "edital_df", label: ehDF ? "🇧🇷 Ver Concursos Nacionais" : "🏛️ Ver Foco DF" },
+        { acao: "edital_nao_achei", label: "🔎 Não achei meu concurso" },
+        { acao: "fluxo_cupom", label: "🎟️ Como usar o cupom?" }
+      ]);
+      return;
+    }
+
+    if (acao === "edital_nao_achei") {
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <p>Sem problema! Me diga qual é o seu edital no WhatsApp que eu busco e te envio o <strong class="text-[#10B981]">link verificado do Gran</strong> na hora.</p>
+          <button type="button"
+            onclick="botAbrirWhatsApp('Olá Alle! Vim pelo Alle Bot e quero o link verificado do Gran para o concurso: ', 'bot_pedir_concurso')"
+            class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-3 px-4 rounded-xl transition shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+            <span>Pedir meu concurso no WhatsApp</span>
+          </button>
+          ${blocoUpsellIlimitadaHtml()}
+        </div>
+      `);
+      renderizarChipsInferiores([
+        { acao: "fluxo_ilimitada", label: "⭐ Conhecer Assinatura Ilimitada 11" },
+        { acao: "fluxo_cupom", label: "🎟️ Como usar o cupom?" }
+      ]);
+      return;
+    }
+
+    // FLUXO 3 — ASSINATURA SOCIAL
+    if (acao === "fluxo_social") {
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <span class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#10B981]/20 text-emerald-300 border border-[#10B981]/40">
+            🤝 Assinatura Social Gran
+          </span>
+          <p>A <strong>Assinatura Social</strong> do Gran oferece condições especiais para quem está desempregado, tem baixa renda ou se enquadra nos critérios sociais do programa. Inclusive, foi esse o caminho que ajudou na aprovação e nomeação do criador do portal!</p>
+          <p>Você pode conferir os critérios atualizados e ativar direto pela página oficial:</p>
+          <div class="space-y-2 pt-1">
+            <a href="${ALLE_BOT_LINK_ILIMITADA}" target="_blank" rel="noopener noreferrer"
+              onclick="botRegistrar('bot_social_gran', 'assinatura_social')"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-3 px-4 rounded-xl transition shadow-md">
+              <span>Acessar página oficial do Gran</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            </a>
+            <button type="button"
+              onclick="botAbrirWhatsApp('Olá, Alle! Vim pelo Alle Bot e gostaria de tirar uma dúvida sobre a Assinatura Social do Gran Cursos.', 'bot_social_wa')"
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-xs py-2.5 px-3 rounded-xl transition">
+              <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+              <span>Tirar dúvida no WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      `);
+      renderizarChipsInferiores([
+        { acao: "fluxo_cupom", label: "🎟️ Como finalizar com desconto?" },
+        { acao: "fluxo_ilimitada", label: "⭐ Ver Assinatura Ilimitada 11" },
+        { acao: "fluxo_edital", label: "🎯 Ver editais específicos" }
+      ]);
+      return;
+    }
+
+    // FLUXO 4 — GUIA DE CHECKOUT E CUPOM
+    if (acao === "fluxo_cupom") {
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <p class="font-bold text-white">Super simples! Siga este passo a passo para garantir sua condição de parceiro:</p>
+          <ol class="space-y-2 text-xs text-slate-200">
+            <li><strong class="text-[#EAB308]">1️⃣</strong> Clique em qualquer link verificado aqui do portal (o rastreamento do benefício já ativa automaticamente).</li>
+            <li><strong class="text-[#EAB308]">2️⃣</strong> Escolha seu plano ou curso e faça login/cadastro no site do Gran.</li>
+            <li><strong class="text-[#EAB308]">3️⃣</strong> No carrinho/checkout: para cursos avulsos, pós ou graduação elegíveis, insira o cupom <code class="px-1.5 py-0.5 rounded bg-[#0F172A] text-[#EAB308] font-black">${ALLE_BOT_CUPOM}</code>.</li>
+            <li><strong class="text-[#EAB308]">4️⃣</strong> <strong>Atenção:</strong> em ofertas relâmpago da Assinatura Ilimitada, o desconto já entra automático pelo link e o campo de cupom pode nem aparecer — pode finalizar tranquilo!</li>
+          </ol>
+          <div class="space-y-2 pt-1">
+            <button type="button" onclick="botCopiarCupom(this)"
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-xs py-2.5 px-3 rounded-xl transition shadow">
+              📋 Copiar cupom: ${ALLE_BOT_CUPOM}
+            </button>
+            <a href="${ALLE_BOT_LINK_ILIMITADA}" target="_blank" rel="noopener noreferrer"
+              onclick="botRegistrar('bot_checkout_ilimitada', 'fluxo_cupom')"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-3 px-4 rounded-xl transition shadow-md">
+              <span>Ir para a Assinatura Ilimitada 11</span>
+              <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+            </a>
+          </div>
+        </div>
+      `);
+      renderizarChipsInferiores([
+        { acao: "fluxo_ilimitada", label: "⭐ Ver planos da Ilimitada 11" },
+        { acao: "fluxo_edital", label: "🎯 Escolher edital específico" },
+        { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
+      ]);
+      return;
+    }
+
+    iniciarSaudacaoBot();
+  }, 260);
+}
+window.executarOpcaoBot = executarOpcaoBot;
+
+function recomecarBot() {
+  botRegistrar("bot", "recomecar_alle_bot");
+  iniciarSaudacaoBot();
+}
+window.recomecarBot = recomecarBot;
+
+function abrirBot() {
+  botRegistrar("bot", "abriu_alle_bot");
+  botDrawer?.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+  if (!botIniciado) {
+    botIniciado = true;
+    iniciarSaudacaoBot();
+  }
+}
+window.abrirBot = abrirBot;
+
+function fecharBot() {
+  botDrawer?.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+window.fecharBot = fecharBot;
+
+botDrawer?.addEventListener("click", (e) => {
+  if (e.target === botDrawer) fecharBot();
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && botDrawer && !botDrawer.classList.contains("hidden")) {
+    fecharBot();
+  }
 });
