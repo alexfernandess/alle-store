@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AlleStore | Oportunidades e Serviços Verificados</title>
+  <title>AlleStore | Ofertas e Serviços Verificados</title>
   <meta name="description"
-    content="Oportunidades verificadas da semana e Parceiros de Confiança (Indicações Verificadas). DF • RJ • Em breve em SP." />
+    content="Achados verificados da semana e Parceiros de Confiança no DF e online. DF • RJ • Em breve em SP." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alletechstore.com.br/" />
-  <meta property="og:title" content="AlleStore — Conectando Pessoas às Melhores Oportunidades" />
+  <meta property="og:title" content="AlleStore — Conectando Pessoas aos Melhores Achados e Serviços" />
   <meta property="og:description"
-    content="Oportunidades verificadas da semana e Parceiros de Confiança (Indicações Verificadas). DF • RJ • Em breve em SP." />
+    content="Achados verificados da semana e Parceiros de Confiança no DF e online. DF • RJ • Em breve em SP." />
 
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G945EWPX2V"></script>
@@ -42,9 +42,9 @@
             brand: {
               yellow: '#D8B86A',
               amber: '#C6A558',
-              dark: '#0F1622',
-              panel: '#151D2B',
-              card: '#182232'
+              dark: '#162032',
+              panel: '#1E2B40',
+              card: '#243248'
             }
           }
         }
@@ -182,10 +182,10 @@
       }
     }
 
-    /* ================= DESIGN SYSTEM ALLESTORE (IDENTIDADE MODERNA UNIFICADA) ================= */
+    /* ================= DESIGN SYSTEM ALLESTORE (IDENTIDADE MODERNA SUAVIZADA) ================= */
     :root {
-      --ds-nav-bg: #0F172A;
-      --ds-subnav-bg: #1E293B;
+      --ds-nav-bg: #182336;
+      --ds-subnav-bg: #233249;
       --ds-gold: #EAB308;
       --ds-gold-hover: #CA8A04;
       --ds-gold-soft-bg: rgba(234, 179, 8, 0.16);
@@ -202,15 +202,34 @@
       --ds-emerald-action-hover: #059669;
       --ds-page-bg: #F4F6FA;
       --ds-card-bg: #FFFFFF;
-      /* 4 Cards da Primeira Dobra unificados no padrão moderno AlleStore (#1E293B sobre #0F172A) */
-      --ds-bento-hub-from: #1E293B;
-      --ds-bento-hub-to: #0F172A;
-      --ds-bento-magenta-from: #1E293B;
-      --ds-bento-magenta-to: #0F172A;
-      --ds-bento-green-from: #1E293B;
-      --ds-bento-green-to: #0F172A;
-      --ds-bento-royal-from: #1E293B;
-      --ds-bento-royal-to: #0F172A;
+      /* Superfícies escuras suavizadas (Grafite Azulado confortável aos olhos) */
+      --ds-surface-deep: #182336;
+      --ds-surface-card: #24334A;
+      --ds-bento-hub-from: #26364E;
+      --ds-bento-hub-to: #1B283C;
+      --ds-bento-magenta-from: #26364E;
+      --ds-bento-magenta-to: #1B283C;
+      --ds-bento-green-from: #26364E;
+      --ds-bento-green-to: #1B283C;
+      --ds-bento-royal-from: #26364E;
+      --ds-bento-royal-to: #1B283C;
+    }
+
+    /* Suavização harmônica das superfícies escuras (#0F172A -> #182336 | #1E293B -> #24334A) */
+    .bg-\[\#0F172A\] {
+      background-color: var(--ds-surface-deep) !important;
+    }
+
+    .bg-\[\#1E293B\] {
+      background-color: var(--ds-surface-card) !important;
+    }
+
+    #bentoHubLojasCard,
+    #heroRedeAmigosCard,
+    #bentoLojasCard {
+      background: linear-gradient(160deg, var(--ds-bento-royal-from) 0%, var(--ds-bento-royal-to) 100%) !important;
+      border: 1px solid rgba(148, 163, 184, 0.22) !important;
+      box-shadow: 0 12px 24px -12px rgba(15, 23, 42, 0.35) !important;
     }
 
     img {
@@ -481,7 +500,7 @@
     }
 
     html.dark body.tema-natal #produtosGrid article {
-      background-color: #10241F;
+      background-color: #1D332E;
       border-color: rgba(229, 184, 75, 0.22);
     }
 
@@ -539,7 +558,7 @@
   <!-- FAIXA SUPERIOR ÚNICA (LIMPA E OBJETIVA) -->
   <div
     class="bg-[#0F172A] border-b border-white/10 text-[#F8FAFC] text-center text-[11px] sm:text-xs font-medium py-1.5 px-4 flex items-center justify-center gap-2.5 flex-wrap">
-    <span>🎄 <strong class="text-[#EAB308]">Especial de Natal</strong> • Oportunidades verificadas antes do dia 25</span>
+    <span>🎄 <strong class="text-[#EAB308]">Especial de Natal</strong> • Achados verificados antes do dia 25</span>
     <span class="text-white/25 hidden sm:inline">|</span>
     <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'faixa_vip')" target="_blank"
       rel="noopener noreferrer" class="text-[#EAB308] hover:text-yellow-300 font-bold hover:underline">
@@ -564,7 +583,7 @@
           </div>
           <span
             class="text-[10px] text-slate-300 font-medium block truncate max-w-[180px] sm:max-w-[280px] lg:max-w-none mt-0.5">
-            Oportunidades verificadas no DF e ambiente digital
+            Curadoria verificada no DF e ambiente digital
           </span>
         </div>
       </a>
@@ -627,7 +646,7 @@
     <div class="subnav-amazon">
       <div class="max-w-7xl mx-auto px-4 h-10 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
         <button data-cat="todos" id="btnTodos" class="cat-btn shrink-0 px-3 py-1 rounded-md font-bold transition">☰
-          Oportunidades</button>
+          Todos</button>
         <button data-cat="Casa & Cozinha" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏠 Casa
           &amp; Cozinha</button>
         <button data-cat="Esporte & Fitness" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏋️
@@ -747,7 +766,7 @@
             </div>
             <button type="button" onclick="filtrarCategoria('todos')"
               class="pravoce-footer-link mt-auto pt-3 text-left text-xs font-extrabold hover:text-[#EAB308] hover:underline">
-              Ver todos os achados →
+              Ver mais →
             </button>
           </div>
 
@@ -757,10 +776,10 @@
             <div class="space-y-3">
               <div class="space-y-1">
                 <h2 class="font-black text-base tracking-tight leading-tight text-white">
-                  Encontre sua Oportunidade
+                  Encontre o que procura
                 </h2>
                 <p class="text-[11px] text-slate-300 leading-snug">
-                  Oportunidades filtradas e verificadas diariamente no DF e online.
+                  Achados filtrados e verificados diariamente no DF e online.
                 </p>
               </div>
 
@@ -819,45 +838,7 @@
             </div>
           </div>
 
-          <!-- Card 3 — Oportunidades & Serviços DF (Compacto • Abas manuais, sem autoplay) -->
-          <div id="heroRedeAmigosCard"
-            class="relative overflow-hidden rounded-2xl p-4 text-white flex flex-col shadow-lg bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/55">
-            <div class="flex flex-col gap-2.5 flex-1">
-              <div class="flex items-center justify-between gap-2">
-                <span
-                  class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
-                  🛡️ DF VERIFICADO
-                </span>
-                <div id="heroOportunidadesNav" class="flex items-center gap-1 shrink-0"></div>
-              </div>
-
-              <h2 class="font-black text-base tracking-tight leading-tight text-white">
-                Oportunidades &amp; Serviços DF
-              </h2>
-
-              <div role="tablist" aria-label="Filtrar Oportunidades e Serviços DF"
-                class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-950/55 border border-white/10">
-                <button id="heroTabAnuncios" type="button" role="tab" aria-selected="true"
-                  onclick="trocarAbaHeroRedeAmigos('anuncios', true)"
-                  class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[10.5px] leading-none font-extrabold py-1.5 px-2 rounded-lg bg-brand-yellow text-slate-950 shadow">
-                  🚗 Veículos &amp; Bens
-                </button>
-                <button id="heroTabParceiros" type="button" role="tab" aria-selected="false"
-                  onclick="trocarAbaHeroRedeAmigos('parceiros', true)"
-                  class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[10.5px] leading-none font-bold py-1.5 px-2 rounded-lg text-emerald-100/85 hover:text-white hover:bg-white/10">
-                  🤝 Parceiros
-                </button>
-              </div>
-
-              <div id="heroRedeAmigosConteudo" class="flex-1 flex flex-col">
-                <div class="rounded-xl bg-white/5 border border-white/10 p-4 text-center text-xs text-slate-300">
-                  Carregando oportunidades verificadas...
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4 — Educação & Concursos (Gran Cursos • Título inteiro + Botão Ouro Assinatura Ilimitada) -->
+          <!-- Card 3 — Educação & Concursos (Gran Cursos • Título inteiro + Botão Ouro Assinatura Ilimitada) -->
           <div id="bentoLojasCard" class="rounded-2xl p-4 text-white flex flex-col shadow-lg">
             <div class="space-y-2.5">
               <!-- Linha superior compacta: selo NO AR + paginação discreta -->
@@ -925,6 +906,44 @@
               </a>
             </div>
           </div>
+
+          <!-- Card 4 — Serviços & Produtos DF (Compacto • Abas manuais, sem autoplay) -->
+          <div id="heroRedeAmigosCard"
+            class="relative overflow-hidden rounded-2xl p-4 text-white flex flex-col shadow-lg bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/55">
+            <div class="flex flex-col gap-2.5 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
+                  🛡️ DF VERIFICADO
+                </span>
+                <div id="heroOportunidadesNav" class="flex items-center gap-1 shrink-0"></div>
+              </div>
+
+              <h2 class="font-black text-base tracking-tight leading-tight text-white">
+                Serviços &amp; Produtos DF
+              </h2>
+
+              <div role="tablist" aria-label="Filtrar Serviços e Produtos DF"
+                class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-950/55 border border-white/10">
+                <button id="heroTabAnuncios" type="button" role="tab" aria-selected="true"
+                  onclick="trocarAbaHeroRedeAmigos('anuncios', true)"
+                  class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[10.5px] leading-none font-extrabold py-1.5 px-2 rounded-lg bg-brand-yellow text-slate-950 shadow">
+                  🚗 Veículos &amp; Bens
+                </button>
+                <button id="heroTabParceiros" type="button" role="tab" aria-selected="false"
+                  onclick="trocarAbaHeroRedeAmigos('parceiros', true)"
+                  class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[10.5px] leading-none font-bold py-1.5 px-2 rounded-lg text-emerald-100/85 hover:text-white hover:bg-white/10">
+                  🤝 Parceiros
+                </button>
+              </div>
+
+              <div id="heroRedeAmigosConteudo" class="flex-1 flex flex-col">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-4 text-center text-xs text-slate-300">
+                  Carregando itens verificados...
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <!-- C. LINHA INFERIOR: FAIXA HORIZONTAL RÁPIDA (CONTINUE EXPLORANDO / TOP OFERTAS) -->
@@ -932,13 +951,13 @@
           class="rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 shadow-lg min-w-0">
           <div class="flex items-center justify-between gap-2 mb-3">
             <h2 class="font-extrabold text-sm tracking-tight flex items-center gap-1.5">
-              <span>⚡ Continue explorando • Top Oportunidades</span>
+              <span>⚡ Continue explorando • Top Achados</span>
             </h2>
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 md:hidden">Deslize →</span>
           </div>
 
           <div class="relative group/strip">
-            <button type="button" onclick="rolarTopOfertas(-1)" aria-label="Oportunidades anteriores"
+            <button type="button" onclick="rolarTopOfertas(-1)" aria-label="Itens anteriores"
               class="hidden md:flex absolute -left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-yellow hover:text-amber-600 dark:hover:text-brand-yellow items-center justify-center shadow-md transition opacity-90 hover:opacity-100">
               <span class="text-base leading-none font-black">‹</span>
             </button>
@@ -983,7 +1002,7 @@
               <!-- Mini-cards 3+ (Dinâmicos injetados por js/app.js) -->
             </div>
 
-            <button type="button" onclick="rolarTopOfertas(1)" aria-label="Próximas oportunidades"
+            <button type="button" onclick="rolarTopOfertas(1)" aria-label="Próximos itens"
               class="hidden md:flex absolute -right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/95 dark:bg-slate-900/95 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-brand-yellow hover:text-amber-600 dark:hover:text-brand-yellow items-center justify-center shadow-md transition opacity-90 hover:opacity-100">
               <span class="text-base leading-none font-black">›</span>
             </button>
@@ -997,7 +1016,7 @@
         <span class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-full bg-[#EAB308]/20 text-[#EAB308] text-[10px] font-black uppercase">🛡️
             DF</span>
-          <span>Oportunidades &amp; Serviços DF</span>
+          <span>Serviços &amp; Produtos Verificados (DF)</span>
         </span>
         <span class="text-[#EAB308] shrink-0">Ver →</span>
       </a>
@@ -1176,6 +1195,107 @@
       </div>
     </section>
 
+    <!-- ================= FAIXA B2B — PÁGINA SOB MEDIDA ================= -->
+    <section
+      class="relative overflow-hidden rounded-3xl glass bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700/80 p-6 sm:p-7 text-white shadow-2xl">
+      <div class="absolute -right-10 -top-10 w-44 h-44 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none">
+      </div>
+      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <div class="space-y-1.5 max-w-2xl">
+          <h2 class="text-lg sm:text-xl font-black tracking-tight leading-snug text-white">
+            🚀 Precisa de uma página rápida e moderna como esta para sua empresa?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Catálogos digitais, vitrines de ofertas, portais de vendas ou páginas de apresentação sob medida — sem
+            mensalidade de plataforma.
+          </p>
+        </div>
+        <button type="button"
+          onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Olá Alex! Vi a página da Alle Store e tenho interesse em uma página como essa para minha empresa.')"
+          class="shrink-0 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition shadow-lg shadow-green-600/25">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Me chama no Zap! 😉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= QUEM SOMOS (BENTO GRID INSTITUCIONAL) ================= -->
+    <section id="quem-somos" class="scroll-mt-24">
+      <div
+        class="relative overflow-hidden rounded-3xl bg-[#0F172A] border border-slate-700/70 shadow-2xl p-6 sm:p-8 text-white space-y-6">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none">
+        </div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-[#10B981]/10 rounded-full blur-3xl pointer-events-none">
+        </div>
+
+        <div class="relative z-10 space-y-3 max-w-3xl">
+          <span
+            class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
+            🏛️ DESDE 2005 • BRASÍLIA - DF
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
+            Quem Somos
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            A AlleStore nasceu em 2005 com um propósito simples: conectar pessoas a boas escolhas sem enrolação.
+            Hoje, somos um ecossistema local e digital em Brasília e região, reunindo curadoria de ofertas verificadas
+            (Mercado Livre e parceiros), educação e concursos (Algoritmo da Aprovação), serviços locais de confiança no
+            DF e soluções digitais B2B pela Alle Tech.
+          </p>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Pilar 1 -->
+          <div class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 p-5 space-y-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm sm:text-base font-black text-white">Curadoria Transparente</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Links verificados e aviso claro de variação de preço e estoque.
+            </p>
+          </div>
+
+          <!-- Pilar 2 -->
+          <div class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 p-5 space-y-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-[#EAB308]/15 border border-[#EAB308]/35 text-[#EAB308] flex items-center justify-center">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm sm:text-base font-black text-white">Ecossistema Local (DF)</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Parceiros reais de Brasília e região, com atendimento direto no WhatsApp.
+            </p>
+          </div>
+
+          <!-- Pilar 3 -->
+          <div class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 p-5 space-y-2">
+            <div
+              class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 flex items-center justify-center">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-sm sm:text-base font-black text-white">Tecnologia &amp; Educação</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Apoio em projetos digitais (Alle Tech) e preparação para concursos.
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="relative z-10 pt-1 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5">
+          <p class="text-xs text-slate-400">
+            Ficou com alguma dúvida ou quer fazer parceria com a AlleStore / Alle Tech?
+          </p>
+          <button id="btnQuemSomosWhatsApp" type="button"
+            class="inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-md">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Falar com o Alle no WhatsApp</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= VITRINE DE DESTAQUE IMEDIATO: OPORTUNIDADES & SERVIÇOS VERIFICADOS NO DF ================= -->
     <section id="destaqueOportunidadesDF" class="space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -1185,12 +1305,12 @@
             🛡️ Curadoria Local • Produtos e Serviços de Qualidade
           </span>
           <h2 class="text-lg md:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            Oportunidades &amp; Serviços Verificados no DF
+            Serviços e Produtos Verificados no DF
           </h2>
         </div>
         <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold">
           <a href="#rede-amigos" class="text-emerald-700 dark:text-emerald-400 hover:underline">
-            Ver Oportunidades →
+            Ver Anúncios →
           </a>
           <a href="#hub-parceiros" class="text-amber-700 dark:text-brand-yellow hover:underline">
             Ver Parceiros de Confiança →
@@ -1433,8 +1553,7 @@
             class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
             🛡️ Procedência Garantida
           </span>
-          <h2 class="text-xl md:text-2xl font-black tracking-tight">Parceiros de Confiança &amp; Oportunidades
-            Verificadas</h2>
+          <h2 class="text-xl md:text-2xl font-black tracking-tight">Serviços e Produtos Verificados</h2>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
             Bens de valor anunciados diretamente por amigos e colegas próximos — negociação direta e transparente.
           </p>
@@ -1462,106 +1581,6 @@
       </div>
     </section>
 
-    <!-- ================= FAIXA B2B — PÁGINA SOB MEDIDA ================= -->
-    <section
-      class="relative overflow-hidden rounded-3xl glass bg-gradient-to-r from-slate-900 via-slate-900 to-slate-800 border border-slate-700/80 p-6 sm:p-7 text-white shadow-2xl">
-      <div class="absolute -right-10 -top-10 w-44 h-44 bg-emerald-500/15 rounded-full blur-3xl pointer-events-none">
-      </div>
-      <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
-        <div class="space-y-1.5 max-w-2xl">
-          <h2 class="text-lg sm:text-xl font-black tracking-tight leading-snug text-white">
-            🚀 Precisa de uma página rápida e moderna como esta para sua empresa?
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Catálogos digitais, vitrines de oportunidades, portais de vendas ou páginas de apresentação sob medida — sem
-            mensalidade de plataforma.
-          </p>
-        </div>
-        <button type="button"
-          onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Olá Alex! Vi a página da Alle Store e tenho interesse em uma página como essa para minha empresa.')"
-          class="shrink-0 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition shadow-lg shadow-green-600/25">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          <span>Me chama no Zap! 😉</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ================= QUEM SOMOS (BENTO GRID INSTITUCIONAL) ================= -->
-    <section id="quem-somos" class="scroll-mt-24">
-      <div
-        class="relative overflow-hidden rounded-3xl bg-[#0F172A] border border-slate-700/70 shadow-2xl p-6 sm:p-8 text-white space-y-6">
-        <div class="absolute -right-16 -top-16 w-64 h-64 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none">
-        </div>
-        <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-[#10B981]/10 rounded-full blur-3xl pointer-events-none">
-        </div>
-
-        <div class="relative z-10 space-y-3 max-w-3xl">
-          <span
-            class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
-            🏛️ DESDE 2005 • BRASÍLIA - DF
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-black tracking-tight text-white">
-            Quem Somos
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            A AlleStore nasceu em 2005 com um propósito simples: conectar pessoas a boas oportunidades sem enrolação.
-            Hoje, somos um ecossistema local e digital em Brasília e região, reunindo curadoria de oportunidades verificadas
-            (Mercado Livre e parceiros), educação e concursos (Algoritmo da Aprovação), serviços locais de confiança no
-            DF e soluções digitais B2B pela Alle Tech.
-          </p>
-        </div>
-
-        <div class="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- Pilar 1 -->
-          <div class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 p-5 space-y-2">
-            <div
-              class="w-10 h-10 rounded-xl bg-[#10B981]/15 border border-[#10B981]/35 text-[#10B981] flex items-center justify-center">
-              <i data-lucide="shield-check" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-sm sm:text-base font-black text-white">Curadoria Transparente</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Links verificados e aviso claro de variação de preço e estoque.
-            </p>
-          </div>
-
-          <!-- Pilar 2 -->
-          <div class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 p-5 space-y-2">
-            <div
-              class="w-10 h-10 rounded-xl bg-[#EAB308]/15 border border-[#EAB308]/35 text-[#EAB308] flex items-center justify-center">
-              <i data-lucide="map-pin" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-sm sm:text-base font-black text-white">Ecossistema Local (DF)</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Parceiros reais de Brasília e região, com atendimento direto no WhatsApp.
-            </p>
-          </div>
-
-          <!-- Pilar 3 -->
-          <div class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 p-5 space-y-2">
-            <div
-              class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/35 text-sky-300 flex items-center justify-center">
-              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-sm sm:text-base font-black text-white">Tecnologia &amp; Educação</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Apoio em projetos digitais (Alle Tech) e preparação para concursos.
-            </p>
-          </div>
-        </div>
-
-        <div
-          class="relative z-10 pt-1 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5">
-          <p class="text-xs text-slate-400">
-            Ficou com alguma dúvida ou quer fazer parceria com a AlleStore / Alle Tech?
-          </p>
-          <button id="btnQuemSomosWhatsApp" type="button"
-            class="inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-md">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>Falar com o Alle no WhatsApp</span>
-          </button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <footer class="max-w-7xl mx-auto px-4 mt-12 pt-8 pb-6 border-t border-slate-200 dark:border-slate-800 text-xs">
@@ -1887,7 +1906,7 @@
             📣 Central de Compartilhamento
           </h2>
           <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
-            Oportunidades prontas com arte 4:5 e copy para WhatsApp — leia direto do catálogo atualizado
+            Publicações prontas com arte 4:5 e copy para WhatsApp — leia direto do catálogo atualizado
           </p>
         </div>
         <button id="btnFecharShareHub" type="button" onclick="fecharCentralCompartilhamentos()"

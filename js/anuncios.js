@@ -242,10 +242,10 @@ function renderizarHeroParceiro(parceiro) {
           ${servicosCapsulas ? `<div class="flex flex-wrap gap-1">${servicosCapsulas}</div>` : ""}
         </div>
 
-        <div class="grid grid-cols-2 gap-1.5 pt-1 mt-auto">
+        <div class="flex items-center gap-1.5 pt-1 mt-auto">
           <a href="${detalheParceiroUrl}"
-            class="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
-            Ver Detalhes
+            class="flex-1 inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
+            Detalhes
           </a>
           ${parceiro.whatsappBase64 ? `
             <button type="button"
@@ -253,10 +253,17 @@ function renderizarHeroParceiro(parceiro) {
               data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
               data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
               data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
-              class="btn-wa-parceiro inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
-              <span>Tenho Interesse</span>
+              class="btn-wa-parceiro flex-1 inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
+              <span>Interesse</span>
             </button>
           ` : ""}
+          <button type="button"
+            onclick="indicarParceiroPorId('${escaparTextoAnuncio(parceiro.id)}')"
+            title="Compartilhar no WhatsApp"
+            aria-label="Compartilhar ${escaparTextoAnuncio(parceiro.nome)} no WhatsApp"
+            class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-white/5 hover:bg-[#10B981]/20 text-slate-300 hover:text-[#10B981] border border-white/15 transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
       </div>
     `;
@@ -335,10 +342,10 @@ function renderizarHeroParceiro(parceiro) {
         ${destaquesHeroCurtoHtml ? `<div class="flex flex-wrap gap-1">${destaquesHeroCurtoHtml}</div>` : ""}
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5 pt-1 mt-auto">
+      <div class="flex items-center gap-1.5 pt-1 mt-auto">
         <a href="${detalheParceiroUrl}"
-          class="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
-          Ver Detalhes
+          class="flex-1 inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
+          Detalhes
         </a>
         ${parceiro.whatsappBase64 ? `
           <button type="button"
@@ -346,10 +353,17 @@ function renderizarHeroParceiro(parceiro) {
             data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
             data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
             data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
-            class="btn-wa-parceiro inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
-            <span>Tenho Interesse</span>
+            class="btn-wa-parceiro flex-1 inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
+            <span>Interesse</span>
           </button>
         ` : ""}
+        <button type="button"
+          onclick="indicarParceiroPorId('${escaparTextoAnuncio(parceiro.id)}')"
+          title="Compartilhar no WhatsApp"
+          aria-label="Compartilhar ${escaparTextoAnuncio(parceiro.nome)} no WhatsApp"
+          class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-white/5 hover:bg-[#10B981]/20 text-slate-300 hover:text-[#10B981] border border-white/15 transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+        </button>
       </div>
     </div>
   `;
@@ -467,7 +481,7 @@ function renderizarHeroRedeAmigos(item) {
   if (!item) {
     heroEl.innerHTML = `
       <div class="rounded-xl bg-white/10 border border-white/15 p-5 text-center space-y-2">
-        <p class="text-xs font-bold text-white">Em breve novas oportunidades verificadas.</p>
+        <p class="text-xs font-bold text-white">Em breve novos anúncios verificados.</p>
         <p class="text-[11px] text-emerald-100/80">Tem um carro, imóvel ou item de valor para anunciar?</p>
       </div>
     `;
@@ -522,16 +536,23 @@ function renderizarHeroRedeAmigos(item) {
         ${chipsHtml ? `<div class="flex flex-wrap gap-1">${chipsHtml}</div>` : ""}
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5 pt-1 mt-auto">
+      <div class="flex items-center gap-1.5 pt-1 mt-auto">
         <a href="${detalheUrl}"
-          class="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
-          Ver Detalhes
+          class="flex-1 inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
+          Detalhes
         </a>
         <button type="button"
           data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
           data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
-          class="btn-wa-codificado inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
-          <span>Tenho Interesse</span>
+          class="btn-wa-codificado flex-1 inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
+          <span>Interesse</span>
+        </button>
+        <button type="button"
+          onclick="indicarAnuncioPorId('${escaparTextoAnuncio(item.id)}')"
+          title="Compartilhar no WhatsApp"
+          aria-label="Compartilhar ${escaparTextoAnuncio(item.titulo)} no WhatsApp"
+          class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-white/5 hover:bg-[#10B981]/20 text-slate-300 hover:text-[#10B981] border border-white/15 transition">
+          <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
         </button>
       </div>
     </div>
@@ -755,6 +776,187 @@ function atualizarLightbox() {
   if (countEl) countEl.textContent = `${lightboxIndice + 1} / ${galeriaAtual.length}`;
 }
 
+// ================= PALCO INTERATIVO (VÍDEO + PLAY + FOTOS) & TRÂNSITO ENTRE VERIFICADOS (anuncio.html) =================
+let _palcoMidiasDetalhe = [];
+let _palcoMidiaIdx = 0;
+
+function construirBarraTransitoDetalhe(tipoAtual, idAtual, anunciosAtivos) {
+  const listaAnuncios = (Array.isArray(anunciosAtivos) ? anunciosAtivos : [])
+    .filter(a => a && a.ativo)
+    .map(a => ({
+      tipo: "anuncio",
+      id: a.id,
+      nome: a.titulo.length > 26 ? a.titulo.slice(0, 24).trim() + "…" : a.titulo,
+      icone: a.id.includes("bike") ? "🚲" : "🚗",
+      url: `anuncio.html?id=${encodeURIComponent(a.id)}`
+    }));
+
+  const listaParceiros = parceirosVerificados
+    .filter(p => p && p.ativo)
+    .map(p => ({
+      tipo: "parceiro",
+      id: p.id,
+      nome: (p.marcaBanner || p.nome).split("—")[0].trim(),
+      icone: p.iconeBanner || "🤝",
+      url: `anuncio.html?parceiro=${encodeURIComponent(p.id)}`
+    }));
+
+  const todos = [...listaAnuncios, ...listaParceiros];
+  if (todos.length <= 1) return "";
+
+  let idxAtual = todos.findIndex(x => x.tipo === tipoAtual && x.id === idAtual);
+  if (idxAtual < 0) idxAtual = 0;
+  const anterior = todos[(idxAtual - 1 + todos.length) % todos.length];
+  const proximo = todos[(idxAtual + 1) % todos.length];
+
+  const pillsHtml = todos.map((item, idx) => {
+    const ativo = idx === idxAtual;
+    return `
+      <a href="${item.url}"
+        class="shrink-0 inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-full border transition ${
+          ativo
+            ? "bg-brand-yellow text-slate-950 border-brand-yellow shadow-sm"
+            : "bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700"
+        }">
+        <span>${item.icone}</span>
+        <span>${escaparTextoAnuncio(item.nome)}</span>
+      </a>
+    `;
+  }).join("");
+
+  return `
+    <nav aria-label="Navegar entre produtos e serviços verificados"
+      class="rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-3 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5 sm:pb-0">
+        ${pillsHtml}
+      </div>
+      <div class="flex items-center justify-between sm:justify-end gap-2 shrink-0 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-200 dark:border-slate-800">
+        <a href="${anterior.url}" title="Anterior: ${escaparTextoAnuncio(anterior.nome)}"
+          class="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-yellow hover:text-slate-950 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <span>‹</span>
+          <span>Anterior</span>
+        </a>
+        <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">${idxAtual + 1}/${todos.length}</span>
+        <a href="${proximo.url}" title="Próximo: ${escaparTextoAnuncio(proximo.nome)}"
+          class="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-brand-yellow hover:text-slate-950 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <span>Próximo</span>
+          <span>›</span>
+        </a>
+      </div>
+    </nav>
+  `;
+}
+
+function renderizarPalcoMidiaDetalhe() {
+  const palco = document.getElementById("detalhePalcoMidia");
+  if (!palco || _palcoMidiasDetalhe.length === 0) return;
+
+  const atual = _palcoMidiasDetalhe[_palcoMidiaIdx];
+  const total = _palcoMidiasDetalhe.length;
+  const temVideo = _palcoMidiasDetalhe.some(m => m.tipo === "video");
+  const idxVideo = _palcoMidiasDetalhe.findIndex(m => m.tipo === "video");
+  const idxPrimeiraFoto = _palcoMidiasDetalhe.findIndex(m => m.tipo === "foto");
+  const totalFotos = _palcoMidiasDetalhe.filter(m => m.tipo === "foto").length;
+  const badgeTopo = palco.dataset.badgeTopo || "";
+
+  const midiaHtml = atual.tipo === "video"
+    ? `<video id="detalhePalcoVideo" controls playsinline preload="metadata" poster="${sanitizarImagemAnuncio(atual.poster)}"
+         class="w-full h-full max-h-[540px] object-contain bg-black">
+         <source src="${sanitizarImagemAnuncio(atual.url)}" type="video/mp4" />
+         Seu navegador não suporta a reprodução de vídeo HTML5.
+       </video>
+       <button id="btnPlayPausePalco" type="button" onclick="alternarPlayVideoPalco()" aria-label="Reproduzir ou pausar vídeo"
+         class="absolute inset-0 m-auto w-16 h-16 rounded-full bg-brand-yellow/95 hover:bg-yellow-300 text-slate-950 flex items-center justify-center shadow-2xl ring-4 ring-black/40 hover:scale-105 transition z-10">
+         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-8 h-8 ml-1"><path d="M8 5v14l11-7z"/></svg>
+       </button>`
+    : `<img src="${sanitizarImagemAnuncio(atual.url)}" alt="${escaparTextoAnuncio(atual.legenda || "Imagem")}"
+         onclick="if(typeof abrirLightbox==='function' && ${atual.lightboxIdx >= 0}){abrirLightbox(${atual.lightboxIdx});}"
+         class="w-full h-full max-h-[540px] ${atual.fitClass || "object-cover"} cursor-pointer transition duration-300" />`;
+
+  const setasHtml = total > 1 ? `
+    <button type="button" onclick="mudarMidiaPalcoDetalhe(-1)" aria-label="Mídia anterior"
+      class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-brand-yellow text-white hover:text-slate-950 border border-white/20 flex items-center justify-center text-xl font-black shadow-lg backdrop-blur transition">
+      ‹
+    </button>
+    <button type="button" onclick="mudarMidiaPalcoDetalhe(1)" aria-label="Próxima mídia"
+      class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-slate-950/75 hover:bg-brand-yellow text-white hover:text-slate-950 border border-white/20 flex items-center justify-center text-xl font-black shadow-lg backdrop-blur transition">
+      ›
+    </button>
+  ` : "";
+
+  const barraAlternadorHtml = total > 1 ? `
+    <div class="absolute bottom-3 left-3 right-3 z-20 flex items-center justify-between gap-2 pointer-events-none">
+      <div class="inline-flex items-center gap-1.5 p-1 rounded-full bg-slate-950/80 border border-white/15 backdrop-blur pointer-events-auto shadow-lg">
+        ${temVideo ? `
+          <button type="button" onclick="irParaMidiaPalcoDetalhe(${idxVideo})"
+            class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full transition ${
+              atual.tipo === "video" ? "bg-brand-yellow text-slate-950" : "text-white hover:bg-white/15"
+            }">
+            <span>▶</span>
+            <span>Vídeo</span>
+          </button>
+        ` : ""}
+        ${idxPrimeiraFoto >= 0 ? `
+          <button type="button" onclick="irParaMidiaPalcoDetalhe(${atual.tipo === "foto" ? ((_palcoMidiaIdx + 1) % total === idxVideo ? idxPrimeiraFoto : (_palcoMidiaIdx + 1) % total) : idxPrimeiraFoto})"
+            class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-1 rounded-full transition ${
+              atual.tipo === "foto" ? "bg-brand-yellow text-slate-950" : "text-white hover:bg-white/15"
+            }">
+            <span>📸</span>
+            <span>Fotos (${totalFotos})</span>
+          </button>
+        ` : ""}
+      </div>
+      <span class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-slate-950/80 text-white border border-white/15 backdrop-blur">
+        ${_palcoMidiaIdx + 1}/${total}
+      </span>
+    </div>
+  ` : "";
+
+  palco.innerHTML = `
+    ${badgeTopo ? `
+      <span class="absolute top-4 left-4 z-20 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-brand-yellow text-slate-950 shadow-lg">
+        ${escaparTextoAnuncio(badgeTopo)}
+      </span>
+    ` : ""}
+    ${midiaHtml}
+    ${setasHtml}
+    ${barraAlternadorHtml}
+  `;
+
+  const videoEl = document.getElementById("detalhePalcoVideo");
+  const playBtn = document.getElementById("btnPlayPausePalco");
+  if (videoEl && playBtn) {
+    videoEl.addEventListener("play", () => playBtn.classList.add("hidden"));
+    videoEl.addEventListener("pause", () => playBtn.classList.remove("hidden"));
+    videoEl.addEventListener("ended", () => playBtn.classList.remove("hidden"));
+  }
+}
+
+function alternarPlayVideoPalco() {
+  const videoEl = document.getElementById("detalhePalcoVideo");
+  if (!videoEl) return;
+  if (videoEl.paused) {
+    videoEl.play().catch(() => {});
+  } else {
+    videoEl.pause();
+  }
+}
+window.alternarPlayVideoPalco = alternarPlayVideoPalco;
+
+function mudarMidiaPalcoDetalhe(delta) {
+  if (_palcoMidiasDetalhe.length <= 1) return;
+  _palcoMidiaIdx = (_palcoMidiaIdx + delta + _palcoMidiasDetalhe.length) % _palcoMidiasDetalhe.length;
+  renderizarPalcoMidiaDetalhe();
+}
+window.mudarMidiaPalcoDetalhe = mudarMidiaPalcoDetalhe;
+
+function irParaMidiaPalcoDetalhe(idx) {
+  if (_palcoMidiasDetalhe.length === 0) return;
+  _palcoMidiaIdx = (idx + _palcoMidiasDetalhe.length) % _palcoMidiasDetalhe.length;
+  renderizarPalcoMidiaDetalhe();
+}
+window.irParaMidiaPalcoDetalhe = irParaMidiaPalcoDetalhe;
+
 async function renderizarDetalheParceiro(parceiroId, container) {
   const parceiro = parceirosVerificados.find(p => p && p.id === parceiroId && p.ativo);
   if (!parceiro) {
@@ -794,6 +996,49 @@ async function renderizarDetalheParceiro(parceiroId, container) {
 
   const galeriaParceiro = Array.isArray(parceiro.galeria) ? parceiro.galeria : [];
   galeriaAtual = galeriaParceiro;
+
+  // Carrega anúncios ativos para a barra unificada de navegação no frame maior
+  let anunciosParaNav = _anunciosAtivosCache;
+  if (!Array.isArray(anunciosParaNav) || anunciosParaNav.length === 0) {
+    try {
+      const rAn = await fetch(`anuncios.json?v=${Date.now()}`);
+      if (rAn.ok) {
+        const lAn = await rAn.json();
+        anunciosParaNav = Array.isArray(lAn) ? lAn.filter(a => a && a.ativo) : [];
+        _anunciosAtivosCache = anunciosParaNav;
+      }
+    } catch (_) {
+      anunciosParaNav = [];
+    }
+  }
+  const barraNavHtml = construirBarraTransitoDetalhe("parceiro", parceiro.id, anunciosParaNav);
+
+  // Monta lista de mídias do parceiro para o palco interativo (foto principal + galeria)
+  const midiasParceiro = [];
+  const urlsVistasP = new Set();
+  if (fotoSegura) {
+    urlsVistasP.add(fotoSegura);
+    midiasParceiro.push({
+      tipo: "foto",
+      url: fotoSegura,
+      legenda: parceiro.nome,
+      fitClass: parceiro.fotoFit ? "object-contain bg-black p-6" : "object-cover",
+      lightboxIdx: galeriaParceiro.findIndex(f => sanitizarImagemAnuncio(f.url) === fotoSegura)
+    });
+  }
+  galeriaParceiro.forEach((f, idx) => {
+    const u = sanitizarImagemAnuncio(f.url);
+    if (!urlsVistasP.has(u)) {
+      urlsVistasP.add(u);
+      midiasParceiro.push({
+        tipo: "foto",
+        url: u,
+        legenda: f.legenda || parceiro.nome,
+        fitClass: "object-contain bg-black p-4",
+        lightboxIdx: idx
+      });
+    }
+  });
 
   const loc = parceiro.localizacao;
   const mapaHtml = loc ? `
@@ -899,23 +1144,17 @@ async function renderizarDetalheParceiro(parceiroId, container) {
   ` : "";
 
   container.innerHTML = `
+    ${barraNavHtml}
     <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
       <div class="grid grid-cols-1 lg:grid-cols-12">
-        <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] bg-slate-900 flex items-center justify-center overflow-hidden">
-          ${parceiro.categoria ? `
-            <span class="absolute top-4 left-4 z-10 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-brand-yellow text-slate-950 shadow-lg">
-              ${escaparTextoAnuncio(parceiro.categoria)}
-            </span>
-          ` : ""}
-          ${fotoSegura ? `
-            <img src="${fotoSegura}" alt="${escaparTextoAnuncio(parceiro.nome)}"
-              class="w-full h-full ${parceiro.fotoFit ? "object-contain bg-black p-6" : "object-cover"} max-h-[520px]" />
-          ` : `
+        <div id="detalhePalcoMidia" data-badge-topo="${escaparTextoAnuncio(parceiro.categoria || "")}"
+          class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] bg-slate-900 flex items-center justify-center overflow-hidden">
+          ${!fotoSegura ? `
             <div class="p-10 text-center text-white space-y-2">
               <div class="text-5xl">${escaparTextoAnuncio(parceiro.iconeBanner || "🛡️")}</div>
               <p class="text-xl font-black">${escaparTextoAnuncio(parceiro.nome)}</p>
             </div>
-          `}
+          ` : ""}
         </div>
 
         <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
@@ -994,6 +1233,12 @@ async function renderizarDetalheParceiro(parceiroId, container) {
     ${mapaHtml}
     ${galeriaHtml}
   `;
+
+  if (midiasParceiro.length > 0) {
+    _palcoMidiasDetalhe = midiasParceiro;
+    _palcoMidiaIdx = 0;
+    renderizarPalcoMidiaDetalhe();
+  }
 
   vincularBotoesWhatsAppParceiro(container);
   container.querySelectorAll(".btn-copiar-cupom-parceiro").forEach(btn => {
@@ -1254,6 +1499,9 @@ async function carregarDetalheAnuncio() {
     }
 
     document.title = `${item.titulo}${item.subtitulo ? " • " + item.subtitulo : ""} | Alle Store`;
+    const ativosLista = Array.isArray(lista) ? lista.filter(a => a && a.ativo) : [];
+    _anunciosAtivosCache = ativosLista;
+    const barraNavHtml = construirBarraTransitoDetalhe("anuncio", item.id, ativosLista);
     galeriaAtual = Array.isArray(item.galeria) ? item.galeria : [];
 
     const destaquesHtml = (Array.isArray(item.destaques) ? item.destaques : [])
@@ -1308,32 +1556,47 @@ async function carregarDetalheAnuncio() {
       </figure>
     `).join("");
 
+    const midiasAnuncio = [];
+    if (temVideo) {
+      midiasAnuncio.push({
+        tipo: "video",
+        url: videoUrlSeguro,
+        poster: videoPosterSeguro,
+        legenda: item.video.legenda || item.titulo,
+        lightboxIdx: -1
+      });
+    }
+    const urlsAnuncioVistas = new Set();
+    galeriaAtual.forEach((foto, idx) => {
+      const u = sanitizarImagemAnuncio(foto.url);
+      if (!urlsAnuncioVistas.has(u)) {
+        urlsAnuncioVistas.add(u);
+        midiasAnuncio.push({
+          tipo: "foto",
+          url: u,
+          legenda: foto.legenda || item.titulo,
+          fitClass: `object-cover ${fotoPosicaoDetalhe}`,
+          lightboxIdx: idx
+        });
+      }
+    });
+    if (midiasAnuncio.length === 0 && item.imagem_capa) {
+      midiasAnuncio.push({
+        tipo: "foto",
+        url: sanitizarImagemAnuncio(item.imagem_capa),
+        legenda: item.titulo,
+        fitClass: `object-cover ${fotoPosicaoDetalhe}`,
+        lightboxIdx: 0
+      });
+    }
+
     container.innerHTML = `
+      ${barraNavHtml}
       <!-- HERO DO ANÚNCIO -->
       <section class="rounded-3xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-2xl">
         <div class="grid grid-cols-1 lg:grid-cols-12">
-          <div class="lg:col-span-7 relative min-h-[280px] sm:min-h-[380px] ${videoEmDestaque ? "bg-black flex items-center justify-center" : "bg-slate-200 dark:bg-slate-900 cursor-pointer group"}" ${videoEmDestaque ? "" : 'id="heroCoverTrigger"'}>
-            ${item.badge_topo ? `
-              <span class="absolute top-4 left-4 z-10 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-brand-yellow text-slate-950 shadow-lg">
-                ${escaparTextoAnuncio(item.badge_topo)}
-              </span>
-            ` : ""}
-            ${videoEmDestaque ? `
-              <video controls autoplay muted loop playsinline preload="metadata" poster="${videoPosterSeguro}"
-                class="w-full h-full max-h-[540px] object-contain bg-black">
-                <source src="${videoUrlSeguro}" type="video/mp4" />
-                Seu navegador não suporta a reprodução de vídeo HTML5.
-              </video>
-              <span class="absolute top-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-slate-950/75 text-brand-yellow backdrop-blur">
-                🎬 Vídeo em destaque
-              </span>
-            ` : `
-              <img src="${sanitizarImagemAnuncio(item.imagem_capa)}" alt="${escaparTextoAnuncio(item.titulo)}"
-                class="w-full h-full object-cover group-hover:scale-[1.02] transition duration-500" />
-              <span class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full bg-slate-950/75 text-white backdrop-blur">
-                <i data-lucide="images" class="w-3.5 h-3.5"></i> ${galeriaAtual.length} fotos${temVideo ? " + vídeo" : ""}
-              </span>
-            `}
+          <div id="detalhePalcoMidia" data-badge-topo="${escaparTextoAnuncio(item.badge_topo || "")}"
+            class="lg:col-span-7 relative min-h-[300px] sm:min-h-[420px] bg-black flex items-center justify-center overflow-hidden">
           </div>
 
           <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
@@ -1366,18 +1629,25 @@ async function carregarDetalheAnuncio() {
               </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div class="flex items-center gap-2.5 pt-2">
               <a href="#galeria"
-                class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition border border-slate-700 shadow">
+                class="flex-1 inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition border border-slate-700 shadow">
                 <i data-lucide="images" class="w-4 h-4 text-brand-yellow"></i>
                 <span>Ver Galeria</span>
               </a>
               <button type="button"
                 data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
                 data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
-                class="btn-wa-codificado inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition shadow-lg shadow-green-600/25">
+                class="btn-wa-codificado flex-1 inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-500 text-white font-extrabold text-sm py-3.5 px-4 rounded-xl transition shadow-lg shadow-green-600/25">
                 <i data-lucide="message-circle" class="w-4 h-4"></i>
                 <span>Tenho Interesse</span>
+              </button>
+              <button type="button"
+                onclick="indicarAnuncioPorId('${escaparTextoAnuncio(item.id)}')"
+                title="Compartilhar no WhatsApp"
+                aria-label="Compartilhar ${escaparTextoAnuncio(item.titulo)} no WhatsApp"
+                class="shrink-0 w-12 h-12 inline-flex items-center justify-center rounded-xl bg-slate-100 hover:bg-[#10B981]/15 dark:bg-slate-800 dark:hover:bg-[#10B981]/20 text-slate-600 hover:text-[#10B981] dark:text-slate-300 dark:hover:text-[#10B981] border border-slate-300 dark:border-slate-700 transition">
+                <i data-lucide="share-2" class="w-5 h-5"></i>
               </button>
             </div>
           </div>
@@ -1403,6 +1673,12 @@ async function carregarDetalheAnuncio() {
         </div>
       </section>
     `;
+
+    if (midiasAnuncio.length > 0) {
+      _palcoMidiasDetalhe = midiasAnuncio;
+      _palcoMidiaIdx = 0;
+      renderizarPalcoMidiaDetalhe();
+    }
 
     // Configura o botão flutuante de WhatsApp
     const fab = document.getElementById("fabWhatsAppAnuncio");
@@ -1614,7 +1890,7 @@ async function indicarNoWhatsApp(titulo, textoMensagem, urlAncora, trackingId = 
 
 function indicarOnixDestaque() {
   const texto = [
-    "🚗🔥 *OPORTUNIDADE VERIFICADA NO DF — CHEVROLET ONIX 2023!* 🛡️",
+    "🚗🔥 *ANÚNCIO VERIFICADO NO DF — CHEVROLET ONIX 2023!* 🛡️",
     "",
     "Olha esse carro de procedência na *Rede de Amigos da AlleStore*:",
     "• *Chevrolet Onix 2023 1.0 Turbo LT Automático*",
@@ -1634,13 +1910,13 @@ function indicarAnuncioPorId(anuncioId) {
     return;
   }
   const item = _anunciosAtivosCache.find(a => a && a.id === anuncioId);
-  const titulo = item ? item.titulo : "Oportunidade Verificada";
+  const titulo = item ? item.titulo : "Anúncio Verificado";
   const preco = item && item.preco ? ` por *${item.preco}*` : "";
   const subtitulo = item && item.subtitulo ? `\n• ${item.subtitulo}` : "";
   const texto = [
     `🛡️ *INDICAÇÃO REDE DE AMIGOS • ALLESTORE!*`,
     "",
-    `Dá uma olhada nessa oportunidade verificada:${subtitulo}`,
+    `Dá uma olhada nesse anúncio verificado:${subtitulo}`,
     `✅ *${titulo}*${preco}`,
     "",
     "👉 Veja fotos, vídeo e detalhes no portal:",

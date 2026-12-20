@@ -224,6 +224,30 @@ async function main() {
     }
   }
 
+  // 8. Auditoria de Intercalação Visual (evita mesma categoria ou tipo/nicho parecido lado a lado)
+  const detectarNicho = (p) => {
+    const txt = `${p?.titulo || ""} ${(Array.isArray(p?.keywords) ? p.keywords.join(" ") : "")}`.toLowerCase();
+    if (/(bicicleta\s*el[eé]tric|triciclo|drift|patinete|moto\s*el[eé]tric|scooter)/.test(txt)) return "mobilidade_eletrica";
+    if (/(perfume|col[oô]nia|eau de|bourbon|yara)/.test(txt)) return "perfume";
+    if (/(micro-ondas|grill|sanduicheira|air\s*fryer|cafeteira|liquidificador)/.test(txt)) return "eletro_cozinha";
+    if (/(cadeira|escrivaninha|mesa\s*estudo|estante)/.test(txt)) return "mobiliario_escritorio";
+    if (/(chuteira|t[eê]nis|bota|cal[cç]ado)/.test(txt)) return "calcado";
+    if (/(bermuda|top\s*academia|camiseta|legging|short)/.test(txt)) return "vestuario_treino";
+    return null;
+  };
+  for (let i = 1; i < liberados.length; i++) {
+    const ant = liberados[i - 1];
+    const atu = liberados[i];
+    if (ant.categoria && atu.categoria && ant.categoria === atu.categoria) {
+      avisos.push(`intercalação: "${ant.id}" (#${i}) e "${atu.id}" (#${i + 1}) têm a mesma categoria (${atu.categoria}) lado a lado`);
+    }
+    const nAnt = detectarNicho(ant);
+    const nAtu = detectarNicho(atu);
+    if (nAnt && nAtu && nAnt === nAtu) {
+      avisos.push(`intercalação: "${ant.id}" (#${i}) e "${atu.id}" (#${i + 1}) são do mesmo tipo/nicho (${nAtu}) lado a lado`);
+    }
+  }
+
   // Relatório final
   console.log(`📦 Total no produtos.json : ${produtos.length}`);
   console.log(`✅ Liberados p/ divulgação: ${liberados.length}`);
