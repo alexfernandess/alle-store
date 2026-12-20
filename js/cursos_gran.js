@@ -1,17 +1,25 @@
 /* ============================================================================
- * Educação & Concursos (Gran Cursos • Algoritmo da Aprovação) — AlleStore
- * Carrega cursos_gran.json, renderiza o Hero Bento da Assinatura Ilimitada,
- * filtros rápidos por categoria e os 9 cursos com comportamento inteligente
- * (em_breve -> WhatsApp LGPD-safe | ativo -> link_afiliado direto).
+ * Educação & Concursos (Gran Cursos Online • Algoritmo da Aprovação) — AlleStore
+ * Carrega cursos_gran.json, renderiza as Assinaturas (Ilimitada, Pro, Completa),
+ * cupom de afiliado copiável (alexfernandess), filtros por categoria e todos os
+ * cursos com links verificados + fallback oficial para a Vitrine AlleStore.
  * ============================================================================ */
 
-let GRAN_DATA = { assinatura_ilimitada: null, cursos: [] };
+const GRAN_CUPOM_AFILIADO = "alexfernandess";
+const GRAN_LINK_VITRINE_OFICIAL = "https://mais.app/iTKTMt";
+const GRAN_LINK_SITE_PRINCIPAL = "https://mais.app/RkgjSs";
+
+let GRAN_DATA = {
+  cupom_afiliado: GRAN_CUPOM_AFILIADO,
+  link_vitrine_oficial: GRAN_LINK_VITRINE_OFICIAL,
+  link_site_principal: GRAN_LINK_SITE_PRINCIPAL,
+  assinatura_ilimitada: null,
+  assinaturas_extras: [],
+  cursos: []
+};
 let granCategoriaAtual = "Todos";
 let granHeroPaginas = [];
 let granHeroPaginaAtual = 0;
-let granHeroTimer = null;
-let granHeroPausadoHover = false;
-let granHeroPausadoManual = false;
 
 const GRAN_CATEGORIAS = ["Todos", "Foco DF", "Nacionais", "Policiais & Bancárias"];
 
@@ -24,9 +32,10 @@ function escaparGranHtml(str) {
     .replace(/'/g, "&#39;");
 }
 
-function sanitizarLinkGran(url) {
+function sanitizarLinkGran(url, fallback = "") {
   const limpa = String(url || "").trim();
-  return /^https:\/\//i.test(limpa) ? limpa : "";
+  if (/^https:\/\//i.test(limpa)) return limpa;
+  return /^https:\/\//i.test(String(fallback || "").trim()) ? String(fallback).trim() : "";
 }
 
 function abrirWhatsAppGranSeguro(mensagem, trackingTag = "gran_cursos") {
@@ -38,28 +47,70 @@ function abrirWhatsAppGranSeguro(mensagem, trackingTag = "gran_cursos") {
   }
 }
 
+function copiarCupomGran(btnEl) {
+  const cupom = GRAN_DATA.cupom_afiliado || GRAN_CUPOM_AFILIADO;
+  if (typeof registrarClique === "function") {
+    registrarClique("gran_cupom_copiado", cupom);
+  }
+  const aplicarFeedback = () => {
+    if (!btnEl) return;
+    const original = btnEl.dataset.labelOriginal || btnEl.innerHTML;
+    btnEl.dataset.labelOriginal = original;
+    btnEl.innerHTML = "✅ Cupom copiado!";
+    clearTimeout(btnEl._copyTimer);
+    btnEl._copyTimer = setTimeout(() => {
+      btnEl.innerHTML = original;
+    }, 2000);
+  };
+
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(cupom).then(aplicarFeedback).catch(() => {
+      aplicarFeedback();
+    });
+  } else {
+    const temp = document.createElement("textarea");
+    temp.value = cupom;
+    temp.style.position = "fixed";
+    temp.style.opacity = "0";
+    document.body.appendChild(temp);
+    temp.select();
+    try { document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(temp);
+    aplicarFeedback();
+  }
+}
+window.copiarCupomGran = copiarCupomGran;
+
 function renderizarHeroAssinaturaGran() {
   const container = document.getElementById("granAssinaturaCard");
   const item = GRAN_DATA.assinatura_ilimitada;
   if (!container || !item) return;
 
-  const linkAtivo = item.status === "ativo" ? sanitizarLinkGran(item.link_afiliado) : "";
+  const cupom = GRAN_DATA.cupom_afiliado || GRAN_CUPOM_AFILIADO;
+  const linkPrincipal = sanitizarLinkGran(GRAN_DATA.link_site_principal, GRAN_LINK_SITE_PRINCIPAL);
+  const linkAtivo = item.status === "ativo"
+    ? sanitizarLinkGran(item.link_afiliado, linkPrincipal)
+    : "";
+
   const badgesHtml = (Array.isArray(item.badges_internos) ? item.badges_internos : [])
     .map(b => `<span class="inline-flex items-center text-[11px] font-bold px-3 py-1 rounded-full bg-[#0F172A]/80 border border-slate-700/80 text-slate-200">${escaparGranHtml(b)}</span>`)
     .join("");
 
   const acaoHtml = linkAtivo
-    ? `<a href="${linkAtivo}"
-         onclick="if (typeof registrarClique === 'function') registrarClique('gran_assinatura_afiliado', '${escaparGranHtml(item.id)}')"
-         target="_blank" rel="noopener noreferrer"
-         class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl transition shadow-lg">
-         <span>Conhecer a Assinatura Ilimitada</span>
-         <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
-       </a>`
+    ? `<div class="flex flex-col items-stretch lg:items-end gap-2 shrink-0">
+         <button type="button" onclick="copiarCupomGran(this)"
+           class="inline-flex items-center justify-center gap-1.5 text-[11px] font-extrabold px-3 py-1.5 rounded-full bg-[#EAB308]/15 hover:bg-[#EAB308]/25 text-[#EAB308] border border-[#EAB308]/45 transition">
+           🎟️ Cupom: <span class="font-black">${escaparGranHtml(cupom)}</span> (Copiar)
+         </button>
+         <a href="${linkAtivo}"
+           onclick="if (typeof registrarClique === 'function') registrarClique('gran_assinatura_afiliado', '${escaparGranHtml(item.id)}')"
+           target="_blank" rel="noopener noreferrer"
+           class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs sm:text-sm px-6 py-3.5 rounded-xl transition shadow-lg">
+           <span>Conhecer a Assinatura Ilimitada</span>
+           <i data-lucide="external-link" class="w-4 h-4 shrink-0"></i>
+         </a>
+       </div>`
     : `<div class="flex flex-col items-stretch lg:items-end gap-2 shrink-0">
-         <span class="inline-flex items-center justify-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/40">
-           ⏳ CONDIÇÃO ESPECIAL EM BREVE
-         </span>
          <button type="button" id="btnGranAssinaturaZap"
            class="w-full lg:w-auto inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl transition shadow-lg">
            <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
@@ -67,12 +118,39 @@ function renderizarHeroAssinaturaGran() {
          </button>
        </div>`;
 
+  const extras = Array.isArray(GRAN_DATA.assinaturas_extras) ? GRAN_DATA.assinaturas_extras : [];
+  const extrasHtml = extras.length > 0
+    ? `<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-4">
+        ${extras.map((plan) => {
+          const urlPlan = sanitizarLinkGran(plan.link_afiliado, linkPrincipal);
+          return `
+            <div class="rounded-2xl bg-[#1E293B]/90 border border-slate-700/80 hover:border-[#EAB308]/60 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition shadow-md">
+              <div class="space-y-1 min-w-0">
+                <span class="inline-block text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#10B981]/15 text-emerald-300 border border-[#10B981]/35">
+                  ${escaparGranHtml(plan.badge || "ASSINATURA GRAN")}
+                </span>
+                <h4 class="text-sm sm:text-base font-black text-white leading-tight">${escaparGranHtml(plan.titulo)}</h4>
+                <p class="text-[11px] text-slate-300 leading-snug">${escaparGranHtml(plan.subtitulo || "")}</p>
+              </div>
+              <a href="${urlPlan}"
+                onclick="if (typeof registrarClique === 'function') registrarClique('gran_assinatura_afiliado', '${escaparGranHtml(plan.id)}')"
+                target="_blank" rel="noopener noreferrer"
+                class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-[#EAB308] hover:bg-amber-400 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl transition shadow-sm">
+                <span>Acessar</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+              </a>
+            </div>
+          `;
+        }).join("")}
+      </div>`
+    : "";
+
   container.innerHTML = `
     <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#1E293B] via-[#1E293B] to-[#0F172A] border border-[#EAB308]/60 shadow-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
       <div class="absolute -right-12 -top-12 w-48 h-48 bg-[#EAB308]/10 rounded-full blur-3xl pointer-events-none"></div>
       <div class="relative z-10 space-y-3 max-w-2xl">
         <span class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EAB308] text-slate-950 shadow">
-          ⭐ ${escaparGranHtml(item.badge || "CARRO-CHEFE • MAIS DESEJADA")}
+          ⭐ ${escaparGranHtml(item.badge || "NO AR • CARRO-CHEFE • MAIS DESEJADA")}
         </span>
         <h3 class="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
           ${escaparGranHtml(item.titulo)}
@@ -86,6 +164,7 @@ function renderizarHeroAssinaturaGran() {
         ${acaoHtml}
       </div>
     </div>
+    ${extrasHtml}
   `;
 
   const btnAssinatura = document.getElementById("btnGranAssinaturaZap");
@@ -96,6 +175,20 @@ function renderizarHeroAssinaturaGran() {
         "assinatura_ilimitada"
       );
     });
+  }
+
+  // Atualiza também o destaque superior no Card 3 (Primeira Dobra)
+  const heroAssinaturaLink = document.getElementById("granHeroAssinaturaLink");
+  if (heroAssinaturaLink) {
+    const urlHero = linkAtivo || linkPrincipal;
+    heroAssinaturaLink.setAttribute("href", urlHero);
+    heroAssinaturaLink.setAttribute("target", "_blank");
+    heroAssinaturaLink.setAttribute("rel", "noopener noreferrer");
+    heroAssinaturaLink.onclick = () => {
+      if (typeof registrarClique === "function") {
+        registrarClique("gran_assinatura_hero_afiliado", item.id);
+      }
+    };
   }
 }
 
@@ -137,29 +230,14 @@ function renderizarCardsCursosGran() {
   const grid = document.getElementById("granCursosGrid");
   if (!grid) return;
 
+  const fallbackVitrine = sanitizarLinkGran(GRAN_DATA.link_vitrine_oficial, GRAN_LINK_VITRINE_OFICIAL);
   const lista = granCategoriaAtual === "Todos"
     ? GRAN_DATA.cursos
     : GRAN_DATA.cursos.filter(c => c.categoria === granCategoriaAtual);
 
   grid.innerHTML = lista.map((curso) => {
-    const linkAtivo = curso.status === "ativo" ? sanitizarLinkGran(curso.link_afiliado) : "";
+    const linkAtivo = sanitizarLinkGran(curso.link_afiliado, fallbackVitrine);
     const corBadge = obterCorBadgeGran(curso.categoria);
-
-    const botaoHtml = linkAtivo
-      ? `<a href="${linkAtivo}"
-           onclick="if (typeof registrarClique === 'function') registrarClique('gran_curso_afiliado', '${escaparGranHtml(curso.id)}')"
-           target="_blank" rel="noopener noreferrer"
-           class="w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
-           <span>Acessar curso no Gran</span>
-           <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
-         </a>`
-      : `<button type="button"
-           data-gran-curso-id="${escaparGranHtml(curso.id)}"
-           data-gran-curso-titulo="${escaparGranHtml(curso.titulo)}"
-           class="btn-gran-curso-avise w-full inline-flex items-center justify-center gap-1.5 bg-[#0F172A] hover:bg-[#10B981] text-[#10B981] hover:text-white border border-[#10B981]/45 font-extrabold text-xs py-2.5 px-3 rounded-xl transition">
-           <i data-lucide="message-circle" class="w-3.5 h-3.5 shrink-0"></i>
-           <span>Me avise no WhatsApp</span>
-         </button>`;
 
     return `
       <article class="rounded-2xl bg-[#1E293B]/90 backdrop-blur border border-slate-700/80 hover:border-[#EAB308]/50 p-4 sm:p-5 flex flex-col justify-between gap-4 transition shadow-md">
@@ -180,22 +258,17 @@ function renderizarCardsCursosGran() {
           </p>
         </div>
         <div class="pt-2 border-t border-slate-700/70">
-          ${botaoHtml}
+          <a href="${linkAtivo}"
+             onclick="if (typeof registrarClique === 'function') registrarClique('gran_curso_afiliado', '${escaparGranHtml(curso.id)}')"
+             target="_blank" rel="noopener noreferrer"
+             class="w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
+             <span>Acessar curso no Gran</span>
+             <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+          </a>
         </div>
       </article>
     `;
   }).join("");
-
-  grid.querySelectorAll(".btn-gran-curso-avise").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const titulo = btn.dataset.granCursoTitulo || "Gran Cursos";
-      const id = btn.dataset.granCursoId || "curso";
-      abrirWhatsAppGranSeguro(
-        `Olá, Alle! Tenho interesse no curso ${titulo} do Gran Cursos pelo portal alletechstore.com.br.`,
-        id
-      );
-    });
-  });
 
   if (typeof atualizarIcones === "function") {
     atualizarIcones();
@@ -217,8 +290,8 @@ function vincularBotoesProvocativosGran() {
 
 function montarPaginasGranHero(cursos) {
   const paginas = [];
-  for (let i = 0; i < cursos.length; i += 6) {
-    paginas.push(cursos.slice(i, i + 6));
+  for (let i = 0; i < cursos.length; i += 4) {
+    paginas.push(cursos.slice(i, i + 4));
   }
   return paginas;
 }
@@ -226,38 +299,32 @@ function montarPaginasGranHero(cursos) {
 function renderizarPaginaGranHero() {
   const grid = document.getElementById("granHeroMiniGrid");
   const controles = document.getElementById("granHeroControles");
-  const sub = document.getElementById("granHeroSubtitulo");
   if (!grid || granHeroPaginas.length === 0) return;
 
+  const fallbackVitrine = sanitizarLinkGran(GRAN_DATA.link_vitrine_oficial, GRAN_LINK_VITRINE_OFICIAL);
   const itens = granHeroPaginas[granHeroPaginaAtual] || [];
-  if (sub) {
-    sub.innerHTML = `Curadoria <strong class="text-[#EAB308]">Algoritmo da Aprovação</strong> • ${GRAN_DATA.cursos.length} cursos (${granHeroPaginaAtual + 1}/${granHeroPaginas.length})`;
-  }
 
   if (controles && granHeroPaginas.length > 1) {
     controles.innerHTML = `
+      <span class="text-[9.5px] font-bold text-slate-300 mr-0.5">${granHeroPaginaAtual + 1}/${granHeroPaginas.length}</span>
       <button type="button" onclick="mudarPaginaGranHero(-1, true)" aria-label="Cursos anteriores"
         class="w-5 h-5 rounded-md bg-white/15 hover:bg-[#EAB308] hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">‹</button>
-      <div class="flex items-center gap-1 px-0.5">
-        ${granHeroPaginas.map((_, idx) => `
-          <button type="button" onclick="irParaPaginaGranHero(${idx}, true)" aria-label="Página ${idx + 1} de cursos"
-            class="h-1.5 rounded-full transition-all ${idx === granHeroPaginaAtual ? "w-3.5 bg-[#EAB308]" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
-        `).join("")}
-      </div>
       <button type="button" onclick="mudarPaginaGranHero(1, true)" aria-label="Próximos cursos"
         class="w-5 h-5 rounded-md bg-white/15 hover:bg-[#EAB308] hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">›</button>
     `;
   }
 
-  grid.classList.remove("animate-fade-up");
+  grid.classList.remove("bento-fade-suave");
   void grid.offsetWidth;
-  grid.classList.add("animate-fade-up");
+  grid.classList.add("bento-fade-suave");
 
   grid.innerHTML = itens.map((c) => {
     const tituloCurto = String(c.titulo || "").split("–")[0].trim();
+    const urlCurso = sanitizarLinkGran(c.link_afiliado, fallbackVitrine);
     return `
-      <a href="#educacao-concursos"
-        onclick="definirCategoriaGran('${escaparGranHtml(c.categoria)}')"
+      <a href="${urlCurso}"
+        target="_blank" rel="noopener noreferrer"
+        onclick="if (typeof registrarClique === 'function') registrarClique('gran_hero_curso', '${escaparGranHtml(c.id)}')"
         class="block rounded-xl bg-[#0F172A]/70 hover:bg-[#0F172A] border border-white/10 hover:border-[#EAB308]/55 p-2 space-y-0.5 transition">
         <span class="block font-black text-white leading-tight truncate">${escaparGranHtml(tituloCurto)}</span>
         <span class="block text-[#10B981] font-bold leading-tight truncate">${escaparGranHtml(c.destaque_preco)}</span>
@@ -266,22 +333,14 @@ function renderizarPaginaGranHero() {
   }).join("");
 }
 
-function mudarPaginaGranHero(delta, manual = false) {
+function mudarPaginaGranHero(delta) {
   if (granHeroPaginas.length <= 1) return;
-  if (manual) {
-    granHeroPausadoManual = true;
-    clearInterval(granHeroTimer);
-  }
   granHeroPaginaAtual = (granHeroPaginaAtual + delta + granHeroPaginas.length) % granHeroPaginas.length;
   renderizarPaginaGranHero();
 }
 
-function irParaPaginaGranHero(idx, manual = false) {
+function irParaPaginaGranHero(idx) {
   if (granHeroPaginas.length <= 1) return;
-  if (manual) {
-    granHeroPausadoManual = true;
-    clearInterval(granHeroTimer);
-  }
   granHeroPaginaAtual = (idx + granHeroPaginas.length) % granHeroPaginas.length;
   renderizarPaginaGranHero();
 }
@@ -289,23 +348,8 @@ function irParaPaginaGranHero(idx, manual = false) {
 function iniciarCarrosselGranHero() {
   granHeroPaginas = montarPaginasGranHero(GRAN_DATA.cursos);
   granHeroPaginaAtual = 0;
-  granHeroPausadoManual = false;
-  clearInterval(granHeroTimer);
+  // Autoplay desativado: navegação apenas manual por setas
   renderizarPaginaGranHero();
-
-  const cardEl = document.getElementById("bentoLojasCard");
-  if (cardEl && cardEl.dataset.granHoverBound !== "1") {
-    cardEl.dataset.granHoverBound = "1";
-    cardEl.addEventListener("mouseenter", () => { granHeroPausadoHover = true; });
-    cardEl.addEventListener("mouseleave", () => { granHeroPausadoHover = false; });
-  }
-
-  if (granHeroPaginas.length > 1) {
-    granHeroTimer = setInterval(() => {
-      if (granHeroPausadoHover || granHeroPausadoManual) return;
-      mudarPaginaGranHero(1, false);
-    }, 6500);
-  }
 }
 
 async function inicializarSecaoGranCursos() {
@@ -315,7 +359,11 @@ async function inicializarSecaoGranCursos() {
     if (!resp.ok) throw new Error("Falha ao carregar cursos_gran.json");
     const dados = await resp.json();
     GRAN_DATA = {
+      cupom_afiliado: dados?.cupom_afiliado || GRAN_CUPOM_AFILIADO,
+      link_vitrine_oficial: dados?.link_vitrine_oficial || GRAN_LINK_VITRINE_OFICIAL,
+      link_site_principal: dados?.link_site_principal || GRAN_LINK_SITE_PRINCIPAL,
       assinatura_ilimitada: dados?.assinatura_ilimitada || null,
+      assinaturas_extras: Array.isArray(dados?.assinaturas_extras) ? dados.assinaturas_extras : [],
       cursos: Array.isArray(dados?.cursos) ? dados.cursos : []
     };
     iniciarCarrosselGranHero();

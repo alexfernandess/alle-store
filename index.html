@@ -100,6 +100,34 @@
       animation: fadeUp 0.25s ease-out forwards;
     }
 
+    @keyframes bentoFadeSuave {
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+    }
+
+    .bento-fade-suave {
+      animation: bentoFadeSuave 0.25s ease forwards;
+    }
+
+    #bentoDestaquesCard,
+    #bentoHubLojasCard,
+    #heroRedeAmigosCard,
+    #bentoLojasCard {
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    #bentoDestaquesCard:hover,
+    #bentoHubLojasCard:hover,
+    #heroRedeAmigosCard:hover,
+    #bentoLojasCard:hover {
+      transform: translateY(-2px);
+    }
+
     @keyframes tickFlip {
       0% {
         transform: translateY(-35%);
@@ -304,46 +332,23 @@
       border: 1px solid var(--ds-gold-soft-border) !important;
     }
 
-    /* Cards Superiores da Home unificados: superfície #1E293B -> #0F172A, borda sutil rgba(255,255,255,0.08) */
-    #bentoDestaquesCard {
-      background: linear-gradient(160deg, var(--ds-bento-magenta-from) 0%, var(--ds-bento-magenta-to) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;
-      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.45) !important;
+    /* 1º Card ("Pra você"): verde pinheiro/esmeralda vivo e natalino no light e no dark */
+    #bentoDestaquesCard,
+    html.dark #bentoDestaquesCard {
+      background: linear-gradient(155deg, #065F46 0%, #047857 55%, #059669 100%) !important;
+      border: 1px solid rgba(234, 179, 8, 0.35) !important;
+      box-shadow: 0 14px 28px -12px rgba(6, 78, 59, 0.45) !important;
       color: #F8FAFC !important;
     }
 
-    #bentoDestaquesCard h2 {
+    #bentoDestaquesCard h2,
+    html.dark #bentoDestaquesCard h2 {
       color: #F8FAFC !important;
     }
 
-    #bentoDestaquesCard #bento2x2Subtitulo {
-      color: #94A3B8 !important;
-    }
-
-    #bentoDestaquesCard #bento2x2Controles button {
-      background-color: rgba(255, 255, 255, 0.10) !important;
+    #bentoDestaquesCard .pravoce-footer-link,
+    html.dark #bentoDestaquesCard .pravoce-footer-link {
       color: #F8FAFC !important;
-    }
-
-    #bentoDestaquesCard #bento2x2Controles button:hover {
-      background-color: var(--ds-gold) !important;
-      color: #0F172A !important;
-    }
-
-    #bentoDestaquesCard #bento2x2Controles .w-3\.5 {
-      background-color: #EAB308 !important;
-    }
-
-    #bentoDestaquesCard #bentoGrid2x2>a,
-    #bentoDestaquesCard #bentoGrid2x2>button {
-      background-color: #FFFFFF !important;
-      border-color: rgba(255, 255, 255, 0.85) !important;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
-    }
-
-    #bentoDestaquesCard #bentoGrid2x2>a span.line-clamp-2,
-    #bentoDestaquesCard #bentoGrid2x2>button span.line-clamp-2 {
-      color: #0F172A !important;
     }
 
     #bentoDestaquesCard #bentoGrid2x2>a span.bg-emerald-600,
@@ -718,191 +723,205 @@
   </section>
 
   <!-- ================= CONTEÚDO PRINCIPAL ================= -->
-  <main class="max-w-7xl mx-auto px-4 pt-6 space-y-8">
-    <!-- ================= HERO BENTO GRID ASSIMÉTRICO (ESTILO HOME AMAZON) ================= -->
-    <section id="bentoSection" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <!-- HERO 100% PRODUTOS & OFERTAS (DESKTOP E MOBILE) -->
-      <div class="lg:col-span-12 flex flex-col gap-4 min-w-0">
+  <main class="max-w-7xl mx-auto px-4 pt-5 space-y-7">
+    <!-- ================= HERO BENTO GRID COMPACTO (PROPORÇÃO ELEGANTE ESTILO AMAZON) ================= -->
+    <section id="bentoSection" class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch">
+      <div class="lg:col-span-12 flex flex-col gap-3.5 min-w-0">
 
-        <!-- B. LINHA SUPERIOR: 3 CARDS ESTILO AMAZON -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-1">
+        <!-- B. LINHA SUPERIOR: 4 CARDS ALINHADOS LADO A LADO NO DESKTOP (PROPORÇÃO AMAZON BENTO GRID) -->
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch">
 
-          <!-- Card 1 — Destaques do Dia (2x2 Carrossel Paginado — Estilo Bento Magenta Amazon) -->
-          <div id="bentoDestaquesCard" class="rounded-2xl p-4 flex flex-col justify-between shadow-lg">
+          <!-- Card 1 — Pra você (Verde pinheiro natalino vivo • 4 mini-cards brancos, atualiza só no reload) -->
+          <div id="bentoDestaquesCard" class="rounded-2xl p-4 flex flex-col shadow-lg">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-1">
-                <div>
-                  <p class="text-[10px] font-bold uppercase tracking-wider text-pink-100/90 leading-none mb-0.5">Oportunidades
-                    do Natal</p>
-                  <h2 class="font-black text-base tracking-tight flex items-center gap-1 leading-tight">
-                    <span>Pra você</span>
-                  </h2>
-                </div>
-                <div id="bento2x2Controles" class="flex items-center gap-1 shrink-0"></div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h2 class="font-black text-base tracking-tight leading-tight text-[#F8FAFC]">
+                  Pra você
+                </h2>
+                <span
+                  class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAB308] text-slate-950 shadow-sm">
+                  🎄 Natal
+                </span>
               </div>
-              <p id="bento2x2Subtitulo" class="text-[10px] font-bold text-pink-100 mb-2.5">
-                Oportunidades pra você
-              </p>
-              <div id="bentoGrid2x2" class="grid grid-cols-2 gap-2.5"></div>
+              <div id="bentoGrid2x2" class="grid grid-cols-2 gap-2"></div>
             </div>
             <button type="button" onclick="filtrarCategoria('todos')"
-              class="mt-3 text-left text-xs font-extrabold text-white/95 hover:text-[#FEBD69] hover:underline">
+              class="pravoce-footer-link mt-auto pt-3 text-left text-xs font-extrabold hover:text-[#EAB308] hover:underline">
               Ver todos os achados →
             </button>
           </div>
 
-          <!-- Card 2 — Especial de Natal & Presentes até R$ 100 + Filtro de Lojas + Grupo VIP -->
-          <div id="bentoNatalCard"
-            class="relative overflow-hidden rounded-2xl p-4 text-white flex flex-col justify-between shadow-lg">
-            <div
-              class="absolute -right-8 -bottom-8 w-32 h-32 bg-amber-400/15 rounded-full blur-2xl pointer-events-none">
-            </div>
-            <div class="space-y-2.5 relative z-10">
-              <span class="block text-[11px] font-bold text-emerald-100/95">
-                🎄 Natal AlleStore
-              </span>
-              <h2 class="font-black text-lg tracking-tight leading-tight">
-                Até 66% off para celebrar
-              </h2>
-              <div class="flex flex-wrap gap-1.5">
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-white text-slate-950 shadow-sm">Frete
-                  GRÁTIS*</span>
-                <span class="text-[10px] font-black px-2 py-0.5 rounded bg-white text-slate-950 shadow-sm">Até R$
-                  100</span>
-              </div>
-              <p class="text-xs text-emerald-50/90 leading-relaxed pt-0.5">
-                Panetones, amigo oculto e achados verificados com entrega rápida.
-              </p>
-              <div class="flex flex-wrap gap-1.5 pt-0.5">
-                <button type="button" onclick="filtrarCategoria('natal')"
-                  class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">
-                  🎄 Panetones
-                </button>
-                <button type="button" onclick="ativarFiltroAte100()"
-                  class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">
-                  🎁 Presentes
-                </button>
-                <button type="button" onclick="abrirWishlistNatal()"
-                  class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white transition">
-                  ❤️ Minha Lista
-                </button>
-              </div>
-
-              <!-- Mini-grade compacta de filtro rápido por loja (2x2 mobile, 4 col desktop) -->
-              <div class="pt-1.5">
-                <p class="text-[9.5px] font-black uppercase tracking-wider text-emerald-100/80 mb-1.5">
-                  🏪 Filtrar por loja oficial
+          <!-- Card 2 — Encontre sua Oportunidade (Hub de Lojas + Atalhos + Destaque de Apoio + Grupo VIP) -->
+          <div id="bentoHubLojasCard"
+            class="relative overflow-hidden rounded-2xl p-4 text-[#F8FAFC] flex flex-col shadow-lg bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/50">
+            <div class="space-y-3">
+              <div class="space-y-1">
+                <h2 class="font-black text-base tracking-tight leading-tight text-white">
+                  Encontre sua Oportunidade
+                </h2>
+                <p class="text-[11px] text-slate-300 leading-snug">
+                  Oportunidades filtradas e verificadas diariamente no DF e online.
                 </p>
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-1.5 text-[10px] font-extrabold">
-                  <button type="button" onclick="filtrarLoja('ml')"
-                    class="px-1.5 py-1.5 rounded-lg bg-[#0F172A]/75 hover:bg-[#0F172A] border border-white/15 text-[#EAB308] transition truncate">
-                    Mercado Livre
-                  </button>
-                  <button type="button" onclick="filtrarLoja('amazon')"
-                    class="px-1.5 py-1.5 rounded-lg bg-[#0F172A]/75 hover:bg-[#0F172A] border border-white/15 text-white transition truncate">
-                    Amazon
-                  </button>
-                  <button type="button" onclick="filtrarLoja('magalu')"
-                    class="px-1.5 py-1.5 rounded-lg bg-[#0F172A]/75 hover:bg-[#0F172A] border border-white/15 text-sky-300 transition truncate">
-                    Magalu
-                  </button>
-                  <button type="button" onclick="filtrarLoja('shopee')"
-                    class="px-1.5 py-1.5 rounded-lg bg-[#0F172A]/75 hover:bg-[#0F172A] border border-white/15 text-orange-300 transition truncate">
-                    Shopee
-                  </button>
-                </div>
+              </div>
+
+              <!-- Grade 2x2 de Lojas -->
+              <div class="grid grid-cols-2 gap-2 text-xs font-extrabold">
+                <button type="button" onclick="filtrarLoja('ml')"
+                  class="px-2.5 py-2.5 rounded-xl bg-[#0F172A]/85 hover:bg-[#0F172A] border border-slate-700/80 hover:border-[#EAB308]/60 text-[#EAB308] transition text-center">
+                  Mercado Livre
+                </button>
+                <button type="button" onclick="filtrarLoja('amazon')"
+                  class="px-2.5 py-2.5 rounded-xl bg-[#0F172A]/85 hover:bg-[#0F172A] border border-slate-700/80 hover:border-[#EAB308]/60 text-white transition text-center">
+                  Amazon
+                </button>
+                <button type="button" onclick="filtrarLoja('magalu')"
+                  class="px-2.5 py-2.5 rounded-xl bg-[#0F172A]/85 hover:bg-[#0F172A] border border-slate-700/80 hover:border-[#EAB308]/60 text-sky-300 transition text-center">
+                  Magalu
+                </button>
+                <button type="button" onclick="filtrarLoja('shopee')"
+                  class="px-2.5 py-2.5 rounded-xl bg-[#0F172A]/85 hover:bg-[#0F172A] border border-slate-700/80 hover:border-[#EAB308]/60 text-orange-300 transition text-center">
+                  Shopee
+                </button>
+              </div>
+
+              <!-- 3 pílulas rápidas -->
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="filtrarCategoria('natal'); rolarParaVitrine();"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 transition">
+                  🎄 Natal
+                </button>
+                <button type="button" onclick="filtrarCategoria('todos'); rolarParaVitrine();"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 transition">
+                  🔥 Mais Vendidos
+                </button>
+                <a href="#destaqueOportunidadesDF"
+                  class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#10B981]/15 hover:bg-[#10B981]/25 border border-[#10B981]/35 text-emerald-300 transition">
+                  🛡️ Serviços DF
+                </a>
+              </div>
+
+              <!-- Bloco compacto de equilíbrio visual -->
+              <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2.5 space-y-0.5">
+                <p class="text-[10.5px] font-black text-[#EAB308] leading-tight">⚡ Alertas reais sem enrolação</p>
+                <p class="text-[10px] text-slate-300 leading-snug">
+                  Receba no WhatsApp os achados relâmpago antes de esgotar o estoque.
+                </p>
               </div>
             </div>
 
-            <div class="relative z-10 mt-3 space-y-2">
-              <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'card_natal_grupo_vip')" target="_blank"
+            <div class="mt-auto pt-3">
+              <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'hub_lojas_grupo_vip')" target="_blank"
                 rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2 px-3 rounded-xl transition shadow-md">
-                Entrar no Grupo VIP 📲
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
+                <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                <span>Entrar no Grupo VIP</span>
               </a>
-              <button type="button" onclick="ativarFiltroAte100()"
-                class="w-full inline-flex items-center justify-center gap-1.5 bg-[#EAB308] hover:bg-[#CA8A04] text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
-                🎁 Ver Natal &amp; Até R$ 100
-              </button>
             </div>
           </div>
 
-          <!-- Card 3 — Educação & Concursos • Em breve (Gran Cursos / Algoritmo da Aprovação) -->
-          <div id="bentoLojasCard" class="rounded-2xl p-4 text-white flex flex-col justify-between shadow-lg">
-            <div class="space-y-2.5">
+          <!-- Card 3 — Oportunidades & Serviços DF (Compacto • Abas manuais, sem autoplay) -->
+          <div id="heroRedeAmigosCard"
+            class="relative overflow-hidden rounded-2xl p-4 text-white flex flex-col shadow-lg bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/55">
+            <div class="flex flex-col gap-2.5 flex-1">
               <div class="flex items-center justify-between gap-2">
                 <span
-                  class="inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EAB308] text-slate-950 shadow-sm">
-                  ✨ NOVIDADE • EM BREVE
+                  class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
+                  🛡️ DF VERIFICADO
                 </span>
-                <div id="granHeroControles" class="flex items-center gap-1 shrink-0"></div>
-              </div>
-              <div>
-                <h2 class="font-black text-base tracking-tight leading-tight text-white">🎓 Educação &amp; Concursos
-                </h2>
-                <p id="granHeroSubtitulo" class="text-[11px] text-slate-200/90 leading-snug mt-0.5">
-                  Curadoria <strong class="text-[#EAB308]">Algoritmo da Aprovação</strong> • 18 cursos Gran.
-                </p>
+                <div id="heroOportunidadesNav" class="flex items-center gap-1 shrink-0"></div>
               </div>
 
-              <!-- Destaque rápido Assinatura Ilimitada -->
-              <a href="#educacao-concursos"
-                class="flex items-center justify-between gap-2 rounded-xl bg-gradient-to-r from-[#EAB308]/20 via-[#EAB308]/10 to-[#10B981]/15 border border-[#EAB308]/45 px-2.5 py-2 hover:border-[#EAB308] transition">
-                <div class="min-w-0">
-                  <span class="block text-[10px] font-black text-[#EAB308] leading-tight truncate">⭐ Assinatura
-                    Ilimitada Gran</span>
-                  <span class="block text-[9.5px] text-slate-200 leading-tight truncate">+30 mil cursos • Condição
-                    especial</span>
-                </div>
-                <span class="shrink-0 text-xs font-black text-[#EAB308]">→</span>
-              </a>
+              <h2 class="font-black text-base tracking-tight leading-tight text-white">
+                Oportunidades &amp; Serviços DF
+              </h2>
 
-              <!-- Grade 2x3 Paginada (todos os 18 cursos em 3 páginas de 6) -->
-              <div id="granHeroMiniGrid" class="grid grid-cols-2 gap-1.5 text-[10px]">
-                <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
-                  <span class="block font-black text-white leading-tight truncate">Operação PCDF</span>
-                  <span class="block text-[#10B981] font-bold truncate">A partir de R$ 39,92</span>
-                </div>
-                <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
-                  <span class="block font-black text-white leading-tight truncate">DETRAN-DF</span>
-                  <span class="block text-[#10B981] font-bold truncate">R$ 87,92 (12x)</span>
-                </div>
-                <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
-                  <span class="block font-black text-white leading-tight truncate">CLDF Consultor</span>
-                  <span class="block text-[#10B981] font-bold truncate">R$ 87,92 (12x)</span>
-                </div>
-                <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
-                  <span class="block font-black text-white leading-tight truncate">ANVISA (DF)</span>
-                  <span class="block text-[#10B981] font-bold truncate">A partir de R$ 63,99</span>
-                </div>
-                <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
-                  <span class="block font-black text-white leading-tight truncate">CFA-DF</span>
-                  <span class="block text-[#10B981] font-bold truncate">A partir de R$ 63,99</span>
-                </div>
-                <div class="rounded-xl bg-[#0F172A]/65 border border-white/10 p-2 space-y-0.5">
-                  <span class="block font-black text-white leading-tight truncate">Banco do Brasil</span>
-                  <span class="block text-[#10B981] font-bold truncate">R$ 87,92 (12x)</span>
+              <div role="tablist" aria-label="Filtrar Oportunidades e Serviços DF"
+                class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-950/55 border border-white/10">
+                <button id="heroTabAnuncios" type="button" role="tab" aria-selected="true"
+                  onclick="trocarAbaHeroRedeAmigos('anuncios', true)"
+                  class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[10.5px] leading-none font-extrabold py-1.5 px-2 rounded-lg bg-brand-yellow text-slate-950 shadow">
+                  🚗 Veículos &amp; Bens
+                </button>
+                <button id="heroTabParceiros" type="button" role="tab" aria-selected="false"
+                  onclick="trocarAbaHeroRedeAmigos('parceiros', true)"
+                  class="hero-rede-tab inline-flex items-center justify-center gap-1 text-center whitespace-nowrap text-[10.5px] leading-none font-bold py-1.5 px-2 rounded-lg text-emerald-100/85 hover:text-white hover:bg-white/10">
+                  🤝 Parceiros
+                </button>
+              </div>
+
+              <div id="heroRedeAmigosConteudo" class="flex-1 flex flex-col">
+                <div class="rounded-xl bg-white/5 border border-white/10 p-4 text-center text-xs text-slate-300">
+                  Carregando oportunidades verificadas...
                 </div>
               </div>
             </div>
-            <div class="mt-3 space-y-2">
-              <!-- Bloco Provocativo de Contato (preenche espaço acima do CTA) -->
-              <div class="rounded-xl bg-[#1E293B]/80 border border-dashed border-[#EAB308]/45 p-2.5 space-y-1">
-                <p class="text-[11px] font-black text-[#EAB308] leading-snug">
-                  Para qual concurso você está estudando?
-                </p>
-                <p class="text-[10px] text-slate-300 leading-snug">
-                  Me diga seu edital e eu priorizo no Algoritmo da Aprovação com condição especial.
-                </p>
+          </div>
+
+          <!-- Card 4 — Educação & Concursos (Gran Cursos • Título inteiro + Botão Ouro Assinatura Ilimitada) -->
+          <div id="bentoLojasCard" class="rounded-2xl p-4 text-white flex flex-col shadow-lg">
+            <div class="space-y-2.5">
+              <!-- Linha superior compacta: selo NO AR + paginação discreta -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-flex items-center text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#10B981]/20 text-emerald-300 border border-[#10B981]/40">
+                  🟢 NO AR
+                </span>
+                <div id="granHeroControles" class="flex items-center gap-1 shrink-0"></div>
               </div>
+
+              <!-- Título completo sem cortes -->
+              <h2 class="font-black text-base tracking-tight leading-tight text-white">
+                🎓 Educação &amp; Concursos
+              </h2>
+
+              <!-- Botão grande e chamativo em Offer Gold para Assinatura Ilimitada -->
+              <a id="granHeroAssinaturaLink" href="https://mais.app/fUzlTV" target="_blank" rel="noopener noreferrer"
+                class="block rounded-xl bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] px-3 py-2.5 shadow-lg transition">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-black text-xs leading-tight flex items-center gap-1.5">
+                    <span>⭐</span>
+                    <span>Assinatura Ilimitada Gran</span>
+                  </span>
+                  <span class="font-black text-xs shrink-0">↗</span>
+                </div>
+                <span class="block text-[10px] font-extrabold text-slate-900/90 mt-0.5 leading-tight">
+                  +30 mil cursos • Cupom: alexfernandess
+                </span>
+              </a>
+
+              <!-- Grade 2x2 Paginada (4 cursos visíveis com links verificados, troca apenas manual) -->
+              <div id="granHeroMiniGrid" class="grid grid-cols-2 gap-1.5 text-[10px]">
+                <a href="https://mais.app/H3p9F9" target="_blank" rel="noopener noreferrer"
+                  class="block rounded-xl bg-[#0F172A]/65 hover:bg-[#0F172A] border border-white/10 hover:border-[#EAB308]/55 p-2 space-y-0.5 transition">
+                  <span class="block font-black text-white leading-tight truncate">SES-DF</span>
+                  <span class="block text-[#10B981] font-bold truncate">Especialista Saúde</span>
+                </a>
+                <a href="https://mais.app/KzPjCk" target="_blank" rel="noopener noreferrer"
+                  class="block rounded-xl bg-[#0F172A]/65 hover:bg-[#0F172A] border border-white/10 hover:border-[#EAB308]/55 p-2 space-y-0.5 transition">
+                  <span class="block font-black text-white leading-tight truncate">INSS</span>
+                  <span class="block text-[#10B981] font-bold truncate">Link verificado</span>
+                </a>
+                <a href="https://mais.app/buHteC" target="_blank" rel="noopener noreferrer"
+                  class="block rounded-xl bg-[#0F172A]/65 hover:bg-[#0F172A] border border-white/10 hover:border-[#EAB308]/55 p-2 space-y-0.5 transition">
+                  <span class="block font-black text-white leading-tight truncate">PRF</span>
+                  <span class="block text-[#10B981] font-bold truncate">Polícia Rodoviária</span>
+                </a>
+                <a href="https://mais.app/zvwW0K" target="_blank" rel="noopener noreferrer"
+                  class="block rounded-xl bg-[#0F172A]/65 hover:bg-[#0F172A] border border-white/10 hover:border-[#EAB308]/55 p-2 space-y-0.5 transition">
+                  <span class="block font-black text-white leading-tight truncate">OAB</span>
+                  <span class="block text-[#10B981] font-bold truncate">Exame de Ordem</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="mt-auto pt-3 space-y-2">
               <button id="btnGranHeroPedirCursoZap" type="button"
-                class="btn-acao-verde-suave w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
+                class="w-full inline-flex items-center justify-center gap-1.5 bg-[#10B981]/15 hover:bg-[#10B981]/25 text-emerald-300 hover:text-white border border-[#10B981]/50 font-extrabold text-xs py-2 px-3 rounded-xl transition">
                 <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
                 <span>Pedir meu curso no WhatsApp</span>
               </button>
               <a href="#educacao-concursos"
                 class="block text-center text-[11px] font-bold text-[#EAB308] hover:underline">
-                Ver Assinatura Ilimitada e 18 cursos ↓
+                Ver Assinatura Ilimitada e cursos ↓
               </a>
             </div>
           </div>
@@ -972,13 +991,13 @@
         </div>
       </div>
 
-      <!-- Atalho compacto mobile para Parceiros de Confiança (sem ocupar a primeira dobra de produtos) -->
+      <!-- Atalho compacto mobile para Parceiros & Serviços DF -->
       <a href="#destaqueOportunidadesDF"
         class="lg:hidden order-2 flex items-center justify-between gap-3 rounded-2xl bg-[#1E293B] border border-white/10 px-4 py-3 text-xs font-extrabold text-[#F8FAFC] shadow-md">
         <span class="flex items-center gap-2">
           <span class="px-2 py-0.5 rounded-full bg-[#EAB308]/20 text-[#EAB308] text-[10px] font-black uppercase">🛡️
             DF</span>
-          <span>Parceiros de Confiança &amp; Veículos Verificados</span>
+          <span>Oportunidades &amp; Serviços DF</span>
         </span>
         <span class="text-[#EAB308] shrink-0">Ver →</span>
       </a>
@@ -1037,174 +1056,6 @@
       </div>
     </section>
 
-    <!-- ================= SEGUNDA DOBRA: PRODUTOS & SERVIÇOS DE CONFIANÇA (DF) ================= -->
-    <section id="produtosServicosDF" class="scroll-mt-24 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div class="space-y-1">
-          <span
-            class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#10B981]/15 text-emerald-700 dark:text-emerald-300 border border-[#10B981]/35">
-            🛡️ Ecossistema Local • Brasília e Região
-          </span>
-          <h2 class="text-lg md:text-2xl font-black tracking-tight text-slate-900 dark:text-white">
-            Produtos &amp; Serviços de Confiança (DF)
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
-            Parceiros locais curados e atendimento direto no DF.
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3 text-xs font-extrabold">
-          <a href="#destaqueOportunidadesDF" class="text-emerald-700 dark:text-emerald-400 hover:underline">
-            Ver todos os detalhes →
-          </a>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <!-- 4 Slots em Bento Grid -->
-        <div class="lg:col-span-9 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          <!-- Slot 1: Veículo Disponível DF -->
-          <article
-            class="rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 text-white flex flex-col justify-between gap-3 shadow-lg transition">
-            <div class="flex gap-3 items-start">
-              <a href="anuncio.html?id=veiculo-onix-turbo-lt"
-                class="w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-[#0F172A] border border-white/10 block">
-                <img src="https://heartfelt-tartufo-bd8013.netlify.app/diagonal_dianteira_direita.jpg"
-                  alt="Chevrolet Onix 2023 1.0 Turbo LT Automático" loading="lazy"
-                  class="w-full h-full object-cover hover:scale-105 transition" />
-              </a>
-              <div class="min-w-0 space-y-1">
-                <span
-                  class="inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#EAB308] text-slate-950">
-                  🚗 VEÍCULO DISPONÍVEL DF
-                </span>
-                <h3 class="text-sm font-black leading-snug text-white">Chevrolet Onix 2023 Turbo LT</h3>
-                <p class="text-[11px] text-slate-300 leading-snug">Automático • Única Dona • 52.584 km • IPVA 2026 Pago</p>
-                <p class="text-sm font-black text-[#EAB308]">R$ 69.900,00</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <a href="anuncio.html?id=veiculo-onix-turbo-lt"
-                class="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition">
-                Ver fotos
-              </a>
-              <button type="button"
-                onclick="abrirWhatsAppCodificado('NTU2MTgxMjAxMDU5', 'Olá! Vi o Chevrolet Onix 2023 no portal alletechstore.com.br e tenho interesse.')"
-                class="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
-                📲 WhatsApp
-              </button>
-            </div>
-          </article>
-
-          <!-- Slot 2: Bike Houston Aro 16 -->
-          <article
-            class="rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 text-white flex flex-col justify-between gap-3 shadow-lg transition">
-            <div class="flex gap-3 items-start">
-              <a href="anuncio.html?id=bike-infantil-houston-aro-16-azul"
-                class="w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-[#0F172A] border border-white/10 block">
-                <img src="assets/anuncios/bike-houston-aro16/01-em-uso.webp"
-                  alt="Bicicleta Infantil Houston Aro 16" loading="lazy"
-                  class="w-full h-full object-cover object-top hover:scale-105 transition" />
-              </a>
-              <div class="min-w-0 space-y-1">
-                <span
-                  class="inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#EAB308] text-slate-950">
-                  🚲 PRONTA ENTREGA DF
-                </span>
-                <h3 class="text-sm font-black leading-snug text-white">Bike Houston Aro 16 Azul</h3>
-                <p class="text-[11px] text-slate-300 leading-snug">Rodas Aero • V-Brake • Ideal 4 a 6 anos • Com vídeo</p>
-                <p class="text-sm font-black text-[#EAB308]">R$ 349,00</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2">
-              <a href="anuncio.html?id=bike-infantil-houston-aro-16-azul"
-                class="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-[11px] font-bold transition">
-                Ver vídeo
-              </a>
-              <button type="button"
-                onclick="abrirContatoAlleSeguro('Olá, Alle! Vi a Bike Houston Aro 16 (pronta entrega DF) no portal alletechstore.com.br e tenho interesse.')"
-                class="inline-flex items-center justify-center gap-1 py-2 px-2.5 rounded-xl bg-[#10B981] hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
-                📲 WhatsApp
-              </button>
-            </div>
-          </article>
-
-          <!-- Slot 3: Capital das Chaves 24h -->
-          <article
-            class="rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 text-white flex flex-col justify-between gap-3 shadow-lg transition">
-            <div class="flex gap-3 items-start">
-              <div class="w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-[#0F172A] border border-white/10">
-                <img src="assets/parceiros/capital-das-chaves-card.jpg"
-                  alt="Capital das Chaves 24h — Chaveiro DF" loading="lazy"
-                  class="w-full h-full object-cover" />
-              </div>
-              <div class="min-w-0 space-y-1">
-                <span
-                  class="inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#10B981]/20 text-emerald-300 border border-[#10B981]/35">
-                  🔑 CHAVEIRO DF
-                </span>
-                <h3 class="text-sm font-black leading-snug text-white">Capital das Chaves 24h</h3>
-                <p class="text-[11px] text-slate-300 leading-snug">Chaveiro automotivo e residencial confiável em Brasília, DF e Entorno.</p>
-              </div>
-            </div>
-            <button type="button"
-              onclick="abrirWhatsAppCodificado('NTU2MTk2MjM2MTcx', 'Olá! Vim pelo portal alletechstore.com.br e gostaria de um orçamento de chaveiro.')"
-              class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#10B981] hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
-              📲 Falar no WhatsApp
-            </button>
-          </article>
-
-          <!-- Slot 4: MH Lan House (MH InfoStore) -->
-          <article
-            class="rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 text-white flex flex-col justify-between gap-3 shadow-lg transition">
-            <div class="flex gap-3 items-start">
-              <div class="w-24 h-24 shrink-0 rounded-xl overflow-hidden bg-[#0F172A] border border-white/10">
-                <img src="assets/parceiros/mh-infostore-card.jpg"
-                  alt="MH Lan House & InfoStore — Serviços Digitais DF" loading="lazy"
-                  class="w-full h-full object-cover" />
-              </div>
-              <div class="min-w-0 space-y-1">
-                <span
-                  class="inline-block text-[9px] font-black uppercase tracking-wider px-2 py-0.5 rounded bg-[#10B981]/20 text-emerald-300 border border-[#10B981]/35">
-                  💻 SERVIÇOS DIGITAIS DF
-                </span>
-                <h3 class="text-sm font-black leading-snug text-white">MH Lan House (MH InfoStore)</h3>
-                <p class="text-[11px] text-slate-300 leading-snug">Serviços digitais, impressões, cópias, 2ª via e manutenção de notebooks.</p>
-              </div>
-            </div>
-            <button type="button"
-              onclick="abrirWhatsAppCodificado('NTU2MTk4MjE3MjgwOA==', 'Olá Edgar! Vim pelo portal alletechstore.com.br (cupom ALLESTORE) e preciso de atendimento na MH Lan House / InfoStore.')"
-              class="w-full inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl bg-[#10B981] hover:bg-emerald-500 text-white text-[11px] font-extrabold transition">
-              📲 Falar no WhatsApp
-            </button>
-          </article>
-        </div>
-
-        <!-- Card Lateral: Anuncie Aqui -->
-        <aside
-          class="lg:col-span-3 rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A] border-2 border-dashed border-[#EAB308]/55 p-5 text-white flex flex-col justify-between gap-4 shadow-xl text-center">
-          <div class="space-y-2.5">
-            <div
-              class="w-12 h-12 mx-auto rounded-2xl bg-[#EAB308]/15 border border-[#EAB308]/35 text-[#EAB308] flex items-center justify-center text-2xl">
-              🤝
-            </div>
-            <span
-              class="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EAB308] text-slate-950">
-              PARCEIROS &amp; CORRETORES
-            </span>
-            <h3 class="text-base font-black text-white leading-snug">Anuncie Aqui</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Divulgue seu veículo, imóvel, produto ou serviço local no DF para nossa rede verificada de clientes.
-            </p>
-          </div>
-          <button type="button"
-            onclick="abrirContatoAlleSeguro('Olá, Alle! Quero anunciar meu produto, veículo ou serviço na seção Produtos & Serviços de Confiança (DF) do portal alletechstore.com.br.')"
-            class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-3 px-4 rounded-xl transition shadow-lg">
-            📲 Quero Anunciar no DF
-          </button>
-        </aside>
-      </div>
-    </section>
-
     <section id="vitrine" class="space-y-5 scroll-mt-24">
       <div id="filtroAtivoBar"
         class="hidden rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-amber-500/35 px-4 py-3 flex items-center justify-between gap-3 flex-wrap shadow-sm">
@@ -1253,20 +1104,39 @@
         </div>
 
         <!-- Cabeçalho da Seção -->
-        <div class="relative z-10 space-y-2 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <span
-              class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
-              🎓 GRAN CURSOS ONLINE • ALGORITMO DA APROVAÇÃO
-            </span>
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span
+                class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#10B981]/20 text-emerald-300 border border-[#10B981]/40">
+                🟢 NO AR • LINKS VERIFICADOS
+              </span>
+              <span
+                class="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-3 py-1 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">
+                🎓 GRAN CURSOS ONLINE • ALGORITMO DA APROVAÇÃO
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white">
+              Educação &amp; Concursos (Gran Cursos)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Preparação focada em Brasília/DF e nos principais concursos nacionais com links verificados e condições
+              especiais curadas pelo projeto <strong class="text-[#EAB308]">Algoritmo da Aprovação</strong>.
+            </p>
           </div>
-          <h2 class="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white">
-            Educação &amp; Concursos (Gran Cursos)
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Preparação focada em Brasília/DF e nos principais concursos nacionais com links verificados e condições
-            especiais curadas pelo projeto <strong class="text-[#EAB308]">Algoritmo da Aprovação</strong>.
-          </p>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button type="button" onclick="copiarCupomGran(this)"
+              class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-[#EAB308]/15 hover:bg-[#EAB308]/25 text-[#EAB308] border border-[#EAB308]/45 transition">
+              🎟️ Cupom: <strong class="font-black">alexfernandess</strong>
+            </button>
+            <a href="https://mais.app/RkgjSs"
+              onclick="if (typeof registrarClique === 'function') registrarClique('gran_site_principal', 'ver_todos')"
+              target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 transition">
+              <span>Ver todos os cursos no Gran</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 shrink-0"></i>
+            </a>
+          </div>
         </div>
 
         <!-- 1. Hero Bento: Assinatura Ilimitada Gran Cursos -->
@@ -1300,8 +1170,8 @@
 
         <!-- Aviso discreto no rodapé da seção -->
         <p class="relative z-10 text-[11px] text-center text-slate-400 pt-1">
-          Curadoria educacional ligada ao projeto Algoritmo da Aprovação. Valores e condições sujeitos a alteração pelo
-          Gran Cursos Online.
+          Curadoria educacional ligada ao projeto Algoritmo da Aprovação. Valores e condições sujeitos a alteração sem
+          aviso prévio pelo Gran Cursos Online.
         </p>
       </div>
     </section>

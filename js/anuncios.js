@@ -77,26 +77,45 @@ let heroAnuncioTimer = null;
 let heroAnuncioPausado = false;
 let heroAnuncioPausadoManual = false;
 
+function obterSlidesAbaAtivaHero() {
+  const tipoAlvo = abaHeroRedeAmigos === "parceiros" ? "parceiro" : "anuncio";
+  return heroSlidesUnificados.filter(s => s.tipo === tipoAlvo);
+}
+
 function renderizarControlesTopoHero() {
   const navEl = document.getElementById("heroOportunidadesNav");
   if (!navEl) return;
-  const total = heroSlidesUnificados.length;
+  const listaAba = obterSlidesAbaAtivaHero();
+  const total = listaAba.length;
   if (total <= 1) {
     navEl.innerHTML = "";
     return;
   }
+  const slideAtualObj = heroSlidesUnificados[heroSlideAtual];
+  let idxNaAba = listaAba.findIndex(s => slideAtualObj && s.tipo === slideAtualObj.tipo && s.dados.id === slideAtualObj.dados.id);
+  if (idxNaAba < 0) idxNaAba = 0;
+
   navEl.innerHTML = `
-    <button type="button" onclick="alternarSlideHeroUnificado(-1, true)" aria-label="Oportunidade anterior"
-      class="w-5 h-5 rounded-md bg-white/15 hover:bg-brand-yellow hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">‹</button>
-    <div class="flex items-center gap-1">
-      ${heroSlidesUnificados.map((_, idx) => `
-        <button type="button" onclick="irParaSlideHeroUnificado(${idx}, true)" aria-label="Ver oportunidade ${idx + 1}"
-          class="h-1.5 rounded-full transition-all ${idx === heroSlideAtual ? "w-3.5 bg-brand-yellow" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
+    <span class="text-[10px] font-bold text-slate-300 mr-1">${idxNaAba + 1}/${total}</span>
+    <button type="button" onclick="alternarSlideHeroUnificado(-1, true)" aria-label="Item anterior"
+      class="w-6 h-6 rounded-md bg-white/15 hover:bg-brand-yellow hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">‹</button>
+    <div class="flex items-center gap-1 px-0.5">
+      ${listaAba.map((_, idx) => `
+        <button type="button" onclick="irParaItemAbaAtivaHero(${idx})" aria-label="Ver item ${idx + 1}"
+          class="h-1.5 rounded-full transition-all ${idx === idxNaAba ? "w-3.5 bg-brand-yellow" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
       `).join("")}
     </div>
-    <button type="button" onclick="alternarSlideHeroUnificado(1, true)" aria-label="Próxima oportunidade"
-      class="w-5 h-5 rounded-md bg-white/15 hover:bg-brand-yellow hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">›</button>
+    <button type="button" onclick="alternarSlideHeroUnificado(1, true)" aria-label="Próximo item"
+      class="w-6 h-6 rounded-md bg-white/15 hover:bg-brand-yellow hover:text-slate-950 text-white flex items-center justify-center text-xs font-black transition">›</button>
   `;
+}
+
+function irParaItemAbaAtivaHero(idxNaAba) {
+  const listaAba = obterSlidesAbaAtivaHero();
+  if (listaAba.length === 0) return;
+  const alvo = listaAba[(idxNaAba + listaAba.length) % listaAba.length];
+  const idxGlobal = heroSlidesUnificados.findIndex(s => s.tipo === alvo.tipo && s.dados.id === alvo.dados.id);
+  if (idxGlobal >= 0) exibirSlideHeroUnificado(idxGlobal);
 }
 
 function exibirSlideHeroUnificado(idx) {
@@ -118,12 +137,16 @@ function exibirSlideHeroUnificado(idx) {
 }
 
 function alternarSlideHeroUnificado(delta, interacaoManual = false) {
-  if (heroSlidesUnificados.length <= 1) return;
+  const listaAba = obterSlidesAbaAtivaHero();
+  if (listaAba.length <= 1) return;
   if (interacaoManual) {
     heroAnuncioPausadoManual = true;
     clearInterval(heroAnuncioTimer);
   }
-  exibirSlideHeroUnificado(heroSlideAtual + delta);
+  const slideAtualObj = heroSlidesUnificados[heroSlideAtual];
+  let idxNaAba = listaAba.findIndex(s => slideAtualObj && s.tipo === slideAtualObj.tipo && s.dados.id === slideAtualObj.dados.id);
+  if (idxNaAba < 0) idxNaAba = 0;
+  irParaItemAbaAtivaHero(idxNaAba + delta);
 }
 
 function irParaSlideHeroUnificado(idx, interacaoManual = false) {
@@ -195,71 +218,46 @@ function renderizarHeroParceiro(parceiro) {
 
   if (parceiro.layoutUnificado) {
     const servicosCapsulas = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
-      .slice(0, 3)
-      .map(d => `
-        <div class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1.5 rounded-full bg-white/[0.07] border border-white/15 text-emerald-50/95 leading-snug">
-          <span class="text-emerald-400 font-black">✓</span>
-          <span>${escaparTextoAnuncio(d)}</span>
-        </div>
-      `)
+      .slice(0, 2)
+      .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-200 truncate max-w-full">✓ ${escaparTextoAnuncio(d)}</span>`)
       .join("");
+    const detalheParceiroUrl = `anuncio.html?parceiro=${encodeURIComponent(parceiro.id)}`;
 
     heroEl.innerHTML = `
-      <div class="animate-fade-up rounded-2xl bg-gradient-to-b from-[#2B3B36]/95 to-[#23302C]/95 border border-white/12 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_10px_24px_rgba(0,0,0,0.22)] p-4 sm:p-5 space-y-4">
-        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider">
-          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-          <span>${escaparTextoAnuncio(parceiro.seloTopo || "PARCEIRO VERIFICADO • ALLESTORE")}</span>
+      <div class="bento-fade-suave flex flex-col justify-between gap-2.5 flex-1">
+        <div class="space-y-2">
+          <a href="${detalheParceiroUrl}" class="block relative rounded-xl overflow-hidden h-32 bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 border border-white/15 flex flex-col items-center justify-center gap-1 p-3 text-center group">
+            <div class="w-10 h-10 rounded-xl bg-emerald-400/20 border border-emerald-400/40 flex items-center justify-center">
+              <i data-lucide="laptop" class="w-5 h-5 text-emerald-300"></i>
+            </div>
+            <span class="text-xs font-black uppercase tracking-wide text-white">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</span>
+            <span class="text-[10px] font-semibold text-emerald-200/90 line-clamp-1">${escaparTextoAnuncio(parceiro.servico)}</span>
+          </a>
+
+          <div class="space-y-1">
+            <h3 class="text-sm font-black tracking-tight text-white leading-tight line-clamp-1">${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}</h3>
+            <p class="text-[11px] font-bold text-[#EAB308] line-clamp-1">${escaparTextoAnuncio(parceiro.servico)}</p>
+          </div>
+
+          ${servicosCapsulas ? `<div class="flex flex-wrap gap-1">${servicosCapsulas}</div>` : ""}
         </div>
 
-        <div class="flex items-start gap-3.5">
-          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-400/25 to-emerald-600/10 border border-emerald-400/40 shadow-[0_0_20px_rgba(16,185,129,0.22)] flex items-center justify-center shrink-0">
-            <i data-lucide="laptop" class="w-6 h-6 text-emerald-300"></i>
-          </div>
-          <div class="min-w-0 space-y-1">
-            <h2 class="text-lg sm:text-xl font-black tracking-wide uppercase text-white leading-tight">
-              ${escaparTextoAnuncio(parceiro.marcaBanner || parceiro.nome)}
-            </h2>
-            <p class="text-xs font-bold text-amber-300 leading-snug">
-              ${escaparTextoAnuncio(parceiro.servico)}
-            </p>
-            ${parceiro.credencial ? `
-              <p class="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-100/80 pt-0.5 leading-snug">
-                <span>${escaparTextoAnuncio(parceiro.credencial)}</span>
-              </p>
-            ` : ""}
-          </div>
+        <div class="grid grid-cols-2 gap-1.5 pt-1 mt-auto">
+          <a href="${detalheParceiroUrl}"
+            class="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
+            Ver Detalhes
+          </a>
+          ${parceiro.whatsappBase64 ? `
+            <button type="button"
+              data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
+              data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
+              data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
+              data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
+              class="btn-wa-parceiro inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
+              <span>Tenho Interesse</span>
+            </button>
+          ` : ""}
         </div>
-
-        <p class="text-xs text-emerald-50/90 leading-relaxed">
-          ${escaparTextoAnuncio(parceiro.descricao)}
-        </p>
-
-        ${servicosCapsulas ? `
-          <div class="flex flex-col items-start gap-2">
-            ${servicosCapsulas}
-          </div>
-        ` : ""}
-
-        ${parceiro.badgeCupom ? `
-          <button type="button"
-            data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-            class="btn-copiar-cupom-hero inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1.5 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-300/45 text-amber-300 transition">
-            <span>🎟️</span>
-            <span>${escaparTextoAnuncio(parceiro.badgeCupom)}</span>
-          </button>
-        ` : ""}
-
-        ${parceiro.whatsappBase64 ? `
-          <button type="button"
-            data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
-            data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
-            data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-            data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
-            class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-[#059669] text-slate-950 font-black text-xs sm:text-sm py-3 px-4 rounded-xl transition shadow-lg shadow-emerald-500/20">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>${escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp")}</span>
-          </button>
-        ` : ""}
       </div>
     `;
 
@@ -280,6 +278,7 @@ function renderizarHeroParceiro(parceiro) {
   const temCupom = Boolean(parceiro.cupom);
   const fotoFitCard = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
   const destaquesCardHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+    .slice(0, 3)
     .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">✓ ${escaparTextoAnuncio(d)}</span>`)
     .join("");
   const labelBtnWaCard = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
@@ -317,57 +316,39 @@ function renderizarHeroParceiro(parceiro) {
   const gridExtrasHero = (temInstagram && temCupom) ? "grid-cols-2" : "grid-cols-1";
 
   const destaquesHeroCurtoHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques.slice(0, 2) : [])
-    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-200">✓ ${escaparTextoAnuncio(d)}</span>`)
+    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/10 border border-white/15 text-slate-200 truncate max-w-full">✓ ${escaparTextoAnuncio(d)}</span>`)
     .join("");
   const detalheParceiroUrl = `anuncio.html?parceiro=${encodeURIComponent(parceiro.id)}`;
-  const heroMediaHeight = parceiro.fotoFit ? "h-52 bg-black" : "h-48 bg-slate-900/60";
+  const heroMediaHeight = "h-32 bg-slate-900/60";
   heroEl.innerHTML = `
-    <div class="space-y-2.5 animate-fade-up">
-      <a href="${detalheParceiroUrl}" class="block relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</a>
+    <div class="bento-fade-suave flex flex-col justify-between gap-2.5 flex-1">
+      <div class="space-y-2">
+        <a href="${detalheParceiroUrl}" class="block relative rounded-xl overflow-hidden ${heroMediaHeight} border border-white/15 group">${mediaInner}</a>
 
-      <div class="space-y-1.5">
-        <div>
-          <h2 class="text-base font-black tracking-tight text-[#F8FAFC] leading-tight line-clamp-1">
+        <div class="space-y-1">
+          <h3 class="text-sm font-black tracking-tight text-[#F8FAFC] leading-tight line-clamp-1">
             ${escaparTextoAnuncio(parceiro.nome)}
-          </h2>
-          <p class="text-xs font-bold text-[#EAB308] line-clamp-1">${escaparTextoAnuncio(parceiro.servico)}</p>
+          </h3>
+          <p class="text-[11px] font-bold text-[#EAB308] line-clamp-1">${escaparTextoAnuncio(parceiro.servico)}</p>
         </div>
 
-        ${destaquesHeroCurtoHtml ? `<div class="flex flex-wrap gap-1.5">${destaquesHeroCurtoHtml}</div>` : ""}
+        ${destaquesHeroCurtoHtml ? `<div class="flex flex-wrap gap-1">${destaquesHeroCurtoHtml}</div>` : ""}
       </div>
 
-      <div class="pt-1">
+      <div class="grid grid-cols-2 gap-1.5 pt-1 mt-auto">
+        <a href="${detalheParceiroUrl}"
+          class="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
+          Ver Detalhes
+        </a>
         ${parceiro.whatsappBase64 ? `
           <button type="button"
             data-parceiro-wa-b64="${escaparTextoAnuncio(parceiro.whatsappBase64)}"
             data-parceiro-nome="${escaparTextoAnuncio(parceiro.nome)}"
             data-parceiro-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
             data-parceiro-msg="${encodeURIComponent(parceiro.whatsappMensagem || "")}"
-            class="btn-wa-parceiro w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
-            <i data-lucide="message-circle" class="w-4 h-4"></i>
-            <span>${labelBtnWaHero}</span>
+            class="btn-wa-parceiro inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
+            <span>Tenho Interesse</span>
           </button>
-        ` : ""}
-        ${(temInstagram || temCupom) ? `
-          <div class="grid ${gridExtrasHero} gap-2 mt-2">
-            ${temInstagram ? `
-              <a href="${instaSeguro}"
-                onclick="if (typeof registrarClique === 'function') registrarClique('hero_parceiro_instagram', '${escaparTextoAnuncio(parceiro.id)}')"
-                target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-[#F8FAFC] border border-white/15 font-extrabold text-xs py-2 px-3 rounded-xl transition">
-                <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
-                <span>Instagram</span>
-              </a>
-            ` : ""}
-            ${temCupom ? `
-              <button type="button"
-                data-copiar-cupom="${escaparTextoAnuncio(parceiro.cupom || "")}"
-                class="btn-copiar-cupom-hero inline-flex items-center justify-center gap-1.5 bg-white/10 hover:bg-white/20 text-[#EAB308] border border-white/15 font-extrabold text-xs py-2 px-3 rounded-xl transition">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                <span>Cupom ${escaparTextoAnuncio(parceiro.cupom)}</span>
-              </button>
-            ` : ""}
-          </div>
         ` : ""}
       </div>
     </div>
@@ -396,14 +377,15 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
   const buscarAnuncio = (id) => heroAnunciosLista.find(a => a.id === id);
   const buscarParceiro = (id) => parceirosAtivos.find(p => p.id === id);
 
-  // Ordem estratégica exata (6 slides sem duplicidade):
-  // 1) Veículo (Onix 2023) | 2) Seguro (Evogard) | 3) Capital das Chaves | 4) Bike Infantil | 5) MH InfoStore | 6) Kelvis Lima
+  // Ordem estratégica por aba:
+  // Veículos & Bens: Onix 2023 | Bike Infantil Houston Aro 16
+  // Parceiros: Capital das Chaves 24h | MH Lan House / InfoStore | Evogard Proteção Veicular | Kelvis Lima
   const slidesPrioritarios = [
     { tipo: "anuncio", dados: buscarAnuncio("veiculo-onix-turbo-lt") },
-    { tipo: "parceiro", dados: buscarParceiro("gustavo-veloso-evogard-protecao-veicular") },
-    { tipo: "parceiro", dados: buscarParceiro("capital-das-chaves-chaveiro-df") },
     { tipo: "anuncio", dados: buscarAnuncio("bike-infantil-houston-aro-16-azul") },
+    { tipo: "parceiro", dados: buscarParceiro("capital-das-chaves-chaveiro-df") },
     { tipo: "parceiro", dados: buscarParceiro("mh-infostore") },
+    { tipo: "parceiro", dados: buscarParceiro("gustavo-veloso-evogard-protecao-veicular") },
     { tipo: "parceiro", dados: buscarParceiro("kelvis-lima-consultoria-fitness") }
   ].filter(s => Boolean(s.dados));
 
@@ -461,11 +443,7 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
         }
       }, { passive: true });
     }
-
-    heroAnuncioTimer = setInterval(() => {
-      if (heroAnuncioPausado || heroAnuncioPausadoManual || heroSlidesUnificados.length <= 1) return;
-      exibirSlideHeroUnificado(heroSlideAtual + 1);
-    }, 7000);
+    // Autoplay desativado: troca apenas por interação manual do usuário (abas, setas ou swipe)
   }
 }
 
@@ -503,91 +481,59 @@ function renderizarHeroRedeAmigos(item) {
   const fotoPosicao = escaparTextoAnuncio(item.foto_posicao || "");
   const midiaHeroHtml = temVideoDestaque
     ? `<video autoplay muted loop playsinline preload="metadata" poster="${videoHeroPoster}"
-          class="w-full h-40 sm:h-44 object-cover ${fotoPosicao} bg-black">
+          class="w-full h-32 object-cover ${fotoPosicao} bg-black">
           <source src="${videoHeroUrl}" type="video/mp4" />
         </video>
-        <span class="absolute bottom-2 right-2 z-10 text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
+        <span class="absolute bottom-1.5 right-1.5 z-10 text-[9.5px] font-extrabold px-2 py-0.5 rounded-full bg-slate-950/80 text-brand-yellow backdrop-blur">
           🎬 Vídeo
         </span>`
     : `<img src="${imgCapa}" alt="${escaparTextoAnuncio(item.titulo)}"
-          class="w-full h-40 sm:h-44 object-cover ${fotoPosicao} group-hover:scale-105 transition duration-500" />`;
+          class="w-full h-32 object-cover ${fotoPosicao} group-hover:scale-105 transition duration-500" />`;
   const detalheUrl = `anuncio.html?id=${encodeURIComponent(item.id)}`;
   const chipsHtml = (Array.isArray(item.destaques) ? item.destaques : [])
-    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/15 border border-white/20 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
+    .slice(0, 2)
+    .map(d => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-white/12 border border-white/15 text-emerald-50">${escaparTextoAnuncio(d)}</span>`)
     .join("");
-  const totalHero = heroAnunciosLista.length;
-  const controlesRotacaoHtml = totalHero > 1 ? `
-      <div class="flex items-center justify-between gap-2 pt-1">
-        <div class="flex items-center gap-1.5">
-          ${heroAnunciosLista.map((_, i) => `
-            <button type="button" onclick="irParaHeroRedeAmigos(${i})" aria-label="Ver anúncio ${i + 1}"
-              class="h-1.5 rounded-full transition-all ${i === heroAnuncioIndice ? "w-5 bg-brand-yellow" : "w-1.5 bg-white/35 hover:bg-white/60"}"></button>
-          `).join("")}
-        </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-[10px] font-bold text-emerald-100/80">${heroAnuncioIndice + 1}/${totalHero}</span>
-          <button type="button" onclick="alternarHeroRedeAmigos(-1)" aria-label="Anúncio anterior"
-            class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
-            <i data-lucide="chevron-left" class="w-3.5 h-3.5"></i>
-          </button>
-          <button type="button" onclick="alternarHeroRedeAmigos(1)" aria-label="Próximo anúncio"
-            class="w-6 h-6 rounded-lg bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
-            <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-          </button>
-        </div>
-      </div>
-    ` : "";
 
   heroEl.innerHTML = `
-    <div class="space-y-3 animate-fade-up">
-      <a href="${detalheUrl}" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group">
-        ${item.badge_topo ? `
-          <span class="absolute top-2.5 left-2.5 z-10 text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-brand-yellow text-slate-950 shadow">
-            ${escaparTextoAnuncio(item.badge_topo)}
-          </span>
-        ` : ""}
-        ${midiaHeroHtml}
-      </a>
-
-      <div class="space-y-1.5">
-        <div>
-          <h2 class="text-lg font-black tracking-tight text-white leading-tight">
-            ${escaparTextoAnuncio(item.titulo)}
-          </h2>
-          ${item.subtitulo ? `<p class="text-xs font-semibold text-emerald-100/85">${escaparTextoAnuncio(item.subtitulo)}</p>` : ""}
-        </div>
-
-        <div class="flex items-baseline gap-2 flex-wrap">
-          ${item.preco_de ? `<span class="text-xs font-bold text-emerald-100/70 line-through">${escaparTextoAnuncio(item.preco_de)}</span>` : ""}
-          <p class="text-2xl font-black tracking-tight text-brand-yellow">
-            ${escaparTextoAnuncio(item.preco)}
-          </p>
-        </div>
-
-        ${chipsHtml ? `<div class="flex flex-wrap gap-1.5 pt-0.5">${chipsHtml}</div>` : ""}
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-2.5 pt-3">
-        <a href="${detalheUrl}"
-          class="inline-flex items-center justify-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
-          <i data-lucide="images" class="w-3.5 h-3.5"></i>
-          <span>Ver Galeria e Detalhes</span>
+    <div class="bento-fade-suave flex flex-col justify-between gap-2.5 flex-1">
+      <div class="space-y-2">
+        <a href="${detalheUrl}" class="block relative rounded-xl overflow-hidden bg-slate-900/60 border border-white/15 group">
+          ${item.badge_topo ? `
+            <span class="absolute top-2 left-2 z-10 text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-yellow text-slate-950 shadow">
+              ${escaparTextoAnuncio(item.badge_topo)}
+            </span>
+          ` : ""}
+          ${midiaHeroHtml}
         </a>
-        <div class="wa-btn-wrap" title="Atendimento direto com Alle Tech">
-          <button type="button"
-            data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
-            data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
-            class="btn-wa-codificado w-full inline-flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-md">
-            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-            <span>Tenho Interesse</span>
-          </button>
-          <span class="avatar-wa-selo" title="Atendimento direto com Alle Tech">
-            <img src="assets/geral/avatar-alle-tech-natal.jpg" alt="Avatar Alle Tech Natalino" loading="lazy" />
-          </span>
+
+        <div class="space-y-1">
+          <h3 class="text-sm font-black tracking-tight text-white leading-tight line-clamp-1">
+            ${escaparTextoAnuncio(item.titulo)}
+          </h3>
+          <div class="flex items-baseline gap-1.5 flex-wrap">
+            ${item.preco_de ? `<span class="text-[10px] font-bold text-slate-400 line-through">${escaparTextoAnuncio(item.preco_de)}</span>` : ""}
+            <p class="text-lg font-black tracking-tight text-[#EAB308] leading-none">
+              ${escaparTextoAnuncio(item.preco)}
+            </p>
+          </div>
         </div>
+
+        ${chipsHtml ? `<div class="flex flex-wrap gap-1">${chipsHtml}</div>` : ""}
       </div>
 
-      ${controlesRotacaoHtml}
+      <div class="grid grid-cols-2 gap-1.5 pt-1 mt-auto">
+        <a href="${detalheUrl}"
+          class="inline-flex items-center justify-center bg-transparent hover:bg-white/10 text-slate-200 hover:text-white border border-white/25 font-bold text-[11px] py-2 px-2 rounded-xl transition">
+          Ver Detalhes
+        </a>
+        <button type="button"
+          data-wa-b64="${escaparTextoAnuncio(item.whatsapp_b64)}"
+          data-wa-msg="${encodeURIComponent(item.whatsapp_mensagem || "")}"
+          class="btn-wa-codificado inline-flex items-center justify-center gap-1 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-[11px] py-2 px-2 rounded-xl transition shadow-sm">
+          <span>Tenho Interesse</span>
+        </button>
+      </div>
     </div>
   `;
 
@@ -1905,6 +1851,7 @@ function criarCardParceiro(parceiro) {
   const temCupom = Boolean(parceiro.cupom);
   const fotoFitCard = escaparTextoAnuncio(parceiro.fotoFit || `object-cover ${fotoPos}`);
   const destaquesCardHtml = (Array.isArray(parceiro.destaques) ? parceiro.destaques : [])
+    .slice(0, 3)
     .map(d => `<span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">✓ ${escaparTextoAnuncio(d)}</span>`)
     .join("");
   const labelBtnWaCard = escaparTextoAnuncio(parceiro.whatsappBtnLabel || "Falar no WhatsApp");
@@ -2051,7 +1998,7 @@ window.abrirSlideVerificadoDoBento = function (idx) {
   if (Array.isArray(heroSlidesUnificados) && heroSlidesUnificados.length > 0) {
     irParaSlideHeroUnificado(idx, true);
   }
-  const alvo = document.getElementById("produtosServicosDF") || document.getElementById("destaqueOportunidadesDF") || document.getElementById("rede-amigos");
+  const alvo = document.getElementById("oportunidadesServicosDF") || document.getElementById("destaqueOportunidadesDF") || document.getElementById("rede-amigos");
   if (alvo) {
     alvo.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }

@@ -1,9 +1,12 @@
 {
+  "cupom_afiliado": "alexfernandess",
+  "link_vitrine_oficial": "https://mais.app/iTKTMt",
+  "link_site_principal": "https://mais.app/RkgjSs",
   "assinatura_ilimitada": {
     "id": "assinatura-ilimitada-gran",
-    "status": "em_breve",
-    "link_afiliado": "https://mais.app/iYkCtL",
-    "badge": "CARRO-CHEFE • MAIS DESEJADA",
+    "status": "ativo",
+    "link_afiliado": "https://mais.app/fUzlTV",
+    "badge": "NO AR • CARRO-CHEFE • MAIS DESEJADA",
     "titulo": "Assinatura Ilimitada Gran Cursos",
     "subtitulo": "Acesso completo a milhares de cursos preparatórios, videoaulas, PDFs atualizados, banco de questões e atualização pós-edital em um só lugar.",
     "badges_internos": [
@@ -12,11 +15,110 @@
       "📱 Estude no PC ou celular"
     ]
   },
+  "assinaturas_extras": [
+    {
+      "id": "assinatura-pro-gran",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/UVf8vu",
+      "badge": "ALTO DESEMPENHO",
+      "titulo": "Assinatura Pro",
+      "subtitulo": "Recursos avançados de mentoria, trilhas estratégicas e foco total na aprovação."
+    },
+    {
+      "id": "assinatura-completa-12m-gran",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/S4CRri",
+      "badge": "PLANO ANUAL • 12 MESES",
+      "titulo": "Assinatura Completa (12 meses)",
+      "subtitulo": "1 ano de acesso completo ao ecossistema Gran Cursos Online com condições especiais."
+    }
+  ],
   "cursos": [
     {
+      "id": "ses-df-especialista-saude",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/H3p9F9",
+      "categoria": "Foco DF",
+      "badge": "LINK DIRETO • FOCO DF",
+      "titulo": "SES-DF – Especialista em Saúde",
+      "destaque_preco": "Preparação completa DF • Link verificado"
+    },
+    {
+      "id": "inss-tecnico",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/KzPjCk",
+      "categoria": "Nacionais",
+      "badge": "MAIS AGUARDADO",
+      "titulo": "INSS – Técnico do Seguro Social",
+      "destaque_preco": "Preparação completa • Link verificado"
+    },
+    {
+      "id": "prf-policia-rodoviaria-federal",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/buHteC",
+      "categoria": "Policiais & Bancárias",
+      "badge": "CARREIRA POLICIAL",
+      "titulo": "PRF – Polícia Rodoviária Federal",
+      "destaque_preco": "Curso completo PRF • Link verificado"
+    },
+    {
+      "id": "oab-exame-de-ordem",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/zvwW0K",
+      "categoria": "Nacionais",
+      "badge": "EXAME DE ORDEM",
+      "titulo": "OAB – Exame de Ordem (1ª e 2ª Fase)",
+      "destaque_preco": "Preparação completa OAB • Link verificado"
+    },
+    {
+      "id": "receita-federal-fiscal",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/3bY5Iq",
+      "categoria": "Nacionais",
+      "badge": "ÁREA FISCAL",
+      "titulo": "RFB – Receita Federal do Brasil",
+      "destaque_preco": "Preparação de alto nível • Link verificado"
+    },
+    {
+      "id": "bacen-banco-central",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/W6TojA",
+      "categoria": "Policiais & Bancárias",
+      "badge": "BANCO CENTRAL • DF",
+      "titulo": "BACEN – Banco Central do Brasil",
+      "destaque_preco": "Carreira de Estado • Link verificado"
+    },
+    {
+      "id": "anpd-protecao-dados",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/5JhjXN",
+      "categoria": "Foco DF",
+      "badge": "SEDE EM BRASÍLIA",
+      "titulo": "ANPD – Autoridade Nacional de Proteção de Dados",
+      "destaque_preco": "Concurso federal DF • Link verificado"
+    },
+    {
+      "id": "trt-23-tribunal",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/WIZMhf",
+      "categoria": "Nacionais",
+      "badge": "TRIBUNAIS • TRT",
+      "titulo": "TRT-23 – Tribunal Regional do Trabalho",
+      "destaque_preco": "Técnico e Analista • Link verificado"
+    },
+    {
+      "id": "tj-sp-tribunal",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/IKHZGq",
+      "categoria": "Nacionais",
+      "badge": "TRIBUNAIS • JUSTIÇA",
+      "titulo": "TJ-SP – Tribunal de Justiça de São Paulo",
+      "destaque_preco": "Escrevente e carreira jurídica • Link verificado"
+    },
+    {
       "id": "pcdf-operacao",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Foco DF",
       "badge": "PORTA DE ENTRADA",
       "titulo": "Operação PCDF – Polícia Civil do DF",
@@ -24,8 +126,8 @@
     },
     {
       "id": "detran-df",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Foco DF",
       "badge": "ALTA PROCURA NO DF",
       "titulo": "DETRAN-DF – Departamento de Trânsito",
@@ -33,8 +135,8 @@
     },
     {
       "id": "cldf-consultor",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Foco DF",
       "badge": "CONCURSO-DESEJO DF",
       "titulo": "CLDF – Câmara Legislativa do DF",
@@ -42,8 +144,8 @@
     },
     {
       "id": "anvisa-modulos",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Foco DF",
       "badge": "SEDE EM BRASÍLIA",
       "titulo": "ANVISA – Agência Nacional de Vigilância Sanitária",
@@ -51,8 +153,8 @@
     },
     {
       "id": "cfa-df-administracao",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Foco DF",
       "badge": "FOCO DF • CONSELHO",
       "titulo": "CFA-DF – Conselho Federal de Administração",
@@ -60,53 +162,44 @@
     },
     {
       "id": "banco-do-brasil",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Policiais & Bancárias",
       "badge": "MAIS VENDIDO",
       "titulo": "Banco do Brasil (BB) – Escriturário / TI",
       "destaque_preco": "R$ 87,92 (12x R$ 7,33)"
     },
     {
-      "id": "inss-tecnico",
-      "status": "em_breve",
-      "link_afiliado": "",
-      "categoria": "Nacionais",
-      "badge": "MAIS AGUARDADO",
-      "titulo": "INSS – Técnico do Seguro Social",
-      "destaque_preco": "Preparação completa pré-edital"
-    },
-    {
-      "id": "policia-federal-prf",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "id": "policia-federal",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Policiais & Bancárias",
       "badge": "CARREIRA POLICIAL",
-      "titulo": "Polícia Federal (PF) & PRF",
+      "titulo": "Polícia Federal (PF) – Agente e Escrivão",
       "destaque_preco": "Combo e cursos específicos"
     },
     {
+      "id": "ebserh-saude",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
+      "categoria": "Nacionais",
+      "badge": "ÁREA DA SAÚDE",
+      "titulo": "EBSERH – Serviços Hospitalares",
+      "destaque_preco": "Preparação nacional • Vitrine AlleStore"
+    },
+    {
       "id": "tribunais-tre-trt-tjdft",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Nacionais",
       "badge": "TRIBUNAIS",
       "titulo": "Carreira de Tribunais (TRE, TRT e TJDFT)",
       "destaque_preco": "Técnico e Analista Judiciário"
     },
     {
-      "id": "receita-federal-fiscal",
-      "status": "em_breve",
-      "link_afiliado": "",
-      "categoria": "Nacionais",
-      "badge": "ÁREA FISCAL",
-      "titulo": "Receita Federal & Área Fiscal",
-      "destaque_preco": "Preparação de alto nível"
-    },
-    {
       "id": "pc-rj-policia-civil",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Policiais & Bancárias",
       "badge": "POLÍCIA CIVIL • RJ",
       "titulo": "PC-RJ – Polícia Civil do Estado do Rio de Janeiro",
@@ -114,8 +207,8 @@
     },
     {
       "id": "pc-rr-pr-policia-civil",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Policiais & Bancárias",
       "badge": "CARREIRA POLICIAL",
       "titulo": "PC-RR / PC-PR – Polícia Civil Estadual",
@@ -123,8 +216,8 @@
     },
     {
       "id": "cpcrc-pa-pericias",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Policiais & Bancárias",
       "badge": "PERÍCIA CRIMINAL",
       "titulo": "CPCRC-PA – Centro de Perícias Renato Chaves",
@@ -132,8 +225,8 @@
     },
     {
       "id": "tre-ms-eleitoral",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Nacionais",
       "badge": "TRIBUNAIS • ELEITORAL",
       "titulo": "TRE-MS – Tribunal Regional Eleitoral",
@@ -141,8 +234,8 @@
     },
     {
       "id": "emserh-saude",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Nacionais",
       "badge": "ÁREA DA SAÚDE",
       "titulo": "EMSERH – Serviços Hospitalares",
@@ -150,8 +243,8 @@
     },
     {
       "id": "ses-am-saude",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Nacionais",
       "badge": "EDITAL IMINENTE • SAÚDE",
       "titulo": "SES-AM – Secretaria de Saúde do Amazonas",
@@ -159,8 +252,8 @@
     },
     {
       "id": "susam-saude",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Nacionais",
       "badge": "ÁREA DA SAÚDE",
       "titulo": "SUSAM – Secretaria de Estado de Saúde",
@@ -168,8 +261,8 @@
     },
     {
       "id": "camara-aripuana-mt",
-      "status": "em_breve",
-      "link_afiliado": "",
+      "status": "ativo",
+      "link_afiliado": "https://mais.app/iTKTMt",
       "categoria": "Nacionais",
       "badge": "LEGISLATIVO MUNICIPAL",
       "titulo": "Câmara Municipal de Aripuanã – MT",

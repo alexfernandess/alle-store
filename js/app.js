@@ -708,222 +708,77 @@ function extrairBadgeDescontoAmazon(p) {
     return "Oferta";
 }
 
-// Estado do carrossel paginado de "Destaques do Dia" (grade 2x2)
-let bentoPaginas = [];
-let bentoPaginaAtual = 0;
-let bentoTimer = null;
-let bentoPausadoHover = false;
-let bentoPausadoManual = false;
+// Seleção dinâmica de 4 produtos para o card "Pra você" — muda SOMENTE ao recarregar a página
+const PRA_VOCE_STORAGE_KEY = "alle_pravoce_ultimos_ids";
 
-function montarPaginasDestaques(produtos) {
+function embaralharLista(lista) {
+    const copia = [...lista];
+    for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+    }
+    return copia;
+}
+
+function selecionarProdutosPraVoceNaCarga(produtos) {
     if (!Array.isArray(produtos) || produtos.length === 0) return [];
-    const usados = new Set();
-    const paginas = [];
-    // 3 produtos por página + 1 slot reservado (4ª posição) para Anúncios & Parceiros Verificados
-    const ITENS_POR_PAGINA = 3;
-
-    const pegarGrupo = (filtroFn, titulo) => {
-        const elegiveis = produtos.filter(p => !usados.has(p.id) && filtroFn(p));
-        while (elegiveis.length > 0) {
-            const bloco = elegiveis.splice(0, ITENS_POR_PAGINA);
-            bloco.forEach(p => usados.add(p.id));
-            paginas.push({ titulo, itens: bloco });
+    let ultimosIds = [];
+    try {
+        const salvo = sessionStorage.getItem(PRA_VOCE_STORAGE_KEY);
+        if (salvo) {
+            const parsed = JSON.parse(salvo);
+            if (Array.isArray(parsed)) ultimosIds = parsed;
         }
-    };
-
-    // Página(s) 1: Achados até R$ 100
-    pegarGrupo(p => {
-        const pr = extrairPrecoNumerico(p);
-        return pr !== null && pr <= 100;
-    }, "Achados até R$ 100");
-
-    // Página(s) 2: Smartphones & Tech
-    pegarGrupo(p => p.categoria === "mobile" || p.categoria === "setup", "Smartphones & Tech");
-
-    // Página(s) 3+: Natal, Casa & Mais Oportunidades (garante que 100% dos itens apareçam)
-    pegarGrupo(() => true, "Natal & Casa");
-
-    // Completa eventual página com menos de 3 produtos para manter a grade 2x2 (3 produtos + 1 Verificado) sempre simétrica
-    if (produtos.length >= ITENS_POR_PAGINA) {
-        paginas.forEach(pag => {
-            if (pag.itens.length < ITENS_POR_PAGINA) {
-                const idsPag = new Set(pag.itens.map(p => p.id));
-                for (const p of produtos) {
-                    if (pag.itens.length >= ITENS_POR_PAGINA) break;
-                    if (!idsPag.has(p.id)) {
-                        pag.itens.push(p);
-                        idsPag.add(p.id);
-                    }
-                }
-            }
-        });
+    } catch (_) {
+        ultimosIds = [];
     }
 
-    return paginas;
-}
+    const ultimosSet = new Set(ultimosIds);
+    const novos = embaralharLista(produtos.filter(p => !ultimosSet.has(p.id)));
+    const anteriores = embaralharLista(produtos.filter(p => ultimosSet.has(p.id)));
+    const selecionados = [...novos, ...anteriores].slice(0, 4);
 
-function renderizarSlotReservadoVerificado(paginaIdx) {
-    const slides = typeof window.obterSlidesVerificadosAlle === "function"
-        ? window.obterSlidesVerificadosAlle()
-        : [];
-
-    if (!Array.isArray(slides) || slides.length === 0) {
-        return `
-      <a href="#destaqueOportunidadesDF"
-         class="group w-full rounded-xl bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-[#EAB308]/60 hover:border-[#EAB308] p-2 flex flex-col justify-between gap-1.5 transition cursor-pointer text-left">
-        <div>
-          <div class="relative w-full h-16 rounded-lg bg-[#0F172A]/80 border border-[#EAB308]/30 flex flex-col items-center justify-center text-[#EAB308]">
-            <span class="text-xl leading-none">🛡️</span>
-            <span class="text-[8.5px] font-black uppercase tracking-wider mt-0.5">Verificados DF</span>
-          </div>
-          <div class="mt-1.5 space-y-1 text-left">
-            <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-[#EAB308] text-slate-950 leading-none">⭐ ESPAÇO VERIFICADO</span>
-            <span class="block text-[10px] font-bold leading-snug line-clamp-2 text-white">Anúncios & Parceiros de Confiança</span>
-          </div>
-        </div>
-        <span class="w-full inline-flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg bg-[#EAB308] group-hover:bg-amber-400 text-slate-950 text-[9.5px] font-black transition">
-          <span>Conhecer →</span>
-        </span>
-      </a>
-    `;
+    try {
+        sessionStorage.setItem(PRA_VOCE_STORAGE_KEY, JSON.stringify(selecionados.map(p => p.id)));
+    } catch (_) {
+        // Ignora indisponibilidade de sessionStorage
     }
-
-    const slideIdx = paginaIdx % slides.length;
-    const slide = slides[slideIdx];
-    const d = slide.dados || {};
-    const isAnuncio = slide.tipo === "anuncio";
-
-    const imgBruta = isAnuncio ? d.imagem_capa : d.foto;
-    const imgSegura = imgBruta ? sanitizarUrl(imgBruta, "") : "";
-    const posFoto = isAnuncio ? (d.foto_posicao || "object-center") : (d.fotoPosicao || "object-center");
-    const icone = d.iconeBanner || (isAnuncio ? "🛡️" : "🤝");
-
-    const badgeTipo = isAnuncio ? "🛡️ ANÚNCIO" : "⭐ PARCEIRO";
-    const destaqueCurto = isAnuncio
-        ? (d.preco || "Verificado DF")
-        : (d.cupom ? `Cupom ${d.cupom}` : (d.categoria || "DF e Entorno"));
-    const tituloCard = isAnuncio
-        ? (d.titulo || "Oportunidade Verificada")
-        : (d.marcaBanner || d.nome || "Parceiro Verificado");
-    const ctaTexto = isAnuncio ? "Ver anúncio →" : "Ver parceiro →";
-
-    return `
-      <div role="button" tabindex="0"
-         onclick="if(typeof window.abrirSlideVerificadoDoBento==='function'){window.abrirSlideVerificadoDoBento(${slideIdx});}else{const el=document.getElementById('destaqueOportunidadesDF');if(el)el.scrollIntoView({behavior:'smooth'});}"
-         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();if(typeof window.abrirSlideVerificadoDoBento==='function'){window.abrirSlideVerificadoDoBento(${slideIdx});}}"
-         class="group w-full rounded-xl bg-gradient-to-br from-[#0F172A] to-[#1E293B] border border-[#EAB308]/65 hover:border-[#EAB308] p-2 flex flex-col justify-between gap-1.5 transition cursor-pointer text-left shadow-sm">
-        <div>
-          <div class="relative w-full h-16 rounded-lg overflow-hidden bg-slate-900 border border-white/10 flex items-center justify-center">
-            ${imgSegura
-                ? `<img src="${imgSegura}" alt="${escaparHtml(tituloCard)}" loading="lazy" class="w-full h-full object-cover ${escaparHtml(posFoto)} group-hover:scale-105 transition" />`
-                : `<div class="flex flex-col items-center justify-center text-[#EAB308]"><span class="text-xl leading-none">${escaparHtml(icone)}</span><span class="text-[8px] font-black uppercase tracking-wider mt-0.5 text-slate-300">Verificado</span></div>`
-            }
-          </div>
-          <div class="mt-1.5 space-y-1 text-left">
-            <div class="flex items-center flex-wrap gap-1">
-              <span class="inline-block text-[8.5px] font-black uppercase px-1.5 py-0.5 rounded bg-[#EAB308] text-slate-950 leading-none">${badgeTipo}</span>
-              <span class="text-[9.5px] font-black text-emerald-400 leading-none truncate max-w-[92px]">${escaparHtml(destaqueCurto)}</span>
-            </div>
-            <span class="block text-[10px] font-bold leading-snug line-clamp-2 text-white">${escaparHtml(tituloCard)}</span>
-          </div>
-        </div>
-        <span class="w-full inline-flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg bg-[#EAB308] group-hover:bg-amber-400 text-slate-950 text-[9.5px] font-black transition">
-          <span>${ctaTexto}</span>
-        </span>
-      </div>
-    `;
+    return selecionados;
 }
 
-function renderizarPaginaBento2x2() {
+function renderizarPraVoceNaCarga(produtos) {
     const grid2x2 = document.getElementById("bentoGrid2x2");
-    const controlesEl = document.getElementById("bento2x2Controles");
-    const subtituloEl = document.getElementById("bento2x2Subtitulo");
-    if (!grid2x2 || bentoPaginas.length === 0) return;
+    if (!grid2x2) return;
 
-    const pagina = bentoPaginas[bentoPaginaAtual];
-    if (subtituloEl) {
-        subtituloEl.textContent = `${pagina.titulo} • ${bentoPaginaAtual + 1}/${bentoPaginas.length}`;
-    }
+    const selecionados = selecionarProdutosPraVoceNaCarga(produtos);
+    if (selecionados.length === 0) return;
 
-    if (controlesEl) {
-        if (bentoPaginas.length > 1) {
-            controlesEl.innerHTML = `
-        <button type="button" onclick="mudarPaginaBento(-1, true)" aria-label="Página anterior de destaques"
-          class="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-brand-yellow hover:text-slate-950 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-black transition">‹</button>
-        <div class="flex items-center gap-1 px-0.5">
-          ${bentoPaginas.map((_, idx) => `
-            <button type="button" onclick="irParaPaginaBento(${idx}, true)" aria-label="Ir para página ${idx + 1}"
-              class="h-1.5 rounded-full transition-all ${idx === bentoPaginaAtual ? "w-3.5 bg-red-600 dark:bg-brand-yellow" : "w-1.5 bg-slate-300 dark:bg-slate-600 hover:bg-slate-400"}"></button>
-          `).join("")}
-        </div>
-        <button type="button" onclick="mudarPaginaBento(1, true)" aria-label="Próxima página de destaques"
-          class="w-5 h-5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-brand-yellow hover:text-slate-950 text-slate-600 dark:text-slate-300 flex items-center justify-center text-xs font-black transition">›</button>
-      `;
-        } else {
-            controlesEl.innerHTML = "";
-        }
-    }
-
-    grid2x2.classList.remove("animate-fade-up");
-    void grid2x2.offsetWidth;
-    grid2x2.classList.add("animate-fade-up");
-
-    const cardsProdutosHtml = pagina.itens.map(p => {
+    grid2x2.innerHTML = selecionados.map(p => {
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
         const badgeOff = extrairBadgeDescontoAmazon(p);
         const precoNum = extrairPrecoNumerico(p);
         const precoTxt = p.preco_por
             || (p.precoPor ? `R$ ${p.precoPor}` : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : ""));
+        const seloPrincipal = /%/.test(badgeOff) ? badgeOff : (precoTxt || badgeOff);
+
         return `
       <div role="button" tabindex="0"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="group w-full rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 p-2 flex flex-col justify-between gap-1.5 hover:border-brand-yellow transition cursor-pointer text-left">
-        <div>
-          <div class="relative w-full h-16 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-14 w-auto h-auto object-contain group-hover:scale-105 transition" />
-          </div>
-          <div class="mt-1.5 space-y-1 text-left">
-            <div class="flex items-center flex-wrap gap-1">
-              <span class="inline-block text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
-              ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-black text-slate-900 dark:text-white leading-none">${escaparHtml(precoTxt)}</span>` : ""}
-            </div>
-            <span class="text-[10px] font-bold leading-snug line-clamp-2 text-slate-700 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
-          </div>
+         class="group w-full rounded-xl bg-white border border-white/85 p-1.5 flex flex-col gap-1.5 hover:border-[#EAB308] transition cursor-pointer text-left shadow-sm">
+        <div class="w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
         </div>
-        <button type="button"
-          onclick="event.stopPropagation(); compartilharProdutoWhatsApp('${p.id}')"
-          aria-label="Compartilhar ${escaparHtml(p.titulo)} no WhatsApp"
-          class="w-full inline-flex items-center justify-center gap-1 py-1 px-1.5 rounded-lg bg-emerald-500/15 hover:bg-[#10B981] text-emerald-700 dark:text-emerald-300 hover:text-white text-[9.5px] font-extrabold transition">
-          <span>📲</span>
-          <span>Compartilhar</span>
-        </button>
+        <div class="px-0.5 space-y-0.5 text-left">
+          <div class="flex items-center gap-1 min-w-0">
+            <span class="inline-block shrink-0 text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-[#047857] text-white leading-none">${escaparHtml(seloPrincipal)}</span>
+            ${/%/.test(seloPrincipal) && precoTxt ? `<span class="text-[9.5px] font-black text-slate-900 leading-none truncate">${escaparHtml(precoTxt)}</span>` : ""}
+          </div>
+          <span class="block text-[10px] font-bold leading-tight line-clamp-1 text-slate-900">${escaparHtml(p.titulo)}</span>
+        </div>
       </div>
     `;
     }).join("");
-
-    grid2x2.innerHTML = cardsProdutosHtml + renderizarSlotReservadoVerificado(bentoPaginaAtual);
-}
-window.renderizarPaginaBento2x2 = renderizarPaginaBento2x2;
-
-function mudarPaginaBento(delta, interacaoManual = false) {
-    if (bentoPaginas.length <= 1) return;
-    if (interacaoManual) {
-        bentoPausadoManual = true;
-        clearInterval(bentoTimer);
-    }
-    bentoPaginaAtual = (bentoPaginaAtual + delta + bentoPaginas.length) % bentoPaginas.length;
-    renderizarPaginaBento2x2();
-}
-
-function irParaPaginaBento(idx, interacaoManual = false) {
-    if (bentoPaginas.length <= 1) return;
-    if (interacaoManual) {
-        bentoPausadoManual = true;
-        clearInterval(bentoTimer);
-    }
-    bentoPaginaAtual = (idx + bentoPaginas.length) % bentoPaginas.length;
-    renderizarPaginaBento2x2();
 }
 
 function rolarTopOfertas(direcao) {
@@ -932,29 +787,10 @@ function rolarTopOfertas(direcao) {
     strip.scrollBy({ left: direcao * 340, behavior: "smooth" });
 }
 
-// Renderiza o carrossel paginado 2x2 e a faixa horizontal de Top Ofertas do Bento Grid
+// Renderiza o card "Pra você" (atualiza apenas no reload) e a faixa horizontal de Top Oportunidades
 function renderizarBentoGrid() {
-    const grid2x2 = document.getElementById("bentoGrid2x2");
-    if (grid2x2 && PRODUTOS.length > 0) {
-        bentoPaginas = montarPaginasDestaques(PRODUTOS);
-        bentoPaginaAtual = 0;
-        bentoPausadoManual = false;
-        clearInterval(bentoTimer);
-        renderizarPaginaBento2x2();
-
-        const cardEl = document.getElementById("bentoDestaquesCard");
-        if (cardEl && cardEl.dataset.hoverBound !== "1") {
-            cardEl.dataset.hoverBound = "1";
-            cardEl.addEventListener("mouseenter", () => { bentoPausadoHover = true; });
-            cardEl.addEventListener("mouseleave", () => { bentoPausadoHover = false; });
-        }
-
-        if (bentoPaginas.length > 1) {
-            bentoTimer = setInterval(() => {
-                if (bentoPausadoHover || bentoPausadoManual || bentoPaginas.length <= 1) return;
-                mudarPaginaBento(1, false);
-            }, 6000);
-        }
+    if (PRODUTOS.length > 0) {
+        renderizarPraVoceNaCarga(PRODUTOS);
     }
 
     // Mini-cards dinâmicos na faixa horizontal "Continue explorando • Top Ofertas"
