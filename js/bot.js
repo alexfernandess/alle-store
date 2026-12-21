@@ -6,6 +6,15 @@
 const ALLE_BOT_AVATAR = "assets/geral/avatar-alle-tech-natal.jpg";
 const ALLE_BOT_CUPOM = "alexfernandess";
 const ALLE_BOT_LINK_ILIMITADA = "https://mais.app/fUzlTV";
+const ALLE_BOT_DIVULGAR_B64 = "QEFsbGUyMDI2";
+const ALLE_BOT_DIVULGAR_URL = "./divulgar.html";
+const GATILHOS_DIVULGACAO = [
+  "abrir divulgacao",
+  "painel de divulgacao",
+  "divulgar",
+  "abrir divulgar.html",
+  "area de divulgacao"
+];
 
 const ALLE_BOT_LINKS_DF = [
   { nome: "SES-DF (Especialista em Saúde)", url: "https://mais.app/H3p9F9" },
@@ -26,7 +35,162 @@ const ALLE_BOT_LINKS_NACIONAIS = [
 const botDrawer = document.getElementById("botDrawer");
 const chat = document.getElementById("chatContainer");
 const botQuickChips = document.getElementById("botQuickChips");
+const botChatForm = document.getElementById("botChatForm");
+const botUserInput = document.getElementById("botUserInput");
 let botIniciado = false;
+let aguardandoCodigoDivulgacao = false;
+
+function normalizarTextoBot(str) {
+  return String(str || "")
+    .trim()
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function atualizarModoInputBot(modoCodigo) {
+  aguardandoCodigoDivulgacao = Boolean(modoCodigo);
+  if (!botUserInput) return;
+  botUserInput.type = aguardandoCodigoDivulgacao ? "password" : "text";
+  botUserInput.placeholder = aguardandoCodigoDivulgacao
+    ? "Digite o código de acesso ou 'cancelar'..."
+    : "Digite sua dúvida ou comando...";
+}
+
+function ehGatilhoDivulgacao(texto) {
+  const norm = normalizarTextoBot(texto);
+  if (!norm) return false;
+  return GATILHOS_DIVULGACAO.some((g) => norm === g || norm.includes(g));
+}
+
+function validarCodigoDivulgacaoBase64(entrada) {
+  try {
+    return btoa(String(entrada || "").trim()) === ALLE_BOT_DIVULGAR_B64;
+  } catch (_) {
+    return false;
+  }
+}
+
+function iniciarFluxoCodigoDivulgacao() {
+  atualizarModoInputBot(true);
+  adicionarMsgBot(`
+    <div class="bg-[#1E293B] border border-[#EAB308]/45 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-2 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+      <p class="font-bold text-[#EAB308]">🔒 Acesso restrito — Painel de Divulgação</p>
+      <p>Para abrir o painel de divulgação, informe o código de acesso:</p>
+      <p class="text-[11px] text-slate-400">Digite o código abaixo ou envie <strong>"cancelar"</strong> para sair.</p>
+    </div>
+  `);
+  renderizarChipsInferiores([
+    { acao: "cancelar_divulgacao", label: "❌ Cancelar" }
+  ]);
+  setTimeout(() => botUserInput?.focus(), 80);
+}
+
+function processarEntradaTextoBot(textoBruto) {
+  const texto = String(textoBruto || "").trim();
+  if (!texto) return;
+
+  const norm = normalizarTextoBot(texto);
+
+  // Passo 2 do fluxo de divulgação (modo de espera pelo código)
+  if (aguardandoCodigoDivulgacao) {
+    if (norm === "cancelar" || norm === "sair") {
+      adicionarMsgUsuario(texto);
+      atualizarModoInputBot(false);
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-slate-700/80 p-3.5 rounded-2xl rounded-tl-sm shadow-md text-xs sm:text-sm text-slate-200">
+          Operação cancelada. Como posso te ajudar agora?
+        </div>
+      `);
+      renderizarChipsInferiores(OPCOES_INICIAIS);
+      return;
+    }
+
+    // Mascara a senha no histórico visual do chat
+    adicionarMsgUsuario("••••••••");
+    mostrarDigitando();
+
+    setTimeout(() => {
+      removerDigitando();
+      if (validarCodigoDivulgacaoBase64(texto)) {
+        atualizarModoInputBot(false);
+        botRegistrar("bot_acesso_divulgacao", "autorizado");
+        adicionarMsgBot(`
+          <div class="bg-[#1E293B] border border-[#10B981]/60 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC]">
+            <p class="font-bold text-[#10B981]">✅ Código validado! Abrindo o Painel de Divulgação...</p>
+            <a href="${ALLE_BOT_DIVULGAR_URL}"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-2.5 px-4 rounded-xl transition shadow-md">
+              <span>📣 Abrir Painel de Divulgação</span>
+              <span>→</span>
+            </a>
+          </div>
+        `);
+        renderizarChipsInferiores(OPCOES_INICIAIS);
+        setTimeout(() => {
+          window.location.href = ALLE_BOT_DIVULGAR_URL;
+        }, 650);
+      } else {
+        botRegistrar("bot_acesso_divulgacao", "negado");
+        adicionarMsgBot(`
+          <div class="bg-[#1E293B] border border-red-500/45 p-3.5 rounded-2xl rounded-tl-sm shadow-md space-y-1.5 text-xs sm:text-sm text-[#F8FAFC]">
+            <p class="font-bold text-red-400">❌ Código incorreto.</p>
+            <p class="text-xs text-slate-300">Tente digitar novamente ou envie <strong>"cancelar"</strong> para voltar ao menu.</p>
+          </div>
+        `);
+        renderizarChipsInferiores([
+          { acao: "cancelar_divulgacao", label: "❌ Cancelar" }
+        ]);
+        setTimeout(() => botUserInput?.focus(), 80);
+      }
+    }, 220);
+    return;
+  }
+
+  // Passo 1 — Detecção de intenção para abrir o Painel de Divulgação
+  if (ehGatilhoDivulgacao(texto)) {
+    adicionarMsgUsuario(texto);
+    mostrarDigitando();
+    setTimeout(() => {
+      removerDigitando();
+      iniciarFluxoCodigoDivulgacao();
+    }, 220);
+    return;
+  }
+
+  // Roteamento natural de outras mensagens livres para os fluxos existentes
+  if (norm.includes("cupom") || norm.includes("desconto")) {
+    executarOpcaoBot("fluxo_cupom", texto);
+    return;
+  }
+  if (norm.includes("social")) {
+    executarOpcaoBot("fluxo_social", texto);
+    return;
+  }
+  if (norm.includes("ilimitada") || norm.includes("vitalicia") || norm.includes("assinatura")) {
+    executarOpcaoBot("fluxo_ilimitada", texto);
+    return;
+  }
+  if (norm.includes("edital") || norm.includes("ses") || norm.includes("inss") || norm.includes("prf") || norm.includes("oab") || norm.includes("pcdf") || norm.includes("df")) {
+    executarOpcaoBot("fluxo_edital", texto);
+    return;
+  }
+  if (norm.includes("zap") || norm.includes("whatsapp") || norm.includes("atendimento")) {
+    executarOpcaoBot("fluxo_whatsapp", texto);
+    return;
+  }
+
+  adicionarMsgUsuario(texto);
+  mostrarDigitando();
+  setTimeout(() => {
+    removerDigitando();
+    adicionarMsgBot(`
+      <div class="bg-[#1E293B] border border-slate-700/80 p-3.5 rounded-2xl rounded-tl-sm shadow-md text-xs sm:text-sm text-slate-200 leading-relaxed">
+        Escolha uma das opções rápidas abaixo para eu te direcionar certinho no <strong class="text-[#10B981]">Gran Cursos</strong> ou chamar o Alle no WhatsApp 👇
+      </div>
+    `);
+    renderizarChipsInferiores(OPCOES_INICIAIS);
+  }, 220);
+}
 
 function botEscaparHtml(str) {
   return String(str || "")
@@ -198,6 +362,22 @@ function blocoUpsellIlimitadaHtml() {
 
 function executarOpcaoBot(acao, labelUsuario) {
   botRegistrar("bot_fluxo", acao);
+
+  if (acao === "cancelar_divulgacao") {
+    atualizarModoInputBot(false);
+    adicionarMsgUsuario("Cancelar");
+    adicionarMsgBot(`
+      <div class="bg-[#1E293B] border border-slate-700/80 p-3.5 rounded-2xl rounded-tl-sm shadow-md text-xs sm:text-sm text-slate-200">
+        Acesso cancelado. Qual opção você prefere agora?
+      </div>
+    `);
+    renderizarChipsInferiores(OPCOES_INICIAIS);
+    return;
+  }
+
+  if (aguardandoCodigoDivulgacao) {
+    atualizarModoInputBot(false);
+  }
 
   if (acao === "fluxo_whatsapp") {
     adicionarMsgUsuario(labelUsuario || "💬 Falar direto com o Alle no WhatsApp");
@@ -415,9 +595,19 @@ window.executarOpcaoBot = executarOpcaoBot;
 
 function recomecarBot() {
   botRegistrar("bot", "recomecar_alle_bot");
+  atualizarModoInputBot(false);
   iniciarSaudacaoBot();
 }
 window.recomecarBot = recomecarBot;
+
+botChatForm?.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (!botUserInput) return;
+  const val = botUserInput.value.trim();
+  if (!val) return;
+  botUserInput.value = "";
+  processarEntradaTextoBot(val);
+});
 
 function abrirBot() {
   botRegistrar("bot", "abriu_alle_bot");
