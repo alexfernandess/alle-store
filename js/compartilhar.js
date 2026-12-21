@@ -184,6 +184,78 @@ function baixarImagemDireto(url, nomeArquivo) {
   document.body.removeChild(link);
 }
 
+async function converterBlobParaPng(blob) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    const objUrl = URL.createObjectURL(blob);
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth || img.width;
+        canvas.height = img.naturalHeight || img.height;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob((pngBlob) => {
+          URL.revokeObjectURL(objUrl);
+          if (pngBlob) resolve(pngBlob);
+          else reject(new Error("Falha ao gerar PNG"));
+        }, "image/png");
+      } catch (e) {
+        URL.revokeObjectURL(objUrl);
+        reject(e);
+      }
+    };
+    img.onerror = (e) => {
+      URL.revokeObjectURL(objUrl);
+      reject(e);
+    };
+    img.src = objUrl;
+  });
+}
+
+async function enviarNoZapComArte(chave, btnEl) {
+  const dados = _mapaOfertasShare[chave];
+  if (!dados) return;
+  const labelOriginal = "📲 Enviar no Zap";
+  const slug = String(dados.id || "oferta-allestore").replace(/[^a-z0-9-_]/gi, "-");
+
+  // No celular com Web Share API + arquivo: envia ARTE + COPY juntos em 1 clique!
+  if (dados.imagem && typeof navigator !== "undefined" && typeof navigator.share === "function" && typeof File === "function") {
+    try {
+      const resp = await fetch(dados.imagem);
+      if (resp.ok) {
+        const blob = await resp.blob();
+        const mimeType = blob.type || "image/jpeg";
+        const ext = mimeType.includes("png") ? "png" : mimeType.includes("webp") ? "webp" : "jpg";
+        const file = new File([blob], `${slug}.${ext}`, { type: mimeType });
+        if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            files: [file],
+            text: dados.copy,
+            title: dados.titulo
+          });
+          if (typeof registrarClique === "function") {
+            registrarClique("share_hub_zap_com_arte", dados.id);
+          }
+          mostrarFeedbackBotaoShare(btnEl, "Enviado! ✓", labelOriginal, 2000);
+          return;
+        }
+      }
+    } catch (err) {
+      if (err && err.name === "AbortError") {
+        return;
+      }
+    }
+  }
+
+  // Desktop ou navegador sem suporte a arquivo no navigator.share: abre WhatsApp com a copy pronta
+  if (typeof registrarClique === "function") {
+    registrarClique("share_hub_enviar_whatsapp", dados.id);
+  }
+  window.open(`https://wa.me/?text=${encodeURIComponent(dados.copy)}`, "_blank", "noopener,noreferrer");
+}
+
 async function compartilharArteCard(chave, btnEl) {
   const dados = _mapaOfertasShare[chave];
   if (!dados) return;
@@ -224,7 +296,7 @@ async function compartilharArteCard(chave, btnEl) {
         if (typeof registrarClique === "function") {
           registrarClique("share_hub_webshare_arte", dados.id);
         }
-        mostrarFeedbackBotaoShare(btnEl, "Compartilhado! ✓", labelOriginal, 2000);
+        mostrarFeedbackBotaoShare(btnEl, "Enviado! ✓", labelOriginal, 2000);
         return;
       }
     } catch (err) {
@@ -234,7 +306,18 @@ async function compartilharArteCard(chave, btnEl) {
     }
   }
 
-  // Desktop ou navegador sem suporte a navigator.share com arquivo: baixa a imagem automaticamente
+  // Desktop: copia imagem para Ctrl+V (quando suportado) + baixa automaticamente
+  let copiouImagem = false;
+  if (blob && navigator.clipboard && typeof navigator.clipboard.write === "function" && typeof ClipboardItem === "function") {
+    try {
+      const pngBlob = await converterBlobParaPng(blob);
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+      copiouImagem = true;
+    } catch (e) {
+      copiouImagem = false;
+    }
+  }
+
   if (blob) {
     const blobUrl = URL.createObjectURL(blob);
     const mimeType = blob.type || "image/jpeg";
@@ -248,7 +331,7 @@ async function compartilharArteCard(chave, btnEl) {
   if (typeof registrarClique === "function") {
     registrarClique("share_hub_download_arte", dados.id);
   }
-  mostrarFeedbackBotaoShare(btnEl, "Arte baixada! ✓", labelOriginal, 2000);
+  mostrarFeedbackBotaoShare(btnEl, copiouImagem ? "Ctrl+V pronto! ✓" : "Baixada! ✓", labelOriginal, 2400);
 }
 
 function definirFiltroCampanhaShare(filtro) {
@@ -338,14 +421,12 @@ function renderizarCardOfertaShare(item, idx) {
               class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#EAB308] hover:bg-yellow-400 text-slate-950 transition shadow-sm">
               📋 Copiar Copy
             </button>
-            <a
-              href="https://wa.me/?text=${encodeURIComponent(copy)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              onclick="if (typeof registrarClique === 'function') registrarClique('share_hub_enviar_whatsapp', '${escaparHtmlCompartilhar(item.id || chave)}')"
+            <button
+              type="button"
+              onclick="enviarNoZapComArte('${chave}', this)"
               class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-2 rounded-xl text-xs font-extrabold bg-[#10B981] hover:bg-emerald-400 text-slate-950 transition shadow-sm">
               📲 Enviar no Zap
-            </a>
+            </button>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5">
