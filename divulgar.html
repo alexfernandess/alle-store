@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de Divulgação • AlleStore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0F172A;
+      --card: #1E293B;
+      --accent: #10B981;
+      --gold: #EAB308;
+      --text: #F8FAFC;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .copy-pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen bg-[#0F172A] text-[#F8FAFC] antialiased pb-16">
+
+  <!-- CABEÇALHO -->
+  <header class="sticky top-0 z-30 bg-[#0F172A]/95 backdrop-blur border-b border-slate-800 shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <a href="index.html"
+            class="w-10 h-10 rounded-xl bg-[#EAB308] text-[#0F172A] font-black text-lg flex items-center justify-center shrink-0 shadow">
+            A
+          </a>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-xl font-black tracking-tight text-white">
+                Painel de Divulgação • AlleStore
+              </h1>
+              <span
+                class="text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40">
+                Uso Interno
+              </span>
+            </div>
+            <p id="resumoDia" class="text-xs text-slate-300 mt-0.5">
+              Carregando agenda e status do Static BFF...
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="https://alletechstore.com.br/" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-2 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-slate-100 border border-slate-700 transition">
+            <span>🌐 Portal no Ar</span>
+          </a>
+          <a href="index.html"
+            class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-2 rounded-xl bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] transition shadow-sm">
+            <span>← Vitrine Local</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- FILTROS POR PILAR -->
+      <div id="filtrosPilar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-1">
+        <button type="button" data-pilar="todos" onclick="filtrarPilar('todos')"
+          class="pilar-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#EAB308] text-[#0F172A] border border-[#EAB308] transition">
+          Todos
+        </button>
+        <button type="button" data-pilar="gran" onclick="filtrarPilar('gran')"
+          class="pilar-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E293B] text-slate-200 border border-slate-700 hover:border-[#EAB308]/60 transition">
+          🎓 Gran Cursos
+        </button>
+        <button type="button" data-pilar="varejo" onclick="filtrarPilar('varejo')"
+          class="pilar-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E293B] text-slate-200 border border-slate-700 hover:border-[#EAB308]/60 transition">
+          ⚡ Achados &amp; Varejo
+        </button>
+        <button type="button" data-pilar="parceiros" onclick="filtrarPilar('parceiros')"
+          class="pilar-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E293B] text-slate-200 border border-slate-700 hover:border-[#EAB308]/60 transition">
+          🤝 Parceiros DF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 pt-6 space-y-8">
+
+    <!-- AGENDA DE HORÁRIOS SUGERIDOS -->
+    <section aria-label="Agenda de horários sugeridos" class="space-y-3">
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <h2 class="text-sm sm:text-base font-black tracking-tight text-white flex items-center gap-2">
+          <span>🗓️ Agenda de Horários Sugeridos</span>
+        </h2>
+        <span class="text-[11px] font-semibold text-slate-400">Toque em um horário para filtrar o pilar</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <button type="button" onclick="filtrarPilar('todos')"
+          class="text-left rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 space-y-1 transition shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#EAB308] text-[#0F172A]">09h30</span>
+            <span class="text-[10px] font-bold text-slate-400">Status + Grupos</span>
+          </div>
+          <p class="text-xs font-extrabold text-white pt-1">Abertura leve / Links no ar</p>
+          <p class="text-[11px] text-slate-300 leading-snug">Boas-vindas do dia e vitrine aberta.</p>
+        </button>
+
+        <button type="button" onclick="filtrarPilar('varejo')"
+          class="text-left rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 space-y-1 transition shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#EAB308] text-[#0F172A]">11h30</span>
+            <span class="text-[10px] font-bold text-sky-300">Varejo</span>
+          </div>
+          <p class="text-xs font-extrabold text-white pt-1">Achados &amp; Varejo</p>
+          <p class="text-[11px] text-slate-300 leading-snug">Quebra de ritmo com oferta de impacto.</p>
+        </button>
+
+        <button type="button" onclick="filtrarPilar('gran')"
+          class="text-left rounded-2xl bg-[#1E293B] border border-[#10B981]/45 hover:border-[#10B981] p-3.5 space-y-1 transition shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#10B981] text-[#0F172A]">13h30</span>
+            <span class="text-[10px] font-bold text-[#10B981]">Carro-chefe</span>
+          </div>
+          <p class="text-xs font-extrabold text-white pt-1">Gran — Ilimitada 11</p>
+          <p class="text-[11px] text-slate-300 leading-snug">Principal foco de conversão do dia.</p>
+        </button>
+
+        <button type="button" onclick="filtrarPilar('gran')"
+          class="text-left rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 space-y-1 transition shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#EAB308] text-[#0F172A]">16h30</span>
+            <span class="text-[10px] font-bold text-amber-300">Alle Bot</span>
+          </div>
+          <p class="text-xs font-extrabold text-white pt-1">Gran — Atendimento / Bot</p>
+          <p class="text-[11px] text-slate-300 leading-snug">Guia passo a passo + quebra de objeção.</p>
+        </button>
+
+        <button type="button" onclick="filtrarPilar('todos')"
+          class="text-left rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/60 p-3.5 space-y-1 transition shadow">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#EAB308] text-[#0F172A]">20h00</span>
+            <span class="text-[10px] font-bold text-slate-400">Fechamento</span>
+          </div>
+          <p class="text-xs font-extrabold text-white pt-1">Editais Nacionais e DF</p>
+          <p class="text-[11px] text-slate-300 leading-snug">Último chamado + parceiros locais.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- SEÇÃO 1: ITENS VALIDADOS PELO STATIC BFF (data/bff_copies.json) -->
+    <section id="secBffDinamico" class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div class="space-y-0.5">
+          <h2 class="text-base sm:text-lg font-black tracking-tight text-white flex items-center gap-2">
+            <span>⚙️ Validados pelo Static BFF</span>
+            <span id="badgeStatusBff"
+              class="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+              Lendo JSON…
+            </span>
+          </h2>
+          <p class="text-xs text-slate-400">
+            Lido automaticamente de <code class="text-[#EAB308]">./data/bff_copies.json</code> com checagem HTTP real.
+          </p>
+        </div>
+        <button type="button" onclick="carregarBffCopies()"
+          class="self-start sm:self-auto inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1.5 rounded-xl bg-[#1E293B] hover:bg-slate-700 text-[#EAB308] border border-slate-700 transition">
+          ↻ Recarregar BFF
+        </button>
+      </div>
+
+      <div id="bffAviso" class="hidden rounded-2xl bg-amber-500/10 border border-[#EAB308]/40 p-3.5 text-xs text-amber-200">
+      </div>
+
+      <div id="gridBffDinamico" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- SEÇÃO 2: CARDS PRINCIPAIS PRONTOS (FALLBACK / USO IMEDIATO) -->
+    <section id="secCardsProntos" class="space-y-3 pt-2 border-t border-slate-800">
+      <div class="space-y-0.5">
+        <h2 class="text-base sm:text-lg font-black tracking-tight text-white">
+          📣 Cards Prontos para Divulgação Imediata
+        </h2>
+        <p class="text-xs text-slate-400">
+          Modelos fixos curados para Status e Grupos — disponíveis mesmo offline ou se o JSON estiver parcial.
+        </p>
+      </div>
+
+      <div id="gridCardsProntos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <script>
+    let pilarAtivo = "todos";
+    let itensBff = [];
+
+    const META_BFF = {
+      ilimitada: {
+        titulo: "Gran Cursos — Assinatura Ilimitada 11",
+        horario: "13h30",
+        imagem: "img/Gran - Assinatura Ilimitada.jpeg",
+        url: "https://mais.app/fUzlTV"
+      },
+      "ses-df": {
+        titulo: "Gran Cursos — SES-DF Especialista",
+        horario: "20h00",
+        imagem: "img/Gran - Links Liberados.jpeg",
+        url: "https://mais.app/H3p9F9"
+      },
+      "s26-ultra": {
+        titulo: "Samsung Galaxy S26 Ultra 5G (256GB)",
+        horario: "11h30",
+        imagem: "img/novos-achados.jpeg",
+        url: "https://meli.la/2Q9FZyz"
+      }
+    };
+
+    const CARDS_PRONTOS_ESTATICOS = [
+      {
+        id: "static-gran-ilimitada",
+        pilar: "gran",
+        horario: "13h30",
+        status_http: null,
+        badgeExtra: "Carro-Chefe",
+        titulo: "Gran Cursos — Assinatura Ilimitada 11 + Alle Bot",
+        imagem: "img/Gran - Assinatura Ilimitada.jpeg",
+        url: "https://mais.app/fUzlTV",
+        copy_whatsapp: [
+          "🎓🔥 *ASSINATURA ILIMITADA 11 DO GRAN CURSOS NO AR!*",
+          "",
+          "Estude para mais de 1 edital com +30 mil cursos, PDFs, videoaulas, banco de questões e atualização pós-edital (a partir de R$ 2,67/dia).",
+          "",
+          "🎟️ Cupom de parceiro: *alexfernandess*",
+          "👉 Garantir pelo link verificado:",
+          "https://mais.app/fUzlTV",
+          "",
+          "🤖 Em dúvida de qual plano ou edital escolher? Use o *Alle Bot* no nosso portal e receba o caminho exato em segundos:",
+          "https://alletechstore.com.br/",
+          "",
+          "_Valores e condições sujeitos a alteração pelo Gran Cursos Online._"
+        ].join("\n")
+      },
+      {
+        id: "static-gran-allebot",
+        pilar: "gran",
+        horario: "16h30",
+        status_http: null,
+        badgeExtra: "Atendimento",
+        titulo: "Gran Cursos — Guia Passo a Passo no Alle Bot",
+        imagem: "img/Alle-Tech-Gran.jpeg",
+        url: "https://alletechstore.com.br/",
+        copy_whatsapp: [
+          "🤖✨ *NÃO SABE QUAL CURSO OU ASSINATURA ESCOLHER NO GRAN?*",
+          "",
+          "Colocamos o *Alle Bot* no ar pra te guiar passo a passo: Assinatura Ilimitada 11, Assinatura Social, editais do DF (SES-DF, PCDF, DETRAN, CLDF) e Nacionais (INSS, PRF, OAB, RFB, BACEN, ANPD)!",
+          "",
+          "🎟️ Cupom elegível: *alexfernandess*",
+          "👉 Abra o portal e clique em *Alle Bot*:",
+          "https://alletechstore.com.br/"
+        ].join("\n")
+      },
+      {
+        id: "static-s26-ultra",
+        pilar: "varejo",
+        horario: "11h30",
+        status_http: null,
+        badgeExtra: "37% OFF no Pix",
+        titulo: "Samsung Galaxy S26 Ultra 5G (256GB, Branco)",
+        imagem: "img/novos-achados.jpeg",
+        url: "https://meli.la/2Q9FZyz",
+        copy_whatsapp: [
+          "⚡📱 *DESTAQUE TECH — 37% OFF NO PIX!*",
+          "",
+          "*Samsung Galaxy S26 Ultra 5G — 256GB (Branco)*",
+          "💰 *Por: R$ 7.521,66 no Pix* (37% OFF)",
+          "",
+          "👉 Confira o anúncio verificado no Mercado Livre:",
+          "https://meli.la/2Q9FZyz",
+          "",
+          "🌐 Mais achados do dia: https://alletechstore.com.br/",
+          "_Preços e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n")
+      },
+      {
+        id: "static-parceiro-doceria",
+        pilar: "parceiros",
+        horario: "09h30",
+        status_http: null,
+        badgeExtra: "Parceiro Local DF",
+        titulo: "Serviços Parceiros DF — Doceria / Feira Noturna",
+        imagem: "img/parceiro-doceria-df.jpg",
+        url: "https://alletechstore.com.br/",
+        copy_whatsapp: [
+          "🍰✨ *INDICAÇÃO VERIFICADA NO DF — DOCERIA & FEIRA NOTURNA!*",
+          "",
+          "Apoie o comércio local de confiança em Brasília! Doces artesanais fresquinhos, encomendas e atendimento especial na feira noturna.",
+          "",
+          "🤝 Conheça nossos Parceiros de Confiança no DF direto pelo portal:",
+          "https://alletechstore.com.br/",
+          "",
+          "💬 Fale que veio pela *AlleStore*!"
+        ].join("\n")
+      },
+      {
+        id: "static-parceiro-celular-taguatinga",
+        pilar: "parceiros",
+        horario: "20h00",
+        status_http: null,
+        badgeExtra: "Taguatinga / DF",
+        titulo: "Parceiro DF — Manutenção de Celular em Taguatinga",
+        imagem: "img/parceiro-celular-taguatinga.jpg",
+        url: "https://alletechstore.com.br/",
+        copy_whatsapp: [
+          "📱🛠️ *MANUTENÇÃO DE CELULAR DE CONFIANÇA EM TAGUATINGA (DF)!*",
+          "",
+          "Tela trincada, bateria fraca, conector ou acessórios? Indicação verificada pela curadoria da AlleStore com atendimento ágil e preço justo em Taguatinga/DF.",
+          "",
+          "🛡️ Veja todos os Parceiros de Confiança do DF no portal:",
+          "https://alletechstore.com.br/",
+          "",
+          "🎟️ Diga que veio pela *AlleStore*!"
+        ].join("\n")
+      }
+    ];
+
+    function escapar(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function rotuloPilar(pilar) {
+      if (pilar === "gran") return { texto: "🎓 Gran Cursos", classe: "bg-[#10B981]/15 text-[#10B981] border-[#10B981]/35" };
+      if (pilar === "varejo") return { texto: "⚡ Achados & Varejo", classe: "bg-sky-500/15 text-sky-300 border-sky-400/35" };
+      return { texto: "🤝 Parceiros DF", classe: "bg-[#EAB308]/15 text-[#EAB308] border-[#EAB308]/35" };
+    }
+
+    function copiarCopy(btnEl, textoEncoded) {
+      const texto = decodeURIComponent(textoEncoded);
+      const feedback = () => {
+        const original = btnEl.dataset.original || btnEl.innerHTML;
+        btnEl.dataset.original = original;
+        btnEl.innerHTML = "✅ Copiado!";
+        btnEl.classList.add("ring-2", "ring-[#10B981]");
+        clearTimeout(btnEl._t);
+        btnEl._t = setTimeout(() => {
+          btnEl.innerHTML = original;
+          btnEl.classList.remove("ring-2", "ring-[#10B981]");
+        }, 2000);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(feedback).catch(feedback);
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        feedback();
+      }
+    }
+
+    function criarCardDivulgacao(item) {
+      const pilarInfo = rotuloPilar(item.pilar);
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(item.copy_whatsapp || "")}`;
+      const copyEnc = encodeURIComponent(item.copy_whatsapp || "");
+      const linkValido = /^https?:\/\//i.test(String(item.url || "")) ? item.url : "https://alletechstore.com.br/";
+      const imgSrc = item.imagem || "";
+      const seloHttp = item.verificacao === "manual_navegador"
+        ? `<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/45">✓ Verificado</span>`
+        : (typeof item.status_http === "number"
+          ? `<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/45">HTTP ${item.status_http}</span>`
+          : (item.badgeExtra
+            ? `<span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/35">${escapar(item.badgeExtra)}</span>`
+            : ""));
+
+      return `
+        <article class="rounded-2xl bg-[#1E293B] border border-slate-700/80 hover:border-[#EAB308]/50 overflow-hidden shadow-xl flex flex-col justify-between transition">
+          <div>
+            <!-- Miniatura de imagem com fallback visual limpo -->
+            <div class="relative h-40 bg-[#0F172A] border-b border-slate-700/70 flex items-center justify-center overflow-hidden">
+              <div class="${imgSrc ? "hidden" : "flex"} fallback-thumb w-full h-full flex-col items-center justify-center gap-1.5 px-4 text-center bg-gradient-to-br from-[#0F172A] via-[#1E293B] to-[#0F172A]">
+                <span class="text-2xl">${item.pilar === "gran" ? "🎓" : item.pilar === "varejo" ? "⚡" : "🤝"}</span>
+                <span class="text-[10px] font-black uppercase tracking-wider text-[#EAB308]">Arte em preparo</span>
+                <span class="text-[10px] text-slate-400 line-clamp-1">${escapar(imgSrc || "Adicione a imagem em img/")}</span>
+              </div>
+              ${imgSrc ? `
+                <img src="${escapar(imgSrc)}" alt="${escapar(item.titulo)}" loading="lazy"
+                  onerror="this.classList.add('hidden'); const fb = this.previousElementSibling; if (fb) { fb.classList.remove('hidden'); fb.classList.add('flex'); }"
+                  class="w-full h-full object-cover" />
+              ` : ""}
+              <div class="absolute top-2.5 left-2.5 flex items-center gap-1.5 flex-wrap">
+                <span class="text-[10px] font-black px-2 py-0.5 rounded-md bg-[#EAB308] text-[#0F172A] shadow">
+                  ⏰ ${escapar(item.horario || "Livre")}
+                </span>
+                ${seloHttp}
+              </div>
+            </div>
+
+            <div class="p-4 space-y-3">
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full border ${pilarInfo.classe}">
+                  ${pilarInfo.texto}
+                </span>
+                <span class="text-[10px] font-mono text-slate-400">${escapar(item.id)}</span>
+              </div>
+
+              <h3 class="text-sm sm:text-base font-black text-white leading-snug">
+                ${escapar(item.titulo)}
+              </h3>
+
+              <div class="rounded-xl bg-[#0F172A] border border-slate-700/80 p-3 text-xs text-slate-200 leading-relaxed copy-pre max-h-52 overflow-y-auto">${escapar(item.copy_whatsapp)}</div>
+            </div>
+          </div>
+
+          <div class="px-4 pb-4 pt-1 space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="copiarCopy(this, '${copyEnc}')"
+                class="inline-flex items-center justify-center gap-1.5 bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
+                📋 Copiar Copy
+              </button>
+              <a href="${waUrl}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-3 rounded-xl transition shadow-sm">
+                📲 WhatsApp
+              </a>
+            </div>
+            <a href="${escapar(linkValido)}" target="_blank" rel="noopener noreferrer"
+              class="w-full inline-flex items-center justify-center gap-1.5 bg-[#0F172A] hover:bg-slate-800 text-slate-200 hover:text-white border border-slate-700 font-bold text-xs py-2 px-3 rounded-xl transition">
+              <span>🔗 Abrir Link</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function filtrarPilar(pilar) {
+      pilarAtivo = pilar || "todos";
+      document.querySelectorAll(".pilar-btn").forEach((btn) => {
+        const ativo = btn.dataset.pilar === pilarAtivo;
+        btn.className = ativo
+          ? "pilar-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-[#EAB308] text-[#0F172A] border border-[#EAB308] transition"
+          : "pilar-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1E293B] text-slate-200 border border-slate-700 hover:border-[#EAB308]/60 transition";
+      });
+      renderizarTudo();
+    }
+
+    function renderizarTudo() {
+      const gridBff = document.getElementById("gridBffDinamico");
+      const gridProntos = document.getElementById("gridCardsProntos");
+
+      const bffFiltrados = pilarAtivo === "todos"
+        ? itensBff
+        : itensBff.filter((i) => i.pilar === pilarAtivo);
+
+      const prontosFiltrados = pilarAtivo === "todos"
+        ? CARDS_PRONTOS_ESTATICOS
+        : CARDS_PRONTOS_ESTATICOS.filter((i) => i.pilar === pilarAtivo);
+
+      if (gridBff) {
+        gridBff.innerHTML = bffFiltrados.length > 0
+          ? bffFiltrados.map(criarCardDivulgacao).join("")
+          : `<div class="col-span-full rounded-2xl bg-[#1E293B]/60 border border-slate-800 p-5 text-center text-xs text-slate-400">
+               Nenhum item do Static BFF neste pilar no momento. Use os cards prontos logo abaixo 👇
+             </div>`;
+      }
+
+      if (gridProntos) {
+        gridProntos.innerHTML = prontosFiltrados.length > 0
+          ? prontosFiltrados.map(criarCardDivulgacao).join("")
+          : `<div class="col-span-full rounded-2xl bg-[#1E293B]/60 border border-slate-800 p-5 text-center text-xs text-slate-400">
+               Nenhum card pronto neste filtro.
+             </div>`;
+      }
+    }
+
+    function atualizarResumoCabecalho(totalBff) {
+      const resumo = document.getElementById("resumoDia");
+      if (!resumo) return;
+      const hoje = new Date().toLocaleDateString("pt-BR", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+      const dataFmt = hoje.charAt(0).toUpperCase() + hoje.slice(1);
+      resumo.textContent = `${dataFmt} • ${totalBff} itens validados no Static BFF + ${CARDS_PRONTOS_ESTATICOS.length} cards prontos`;
+    }
+
+    async function carregarBffCopies() {
+      const badge = document.getElementById("badgeStatusBff");
+      const aviso = document.getElementById("bffAviso");
+      aviso.classList.add("hidden");
+
+      try {
+        const resp = await fetch(`./data/bff_copies.json?v=${Date.now()}`, { cache: "no-store" });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const dados = await resp.json();
+        const lista = Array.isArray(dados) ? dados : [];
+
+        itensBff = lista.map((raw) => {
+          const meta = META_BFF[raw.id] || {};
+          const matchUrl = String(raw.copy_whatsapp || "").match(/https?:\/\/\S+/);
+          return {
+            id: raw.id,
+            pilar: raw.pilar || "gran",
+            titulo: raw.titulo || meta.titulo || raw.id,
+            horario: raw.horario || meta.horario || "13h30",
+            imagem: raw.imagem || meta.imagem || "",
+            url: raw.url || meta.url || (matchUrl ? matchUrl[0] : "https://alletechstore.com.br/"),
+            status_http: raw.status_http,
+            verificacao: raw.verificacao || null,
+            copy_whatsapp: raw.copy_whatsapp || ""
+          };
+        });
+
+        badge.textContent = `✅ ${itensBff.length} ativos no JSON`;
+        badge.className = "text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40";
+        atualizarResumoCabecalho(itensBff.length);
+      } catch (err) {
+        itensBff = [];
+        badge.textContent = "⚠️ Fallback Estático";
+        badge.className = "text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#EAB308]/15 text-[#EAB308] border border-[#EAB308]/40";
+        aviso.textContent = "Não foi possível ler ./data/bff_copies.json automaticamente (se abriu via file://, rode um servidor local ou acesse pelo GitHub Pages). Os cards prontos abaixo estão liberados para uso imediato.";
+        aviso.classList.remove("hidden");
+        atualizarResumoCabecalho(0);
+      }
+
+      renderizarTudo();
+    }
+
+    document.addEventListener("DOMContentLoaded", carregarBffCopies);
+  </script>
+</body>
+
+</html>
