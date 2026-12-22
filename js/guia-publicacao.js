@@ -17,7 +17,7 @@
     "passo-1": "Passo um: abra o Mercado Livre ou a Amazon usando o perfil já conectado na conta da AlleStore e confira se a barra de Afiliados aparece no topo da tela.",
     "passo-2": "Passo dois: escolha o produto, clique no botão Compartilhar na barra de Afiliados e copie o link curto gerado.",
     "passo-3": "Passo três: volte aqui no painel, preencha o nome do produto, o preço e o link que você copiou, e clique em Copiar Copy para levar o texto pronto pros grupos ou pro Status.",
-    "passo-4": "Passo quatro: clique em Copiar Prompt de Imagem, cole junto com a foto do produto na IA pra gerar a arte no padrão da AlleStore e, quando terminar de postar, marque o item como enviado aqui no painel. Prontinho!"
+    "passo-4": "Passo quatro: todos os cards do painel já trazem a imagem pronta com pré-visualização ampliável. Clique em Copiar Imagem para colar direto no WhatsApp no computador, ou em Baixar Imagem no celular. Se quiser criar uma arte nova, copie o prompt de imagem, salve o arquivo na pasta assets publicacoes e, quando terminar de postar, marque o item como enviado aqui no painel. Prontinho!"
   };
 
   const PRIORIDADE_VOZES_PTBR = [
@@ -326,8 +326,8 @@
     {
       id: "passo-4",
       numero: 4,
-      titulo: "Criar a imagem no padrão AlleStore",
-      resumo: "Envie o print ou foto do produto para a IA junto com o prompt pronto abaixo (paleta Bento Grid, proporção 4:5 e rodapé alletechstore.com.br).",
+      titulo: "Usar ou criar a imagem padrão AlleStore",
+      resumo: "Todos os cards do painel (inclusive mensagens intermediárias) já exibem pré-visualização clicável, Copiar Imagem (Ctrl+V no WhatsApp) e Baixar Imagem no celular. Para criar uma arte nova, use o prompt abaixo e salve em assets/publicacoes/.",
       dica: "Ao terminar de postar, volte ao publicacoes.html e marque o item como ✅ Enviado para acompanhar o dia.",
       temPromptImagem: true
     }

@@ -644,34 +644,37 @@
     </div>
 
     <div class="subnav-amazon">
-      <div class="max-w-7xl mx-auto px-4 h-10 flex items-center gap-2 overflow-x-auto no-scrollbar text-xs">
-        <button data-cat="todos" id="btnTodos" class="cat-btn shrink-0 px-3 py-1 rounded-md font-bold transition">☰
-          Todos</button>
-        <button data-cat="Casa & Cozinha" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏠 Casa
-          &amp; Cozinha</button>
-        <button data-cat="Esporte & Fitness" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🏋️
-          Esporte &amp; Fitness</button>
-        <button data-cat="Beleza" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">✨
-          Beleza</button>
-        <button data-cat="Infantil" class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🧸
-          Infantil</button>
-        <button data-cat="Estudos & Ferramentas"
-          class="cat-btn shrink-0 px-3 py-1 rounded-md font-semibold transition">🛠️ Estudos &amp; Ferramentas</button>
-        <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
-          class="price-filter-btn shrink-0 px-3 py-1 rounded-full font-bold transition">🎁 Até R$ 100</button>
-        <span class="text-white/25">|</span>
-        <a href="#educacao-concursos"
-          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-[#EAB308] hover:bg-white/10 transition flex items-center gap-1">
-          🎓 Concursos (Gran)
-        </a>
-        <a href="#destaqueOportunidadesDF"
-          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-emerald-300 hover:bg-white/10 transition flex items-center gap-1">
-          🛡️ Parceiros de Confiança
-        </a>
-        <a href="#quem-somos"
-          class="shrink-0 px-2.5 py-1 rounded-md font-bold text-slate-200 hover:text-white hover:bg-white/10 transition flex items-center gap-1">
-          🏛️ Quem Somos
-        </a>
+      <div class="max-w-7xl mx-auto px-4 min-h-[40px] py-1 flex items-center lg:justify-between gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar text-xs">
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button data-cat="todos" id="btnTodos" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-bold transition">☰
+            Todos</button>
+          <button data-cat="Casa & Cozinha" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🏠 Casa
+            &amp; Cozinha</button>
+          <button data-cat="Esporte & Fitness" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🏋️
+            Esporte &amp; Fitness</button>
+          <button data-cat="Beleza" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">✨
+            Beleza</button>
+          <button data-cat="Infantil" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🧸
+            Infantil</button>
+          <button data-cat="Estudos & Ferramentas"
+            class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🛠️ Estudos &amp; Ferramentas</button>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="text-white/25">|</span>
+          <button type="button" onclick="abrirWishlist()"
+            class="shrink-0 px-2.5 py-1 rounded-md font-extrabold text-emerald-300 hover:text-white hover:bg-white/10 transition flex items-center gap-1">
+            🎁 Monte a sua Lista
+          </button>
+          <a href="#educacao-concursos"
+            class="shrink-0 px-2.5 py-1 rounded-md font-bold text-[#EAB308] hover:bg-white/10 transition flex items-center gap-1">
+            🎓 Concursos (Gran)
+          </a>
+          <a href="#quem-somos"
+            class="shrink-0 px-2.5 py-1 rounded-md font-bold text-slate-200 hover:text-white hover:bg-white/10 transition flex items-center gap-1">
+            🏛️ Quem Somos
+          </a>
+        </div>
       </div>
     </div>
 
@@ -1931,7 +1934,7 @@
   </div>
 
   <script src="js/wishlist.js?v=20261204c"></script>
-  <script src="js/guia-publicacao.js?v=20261221e"></script>
+  <script src="js/guia-publicacao.js?v=20261222a"></script>
   <script src="js/bot.js?v=20261221d"></script>
   <script src="js/app.js?v=20261221a"></script>
   <script src="js/cursos_gran.js?v=20261219a"></script>

@@ -158,9 +158,37 @@
       border: 1px solid rgba(15, 23, 42, 0.08);
       display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
-    .img-box img { width: 100%; height: 150px; object-fit: contain; display: block; border-radius: 8px; }
+    .img-box img {
+      width: 100%; height: 150px; object-fit: contain; display: block;
+      border-radius: 8px; cursor: zoom-in; transition: transform 0.2s ease;
+    }
+    .img-box img:hover { transform: scale(1.03); }
     .img-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
     .img-actions .full { grid-column: 1 / -1; }
+
+    .inter-header { display: grid; grid-template-columns: 190px 1fr; gap: 16px; align-items: center; }
+    @media (max-width: 720px) { .inter-header { grid-template-columns: 1fr; } }
+
+    .zoom-modal {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(7, 13, 25, 0.88); backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center; padding: 20px;
+    }
+    .zoom-modal-inner {
+      position: relative; max-width: min(92vw, 720px); max-height: 90vh;
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .zoom-modal-inner img {
+      max-width: 100%; max-height: 78vh; object-fit: contain;
+      border-radius: 16px; background: #0f172a; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .zoom-caption { color: #f8fafc; font-size: 13px; font-weight: 700; text-align: center; }
+    .zoom-close {
+      position: absolute; top: -12px; right: -12px; width: 36px; height: 36px;
+      border-radius: 999px; border: 1px solid rgba(255,255,255,0.25);
+      background: #0f172a; color: #f8fafc; font-size: 20px; font-weight: 900;
+      cursor: pointer; display: grid; place-items: center;
+    }
 
     .btn {
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -274,13 +302,23 @@
   <main class="container" id="roteiroContainer"></main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="js/guia-publicacao.js?v=20261221e"></script>
+  <div id="imgZoomModal" class="zoom-modal hidden" role="dialog" aria-modal="true" aria-label="Visualizar imagem ampliada">
+    <div class="zoom-modal-inner">
+      <button type="button" class="zoom-close" id="btnCloseZoom" aria-label="Fechar imagem">&times;</button>
+      <img id="imgZoomTarget" src="" alt="Imagem ampliada" />
+      <p id="imgZoomCaption" class="zoom-caption"></p>
+    </div>
+  </div>
+
+  <script src="js/guia-publicacao.js?v=20261222a"></script>
   <script>
     const CHECK_PREFIX = "alle_publicacoes_enviados_";
     const THEME_KEY = "alle_publicacoes_tema";
+    const FALLBACK_IMAGEM_PORTAL = "assets/geral/alle-store-produtos.png";
     let filtroAtivo = "todos";
     let checks = {};
     let proximoAlvoId = null;
+    let mapaImagensCatalogo = {};
 
     // Roteiro cronológico pensado para alcance massivo do público feminino + quem quer presentear mulheres
     const ROTEIRO = [
@@ -289,7 +327,8 @@
         tipo: "intermediaria",
         pilar: "intermediaria",
         horario: "09h15",
-        tema: "Abertura leve — Beleza & Presentes pra Elas",
+        tema: "Abertura leve — Beleza & Autocuidado (a partir de R$ 29)",
+        image_url: "assets/publicacoes/beleza-autocuidado.jpg",
         versaoGrupos: [
           "Bom dia, pessoal! ✨☀️",
           "",
@@ -335,6 +374,42 @@
         ].join("\n")
       },
       {
+        id: "queijeira-acrilico-transparente-18cm",
+        tipo: "publicacao",
+        pilar: "varejo",
+        horario: "10h15",
+        categoria: "🧀 Casa & Mesa Posta • 30% OFF",
+        selo: "1º Mais Vendido • 4.8★ • FULL",
+        motivoHorario: "10h15 — Manhã de compras rápidas para casa: item viral de mesa posta abaixo de R$ 40 com apelo visual forte.",
+        titulo: "Queijeira Com Tampa Mesa Posta 18cm Em Acrílico Transparente",
+        precoDe: "R$ 52,90",
+        precoPor: "R$ 36,90",
+        link: "https://meli.la/2n6Vxn6",
+        image_url: "assets/publicacoes/queijeira-acrilico-transparente-18cm.jpg",
+        imagem: "assets/ofertas/queijeira-acrilico-transparente-18cm.jpg",
+        copyGrupos: [
+          "🧀✨ *MESA POSTA LINDA POR R$ 36,90 — 1ª MAIS VENDIDA!*",
+          "",
+          "*Queijeira Com Tampa 18cm em Acrílico Transparente (Estilo Cristal)*",
+          "❌ De: ~R$ 52,90~",
+          "✅ *Por: R$ 36,90* (*30% OFF*)",
+          "⭐ *4.8* (2.698 avaliações) • *+1.000 vendidos* • *FULL*",
+          "",
+          "Acabamento facetado que parece cristal — perfeita pro café da manhã, ceia ou pra presentear quem ama casa arrumada!",
+          "",
+          "👉 Garanta aqui:",
+          "https://meli.la/2n6Vxn6",
+          "",
+          "🌐 Mais achados de casa: https://alletechstore.com.br",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "🧀✨ *Queijeira estilo cristal (18cm) com 30% OFF!*",
+          "1ª mais vendida • De ~R$ 52,90~ por *R$ 36,90* • FULL • Nota 4.8★",
+          "👉 https://meli.la/2n6Vxn6"
+        ].join("\n")
+      },
+      {
         id: "gloss-fran-chocochilli-3-3g",
         tipo: "publicacao",
         pilar: "beleza",
@@ -365,6 +440,44 @@
           "🍫💄 *Fran Chocochilli 3,3g — o queridinho das makes!*",
           "Por *R$ 59,90* (2x sem juros) em loja MercadoLíder Platinum ✨",
           "👉 https://meli.la/1choD8p"
+        ].join("\n")
+      },
+      {
+        id: "smart-tv-philco-60-4k-roku",
+        tipo: "publicacao",
+        pilar: "varejo",
+        horario: "11h45",
+        categoria: "📺 Telão na Sala • 47% OFF",
+        selo: "47% OFF no Pix • 5.0★ • Frete Grátis FULL",
+        motivoHorario: "11h45 — Pré-almoço: oferta relâmpago de alto impacto (telão 60\" 4K com 47% OFF) para chamar atenção imediata no grupo e nos Status.",
+        titulo: "Smart TV Philco 60\" P60CRB 4K UHD LED Roku Dolby Audio Wi-Fi",
+        precoDe: "R$ 4.999,00",
+        precoPor: "R$ 2.627,99 no Pix",
+        link: "https://meli.la/1pPL36c",
+        image_url: "assets/publicacoes/smart-tv-philco-60-4k-roku.jpg",
+        imagem: "assets/ofertas/smart-tv-philco-60-4k-roku.jpg",
+        copyGrupos: [
+          "📺😱 *OLHA QUE ABSURDO: TELÃO 60\" 4K NA SALA COM 47% OFF!* 🔥",
+          "",
+          "*Smart TV Philco 60\" P60CRB 4K UHD LED • Roku TV • Dolby Audio • Wi-Fi*",
+          "❌ De: ~R$ 4.999,00~",
+          "✅ *Por: R$ 2.627,99 no Pix* (*47% OFF*)",
+          "💳 Ou *R$ 2.919,99 em 10x de R$ 292,00 sem juros*",
+          "⭐ *Nota máxima 5.0* • *+500 vendidos* • 🚚 *Frete Grátis FULL*",
+          "🛡️ *12 meses de garantia de fábrica* • Loja MercadoLíder (+500 mil vendas)",
+          "",
+          "Cinema em casa pagando preço de TV menor — oferta imperdível enquanto durar o estoque!",
+          "",
+          "👉 Confira agora antes que suba:",
+          "https://meli.la/1pPL36c",
+          "",
+          "🌐 Veja mais achados verificados: https://alletechstore.com.br",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "📺😱 *TELÃO 60\" 4K NA SALA COM 47% OFF?!*",
+          "Smart TV Philco 60\" 4K Roku de ~R$ 4.999~ por *R$ 2.627,99 no Pix* (ou 10x s/ juros) + *Frete Grátis FULL*! 🔥",
+          "👉 https://meli.la/1pPL36c"
         ].join("\n")
       },
       {
@@ -399,11 +512,48 @@
         ].join("\n")
       },
       {
+        id: "caixa-termica-termolar-20l-azul",
+        tipo: "publicacao",
+        pilar: "varejo",
+        horario: "13h15",
+        categoria: "🧊 Lazer & Verão • 16% OFF",
+        selo: "Mais Vendido • 4.8★ • FULL",
+        motivoHorario: "13h15 — Pós-almoço: alta procura por itens de churrasco, praia e festas de fim de ano com entrega FULL antes do Natal.",
+        titulo: "Caixa Térmica Cooler Termolar 20L Com Alça Azul",
+        precoDe: "R$ 88,90",
+        precoPor: "R$ 73,90",
+        link: "https://meli.la/2kdGrD2",
+        image_url: "assets/publicacoes/caixa-termica-termolar-20l-azul.jpg",
+        imagem: "assets/ofertas/caixa-termica-termolar-20l-azul.jpg",
+        copyGrupos: [
+          "🧊🔥 *COOLER TERMOLAR 20L COM 16% OFF — ENTREGA FULL!*",
+          "",
+          "*Caixa Térmica Cooler Termolar 20L Com Alça (Cor Azul)*",
+          "❌ De: ~R$ 88,90~",
+          "✅ *Por: R$ 73,90* (ou 12x de R$ 7,28)",
+          "⭐ *4.8* (4.185 avaliações) • *+5 mil vendidos* • *Chega antes do Natal*",
+          "",
+          "🍻 Cabe até *26 latas de 350ml* (ou 4 PETs de 1,5L) e conserva gelado por até *24 horas*! Ideal pra churrasco, praia, pesca e fim de ano.",
+          "",
+          "👉 Garanta o seu:",
+          "https://meli.la/2kdGrD2",
+          "",
+          "🌐 Mais achados: https://alletechstore.com.br",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "🧊🔥 *Caixa Térmica Termolar 20L — 16% OFF!*",
+          "Cabe 26 latas • Conserva até 24h • De ~R$ 88,90~ por *R$ 73,90* (FULL)",
+          "👉 https://meli.la/2kdGrD2"
+        ].join("\n")
+      },
+      {
         id: "inter-tarde",
         tipo: "intermediaria",
         pilar: "intermediaria",
         horario: "14h15",
         tema: "Gancho para quem quer presentear uma mulher sem errar",
+        image_url: "assets/publicacoes/beleza-autocuidado.jpg",
         versaoGrupos: [
           "🎁 *Dica rápida pra quem tá na dúvida do que dar de presente pra ela:*",
           "",
@@ -446,6 +596,40 @@
         ].join("\n")
       },
       {
+        id: "kit-20-saches-whiskas-carne-gato-adulto",
+        tipo: "publicacao",
+        pilar: "varejo",
+        horario: "15h30",
+        categoria: "🐱 Pet & Economia • Leve 20 Pague 16",
+        selo: "4.9★ • +50 mil vendidos • R$ 2,39/unid",
+        motivoHorario: "15h30 — Tarde: item de compra recorrente com economia óbvia (R$ 2,39/sachê) que tutores de gatos compram e encaminham na hora.",
+        titulo: "Kit 20 Sachês Whiskas Premium Carne Ao Molho Para Gato Adulto (85g)",
+        precoDe: "",
+        precoPor: "R$ 47,84",
+        link: "https://meli.la/2myChRY",
+        image_url: "assets/publicacoes/kit-20-saches-whiskas-carne-gato-adulto.jpg",
+        imagem: "assets/ofertas/kit-20-saches-whiskas-carne-gato-adulto.jpg",
+        copyGrupos: [
+          "🐱🔥 *ACHADO PET: WHISKAS SACHÊ POR R$ 2,39 A UNIDADE!*",
+          "",
+          "*Kit 20 Sachês Whiskas Premium Carne Ao Molho — Gato Adulto (85g)*",
+          "✅ *Por: R$ 47,84* (Caixa *Leve 20, Pague 16*)",
+          "⭐ *4.9* (10.686 avaliações) • *+50 mil vendidos* • *MercadoLíder Platinum*",
+          "",
+          "Pra abastecer o estoque do seu bichano pagando muito menos do que no mercado/pet shop!",
+          "",
+          "👉 Aproveite aqui:",
+          "https://meli.la/2myChRY",
+          "",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "🐱🔥 *Kit 20 Sachês Whiskas Carne (85g) por R$ 47,84!*",
+          "Sai só *R$ 2,39 cada sachê* • Nota 4.9★ (+50 mil vendidos)!",
+          "👉 https://meli.la/2myChRY"
+        ].join("\n")
+      },
+      {
         id: "kit-eudora-siage",
         tipo: "publicacao",
         pilar: "beleza",
@@ -457,7 +641,7 @@
         precoDe: "",
         precoPor: "R$ 51,64",
         link: "https://meli.la/2S1FZr9",
-        imagem: "img/produtos/kit-eudora-siage.jpg",
+        imagem: "img/produtos/kit-eudora-siage.webp",
         copyGrupos: [
           "✨💆‍♀️ *CABELO DE SALÃO EM CASA POR R$ 51,64!*",
           "",
@@ -478,6 +662,43 @@
         ].join("\n")
       },
       {
+        id: "cobre-leito-queen-laura-enxovais-rose",
+        tipo: "publicacao",
+        pilar: "varejo",
+        horario: "17h30",
+        categoria: "🛏️ Casa & Enxoval • 41% OFF",
+        selo: "41% OFF • Loja Oficial • FULL",
+        motivoHorario: "17h30 — Fim da tarde: descontão de 41% em enxoval Queen abaixo de R$ 50 tem conversão excelente para renovar o quarto.",
+        titulo: "Cobre Leito Matelado Queen Laura Enxovais Dupla Face Rose",
+        precoDe: "R$ 78,90",
+        precoPor: "R$ 45,90",
+        link: "https://meli.la/1FJgfbo",
+        image_url: "assets/publicacoes/cobre-leito-queen-laura-enxovais-rose.jpg",
+        imagem: "assets/ofertas/cobre-leito-queen-laura-enxovais-rose.jpg",
+        copyGrupos: [
+          "🛏️🔥 *41% OFF EM COBRE LEITO QUEEN — ABAIXO DE R$ 46!*",
+          "",
+          "*Cobre Leito Matelado Queen Laura Enxovais Dupla Face (Cor Rose)*",
+          "❌ De: ~R$ 78,90~",
+          "✅ *Por: R$ 45,90* (*41% OFF*)",
+          "⭐ *4.5* (22.818 avaliações) • *+10 mil vendidos* • *FULL*",
+          "🛡️ *Loja Oficial Mageal* (+1 M vendas)",
+          "",
+          "Leve, confortável e dupla face pra deixar o quarto renovado gastando pouco!",
+          "",
+          "👉 Garanta aqui:",
+          "https://meli.la/1FJgfbo",
+          "",
+          "🌐 Mais achados de casa: https://alletechstore.com.br",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "🛏️🔥 *Cobre Leito Queen Dupla Face com 41% OFF!*",
+          "Laura Enxovais (Rose) • De ~R$ 78,90~ por *R$ 45,90* • FULL • Loja Oficial",
+          "👉 https://meli.la/1FJgfbo"
+        ].join("\n")
+      },
+      {
         id: "protetor-loreal-fps70-cor2",
         tipo: "publicacao",
         pilar: "beleza",
@@ -489,7 +710,7 @@
         precoDe: "",
         precoPor: "Confira no link",
         link: "https://meli.la/1Ba6ezU",
-        imagem: "img/produtos/protetor-loreal-fps70-cor2.jpg",
+        imagem: "img/produtos/protetor-loreal-fps70-cor2.jpeg",
         copyGrupos: [
           "☀️💄 *SKINCARE + MAKE LEVE EM 1 PASSO — L'ORÉAL PARIS!*",
           "",
@@ -513,6 +734,7 @@
         pilar: "intermediaria",
         horario: "19h30",
         tema: "Aquecimento noturno — Presente premium que impressiona",
+        image_url: "assets/publicacoes/beleza-autocuidado.jpg",
         versaoGrupos: [
           "💍✨ *Pra fechar a noite com chave de ouro:*",
           "",
@@ -648,31 +870,111 @@
       }
     }
 
-    async function copiarImagem(url) {
+    function resolverImagemItem(item) {
+      const direta = String(item.image_url || item.imagem || "").trim();
+      if (direta) return direta;
+      if (item.id && mapaImagensCatalogo[item.id]) return mapaImagensCatalogo[item.id];
+      if (item.link && mapaImagensCatalogo[item.link]) return mapaImagensCatalogo[item.link];
+      return FALLBACK_IMAGEM_PORTAL;
+    }
+
+    function feedbackBotaoTemp(btnEl, textoTemp, duracaoMs = 2000) {
+      if (!btnEl) return;
+      const original = btnEl.dataset.labelOrig || btnEl.textContent.trim();
+      btnEl.dataset.labelOrig = original;
+      clearTimeout(btnEl._fbTimer);
+      btnEl.textContent = textoTemp;
+      btnEl._fbTimer = setTimeout(() => {
+        btnEl.textContent = original;
+      }, duracaoMs);
+    }
+
+    async function copiarImagem(url, nomeArquivo, btnEl) {
       try {
         const resp = await fetch(url);
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
         const blob = await resp.blob();
-        const imgBitmap = await createImageBitmap(blob);
-        const canvas = document.createElement("canvas");
-        canvas.width = imgBitmap.width;
-        canvas.height = imgBitmap.height;
-        canvas.getContext("2d").drawImage(imgBitmap, 0, 0);
-        const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        let pngBlob = null;
+        if (typeof createImageBitmap === "function") {
+          const imgBitmap = await createImageBitmap(blob);
+          const canvas = document.createElement("canvas");
+          canvas.width = imgBitmap.width;
+          canvas.height = imgBitmap.height;
+          canvas.getContext("2d").drawImage(imgBitmap, 0, 0);
+          pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        } else {
+          pngBlob = await new Promise((resolve, reject) => {
+            const img = new Image();
+            const objUrl = URL.createObjectURL(blob);
+            img.onload = () => {
+              const canvas = document.createElement("canvas");
+              canvas.width = img.naturalWidth;
+              canvas.height = img.naturalHeight;
+              canvas.getContext("2d").drawImage(img, 0, 0);
+              canvas.toBlob(b => { URL.revokeObjectURL(objUrl); resolve(b); }, "image/png");
+            };
+            img.onerror = (err) => { URL.revokeObjectURL(objUrl); reject(err); };
+            img.src = objUrl;
+          });
+        }
+        if (!pngBlob || !navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof ClipboardItem !== "function") {
+          throw new Error("ClipboardItem indisponível");
+        }
         await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        feedbackBotaoTemp(btnEl, "✅ Imagem copiada!");
         showToast("🖼️ Imagem copiada! Pode colar direto no WhatsApp.");
       } catch (_) {
-        showToast("⬇️ Clique em Baixar Imagem (navegador bloqueou cópia direta).");
+        // Fallback automático para download quando o navegador bloquear cópia de imagem
+        baixarImagem(url, nomeArquivo, btnEl);
       }
     }
 
-    function baixarImagem(url, nome) {
+    function baixarImagem(url, nome, btnEl) {
       const a = document.createElement("a");
       a.href = url;
       a.download = nome || "produto-allestore.jpg";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
-      showToast("⬇️ Download da imagem iniciado!");
+      feedbackBotaoTemp(btnEl, "✅ Baixada!");
+      showToast("⬇️ Baixada! Imagem pronta para enviar no WhatsApp.");
+    }
+
+    function abrirZoomImagem(url, legenda) {
+      const modal = document.getElementById("imgZoomModal");
+      const img = document.getElementById("imgZoomTarget");
+      const cap = document.getElementById("imgZoomCaption");
+      if (!modal || !img) return;
+      img.src = url;
+      img.alt = legenda || "Imagem ampliada";
+      if (cap) cap.textContent = legenda || "";
+      modal.classList.remove("hidden");
+    }
+
+    function fecharZoomImagem() {
+      const modal = document.getElementById("imgZoomModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function criarBlocoImagemCard(imgUrl, titulo, itemId) {
+      const urlSegura = esc(imgUrl || FALLBACK_IMAGEM_PORTAL);
+      const nomeArquivo = `${esc(itemId || "arte-allestore")}.jpg`;
+      return `
+        <div class="img-box">
+          <img
+            src="${urlSegura}"
+            alt="${esc(titulo)}"
+            loading="lazy"
+            data-zoom-img="${urlSegura}"
+            data-zoom-title="${esc(titulo)}"
+            title="Clique para ampliar"
+            onerror="if(this.dataset.fbApplied)return;this.dataset.fbApplied='1';this.src='${FALLBACK_IMAGEM_PORTAL}';this.dataset.zoomImg='${FALLBACK_IMAGEM_PORTAL}';" />
+          <div class="img-actions">
+            <button type="button" class="btn btn-sm btn-copy full" data-copy-img="${urlSegura}" data-img-name="${nomeArquivo}">🖼️ Copiar Imagem</button>
+            <button type="button" class="btn btn-sm full" data-download-img="${urlSegura}" data-img-name="${nomeArquivo}">⬇️ Baixar Imagem</button>
+          </div>
+        </div>
+      `;
     }
 
     function horarioParaSegundos(h) {
@@ -757,14 +1059,21 @@
         : ROTEIRO.filter(i => i.pilar === filtroAtivo);
 
       container.innerHTML = filtrados.map(item => {
+        const imgResolvida = resolverImagemItem(item);
         if (item.tipo === "intermediaria") {
           return `
             <section id="card-${esc(item.id)}" class="inter-block">
-              <div class="badges">
-                <span class="badge step">🕒 ${esc(item.horario)}</span>
-                <span class="inter-label">🌿 Mensagem Intermediária</span>
+              <div class="inter-header">
+                ${criarBlocoImagemCard(imgResolvida, item.tema, item.id)}
+                <div class="offer-meta">
+                  <div class="badges">
+                    <span class="badge step">🕒 ${esc(item.horario)}</span>
+                    <span class="inter-label">🌿 Mensagem Intermediária</span>
+                  </div>
+                  <h2 class="offer-title">${esc(item.tema)}</h2>
+                  <p class="offer-why">🖼️ Arte pronta para copiar ou baixar e acompanhar a copy no WhatsApp ou Status.</p>
+                </div>
               </div>
-              <h2 class="offer-title">${esc(item.tema)}</h2>
               <div class="channels-grid">
                 ${criarCanalCard(`${item.id}__grupos`, "💬 Para Grupos", item.versaoGrupos)}
                 ${criarCanalCard(`${item.id}__status`, "📱 Para Status", item.versaoStatus)}
@@ -777,14 +1086,7 @@
         return `
           <section id="card-${esc(item.id)}" class="offer-block glass ${tudoEnviado ? "is-all-sent" : ""}">
             <div class="offer-header">
-              <div class="img-box">
-                <img src="${esc(item.imagem)}" alt="${esc(item.titulo)}" loading="lazy" />
-                <div class="img-actions">
-                  <button type="button" class="btn btn-sm btn-copy full" data-copy-img="${esc(item.imagem)}">🖼️ Copiar Imagem</button>
-                  <button type="button" class="btn btn-sm" data-download-img="${esc(item.imagem)}" data-img-name="${esc(item.id)}.jpg">⬇️ Baixar</button>
-                  <a class="btn btn-sm" href="${esc(item.imagem)}" target="_blank" rel="noopener noreferrer">↗️ Abrir</a>
-                </div>
-              </div>
+              ${criarBlocoImagemCard(imgResolvida, item.titulo, item.id)}
 
               <div class="offer-meta">
                 <div class="badges">
@@ -829,15 +1131,28 @@
         renderizar();
         return;
       }
+      const zoomImg = e.target.closest("[data-zoom-img]");
+      if (zoomImg) {
+        abrirZoomImagem(zoomImg.dataset.zoomImg, zoomImg.dataset.zoomTitle);
+        return;
+      }
       const btnCopyImg = e.target.closest("[data-copy-img]");
       if (btnCopyImg) {
-        copiarImagem(btnCopyImg.dataset.copyImg);
+        copiarImagem(btnCopyImg.dataset.copyImg, btnCopyImg.dataset.imgName, btnCopyImg);
         return;
       }
       const btnDown = e.target.closest("[data-download-img]");
       if (btnDown) {
-        baixarImagem(btnDown.dataset.downloadImg, btnDown.dataset.imgName);
+        baixarImagem(btnDown.dataset.downloadImg, btnDown.dataset.imgName, btnDown);
       }
+    });
+
+    document.getElementById("btnCloseZoom")?.addEventListener("click", fecharZoomImagem);
+    document.getElementById("imgZoomModal")?.addEventListener("click", (e) => {
+      if (e.target.id === "imgZoomModal") fecharZoomImagem();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") fecharZoomImagem();
     });
 
     document.querySelectorAll(".filter-btn").forEach((btn) => {
@@ -878,10 +1193,61 @@
     }
     btnTheme.addEventListener("click", () => aplicarTema(!document.documentElement.classList.contains("dark")));
 
+    async function carregarFontesDinamicas() {
+      try {
+        const respProd = await fetch(`produtos.json?v=${Date.now()}`, { cache: "no-store" });
+        if (respProd.ok) {
+          const listaProd = await respProd.json();
+          if (Array.isArray(listaProd)) {
+            listaProd.forEach((p) => {
+              const img = String(p.imagem_card || p.imagem || "").trim();
+              if (!img) return;
+              if (p.id) mapaImagensCatalogo[p.id] = img;
+              if (p.link) mapaImagensCatalogo[p.link] = img;
+            });
+          }
+        }
+      } catch (_) {}
+
+      try {
+        const respBff = await fetch(`data/bff_copies.json?v=${Date.now()}`, { cache: "no-store" });
+        if (respBff.ok) {
+          const bffLista = await respBff.json();
+          if (Array.isArray(bffLista)) {
+            const idsExistentes = new Set(ROTEIRO.map(r => r.id));
+            const linksExistentes = new Set(ROTEIRO.map(r => r.link).filter(Boolean));
+            bffLista.forEach((b) => {
+              if (!b || idsExistentes.has(b.id) || (b.url && linksExistentes.has(b.url))) return;
+              if (b.id === "beleza-autocuidado") return; // já integrado no card inter-manha
+              ROTEIRO.push({
+                id: b.id,
+                tipo: "publicacao",
+                pilar: b.pilar || "varejo",
+                horario: "20h00",
+                categoria: b.pilar === "gran" ? "🎓 Gran Cursos (BFF)" : "⚡ Radar Diário (BFF)",
+                selo: b.verificacao === "http_ok" ? "Link verificado hoje" : "Verificado manualmente",
+                motivoHorario: "Item sincronizado automaticamente pelo Static BFF diário (data/bff_copies.json).",
+                titulo: b.titulo,
+                precoDe: "",
+                precoPor: "Ver oferta",
+                link: b.url,
+                image_url: b.image_url || FALLBACK_IMAGEM_PORTAL,
+                copyGrupos: b.copy_whatsapp,
+                copyStatus: b.copy_whatsapp
+              });
+            });
+          }
+        }
+      } catch (_) {}
+
+      renderizar();
+    }
+
     // Inicialização
     carregarChecks();
     aplicarTema(localStorage.getItem(THEME_KEY) === "dark");
     renderizar();
+    carregarFontesDinamicas();
     setInterval(atualizarRelogioEProximo, 1000);
   </script>
 </body>
