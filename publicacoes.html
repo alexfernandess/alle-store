@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Painel de Publicações • AlleStore</title>
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --bg-grad-1: rgba(250, 204, 21, 0.18);
+      --bg-grad-2: rgba(22, 163, 74, 0.14);
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-strong: rgba(255, 255, 255, 0.96);
+      --border: rgba(15, 23, 42, 0.10);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --wa: #16a34a;
+      --wa-hover: #15803d;
+      --inter-bg: rgba(16, 185, 129, 0.10);
+      --inter-border: rgba(16, 185, 129, 0.35);
+      --code-bg: rgba(241, 245, 249, 0.92);
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    html.dark {
+      --bg: #070d19;
+      --bg-grad-1: rgba(250, 204, 21, 0.10);
+      --bg-grad-2: rgba(16, 185, 129, 0.12);
+      --surface: rgba(17, 24, 39, 0.76);
+      --surface-strong: rgba(17, 24, 39, 0.94);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #ffe600;
+      --accent-soft: rgba(255, 230, 0, 0.14);
+      --wa: #22c55e;
+      --wa-hover: #16a34a;
+      --inter-bg: rgba(16, 185, 129, 0.12);
+      --inter-border: rgba(52, 211, 153, 0.35);
+      --code-bg: rgba(15, 23, 42, 0.86);
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 10%, var(--bg-grad-1), transparent 36%),
+        radial-gradient(circle at 90% 15%, var(--bg-grad-2), transparent 38%);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 64px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .glass {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .topbar-inner { padding: 12px 0; display: flex; flex-direction: column; gap: 10px; }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-logo {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #ffe600, #f59e0b);
+      color: #0f172a; font-weight: 900; font-size: 18px;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .stats-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      font-size: 12px; font-weight: 700; padding: 6px 11px;
+      border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--border);
+    }
+    .stat-pill.progress { background: rgba(22, 163, 74, 0.14); color: #15803d; }
+    html.dark .stat-pill.progress { color: #4ade80; }
+
+    .scheduler-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      padding: 9px 14px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.05), rgba(245, 158, 11, 0.12));
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+    html.dark .scheduler-bar {
+      background: linear-gradient(135deg, rgba(255, 230, 0, 0.08), rgba(16, 185, 129, 0.12));
+    }
+    .scheduler-info { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .clock-badge {
+      font-variant-numeric: tabular-nums; font-weight: 900; font-size: 13px;
+      padding: 4px 10px; border-radius: 8px; background: #0f172a; color: #ffe600;
+    }
+
+    .icon-btn {
+      cursor: pointer; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 12px; font-weight: 700; padding: 6px 11px;
+      border-radius: 10px; text-decoration: none; transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .icon-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      cursor: pointer; white-space: nowrap; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 700;
+      padding: 7px 13px; border-radius: 999px; transition: all 0.2s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: linear-gradient(135deg, #ffe600, #f59e0b); color: #0f172a;
+      border-color: transparent; box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    }
+
+    main { padding-top: 22px; display: flex; flex-direction: column; gap: 20px; }
+
+    .offer-block {
+      border-radius: 24px; padding: 20px;
+      display: flex; flex-direction: column; gap: 16px;
+      scroll-margin-top: 170px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .offer-block.is-all-sent { opacity: 0.68; border-color: rgba(22, 163, 74, 0.45); }
+
+    .offer-header { display: grid; grid-template-columns: 190px 1fr; gap: 18px; align-items: center; }
+    @media (max-width: 720px) { .offer-header { grid-template-columns: 1fr; } }
+
+    .img-box {
+      background: #ffffff; border-radius: 18px; padding: 12px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+    .img-box img { width: 100%; height: 150px; object-fit: contain; display: block; border-radius: 8px; }
+    .img-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+    .img-actions .full { grid-column: 1 / -1; }
+
+    .btn {
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+      font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 10px;
+      text-decoration: none; transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .btn-sm { font-size: 11px; padding: 6px 9px; border-radius: 8px; }
+    .btn-wa { background: var(--wa); border-color: transparent; color: #ffffff; }
+    .btn-wa:hover { background: var(--wa-hover); border-color: transparent; color: #ffffff; }
+    .btn-copy { background: linear-gradient(135deg, #ffe600, #f59e0b); border-color: transparent; color: #0f172a; }
+    .btn-check.sent { background: rgba(22, 163, 74, 0.16); border-color: rgba(22, 163, 74, 0.45); color: #15803d; }
+    html.dark .btn-check.sent { color: #4ade80; }
+
+    .offer-meta { display: flex; flex-direction: column; gap: 8px; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .badge { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--text); }
+    .badge.step { background: #0f172a; color: #ffe600; }
+    html.dark .badge.step { background: #ffe600; color: #0f172a; }
+    .badge.pink { background: rgba(236, 72, 153, 0.15); color: #be185d; }
+    html.dark .badge.pink { color: #f9a8d4; }
+
+    .offer-title { font-size: 19px; font-weight: 900; letter-spacing: -0.02em; line-height: 1.25; }
+    .offer-why { font-size: 12px; color: var(--muted); }
+    .offer-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .price-old { font-size: 13px; color: var(--muted); text-decoration: line-through; }
+    .price-now { font-size: 22px; font-weight: 900; color: #15803d; }
+    html.dark .price-now { color: #4ade80; }
+    .offer-link { font-size: 12px; color: var(--muted); word-break: break-all; text-decoration: none; }
+    .offer-link:hover { text-decoration: underline; }
+
+    .channels-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 820px) { .channels-grid { grid-template-columns: 1fr; } }
+
+    .channel-card {
+      border-radius: 18px; padding: 14px; background: var(--surface-strong);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px; transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .channel-card.is-sent { border-color: rgba(22, 163, 74, 0.45); opacity: 0.78; }
+    .channel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .channel-title { font-size: 13px; font-weight: 800; }
+
+    .msg-pre {
+      white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13px;
+      line-height: 1.5; background: var(--code-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; color: var(--text);
+    }
+    .card-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .card-actions .btn { flex: 1; min-width: 120px; }
+
+    .inter-block {
+      border-radius: 24px; padding: 18px 20px; background: var(--inter-bg);
+      border: 1.5px dashed var(--inter-border); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .inter-label { font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #047857; }
+    html.dark .inter-label { color: #34d399; }
+
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 60;
+      background: #0f172a; color: #f8fafc; padding: 10px 16px; border-radius: 12px;
+      font-size: 13px; font-weight: 700; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+      opacity: 0; transform: translateY(10px); pointer-events: none; transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="topbar-row">
+        <a href="index.html" class="brand">
+          <div class="brand-logo">A</div>
+          <div>
+            <h1>Painel de Publicações • AlleStore</h1>
+            <p>Roteiro simples com imagens prontas • Especial Beleza, Presentes para Elas &amp; Destaques</p>
+          </div>
+        </a>
+        <div class="stats-bar">
+          <span class="stat-pill" id="statPublicacoes">0 publicações</span>
+          <span class="stat-pill progress" id="statProgresso">0/0 enviados</span>
+          <button type="button" class="icon-btn" id="btnResetChecklist">↺ Limpar hoje</button>
+          <button type="button" class="icon-btn" id="btnTheme">🌙 Escuro</button>
+          <a href="index.html" class="icon-btn">← Portal</a>
+        </div>
+      </div>
+
+      <div class="scheduler-bar">
+        <div class="scheduler-info">
+          <span class="clock-badge" id="clockNow">--:--:--</span>
+          <span id="nextDispatchText">Calculando próxima publicação...</span>
+        </div>
+        <button type="button" class="icon-btn" id="btnJumpNext" style="display:none;">⬇️ Ir para próxima</button>
+      </div>
+
+      <nav class="filters" aria-label="Filtros por público e pilar">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos (Ordem Cronológica)</button>
+        <button type="button" class="filter-btn" data-filter="beleza">💄 Beleza &amp; Presentes (Elas)</button>
+        <button type="button" class="filter-btn" data-filter="gran">🎓 Gran Cursos</button>
+        <button type="button" class="filter-btn" data-filter="varejo">⚡ Casa &amp; Achados</button>
+        <button type="button" class="filter-btn" data-filter="intermediaria">🌿 Intermediárias</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="roteiroContainer"></main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const CHECK_PREFIX = "alle_publicacoes_enviados_";
+    const THEME_KEY = "alle_publicacoes_tema";
+    let filtroAtivo = "todos";
+    let checks = {};
+    let proximoAlvoId = null;
+
+    // Roteiro cronológico pensado para alcance massivo do público feminino + quem quer presentear mulheres
+    const ROTEIRO = [
+      {
+        id: "inter-manha",
+        tipo: "intermediaria",
+        pilar: "intermediaria",
+        horario: "09h15",
+        tema: "Abertura leve — Beleza & Presentes pra Elas",
+        versaoGrupos: [
+          "Bom dia, pessoal! ✨☀️",
+          "",
+          "Hoje a curadoria da AlleStore tá especial demais pra quem ama beleza, autocuidado ou tá procurando um presente certeiro pra esposa, namorada, mãe ou amiga (com opções a partir de R$ 29!).",
+          "",
+          "Vou soltando aqui aos poucos pra não poluir o grupo — já fica de olho! 👀💄"
+        ].join("\n"),
+        versaoStatus: "✨ Bom dia! Hoje tem seleção especial de Beleza (Fran by Franciny Ehlke, Perfume Yara, Eudora Siàge e L'Oréal) a partir de R$ 29! Acompanha os próximos stories 👇💄"
+      },
+      {
+        id: "kit-gloss-fran-chillicake-4-glosses",
+        tipo: "publicacao",
+        pilar: "beleza",
+        horario: "09h30",
+        categoria: "💄 Beleza • Até R$ 100",
+        selo: "4.9★ • +10 mil vendidos • FULL",
+        motivoHorario: "09h30 — Pico da manhã no celular: ticket de impulso (R$ 29,74) que gera muitos cliques e compartilhamentos entre amigas.",
+        titulo: "Kit Gloss Labial Fran Chillicake 4 Glosses By Franciny Ehlke",
+        precoDe: "",
+        precoPor: "R$ 29,74",
+        link: "https://meli.la/1rv1fAn",
+        imagem: "img/produtos/kit-gloss-fran-chillicake-4-glosses.jpg",
+        copyGrupos: [
+          "💄🔥 *ACHADO VIRAL ABAIXO DE R$ 30 — ENVIO FULL!* ✨",
+          "",
+          "*Kit Gloss Labial Fran Chillicake (4 Glosses + Chaveiro)*",
+          "✅ *Por: R$ 29,74*",
+          "⭐ *4.9* (2.832 avaliações • +10 mil vendidos)",
+          "",
+          "🎁 Edição especial linda pra usar no dia a dia ou dar de presente sem errar (vem com chaveiro e correntinha pra pendurar na bolsa!).",
+          "",
+          "👉 Garanta antes que acabe:",
+          "https://meli.la/1rv1fAn",
+          "",
+          "🌐 Mais achados de beleza: https://alletechstore.com.br",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "💄✨ *4 Glosses da Fran por R$ 29,74?!*",
+          "Kit Fran Chillicake com chaveiro • Nota 4.9★ (+10 mil vendidos) • FULL!",
+          "Perfeito pra você ou pra presentear 🎁👇",
+          "https://meli.la/1rv1fAn"
+        ].join("\n")
+      },
+      {
+        id: "gloss-fran-chocochilli-3-3g",
+        tipo: "publicacao",
+        pilar: "beleza",
+        horario: "11h00",
+        categoria: "💄 Beleza • Viral Fran",
+        selo: "MercadoLíder Platinum • 2x sem juros",
+        motivoHorario: "11h00 — Pausa pré-almoço: alto engajamento feminino em maquiagem desejada e fácil de decidir.",
+        titulo: "Gloss Labial Fran By Franciny Ehlke Chocochilli 3,3g",
+        precoDe: "",
+        precoPor: "R$ 59,90",
+        link: "https://meli.la/1choD8p",
+        imagem: "img/produtos/gloss-fran-chocochilli-3-3g.jpg",
+        copyGrupos: [
+          "🍫💄 *O GLOSS QUERIDINHO DO MOMENTO — FRAN CHOCOCHILLI!* ✨",
+          "",
+          "*Gloss Labial Fran By Franciny Ehlke Chocochilli 3,3g*",
+          "✅ *Por: R$ 59,90* (ou 2x de R$ 29,95 sem juros)",
+          "🛡️ Loja *MercadoLíder Platinum* (+10 mil vendas)",
+          "",
+          "Efeito volume + tom marrom chique que combina com qualquer make. Ótima pedida pra presentear ou renovar a nécessaire!",
+          "",
+          "👉 Confira aqui:",
+          "https://meli.la/1choD8p",
+          "",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "🍫💄 *Fran Chocochilli 3,3g — o queridinho das makes!*",
+          "Por *R$ 59,90* (2x sem juros) em loja MercadoLíder Platinum ✨",
+          "👉 https://meli.la/1choD8p"
+        ].join("\n")
+      },
+      {
+        id: "gran-ilimitada-11",
+        tipo: "publicacao",
+        pilar: "gran",
+        horario: "12h30",
+        categoria: "🎓 Gran Cursos • Carreira",
+        selo: "Cupom: alexfernandess",
+        motivoHorario: "12h30 — Horário de almoço: quebra de ritmo inteligente para quem estuda para concursos (DF e Nacionais).",
+        titulo: "Gran Cursos — Assinatura Ilimitada 11 (+30 mil cursos)",
+        precoDe: "",
+        precoPor: "A partir de R$ 2,67/dia",
+        link: "https://mais.app/fUzlTV",
+        imagem: "img/Gran - Assinatura Ilimitada.jpeg",
+        copyGrupos: [
+          "🎓🚀 *PROJETO APROVAÇÃO 2027 — GRAN CURSOS NO AR!*",
+          "",
+          "*Assinatura Ilimitada 11* — +30 mil cursos, PDFs, videoaulas, banco de questões e atualização pós-edital (a partir de R$ 2,67/dia).",
+          "",
+          "🎟️ Cupom de parceiro: *alexfernandess*",
+          "👉 Link verificado:",
+          "https://mais.app/fUzlTV",
+          "",
+          "🤖 Em dúvida de qual plano ou edital escolher? Fale com o *Alle Bot* no portal: https://alletechstore.com.br/",
+          "_Valores e condições sujeitos a alteração pelo Gran Cursos Online._"
+        ].join("\n"),
+        copyStatus: [
+          "🎓 *Assinatura Ilimitada 11 do Gran no ar!*",
+          "+30 mil cursos a partir de R$ 2,67/dia • Cupom: *alexfernandess*",
+          "👉 https://mais.app/fUzlTV"
+        ].join("\n")
+      },
+      {
+        id: "inter-tarde",
+        tipo: "intermediaria",
+        pilar: "intermediaria",
+        horario: "14h15",
+        tema: "Gancho para quem quer presentear uma mulher sem errar",
+        versaoGrupos: [
+          "🎁 *Dica rápida pra quem tá na dúvida do que dar de presente pra ela:*",
+          "",
+          "Perfume árabe doce de alta fixação + kit de cabelo profissional costumam ser acerto de 100% — e o próximo achado tá com **35% OFF** e entrega FULL! Dá uma olhada 👇🌸"
+        ].join("\n"),
+        versaoStatus: "🎁 Quer presentear uma mulher sem errar? Olha o perfume viral com 35% OFF que vou soltar agora no próximo story 👇🌸"
+      },
+      {
+        id: "perfume-arabe-yara-100ml",
+        tipo: "publicacao",
+        pilar: "beleza",
+        horario: "14h30",
+        categoria: "🌸 Beleza • Presente Certeiro",
+        selo: "35% OFF • FULL • +5 mil vendidos",
+        motivoHorario: "14h30 — Meio da tarde: ótimo momento para desejo aspiracional e homens/mulheres comprando presentes.",
+        titulo: "Perfume Árabe Yara Feminino 100ml Isabelle Doce Alta Fixação",
+        precoDe: "R$ 199,99",
+        precoPor: "R$ 129,90",
+        link: "https://meli.la/2PkZhXB",
+        imagem: "img/produtos/perfume-arabe-yara-100ml.webp",
+        copyGrupos: [
+          "🌸🔥 *PERFUME ÁRABE YARA 100ML COM 35% OFF!* ✨",
+          "",
+          "*Perfume Árabe Yara Feminino 100ml — Doce de Alta Fixação*",
+          "❌ De: ~R$ 199,99~",
+          "✅ *Por: R$ 129,90* (12x de R$ 12,84)",
+          "⭐ *4.7* (1.600 avaliações) • *+5 mil vendidos* • *FULL*",
+          "",
+          "🎁 Um dos perfumes femininos mais elogiados do Brasil — embalagem linda pronta pra presentear!",
+          "",
+          "👉 Garanta aqui:",
+          "https://meli.la/2PkZhXB",
+          "",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "🌸 *Perfume Árabe Yara 100ml — 35% OFF!*",
+          "De ~R$ 199,99~ por *R$ 129,90* • FULL • +5 mil vendidos ✨",
+          "Presente sem erro! 👉 https://meli.la/2PkZhXB"
+        ].join("\n")
+      },
+      {
+        id: "kit-eudora-siage",
+        tipo: "publicacao",
+        pilar: "beleza",
+        horario: "16h30",
+        categoria: "✨ Beleza • Cabelo & Autocuidado",
+        selo: "Achado abaixo de R$ 55",
+        motivoHorario: "16h30 — Fim da tarde: pico de busca feminina por autocuidado e produtos de cabelo com ótimo custo-benefício.",
+        titulo: "Kit Eudora Siàge Cauterização dos Fios (Shampoo + Condicionador)",
+        precoDe: "",
+        precoPor: "R$ 51,64",
+        link: "https://meli.la/2S1FZr9",
+        imagem: "img/produtos/kit-eudora-siage.jpg",
+        copyGrupos: [
+          "✨💆‍♀️ *CABELO DE SALÃO EM CASA POR R$ 51,64!*",
+          "",
+          "*Kit Eudora Siàge Cauterização dos Fios* (Shampoo 250ml + Condicionador 200ml)",
+          "✅ *Por: R$ 51,64*",
+          "",
+          "Linha queridinha da Eudora pra recuperar brilho, maciez e alinhamento desde a primeira lavagem. Excelente pra uso próprio ou pra montar um kit presente!",
+          "",
+          "👉 Aproveite aqui:",
+          "https://meli.la/2S1FZr9",
+          "",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "💆‍♀️✨ *Kit Eudora Siàge Cauterização dos Fios*",
+          "Shampoo + Condicionador por apenas *R$ 51,64*!",
+          "👉 https://meli.la/2S1FZr9"
+        ].join("\n")
+      },
+      {
+        id: "protetor-loreal-fps70-cor2",
+        tipo: "publicacao",
+        pilar: "beleza",
+        horario: "18h15",
+        categoria: "☀️ Beleza • Skincare Diário",
+        selo: "L'Oréal Paris • Mais Buscado",
+        motivoHorario: "18h15 — Fim do expediente / volta pra casa: skincare prático com cor e proteção FPS 70 tem altíssima taxa de clique.",
+        titulo: "Protetor Solar Facial com Cor FPS 70 L'Oréal Paris (Cor 2.0 • 30g)",
+        precoDe: "",
+        precoPor: "Confira no link",
+        link: "https://meli.la/1Ba6ezU",
+        imagem: "img/produtos/protetor-loreal-fps70-cor2.jpg",
+        copyGrupos: [
+          "☀️💄 *SKINCARE + MAKE LEVE EM 1 PASSO — L'ORÉAL PARIS!*",
+          "",
+          "*Protetor Solar Facial com Cor FPS 70 L'Oréal Paris Efeito Make Up (Cor 2.0 • 30g)*",
+          "✨ Protege do sol, uniformiza o tom da pele e deixa acabamento sequinho pro dia a dia.",
+          "",
+          "👉 Confira o preço atualizado no Mercado Livre:",
+          "https://meli.la/1Ba6ezU",
+          "",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "☀️ *Protetor Solar Facial com Cor FPS 70 L'Oréal Paris*",
+          "Efeito Make Up Cor 2.0 • Um dos mais buscados do dia!",
+          "👉 https://meli.la/1Ba6ezU"
+        ].join("\n")
+      },
+      {
+        id: "inter-noite",
+        tipo: "intermediaria",
+        pilar: "intermediaria",
+        horario: "19h30",
+        tema: "Aquecimento noturno — Presente premium que impressiona",
+        versaoGrupos: [
+          "💍✨ *Pra fechar a noite com chave de ouro:*",
+          "",
+          "Se você quer dar um presente marcante (com embalagem de cair o queixo em formato de anel de diamante!) pra namorada, esposa ou alguém especial, olha o kit edição especial da Franciny Ehlke que chegou com **Frete Grátis e 6x sem juros** 👇"
+        ].join("\n"),
+        versaoStatus: "💍 Quer surpreender no presente? Olha essa edição especial da Franciny Ehlke que entra agora no próximo story 👇✨"
+      },
+      {
+        id: "fran-kit-bride-franciny-ehlke",
+        tipo: "publicacao",
+        pilar: "beleza",
+        horario: "19h45",
+        categoria: "💍 Beleza • Presente Premium",
+        selo: "5% OFF • Frete Grátis • 6x sem juros",
+        motivoHorario: "19h45 — Horário nobre da noite (sofá + decisão de ticket maior): ideal para presente marcante com parcelamento sem juros.",
+        titulo: "Franciny Ehlke Kit Bride (Edição Especial)",
+        precoDe: "R$ 301,90",
+        precoPor: "R$ 286,78",
+        link: "https://meli.la/1MbypHD",
+        imagem: "img/produtos/fran-kit-bride-franciny-ehlke.jpg",
+        copyGrupos: [
+          "💍✨ *PRESENTE MARCANTE — FRANCINY EHLKE KIT BRIDE!* 🎁",
+          "",
+          "*Franciny Ehlke Kit Bride (Edição Especial)*",
+          "❌ De: ~R$ 301,90~",
+          "✅ *Por: R$ 286,78*",
+          "💳 Ou *6x de R$ 47,80 sem juros* • 🚚 *Frete Grátis*",
+          "",
+          "Embalagem presenteável lindíssima em formato de anel de diamante com 3 itens queridinhos da marca. Presentão pra surpreender quem você ama!",
+          "",
+          "👉 Veja todos os detalhes:",
+          "https://meli.la/1MbypHD",
+          "",
+          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+        ].join("\n"),
+        copyStatus: [
+          "💍✨ *Franciny Ehlke Kit Bride — Edição Especial!*",
+          "De ~R$ 301,90~ por *R$ 286,78* (6x sem juros + Frete Grátis) 🎁",
+          "👉 https://meli.la/1MbypHD"
+        ].join("\n")
+      },
+      {
+        id: "lixeira-inteligente-16l-sensor",
+        tipo: "publicacao",
+        pilar: "varejo",
+        horario: "21h00",
+        categoria: "🏠 Casa & Praticidade • 75% OFF",
+        selo: "75% OFF • +5 mil vendidos • 4.8★",
+        motivoHorario: "21h00 — Fechamento do dia: achado prático de casa com 75% OFF e ticket leve (R$ 61,99) que fecha muito bem à noite.",
+        titulo: "Lixeira Inteligente 16L Abertura Automática por Sensor",
+        precoDe: "R$ 249,99",
+        precoPor: "R$ 61,99",
+        link: "https://meli.la/1hEm8d6",
+        imagem: "img/produtos/lixeira-inteligente-16l-sensor.jpg",
+        copyGrupos: [
+          "⚡🏠 *FECHANDO O DIA COM 75% OFF PRA CASA!*",
+          "",
+          "*Lixeira Inteligente 16L com Abertura Automática por Sensor*",
+          "❌ De: ~R$ 249,99~",
+          "✅ *Por: R$ 61,99* (12x de R$ 6,11)",
+          "⭐ *4.8* (2.172 avaliações • +5 mil vendidos)",
+          "",
+          "Abre por sensor automático, toque ou botão e isola odores na cozinha ou banheiro!",
+          "",
+          "👉 Confira aqui:",
+          "https://meli.la/1hEm8d6",
+          "",
+          "🌐 Veja o catálogo completo: https://alletechstore.com.br"
+        ].join("\n"),
+        copyStatus: [
+          "⚡ *75% OFF pra casa!* Lixeira Inteligente 16L com sensor de ~R$ 249,99~ por *R$ 61,99* (4.8★ • +5 mil vendidos)!",
+          "👉 https://meli.la/1hEm8d6"
+        ].join("\n")
+      }
+    ];
+
+    function esc(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function waUrl(texto) {
+      return `https://wa.me/?text=${encodeURIComponent(texto || "")}`;
+    }
+
+    function chaveHoje() {
+      const d = new Date();
+      return `${CHECK_PREFIX}${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function carregarChecks() {
+      const kHoje = chaveHoje();
+      try {
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(CHECK_PREFIX) && k !== kHoje) localStorage.removeItem(k);
+        }
+        checks = JSON.parse(localStorage.getItem(kHoje) || "{}") || {};
+      } catch (_) {
+        checks = {};
+      }
+    }
+
+    function salvarChecks() {
+      try { localStorage.setItem(chaveHoje(), JSON.stringify(checks)); } catch (_) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function copiarTexto(texto) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(texto).then(() => showToast("✅ Copy copiada!"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = texto;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        showToast("✅ Copy copiada!");
+      }
+    }
+
+    async function copiarImagem(url) {
+      try {
+        const resp = await fetch(url);
+        const blob = await resp.blob();
+        const imgBitmap = await createImageBitmap(blob);
+        const canvas = document.createElement("canvas");
+        canvas.width = imgBitmap.width;
+        canvas.height = imgBitmap.height;
+        canvas.getContext("2d").drawImage(imgBitmap, 0, 0);
+        const pngBlob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": pngBlob })]);
+        showToast("🖼️ Imagem copiada! Pode colar direto no WhatsApp.");
+      } catch (_) {
+        showToast("⬇️ Clique em Baixar Imagem (navegador bloqueou cópia direta).");
+      }
+    }
+
+    function baixarImagem(url, nome) {
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = nome || "produto-allestore.jpg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast("⬇️ Download da imagem iniciado!");
+    }
+
+    function horarioParaSegundos(h) {
+      const m = String(h || "").match(/(\d{1,2})[h:](\d{2})/i);
+      if (!m) return 86399;
+      return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60;
+    }
+
+    function atualizarRelogioEProximo() {
+      const agora = new Date();
+      const hh = String(agora.getHours()).padStart(2, "0");
+      const mm = String(agora.getMinutes()).padStart(2, "0");
+      const ss = String(agora.getSeconds()).padStart(2, "0");
+      document.getElementById("clockNow").textContent = `${hh}:${mm}:${ss}`;
+
+      const segAgora = agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+      const itens = ROTEIRO.filter(i => i.tipo === "publicacao");
+      let proximo = null;
+      let menorDiff = Infinity;
+
+      for (const it of itens) {
+        const feito = checks[`${it.id}__grupos`] && checks[`${it.id}__status`];
+        if (feito) continue;
+        const diff = horarioParaSegundos(it.horario) - segAgora;
+        if (diff >= -900 && diff < menorDiff) {
+          menorDiff = diff;
+          proximo = it;
+        }
+      }
+
+      const txt = document.getElementById("nextDispatchText");
+      const btn = document.getElementById("btnJumpNext");
+      if (proximo) {
+        proximoAlvoId = proximo.id;
+        btn.style.display = "inline-flex";
+        if (menorDiff <= 0) {
+          txt.innerHTML = `<strong>🔔 Na hora (${proximo.horario}):</strong> ${esc(proximo.titulo)}`;
+        } else {
+          const fh = String(Math.floor(menorDiff / 3600)).padStart(2, "0");
+          const fm = String(Math.floor((menorDiff % 3600) / 60)).padStart(2, "0");
+          txt.innerHTML = `⏳ Próxima às <strong>${proximo.horario}</strong> (em ${fh}h${fm}) — ${esc(proximo.titulo.slice(0, 44))}`;
+        }
+      } else {
+        proximoAlvoId = null;
+        btn.style.display = "none";
+        txt.textContent = "✅ Roteiro do dia concluído ou horários já passaram.";
+      }
+    }
+
+    function criarCanalCard(checkKey, titulo, texto) {
+      const enviado = !!checks[checkKey];
+      return `
+        <div class="channel-card ${enviado ? "is-sent" : ""}">
+          <div class="channel-head">
+            <span class="channel-title">${titulo}</span>
+            <button type="button" class="btn btn-sm btn-check ${enviado ? "sent" : ""}" data-check="${checkKey}">
+              ${enviado ? "✅ Enviado" : "☐ Marcar enviado"}
+            </button>
+          </div>
+          <pre class="msg-pre">${esc(texto)}</pre>
+          <div class="card-actions">
+            <button type="button" class="btn btn-copy" data-copy="${encodeURIComponent(texto)}">📋 Copiar Copy</button>
+            <a class="btn btn-wa" href="${waUrl(texto)}" target="_blank" rel="noopener noreferrer">📲 WhatsApp</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function atualizarContadores() {
+      const totalCanais = ROTEIRO.length * 2;
+      const feitos = ROTEIRO.reduce((acc, it) => {
+        return acc + (checks[`${it.id}__grupos`] ? 1 : 0) + (checks[`${it.id}__status`] ? 1 : 0);
+      }, 0);
+      document.getElementById("statPublicacoes").textContent = `${ROTEIRO.filter(i => i.tipo === "publicacao").length} produtos + ${ROTEIRO.filter(i => i.tipo === "intermediaria").length} inter.`;
+      document.getElementById("statProgresso").textContent = `${feitos}/${totalCanais} enviados`;
+    }
+
+    function renderizar() {
+      const container = document.getElementById("roteiroContainer");
+      const filtrados = filtroAtivo === "todos"
+        ? ROTEIRO
+        : ROTEIRO.filter(i => i.pilar === filtroAtivo);
+
+      container.innerHTML = filtrados.map(item => {
+        if (item.tipo === "intermediaria") {
+          return `
+            <section id="card-${esc(item.id)}" class="inter-block">
+              <div class="badges">
+                <span class="badge step">🕒 ${esc(item.horario)}</span>
+                <span class="inter-label">🌿 Mensagem Intermediária</span>
+              </div>
+              <h2 class="offer-title">${esc(item.tema)}</h2>
+              <div class="channels-grid">
+                ${criarCanalCard(`${item.id}__grupos`, "💬 Para Grupos", item.versaoGrupos)}
+                ${criarCanalCard(`${item.id}__status`, "📱 Para Status", item.versaoStatus)}
+              </div>
+            </section>
+          `;
+        }
+
+        const tudoEnviado = checks[`${item.id}__grupos`] && checks[`${item.id}__status`];
+        return `
+          <section id="card-${esc(item.id)}" class="offer-block glass ${tudoEnviado ? "is-all-sent" : ""}">
+            <div class="offer-header">
+              <div class="img-box">
+                <img src="${esc(item.imagem)}" alt="${esc(item.titulo)}" loading="lazy" />
+                <div class="img-actions">
+                  <button type="button" class="btn btn-sm btn-copy full" data-copy-img="${esc(item.imagem)}">🖼️ Copiar Imagem</button>
+                  <button type="button" class="btn btn-sm" data-download-img="${esc(item.imagem)}" data-img-name="${esc(item.id)}.jpg">⬇️ Baixar</button>
+                  <a class="btn btn-sm" href="${esc(item.imagem)}" target="_blank" rel="noopener noreferrer">↗️ Abrir</a>
+                </div>
+              </div>
+
+              <div class="offer-meta">
+                <div class="badges">
+                  <span class="badge step">🕒 ${esc(item.horario)}</span>
+                  <span class="badge ${item.pilar === "beleza" ? "pink" : ""}">${esc(item.categoria)}</span>
+                  <span class="badge">${esc(item.selo)}</span>
+                </div>
+                <h2 class="offer-title">${esc(item.titulo)}</h2>
+                <p class="offer-why">💡 ${esc(item.motivoHorario)}</p>
+                <div class="offer-price">
+                  ${item.precoDe ? `<span class="price-old">De ${esc(item.precoDe)}</span>` : ""}
+                  <span class="price-now">${esc(item.precoPor)}</span>
+                </div>
+                <a class="offer-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.link)} ↗</a>
+              </div>
+            </div>
+
+            <div class="channels-grid">
+              ${criarCanalCard(`${item.id}__grupos`, "💬 Copy para Grupos / WhatsApp", item.copyGrupos)}
+              ${criarCanalCard(`${item.id}__status`, "📱 Copy Curta para Status", item.copyStatus)}
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      atualizarContadores();
+      atualizarRelogioEProximo();
+    }
+
+    // Delegação de eventos limpa
+    document.getElementById("roteiroContainer").addEventListener("click", (e) => {
+      const btnCopy = e.target.closest("[data-copy]");
+      if (btnCopy) {
+        copiarTexto(decodeURIComponent(btnCopy.dataset.copy));
+        return;
+      }
+      const btnCheck = e.target.closest("[data-check]");
+      if (btnCheck) {
+        const key = btnCheck.dataset.check;
+        checks[key] = !checks[key];
+        salvarChecks();
+        renderizar();
+        return;
+      }
+      const btnCopyImg = e.target.closest("[data-copy-img]");
+      if (btnCopyImg) {
+        copiarImagem(btnCopyImg.dataset.copyImg);
+        return;
+      }
+      const btnDown = e.target.closest("[data-download-img]");
+      if (btnDown) {
+        baixarImagem(btnDown.dataset.downloadImg, btnDown.dataset.imgName);
+      }
+    });
+
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filtroAtivo = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderizar();
+      });
+    });
+
+    document.getElementById("btnJumpNext").addEventListener("click", () => {
+      if (!proximoAlvoId) return;
+      if (filtroAtivo !== "todos") {
+        filtroAtivo = "todos";
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "todos"));
+        renderizar();
+      }
+      document.getElementById(`card-${proximoAlvoId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    document.getElementById("btnResetChecklist").addEventListener("click", () => {
+      checks = {};
+      salvarChecks();
+      renderizar();
+      showToast("↺ Checklist de hoje zerado!");
+    });
+
+    const btnTheme = document.getElementById("btnTheme");
+    function aplicarTema(dark) {
+      document.documentElement.classList.toggle("dark", dark);
+      btnTheme.textContent = dark ? "☀️ Claro" : "🌙 Escuro";
+      try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (_) {}
+    }
+    btnTheme.addEventListener("click", () => aplicarTema(!document.documentElement.classList.contains("dark")));
+
+    // Inicialização
+    carregarChecks();
+    aplicarTema(localStorage.getItem(THEME_KEY) === "dark");
+    renderizar();
+    setInterval(atualizarRelogioEProximo, 1000);
+  </script>
+</body>
+
+</html>

@@ -7,13 +7,17 @@ const ALLE_BOT_AVATAR = "assets/geral/avatar-alle-tech-natal.jpg";
 const ALLE_BOT_CUPOM = "alexfernandess";
 const ALLE_BOT_LINK_ILIMITADA = "https://mais.app/fUzlTV";
 const ALLE_BOT_DIVULGAR_B64 = "QEFsbGUyMDI2";
-const ALLE_BOT_DIVULGAR_URL = "./divulgar.html";
+const ALLE_BOT_DIVULGAR_URL = "./publicacoes.html";
 const GATILHOS_DIVULGACAO = [
   "abrir divulgacao",
   "painel de divulgacao",
   "divulgar",
   "abrir divulgar.html",
-  "area de divulgacao"
+  "area de divulgacao",
+  "publicacoes",
+  "abrir publicacoes",
+  "painel de publicacoes",
+  "abrir publicacoes.html"
 ];
 
 const ALLE_BOT_LINKS_DF = [
@@ -117,10 +121,10 @@ function processarEntradaTextoBot(textoBruto) {
         botRegistrar("bot_acesso_divulgacao", "autorizado");
         adicionarMsgBot(`
           <div class="bg-[#1E293B] border border-[#10B981]/60 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC]">
-            <p class="font-bold text-[#10B981]">✅ Código validado! Abrindo o Painel de Divulgação...</p>
+            <p class="font-bold text-[#10B981]">✅ Código validado! Abrindo o Painel de Publicações...</p>
             <a href="${ALLE_BOT_DIVULGAR_URL}"
               class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-2.5 px-4 rounded-xl transition shadow-md">
-              <span>📣 Abrir Painel de Divulgação</span>
+              <span>📣 Abrir Painel de Publicações</span>
               <span>→</span>
             </a>
           </div>
