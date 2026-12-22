@@ -258,10 +258,15 @@ function botCopiarCupom(btnEl) {
 }
 window.botCopiarCupom = botCopiarCupom;
 
-function rolarChat() {
+function rolarChat(elementoAlvo) {
   if (!chat) return;
   requestAnimationFrame(() => {
-    chat.scrollTo({ top: chat.scrollHeight, behavior: "smooth" });
+    const alvo = elementoAlvo || chat.lastElementChild;
+    if (alvo && typeof alvo.scrollIntoView === "function") {
+      alvo.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      chat.scrollTop = 0;
+    }
   });
 }
 
@@ -294,7 +299,7 @@ function adicionarMsgUsuario(texto) {
     </div>
   `;
   chat.appendChild(div);
-  rolarChat();
+  rolarChat(div);
 }
 
 function mostrarDigitando() {
@@ -312,7 +317,7 @@ function mostrarDigitando() {
     </div>
   `;
   chat.appendChild(div);
-  rolarChat();
+  rolarChat(div);
 }
 
 function removerDigitando() {
@@ -331,7 +336,7 @@ function adicionarMsgBot(htmlConteudo) {
   `;
   chat.appendChild(div);
   if (typeof atualizarIcones === "function") atualizarIcones();
-  rolarChat();
+  rolarChat(div);
 }
 
 const OPCOES_INICIAIS = [
@@ -346,6 +351,7 @@ const OPCOES_INICIAIS = [
 function iniciarSaudacaoBot() {
   if (!chat) return;
   chat.innerHTML = "";
+  chat.scrollTop = 0;
   adicionarMsgBot(`
     <div class="bg-[#1E293B] border border-slate-700/80 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-2 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
       <p>Olá! Sou o <strong class="text-[#EAB308]">Alle Bot</strong> 🤖 Vou te ajudar a escolher o melhor caminho no <strong class="text-[#10B981]">Gran Cursos</strong> sem perder tempo.</p>
@@ -639,6 +645,7 @@ function executarOpcaoBot(acao, labelUsuario) {
 window.executarOpcaoBot = executarOpcaoBot;
 
 function recomecarBot() {
+  window.AlleGuiaPublicacao?.pararNarracao?.();
   botRegistrar("bot", "recomecar_alle_bot");
   atualizarModoInputBot(false);
   iniciarSaudacaoBot();
@@ -660,46 +667,16 @@ function abrirBot() {
   document.body.style.overflow = "hidden";
   if (!botIniciado) {
     botIniciado = true;
-    // FLUXO 5 — GUIA PASSO A PASSO DE PUBLICAÇÃO (FAMÍLIA ALLESTORE)
-    if (acao === "fluxo_guia_publicacao") {
-      const guiaHtml = window.AlleGuiaPublicacao
-        ? window.AlleGuiaPublicacao.montarHtmlGuia({ modo: "bot" })
-        : `<p class="text-xs text-slate-300">Guia indisponível no momento. Recarregue a página.</p>`;
-
-      adicionarMsgBot(`
-        <div class="bg-[#1E293B] border border-[#EAB308]/40 p-3.5 rounded-2xl rounded-tl-sm shadow-md space-y-2.5 text-xs sm:text-sm text-[#F8FAFC]">
-          <div>
-            <p class="font-black text-[#EAB308]">🤖 Guia Passo a Passo de Publicação</p>
-            <p class="text-[11.5px] text-slate-300 mt-0.5">Siga os 4 passos abaixo na ordem — pode marcar cada um conforme for fazendo!</p>
-          </div>
-          ${guiaHtml}
-        </div>
-      `);
-
-      const roots = chat ? chat.querySelectorAll('[data-alle-guia-root="true"]') : [];
-      const ultimoRoot = roots[roots.length - 1];
-      if (ultimoRoot && window.AlleGuiaPublicacao) {
-        window.AlleGuiaPublicacao.ligarEventosGuia(ultimoRoot);
-      }
-
-      renderizarChipsInferiores([
-        { acao: "abrir_painel_atalho", label: "📣 Abrir Painel de Publicações" },
-        { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
-      ]);
-      return;
-    }
-
-    if (acao === "abrir_painel_atalho") {
-      iniciarFluxoCodigoDivulgacao();
-      return;
-    }
-
     iniciarSaudacaoBot();
+  }
+  if (chat) {
+    chat.scrollTop = 0;
   }
 }
 window.abrirBot = abrirBot;
 
 function fecharBot() {
+  window.AlleGuiaPublicacao?.pararNarracao?.();
   botDrawer?.classList.add("hidden");
   document.body.style.overflow = "";
 }

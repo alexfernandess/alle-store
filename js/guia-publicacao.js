@@ -8,6 +8,275 @@
 (function () {
   const CHECK_STORAGE_KEY = "alle_guia_publicacao_checks_v1";
 
+  // Cole aqui o link do YouTube não listado ou caminho local (ex.: "assets/tutorial-publicacao.mp4")
+  const TUTORIAL_VIDEO_URL = "";
+
+  // Roteiro falado limpo (sem emojis, URLs cruas ou códigos hex)
+  const ROTEIRO_VOZ = {
+    abertura: "Olá! Eu sou a assistente virtual do portal Alle Bot e vou te guiar passo a passo pra publicar uma oferta na AlleStore. Pode pausar o áudio sempre que precisar fazer cada etapa no seu tempo.",
+    "passo-1": "Passo um: abra o Mercado Livre ou a Amazon usando o perfil já conectado na conta da AlleStore e confira se a barra de Afiliados aparece no topo da tela.",
+    "passo-2": "Passo dois: escolha o produto, clique no botão Compartilhar na barra de Afiliados e copie o link curto gerado.",
+    "passo-3": "Passo três: volte aqui no painel, preencha o nome do produto, o preço e o link que você copiou, e clique em Copiar Copy para levar o texto pronto pros grupos ou pro Status.",
+    "passo-4": "Passo quatro: clique em Copiar Prompt de Imagem, cole junto com a foto do produto na IA pra gerar a arte no padrão da AlleStore e, quando terminar de postar, marque o item como enviado aqui no painel. Prontinho!"
+  };
+
+  const PRIORIDADE_VOZES_PTBR = [
+    "google português do brasil",
+    "google portugues do brasil",
+    "microsoft francisca",
+    "luciana"
+  ];
+
+  let vozSelecionadaCache = null;
+  let narracaoSessaoId = 0;
+  let narracaoEstado = "idle"; // "idle" | "speaking" | "paused"
+  let narracaoRootAtivo = null;
+  let narracaoPassoAtual = null;
+  let filaAtiva = [];
+  let currentStepIndex = 0;
+  let resumeWatchdogTimer = null;
+
+  function suportaVoz() {
+    return typeof window !== "undefined" &&
+      "speechSynthesis" in window &&
+      typeof window.SpeechSynthesisUtterance !== "undefined";
+  }
+
+  function selecionarVozPtBr() {
+    if (!suportaVoz()) return null;
+    try {
+      const vozes = window.speechSynthesis.getVoices() || [];
+      if (!vozes.length) return vozSelecionadaCache;
+
+      const norm = (s) => normalizarTexto(s || "");
+      const vozesPtBr = vozes.filter((v) => norm(v.lang).replace("_", "-") === "pt-br");
+      const vozesPt = vozesPtBr.length ? vozesPtBr : vozes.filter((v) => norm(v.lang).startsWith("pt"));
+
+      for (const alvo of PRIORIDADE_VOZES_PTBR) {
+        const achada = vozesPt.find((v) => norm(v.name).includes(norm(alvo)));
+        if (achada) {
+          vozSelecionadaCache = achada;
+          return achada;
+        }
+      }
+
+      if (vozesPt.length) {
+        vozSelecionadaCache = vozesPt[0];
+        return vozesPt[0];
+      }
+    } catch (_) {}
+    return vozSelecionadaCache;
+  }
+
+  function getVozAtivaInfo() {
+    const voz = selecionarVozPtBr();
+    return {
+      suportado: suportaVoz(),
+      nome: voz ? voz.name : null,
+      lang: voz ? voz.lang : "pt-BR",
+      pitch: 1.0,
+      rate: 1.0
+    };
+  }
+
+  if (suportaVoz()) {
+    selecionarVozPtBr();
+    try {
+      if (typeof window.speechSynthesis.addEventListener === "function") {
+        window.speechSynthesis.addEventListener("voiceschanged", selecionarVozPtBr);
+      } else {
+        window.speechSynthesis.onvoiceschanged = selecionarVozPtBr;
+      }
+    } catch (_) {}
+    window.addEventListener("beforeunload", () => {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    });
+  }
+
+  function atualizarUiVoz(rootEl) {
+    const alvo = rootEl || narracaoRootAtivo;
+    if (!alvo) return;
+
+    const btnPlay = alvo.querySelector("[data-ag-audio-toggle]");
+    const btnNext = alvo.querySelector("[data-ag-audio-next]");
+    const btnStop = alvo.querySelector("[data-ag-audio-stop]");
+    const ativoNesteRoot = narracaoRootAtivo === alvo && narracaoEstado !== "idle";
+
+    if (btnPlay) {
+      btnPlay.classList.remove("is-paused");
+      if (!ativoNesteRoot) {
+        btnPlay.textContent = "🔊 Ouvir guia";
+      } else if (narracaoEstado === "paused") {
+        btnPlay.textContent = "▶ Continuar";
+        btnPlay.classList.add("is-paused");
+      } else {
+        btnPlay.textContent = "⏸ Pausar";
+      }
+    }
+
+    if (btnNext) {
+      const temProximo = ativoNesteRoot && currentStepIndex < filaAtiva.length - 1;
+      btnNext.classList.toggle("alle-guia-hidden", !temProximo);
+    }
+
+    if (btnStop) {
+      btnStop.classList.toggle("alle-guia-hidden", !ativoNesteRoot);
+    }
+
+    alvo.querySelectorAll("[data-ag-step]").forEach((stepEl) => {
+      const id = stepEl.dataset.agStep;
+      const falandoEste = ativoNesteRoot && narracaoPassoAtual === id;
+      stepEl.classList.toggle("is-speaking", falandoEste);
+      const stepBtn = stepEl.querySelector("[data-ag-speak-step]");
+      if (stepBtn) {
+        stepBtn.classList.toggle("is-active", falandoEste);
+      }
+    });
+  }
+
+  function limparTodosDestaquesVoz() {
+    document.querySelectorAll('[data-alle-guia-root="true"]').forEach((r) => {
+      atualizarUiVoz(r);
+    });
+  }
+
+  function pararNarracao() {
+    clearTimeout(resumeWatchdogTimer);
+    narracaoSessaoId += 1;
+    narracaoEstado = "idle";
+    narracaoPassoAtual = null;
+    filaAtiva = [];
+    currentStepIndex = 0;
+    if (suportaVoz()) {
+      try { window.speechSynthesis.cancel(); } catch (_) {}
+    }
+    limparTodosDestaquesVoz();
+    narracaoRootAtivo = null;
+  }
+
+  function falarAPartirDoIndice(rootEl, idxInicial) {
+    if (!suportaVoz() || !filaAtiva.length) return;
+    clearTimeout(resumeWatchdogTimer);
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+
+    const sessao = ++narracaoSessaoId;
+    narracaoRootAtivo = rootEl;
+    narracaoEstado = "speaking";
+
+    const falarIndice = (idx) => {
+      if (sessao !== narracaoSessaoId) return;
+      if (idx < 0 || idx >= filaAtiva.length) {
+        narracaoEstado = "idle";
+        narracaoPassoAtual = null;
+        filaAtiva = [];
+        currentStepIndex = 0;
+        atualizarUiVoz(rootEl);
+        narracaoRootAtivo = null;
+        return;
+      }
+
+      currentStepIndex = idx;
+      const item = filaAtiva[idx];
+      narracaoPassoAtual = item.stepId || null;
+      atualizarUiVoz(rootEl);
+
+      if (item.stepId && rootEl) {
+        const stepEl = rootEl.querySelector(`[data-ag-step="${item.stepId}"]`);
+        if (stepEl && typeof stepEl.scrollIntoView === "function") {
+          stepEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+
+      const utt = new SpeechSynthesisUtterance(item.texto);
+      const voz = selecionarVozPtBr();
+      if (voz) utt.voice = voz;
+      utt.lang = "pt-BR";
+      utt.rate = 1.0;
+      utt.pitch = 1.0;
+
+      utt.onend = () => {
+        if (sessao !== narracaoSessaoId) return;
+        falarIndice(idx + 1);
+      };
+      utt.onerror = () => {
+        if (sessao !== narracaoSessaoId) return;
+        pararNarracao();
+      };
+
+      try {
+        window.speechSynthesis.speak(utt);
+      } catch (_) {
+        pararNarracao();
+      }
+    };
+
+    falarIndice(idxInicial);
+  }
+
+  function falarFila(rootEl, filaItens, idxInicial = 0) {
+    if (!suportaVoz() || !Array.isArray(filaItens) || !filaItens.length) return;
+    pararNarracao();
+    filaAtiva = filaItens.slice();
+    falarAPartirDoIndice(rootEl, idxInicial);
+  }
+
+  function alternarNarracaoCompleta(rootEl) {
+    if (!suportaVoz()) return;
+
+    if (narracaoRootAtivo === rootEl && narracaoEstado === "speaking") {
+      clearTimeout(resumeWatchdogTimer);
+      try { window.speechSynthesis.pause(); } catch (_) {}
+      narracaoEstado = "paused";
+      atualizarUiVoz(rootEl);
+      return;
+    }
+
+    if (narracaoRootAtivo === rootEl && narracaoEstado === "paused") {
+      narracaoEstado = "speaking";
+      atualizarUiVoz(rootEl);
+
+      // Tenta retomar nativamente; se o navegador mobile não retomar, reinicia do passo atual salvo
+      if (window.speechSynthesis.paused) {
+        try { window.speechSynthesis.resume(); } catch (_) {}
+        clearTimeout(resumeWatchdogTimer);
+        resumeWatchdogTimer = setTimeout(() => {
+          if (narracaoRootAtivo === rootEl && narracaoEstado === "speaking" &&
+            (!window.speechSynthesis.speaking || window.speechSynthesis.paused)) {
+            falarAPartirDoIndice(rootEl, currentStepIndex);
+          }
+        }, 350);
+      } else {
+        falarAPartirDoIndice(rootEl, currentStepIndex);
+      }
+      return;
+    }
+
+    const fila = [
+      { stepId: null, texto: ROTEIRO_VOZ.abertura },
+      ...PASSOS_GUIA.map((p) => ({ stepId: p.id, texto: ROTEIRO_VOZ[p.id] }))
+    ];
+    falarFila(rootEl, fila, 0);
+  }
+
+  function avancarProximoPasso(rootEl) {
+    if (!suportaVoz() || narracaoRootAtivo !== rootEl || !filaAtiva.length) return;
+    const proximo = currentStepIndex + 1;
+    if (proximo < filaAtiva.length) {
+      falarAPartirDoIndice(rootEl, proximo);
+    } else {
+      pararNarracao();
+    }
+  }
+
+  function narrarPassoIsolado(rootEl, stepId) {
+    if (!suportaVoz() || !ROTEIRO_VOZ[stepId]) return;
+    if (narracaoRootAtivo === rootEl && narracaoEstado === "speaking" && narracaoPassoAtual === stepId) {
+      pararNarracao();
+      return;
+    }
+    falarFila(rootEl, [{ stepId, texto: ROTEIRO_VOZ[stepId] }], 0);
+  }
+
   const GATILHOS_GUIA = [
     "passo a passo",
     "como publicar",
@@ -244,10 +513,51 @@
       }
       .alle-guia-body {
         overflow-y: auto;
+        overscroll-behavior: contain;
         padding: 16px 18px 22px;
         display: flex;
         flex-direction: column;
+        justify-content: flex-start;
         gap: 12px;
+      }
+      .alle-guia-video-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--ag-border);
+        background: var(--ag-card);
+      }
+      .alle-guia-video-btn {
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        width: 100%;
+        padding: 9px 14px;
+        border-radius: 11px;
+        background: #10b981;
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 800;
+        transition: opacity 0.15s ease, transform 0.15s ease;
+      }
+      .alle-guia-video-btn:hover {
+        opacity: 0.94;
+        transform: translateY(-1px);
+      }
+      .alle-guia-video-soon {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--ag-muted);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
       }
 
       /* Variáveis internas do componente (adapta-se ao modo modal claro/escuro e ao modo bot) */
@@ -313,6 +623,114 @@
       .alle-guia-step.is-done {
         border-color: rgba(16, 185, 129, 0.55);
         background: var(--ag-card-done);
+      }
+      .alle-guia-step.is-speaking {
+        border-color: #eab308;
+        box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.25);
+      }
+      .alle-guia-audio-bar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--ag-border);
+        background: var(--surface-strong, var(--ag-card));
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.10);
+      }
+      .alle-guia-audio-title {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--ag-text);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+      }
+      .alle-guia-audio-controls {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .alle-guia-bot .alle-guia-audio-bar {
+        background: #0f172a;
+      }
+      .alle-guia-audio-btn {
+        cursor: pointer;
+        border: 1px solid transparent;
+        border-radius: 10px;
+        padding: 8px 11px;
+        font-size: 12px;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        transition: transform 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+      }
+      .alle-guia-audio-btn:hover {
+        transform: translateY(-1px);
+      }
+      .alle-guia-audio-play {
+        flex: 1;
+        min-width: 135px;
+        background: #eab308;
+        color: #0f172a;
+      }
+      .alle-guia-audio-play.is-paused {
+        background: #10b981;
+        color: #ffffff;
+      }
+      .alle-guia-audio-next {
+        background: var(--ag-input-bg);
+        border-color: var(--ag-border);
+        color: var(--ag-text);
+      }
+      .alle-guia-audio-next:hover {
+        border-color: #eab308;
+      }
+      .alle-guia-audio-stop {
+        background: rgba(239, 68, 68, 0.14);
+        border-color: rgba(239, 68, 68, 0.35);
+        color: #dc2626;
+      }
+      html.dark .alle-guia-audio-stop,
+      .alle-guia-bot .alle-guia-audio-stop {
+        color: #fca5a5;
+      }
+      .alle-guia-step-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .alle-guia-step-speak {
+        cursor: pointer;
+        border: 1px solid var(--ag-border);
+        background: var(--ag-input-bg);
+        color: var(--ag-text);
+        width: 30px;
+        height: 30px;
+        border-radius: 9px;
+        font-size: 13px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
+      }
+      .alle-guia-step-speak:hover,
+      .alle-guia-step-speak.is-active {
+        border-color: #eab308;
+        background: rgba(234, 179, 8, 0.22);
+        transform: translateY(-1px);
+      }
+      .alle-guia-hidden {
+        display: none !important;
       }
       .alle-guia-step-head {
         display: flex;
@@ -517,14 +935,21 @@
         </div>
       ` : "";
 
+      const btnAudioPasso = suportaVoz()
+        ? `<button type="button" class="alle-guia-step-speak" data-ag-speak-step="${p.id}" title="Ouvir Passo ${p.numero}" aria-label="Ouvir Passo ${p.numero}">🔊</button>`
+        : "";
+
       return `
         <div class="alle-guia-step ${checked ? "is-done" : ""}" data-ag-step="${p.id}">
-          <label class="alle-guia-step-head">
-            <input type="checkbox" class="alle-guia-checkbox" data-ag-check="${p.id}" ${checked ? "checked" : ""} />
-            <span class="alle-guia-step-title">
-              <span class="alle-guia-step-num">Passo ${p.numero}</span>${escaparHtml(p.titulo)}
-            </span>
-          </label>
+          <div class="alle-guia-step-top">
+            <label class="alle-guia-step-head">
+              <input type="checkbox" class="alle-guia-checkbox" data-ag-check="${p.id}" ${checked ? "checked" : ""} />
+              <span class="alle-guia-step-title">
+                <span class="alle-guia-step-num">Passo ${p.numero}</span>${escaparHtml(p.titulo)}
+              </span>
+            </label>
+            ${btnAudioPasso}
+          </div>
           <p class="alle-guia-step-text">${escaparHtml(p.resumo)}</p>
           <p class="alle-guia-step-tip">💡 ${escaparHtml(p.dica)}</p>
           ${blocoGerador}
@@ -533,8 +958,38 @@
       `;
     }).join("");
 
+    const blocoAudioHtml = suportaVoz()
+      ? `
+        <div class="alle-guia-audio-bar" data-ag-audio-bar>
+          <p class="alle-guia-audio-title">🎙️ Assistente Virtual do Portal Alle Bot</p>
+          <div class="alle-guia-audio-controls">
+            <button type="button" class="alle-guia-audio-btn alle-guia-audio-play" data-ag-audio-toggle>🔊 Ouvir guia</button>
+            <button type="button" class="alle-guia-audio-btn alle-guia-audio-next alle-guia-hidden" data-ag-audio-next>⏭ Próximo passo</button>
+            <button type="button" class="alle-guia-audio-btn alle-guia-audio-stop alle-guia-hidden" data-ag-audio-stop>⏹ Parar</button>
+          </div>
+        </div>
+      `
+      : "";
+
+    const videoUrl = String(TUTORIAL_VIDEO_URL || "").trim();
+    const blocoVideoHtml = videoUrl
+      ? `
+        <div class="alle-guia-video-bar">
+          <a href="${escaparHtml(videoUrl)}" target="_blank" rel="noopener noreferrer" class="alle-guia-video-btn" data-ag-video-link>
+            <span>▶ Assistir vídeo de publicação</span>
+          </a>
+        </div>
+      `
+      : `
+        <div class="alle-guia-video-bar">
+          <p class="alle-guia-video-soon">▶ Vídeo em breve — siga os 4 passos abaixo</p>
+        </div>
+      `;
+
     return `
       <div class="alle-guia-wrap ${modo === "bot" ? "alle-guia-bot" : ""}" id="${uid}" data-alle-guia-root="true">
+        ${blocoAudioHtml}
+        ${blocoVideoHtml}
         <div class="alle-guia-progress-row">
           <span class="alle-guia-pill" data-ag-progress>✅ ${concluidos}/${PASSOS_GUIA.length} passos concluídos</span>
           <button type="button" class="alle-guia-btn alle-guia-btn-reset" data-ag-reset>↺ Zerar passos</button>
@@ -593,6 +1048,36 @@
     });
 
     rootEl.addEventListener("click", (e) => {
+      const btnAudioToggle = e.target.closest("[data-ag-audio-toggle]");
+      if (btnAudioToggle) {
+        alternarNarracaoCompleta(rootEl);
+        return;
+      }
+
+      const btnAudioNext = e.target.closest("[data-ag-audio-next]");
+      if (btnAudioNext) {
+        avancarProximoPasso(rootEl);
+        return;
+      }
+
+      const btnAudioStop = e.target.closest("[data-ag-audio-stop]");
+      if (btnAudioStop) {
+        pararNarracao();
+        return;
+      }
+
+      const btnSpeakStep = e.target.closest("[data-ag-speak-step]");
+      if (btnSpeakStep) {
+        narrarPassoIsolado(rootEl, btnSpeakStep.dataset.agSpeakStep);
+        return;
+      }
+
+      const linkVideo = e.target.closest("[data-ag-video-link]");
+      if (linkVideo) {
+        pararNarracao();
+        return;
+      }
+
       const btnReset = e.target.closest("[data-ag-reset]");
       if (btnReset) {
         salvarChecks({});
@@ -666,14 +1151,21 @@
     const body = backdrop.querySelector("#alleGuiaModalBody");
     if (body) {
       body.innerHTML = montarHtmlGuia({ modo: "modal" });
+      body.scrollTop = 0;
       const root = body.querySelector("[data-alle-guia-root]");
       ligarEventosGuia(root);
     }
     backdrop.classList.remove("alle-guia-hidden");
     document.body.style.overflow = "hidden";
+    if (body) {
+      requestAnimationFrame(() => {
+        body.scrollTop = 0;
+      });
+    }
   }
 
   function fecharModalGuia() {
+    pararNarracao();
     const backdrop = document.getElementById("alleGuiaPublicacaoModal");
     if (!backdrop) return;
     backdrop.classList.add("alle-guia-hidden");
@@ -681,9 +1173,14 @@
   }
 
   window.AlleGuiaPublicacao = {
+    TUTORIAL_VIDEO_URL,
+    ROTEIRO_VOZ,
     GATILHOS: GATILHOS_GUIA,
     PASSOS: PASSOS_GUIA,
     PROMPT_IMAGEM: PROMPT_IMAGEM_ALLESTORE,
+    suportaVoz,
+    getVozAtivaInfo,
+    pararNarracao,
     ehGatilhoGuia,
     gerarCopies,
     montarHtmlGuia,

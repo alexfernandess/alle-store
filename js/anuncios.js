@@ -1,7 +1,7 @@
 // ================= REDE DE AMIGOS — ANÚNCIOS VERIFICADOS (ZERO-BUILD) =================
 // Número do administrador codificado em Base64 (nunca armazenar telefone em texto plano)
 const ADMIN_WHATSAPP_B64 = "NTU2MTk4MTcwMDAwNQ==";
-const MENSAGEM_CAPTACAO_PADRAO = "Olá Alex! Vi a seção Rede de Amigos na Alle Store e quero saber como divulgar um anúncio verificado.";
+const MENSAGEM_CAPTACAO_PADRAO = "Olá Alex! Quero saber como ser parceiro e divulgar meu serviço ou negócio no DF com a curadoria da AlleStore.";
 
 function escaparTextoAnuncio(str) {
   return String(str || "")
@@ -68,7 +68,7 @@ function atualizarIconesSeguro() {
 
 // ================= RENDERIZAÇÃO DO HERO VERTICAL (BENTO GRID COM GUIAS + ROTAÇÃO INTELIGENTE) + SEÇÃO #rede-amigos =================
 let anuncioDestaqueHero = null;
-let abaHeroRedeAmigos = "anuncios";
+let abaHeroRedeAmigos = "parceiros";
 let heroAnunciosLista = [];
 let heroAnuncioIndice = 0;
 let heroSlidesUnificados = [];
@@ -391,22 +391,18 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
   const buscarAnuncio = (id) => heroAnunciosLista.find(a => a.id === id);
   const buscarParceiro = (id) => parceirosAtivos.find(p => p.id === id);
 
-  // Ordem estratégica por aba:
-  // Veículos & Bens: Onix 2023 | Bike Infantil Houston Aro 16
-  // Parceiros: Capital das Chaves 24h | MH Lan House / InfoStore | Evogard Proteção Veicular | Kelvis Lima
+  // Ordem estratégica no 4º bloco Bento (Serviços & Indicações — foco direto nos parceiros)
   const slidesPrioritarios = [
-    { tipo: "anuncio", dados: buscarAnuncio("veiculo-onix-turbo-lt") },
-    { tipo: "anuncio", dados: buscarAnuncio("bike-infantil-houston-aro-16-azul") },
     { tipo: "parceiro", dados: buscarParceiro("capital-das-chaves-chaveiro-df") },
-    { tipo: "parceiro", dados: buscarParceiro("mh-infostore") },
     { tipo: "parceiro", dados: buscarParceiro("gustavo-veloso-evogard-protecao-veicular") },
+    { tipo: "parceiro", dados: buscarParceiro("mh-infostore") },
     { tipo: "parceiro", dados: buscarParceiro("kelvis-lima-consultoria-fitness") }
   ].filter(s => Boolean(s.dados));
 
   const idsIncluidos = new Set(slidesPrioritarios.map(s => `${s.tipo}:${s.dados.id}`));
   const slidesExtras = [
-    ...heroAnunciosLista.map(a => ({ tipo: "anuncio", dados: a })),
-    ...parceirosAtivos.map(p => ({ tipo: "parceiro", dados: p }))
+    ...parceirosAtivos.map(p => ({ tipo: "parceiro", dados: p })),
+    ...heroAnunciosLista.map(a => ({ tipo: "anuncio", dados: a }))
   ].filter(s => !idsIncluidos.has(`${s.tipo}:${s.dados.id}`));
 
   heroSlidesUnificados = [...slidesPrioritarios, ...slidesExtras];
@@ -420,12 +416,13 @@ function iniciarRotacaoHeroRedeAmigos(ativos) {
   }
 
   if (heroSlidesUnificados.length === 0) {
-    renderizarHeroRedeAmigos(null);
+    renderizarHeroParceiro(null);
     renderizarControlesTopoHero();
     return;
   }
 
-  // Abre sempre no Slide 1 (Chevrolet Onix 2023)
+  // Abre sempre no Slide 1 de Parceiros & Indicações (Capital das Chaves)
+  abaHeroRedeAmigos = "parceiros";
   exibirSlideHeroUnificado(0);
 
   // Atualiza o slot reservado de Anúncios & Parceiros no 1º card Bento 2x2

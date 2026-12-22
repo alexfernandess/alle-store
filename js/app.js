@@ -750,6 +750,15 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
     return selecionados;
 }
 
+function obterInfoLojaCurta(p) {
+    const loja = typeof detectarLojaProduto === "function" ? detectarLojaProduto(p) : (p.loja || "ml");
+    if (loja === "ml") return { badge: "ML", cta: "Ver no ML ↗", cor: "bg-amber-400/20 text-amber-900 border-amber-400/50" };
+    if (loja === "amazon") return { badge: "Amazon", cta: "Ver na Amazon ↗", cor: "bg-slate-200 text-slate-900 border-slate-300" };
+    if (loja === "magalu") return { badge: "Magalu", cta: "Ver na Magalu ↗", cor: "bg-sky-500/15 text-sky-900 border-sky-400/40" };
+    if (loja === "shopee") return { badge: "Shopee", cta: "Ver na Shopee ↗", cor: "bg-orange-500/15 text-orange-900 border-orange-400/40" };
+    return { badge: "Oficial", cta: "Ver na loja ↗", cor: "bg-emerald-500/15 text-emerald-900 border-emerald-400/40" };
+}
+
 function renderizarPraVoceNaCarga(produtos) {
     const grid2x2 = document.getElementById("bentoGrid2x2");
     if (!grid2x2) return;
@@ -759,8 +768,10 @@ function renderizarPraVoceNaCarga(produtos) {
 
     grid2x2.innerHTML = selecionados.map(p => {
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
+        const linkSeguro = sanitizarUrl(p.link);
         const badgeOff = extrairBadgeDescontoAmazon(p);
         const temPercentual = /%/.test(badgeOff);
+        const lojaInfo = obterInfoLojaCurta(p);
         const precoNum = extrairPrecoNumerico(p);
         const precoCurto = precoNum !== null
             ? `R$ ${precoNum.toFixed(2).replace(".", ",")}`
@@ -773,11 +784,19 @@ function renderizarPraVoceNaCarga(produtos) {
          class="group w-full rounded-xl bg-white border border-white/85 p-1.5 flex flex-col justify-between gap-1 hover:border-[#EAB308] transition cursor-pointer text-left shadow-sm">
         <div class="relative w-full h-20 bg-white rounded-lg p-1 flex items-center justify-center overflow-hidden">
           ${temPercentual ? `<span class="absolute top-0.5 left-0.5 z-10 text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-[#047857] text-white leading-none">${escaparHtml(badgeOff)}</span>` : ""}
+          <span class="absolute top-0.5 right-0.5 z-10 text-[8px] font-black uppercase px-1.5 py-0.5 rounded border leading-none ${lojaInfo.cor}">${escaparHtml(lojaInfo.badge)}</span>
           <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
         </div>
         <div class="px-0.5 space-y-0.5">
           <span class="block text-[10px] font-bold leading-tight line-clamp-2 text-slate-800">${escaparHtml(p.titulo)}</span>
-          <span class="block text-[11px] font-black text-[#047857] leading-tight">${escaparHtml(precoCurto)}</span>
+          <div class="flex items-center justify-between gap-1 pt-0.5">
+            <span class="text-[11px] font-black text-[#047857] leading-tight">${escaparHtml(precoCurto)}</span>
+            <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer"
+              onclick="event.stopPropagation(); registrarClique('pravoce_ir_loja', '${p.id}')"
+              class="text-[9px] font-extrabold text-slate-700 hover:text-[#047857] underline decoration-slate-300 shrink-0 leading-none">
+              ${escaparHtml(lojaInfo.cta)}
+            </a>
+          </div>
         </div>
       </div>
     `;
@@ -804,7 +823,9 @@ function renderizarBentoGrid() {
         const rotulos = ["Top Achado", "Oferta pra você", "Mais Vendido", "Achado do Dia", "Top Achado"];
         const htmlExtras = topOfertas.map((p, i) => {
             const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
+            const linkSeguro = sanitizarUrl(p.link);
             const badgeOff = extrairBadgeDescontoAmazon(p);
+            const lojaInfo = obterInfoLojaCurta(p);
             const precoNum = extrairPrecoNumerico(p);
             const precoTxt = p.preco_por
                 || (p.precoPor ? `R$ ${p.precoPor}` : (precoNum !== null ? `R$ ${precoNum.toFixed(2).replace(".", ",")}` : ""));
@@ -812,7 +833,7 @@ function renderizarBentoGrid() {
       <div role="button" tabindex="0"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="bento-top-oferta-dinamica group w-[160px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left">
+         class="bento-top-oferta-dinamica group w-[166px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left">
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-1">
             <span class="block text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow truncate">${rotulos[i % rotulos.length]}</span>
@@ -824,7 +845,8 @@ function renderizarBentoGrid() {
               <i data-lucide="share-2" class="w-3 h-3"></i>
             </button>
           </div>
-          <div class="w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+          <div class="relative w-full h-20 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+            <span class="absolute top-1 right-1 z-10 text-[8px] font-black uppercase px-1.5 py-0.5 rounded border leading-none ${lojaInfo.cor}">${escaparHtml(lojaInfo.badge)}</span>
             <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
           </div>
           <div class="space-y-1">
@@ -835,6 +857,11 @@ function renderizarBentoGrid() {
             <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
           </div>
         </div>
+        <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer"
+          onclick="event.stopPropagation(); registrarClique('top_achados_ir_loja', '${p.id}')"
+          class="w-full inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-600/10 hover:bg-emerald-600 text-emerald-800 dark:text-emerald-300 hover:text-white border border-emerald-600/25 font-extrabold text-[10px] py-1 px-2 transition">
+          <span>${escaparHtml(lojaInfo.cta)}</span>
+        </a>
       </div>
     `;
         }).join("");

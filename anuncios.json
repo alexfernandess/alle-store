@@ -54,7 +54,8 @@
   },
   {
     "id": "veiculo-onix-turbo-lt",
-    "ativo": true,
+    "ativo": false,
+    "arquivado_nota": "Arquivado da vitrine pública em 2026-12-21",
     "categoria": "Veículos",
     "badge_topo": "BAIXOU • R$ 69.900 (ÚNICA DONA)",
     "selo_confianca": "🛡️ Procedência Verificada • Rede de Amigos",
