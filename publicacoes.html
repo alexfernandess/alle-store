@@ -249,6 +249,19 @@
     .inter-label { font-size: 11px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; color: #047857; }
     html.dark .inter-label { color: #34d399; }
 
+    .fila-divider {
+      display: flex; align-items: center; gap: 12px; margin: 4px 0;
+      font-size: 12px; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .fila-divider::before, .fila-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+    .fila-divider.upcoming { color: #047857; }
+    html.dark .fila-divider.upcoming { color: #34d399; }
+    .is-past { opacity: 0.72; }
+    .is-past:hover { opacity: 1; }
+
     .hidden { display: none !important; }
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 60;
@@ -290,7 +303,7 @@
       </div>
 
       <nav class="filters" aria-label="Filtros por público e pilar">
-        <button type="button" class="filter-btn active" data-filter="todos">Todos (Ordem Cronológica)</button>
+        <button type="button" class="filter-btn active" data-filter="todos">Todos (Próximos primeiro)</button>
         <button type="button" class="filter-btn" data-filter="beleza">💄 Beleza &amp; Presentes (Elas)</button>
         <button type="button" class="filter-btn" data-filter="gran">🎓 Gran Cursos</button>
         <button type="button" class="filter-btn" data-filter="varejo">⚡ Casa &amp; Achados</button>
@@ -319,6 +332,8 @@
     let checks = {};
     let proximoAlvoId = null;
     let mapaImagensCatalogo = {};
+    let ultimaAssinaturaFila = "";
+    const TOLERANCIA_JANELA_SEG = 900; // 15 min de tolerância para a publicação que acabou de dar a hora
 
     // Roteiro cronológico pensado para alcance massivo do público feminino + quem quer presentear mulheres
     const ROTEIRO = [
@@ -330,13 +345,9 @@
         tema: "Abertura leve — Beleza & Autocuidado (a partir de R$ 29)",
         image_url: "assets/publicacoes/beleza-autocuidado.jpg",
         versaoGrupos: [
-          "Bom dia, pessoal! ✨☀️",
-          "",
-          "Hoje a curadoria da AlleStore tá especial demais pra quem ama beleza, autocuidado ou tá procurando um presente certeiro pra esposa, namorada, mãe ou amiga (com opções a partir de R$ 29!).",
-          "",
-          "Vou soltando aqui aos poucos pra não poluir o grupo — já fica de olho! 👀💄"
+          "Bom dia! ✨ Hoje tem achados selecionados de *Beleza & Casa* a partir de *R$ 29* — vou soltar direto e sem poluir o grupo 👇"
         ].join("\n"),
-        versaoStatus: "✨ Bom dia! Hoje tem seleção especial de Beleza (Fran by Franciny Ehlke, Perfume Yara, Eudora Siàge e L'Oréal) a partir de R$ 29! Acompanha os próximos stories 👇💄"
+        versaoStatus: "✨ Seleção de Beleza & Casa a partir de R$ 29 nos próximos stories 👇"
       },
       {
         id: "kit-gloss-fran-chillicake-4-glosses",
@@ -352,31 +363,25 @@
         link: "https://meli.la/1rv1fAn",
         imagem: "img/produtos/kit-gloss-fran-chillicake-4-glosses.jpg",
         copyGrupos: [
-          "💄🔥 *ACHADO VIRAL ABAIXO DE R$ 30 — ENVIO FULL!* ✨",
-          "",
           "*Kit Gloss Labial Fran Chillicake (4 Glosses + Chaveiro)*",
-          "✅ *Por: R$ 29,74*",
-          "⭐ *4.9* (2.832 avaliações • +10 mil vendidos)",
           "",
-          "🎁 Edição especial linda pra usar no dia a dia ou dar de presente sem errar (vem com chaveiro e correntinha pra pendurar na bolsa!).",
+          "Por *R$ 29,74* (FULL • Nota 4.9) 🔥",
           "",
-          "👉 Garanta antes que acabe:",
-          "https://meli.la/1rv1fAn",
-          "",
-          "🌐 Mais achados de beleza: https://alletechstore.com.br",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1rv1fAn"
         ].join("\n"),
         copyStatus: [
-          "💄✨ *4 Glosses da Fran por R$ 29,74?!*",
-          "Kit Fran Chillicake com chaveiro • Nota 4.9★ (+10 mil vendidos) • FULL!",
-          "Perfeito pra você ou pra presentear 🎁👇",
-          "https://meli.la/1rv1fAn"
+          "*Kit 4 Glosses Fran Chillicake*",
+          "Por *R$ 29,74* (FULL) 🔥",
+          "🛒 https://meli.la/1rv1fAn"
         ].join("\n")
       },
       {
         id: "queijeira-acrilico-transparente-18cm",
         tipo: "publicacao",
         pilar: "varejo",
+        recente: true,
+        ordemRecente: 1,
         horario: "10h15",
         categoria: "🧀 Casa & Mesa Posta • 30% OFF",
         selo: "1º Mais Vendido • 4.8★ • FULL",
@@ -388,25 +393,17 @@
         image_url: "assets/publicacoes/queijeira-acrilico-transparente-18cm.jpg",
         imagem: "assets/ofertas/queijeira-acrilico-transparente-18cm.jpg",
         copyGrupos: [
-          "🧀✨ *MESA POSTA LINDA POR R$ 36,90 — 1ª MAIS VENDIDA!*",
+          "*Queijeira Com Tampa 18cm Acrílico Transparente (Estilo Cristal)*",
           "",
-          "*Queijeira Com Tampa 18cm em Acrílico Transparente (Estilo Cristal)*",
-          "❌ De: ~R$ 52,90~",
-          "✅ *Por: R$ 36,90* (*30% OFF*)",
-          "⭐ *4.8* (2.698 avaliações) • *+1.000 vendidos* • *FULL*",
+          "De ~R$ 52,90~ por *R$ 36,90* (30% OFF • FULL) 🔥",
           "",
-          "Acabamento facetado que parece cristal — perfeita pro café da manhã, ceia ou pra presentear quem ama casa arrumada!",
-          "",
-          "👉 Garanta aqui:",
-          "https://meli.la/2n6Vxn6",
-          "",
-          "🌐 Mais achados de casa: https://alletechstore.com.br",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/2n6Vxn6"
         ].join("\n"),
         copyStatus: [
-          "🧀✨ *Queijeira estilo cristal (18cm) com 30% OFF!*",
-          "1ª mais vendida • De ~R$ 52,90~ por *R$ 36,90* • FULL • Nota 4.8★",
-          "👉 https://meli.la/2n6Vxn6"
+          "*Queijeira Estilo Cristal 18cm*",
+          "De ~R$ 52,90~ por *R$ 36,90* (30% OFF) 🔥",
+          "🛒 https://meli.la/2n6Vxn6"
         ].join("\n")
       },
       {
@@ -423,29 +420,86 @@
         link: "https://meli.la/1choD8p",
         imagem: "img/produtos/gloss-fran-chocochilli-3-3g.jpg",
         copyGrupos: [
-          "🍫💄 *O GLOSS QUERIDINHO DO MOMENTO — FRAN CHOCOCHILLI!* ✨",
-          "",
           "*Gloss Labial Fran By Franciny Ehlke Chocochilli 3,3g*",
-          "✅ *Por: R$ 59,90* (ou 2x de R$ 29,95 sem juros)",
-          "🛡️ Loja *MercadoLíder Platinum* (+10 mil vendas)",
           "",
-          "Efeito volume + tom marrom chique que combina com qualquer make. Ótima pedida pra presentear ou renovar a nécessaire!",
+          "Por *R$ 59,90* (ou 2x s/ juros) 🔥",
           "",
-          "👉 Confira aqui:",
-          "https://meli.la/1choD8p",
-          "",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1choD8p"
         ].join("\n"),
         copyStatus: [
-          "🍫💄 *Fran Chocochilli 3,3g — o queridinho das makes!*",
-          "Por *R$ 59,90* (2x sem juros) em loja MercadoLíder Platinum ✨",
-          "👉 https://meli.la/1choD8p"
+          "*Gloss Fran Chocochilli 3,3g*",
+          "Por *R$ 59,90* (2x s/ juros) ✨",
+          "🛒 https://meli.la/1choD8p"
+        ].join("\n")
+      },
+      {
+        id: "sandalia-salto-grosso-tranca-confort",
+        tipo: "publicacao",
+        pilar: "beleza",
+        recente: true,
+        ordemRecente: 7,
+        horario: "11h30",
+        categoria: "👡 Moda Feminina • Shopee",
+        selo: "4.9★ • +20 mil vendidos • 5 cores",
+        motivoHorario: "11h30 — Moda feminina viral na Shopee (+20 mil vendidos, 5 cores, R$ 59) com altíssima taxa de clique no padrão Ultra-Clean.",
+        titulo: "Sandália Feminina Salto Grosso Médio Com Trança Confort (5 Cores)",
+        precoDe: "R$ 69,99",
+        precoPor: "R$ 59,00",
+        link: "https://s.shopee.com.br/80FD98umen",
+        image_url: "assets/publicacoes/sandalia-salto-grosso-tranca-confort.jpg",
+        imagem: "assets/ofertas/sandalia-salto-grosso-tranca-confort.jpg",
+        copyGrupos: [
+          "*Sandália Feminina Salto Grosso Médio com Trança Confort*",
+          "_(Branco, Nude, Rosa, Dourado ou Preto • 34 ao 40)_",
+          "",
+          "De ~R$ 69,99~ por *R$ 59,00* (4.9★ • +20 mil vendidos) 🔥",
+          "",
+          "*Achei na Shopee* 👇🏼",
+          "🛒 https://s.shopee.com.br/80FD98umen"
+        ].join("\n"),
+        copyStatus: [
+          "*Sandália Salto Grosso com Trança (5 cores)*",
+          "De ~R$ 69,99~ por *R$ 59,00* (4.9★ • +20 mil vendidos) 🔥",
+          "🛒 https://s.shopee.com.br/80FD98umen"
+        ].join("\n")
+      },
+      {
+        id: "kit-azzaro-most-wanted-100ml",
+        tipo: "publicacao",
+        pilar: "beleza",
+        recente: true,
+        ordemRecente: 6,
+        horario: "11h15",
+        categoria: "🖤 Perfumaria Importada • 43% OFF",
+        selo: "43% OFF no Pix • Kit Presenteável",
+        motivoHorario: "11h15 — Oferta premium de perfumaria masculina com queda forte no Pix (de R$ 909 por R$ 515) e copy Ultra-Clean.",
+        titulo: "Kit Azzaro The Most Wanted EDP Intense 100ml",
+        precoDe: "R$ 909",
+        precoPor: "R$ 515 no Pix",
+        link: "https://meli.la/15y5nsU",
+        image_url: "assets/publicacoes/kit-azzaro-most-wanted-100ml.jpg",
+        imagem: "assets/ofertas/kit-azzaro-most-wanted-100ml.jpg",
+        copyGrupos: [
+          "*Kit Azzaro The Most Wanted EDP Intense 100ml*",
+          "",
+          "De ~R$ 909~ por *R$ 515 no Pix* 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/15y5nsU"
+        ].join("\n"),
+        copyStatus: [
+          "*Kit Azzaro The Most Wanted EDP Intense 100ml*",
+          "De ~R$ 909~ por *R$ 515 no Pix* 🔥",
+          "🛒 https://meli.la/15y5nsU"
         ].join("\n")
       },
       {
         id: "smart-tv-philco-60-4k-roku",
         tipo: "publicacao",
         pilar: "varejo",
+        recente: true,
+        ordemRecente: 5,
         horario: "11h45",
         categoria: "📺 Telão na Sala • 47% OFF",
         selo: "47% OFF no Pix • 5.0★ • Frete Grátis FULL",
@@ -457,27 +511,18 @@
         image_url: "assets/publicacoes/smart-tv-philco-60-4k-roku.jpg",
         imagem: "assets/ofertas/smart-tv-philco-60-4k-roku.jpg",
         copyGrupos: [
-          "📺😱 *OLHA QUE ABSURDO: TELÃO 60\" 4K NA SALA COM 47% OFF!* 🔥",
+          "*Smart TV Philco 60\" 4K UHD Roku Dolby Audio*",
           "",
-          "*Smart TV Philco 60\" P60CRB 4K UHD LED • Roku TV • Dolby Audio • Wi-Fi*",
-          "❌ De: ~R$ 4.999,00~",
-          "✅ *Por: R$ 2.627,99 no Pix* (*47% OFF*)",
-          "💳 Ou *R$ 2.919,99 em 10x de R$ 292,00 sem juros*",
-          "⭐ *Nota máxima 5.0* • *+500 vendidos* • 🚚 *Frete Grátis FULL*",
-          "🛡️ *12 meses de garantia de fábrica* • Loja MercadoLíder (+500 mil vendas)",
+          "De ~R$ 4.999~ por *R$ 2.627,99 no Pix* (47% OFF) 🔥",
+          "_(ou 10x de R$ 292 s/ juros • Frete Grátis FULL)_",
           "",
-          "Cinema em casa pagando preço de TV menor — oferta imperdível enquanto durar o estoque!",
-          "",
-          "👉 Confira agora antes que suba:",
-          "https://meli.la/1pPL36c",
-          "",
-          "🌐 Veja mais achados verificados: https://alletechstore.com.br",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1pPL36c"
         ].join("\n"),
         copyStatus: [
-          "📺😱 *TELÃO 60\" 4K NA SALA COM 47% OFF?!*",
-          "Smart TV Philco 60\" 4K Roku de ~R$ 4.999~ por *R$ 2.627,99 no Pix* (ou 10x s/ juros) + *Frete Grátis FULL*! 🔥",
-          "👉 https://meli.la/1pPL36c"
+          "*Smart TV Philco 60\" 4K Roku*",
+          "De ~R$ 4.999~ por *R$ 2.627,99 no Pix* (47% OFF • FULL) 🔥",
+          "🛒 https://meli.la/1pPL36c"
         ].join("\n")
       },
       {
@@ -494,27 +539,25 @@
         link: "https://mais.app/fUzlTV",
         imagem: "img/Gran - Assinatura Ilimitada.jpeg",
         copyGrupos: [
-          "🎓🚀 *PROJETO APROVAÇÃO 2027 — GRAN CURSOS NO AR!*",
+          "*Gran Cursos — Assinatura Ilimitada 11 (+30 mil cursos)*",
           "",
-          "*Assinatura Ilimitada 11* — +30 mil cursos, PDFs, videoaulas, banco de questões e atualização pós-edital (a partir de R$ 2,67/dia).",
+          "A partir de *R$ 2,67/dia* • Cupom: *alexfernandess* 🎓",
           "",
-          "🎟️ Cupom de parceiro: *alexfernandess*",
-          "👉 Link verificado:",
-          "https://mais.app/fUzlTV",
-          "",
-          "🤖 Em dúvida de qual plano ou edital escolher? Fale com o *Alle Bot* no portal: https://alletechstore.com.br/",
-          "_Valores e condições sujeitos a alteração pelo Gran Cursos Online._"
+          "*Link verificado* 👇🏼",
+          "🔗 https://mais.app/fUzlTV"
         ].join("\n"),
         copyStatus: [
-          "🎓 *Assinatura Ilimitada 11 do Gran no ar!*",
-          "+30 mil cursos a partir de R$ 2,67/dia • Cupom: *alexfernandess*",
-          "👉 https://mais.app/fUzlTV"
+          "*Gran Assinatura Ilimitada 11*",
+          "A partir de *R$ 2,67/dia* • Cupom: *alexfernandess* 🎓",
+          "🔗 https://mais.app/fUzlTV"
         ].join("\n")
       },
       {
         id: "caixa-termica-termolar-20l-azul",
         tipo: "publicacao",
         pilar: "varejo",
+        recente: true,
+        ordemRecente: 2,
         horario: "13h15",
         categoria: "🧊 Lazer & Verão • 16% OFF",
         selo: "Mais Vendido • 4.8★ • FULL",
@@ -526,25 +569,17 @@
         image_url: "assets/publicacoes/caixa-termica-termolar-20l-azul.jpg",
         imagem: "assets/ofertas/caixa-termica-termolar-20l-azul.jpg",
         copyGrupos: [
-          "🧊🔥 *COOLER TERMOLAR 20L COM 16% OFF — ENTREGA FULL!*",
+          "*Caixa Térmica Cooler Termolar 20L Azul*",
           "",
-          "*Caixa Térmica Cooler Termolar 20L Com Alça (Cor Azul)*",
-          "❌ De: ~R$ 88,90~",
-          "✅ *Por: R$ 73,90* (ou 12x de R$ 7,28)",
-          "⭐ *4.8* (4.185 avaliações) • *+5 mil vendidos* • *Chega antes do Natal*",
+          "De ~R$ 88,90~ por *R$ 73,90* (16% OFF • FULL) 🔥",
           "",
-          "🍻 Cabe até *26 latas de 350ml* (ou 4 PETs de 1,5L) e conserva gelado por até *24 horas*! Ideal pra churrasco, praia, pesca e fim de ano.",
-          "",
-          "👉 Garanta o seu:",
-          "https://meli.la/2kdGrD2",
-          "",
-          "🌐 Mais achados: https://alletechstore.com.br",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/2kdGrD2"
         ].join("\n"),
         copyStatus: [
-          "🧊🔥 *Caixa Térmica Termolar 20L — 16% OFF!*",
-          "Cabe 26 latas • Conserva até 24h • De ~R$ 88,90~ por *R$ 73,90* (FULL)",
-          "👉 https://meli.la/2kdGrD2"
+          "*Caixa Térmica Termolar 20L Azul*",
+          "De ~R$ 88,90~ por *R$ 73,90* (FULL) 🔥",
+          "🛒 https://meli.la/2kdGrD2"
         ].join("\n")
       },
       {
@@ -555,11 +590,9 @@
         tema: "Gancho para quem quer presentear uma mulher sem errar",
         image_url: "assets/publicacoes/beleza-autocuidado.jpg",
         versaoGrupos: [
-          "🎁 *Dica rápida pra quem tá na dúvida do que dar de presente pra ela:*",
-          "",
-          "Perfume árabe doce de alta fixação + kit de cabelo profissional costumam ser acerto de 100% — e o próximo achado tá com **35% OFF** e entrega FULL! Dá uma olhada 👇🌸"
+          "🎁 Dica rápida de presente sem erro: o próximo achado é o perfume árabe mais desejado com *35% OFF e FULL* 👇"
         ].join("\n"),
-        versaoStatus: "🎁 Quer presentear uma mulher sem errar? Olha o perfume viral com 35% OFF que vou soltar agora no próximo story 👇🌸"
+        versaoStatus: "🎁 Próximo story: perfume árabe viral com 35% OFF e FULL 👇"
       },
       {
         id: "perfume-arabe-yara-100ml",
@@ -575,30 +608,115 @@
         link: "https://meli.la/2PkZhXB",
         imagem: "img/produtos/perfume-arabe-yara-100ml.webp",
         copyGrupos: [
-          "🌸🔥 *PERFUME ÁRABE YARA 100ML COM 35% OFF!* ✨",
+          "*Perfume Árabe Yara Feminino 100ml*",
           "",
-          "*Perfume Árabe Yara Feminino 100ml — Doce de Alta Fixação*",
-          "❌ De: ~R$ 199,99~",
-          "✅ *Por: R$ 129,90* (12x de R$ 12,84)",
-          "⭐ *4.7* (1.600 avaliações) • *+5 mil vendidos* • *FULL*",
+          "De ~R$ 199,99~ por *R$ 129,90* (35% OFF • FULL) 🔥",
           "",
-          "🎁 Um dos perfumes femininos mais elogiados do Brasil — embalagem linda pronta pra presentear!",
-          "",
-          "👉 Garanta aqui:",
-          "https://meli.la/2PkZhXB",
-          "",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/2PkZhXB"
         ].join("\n"),
         copyStatus: [
-          "🌸 *Perfume Árabe Yara 100ml — 35% OFF!*",
-          "De ~R$ 199,99~ por *R$ 129,90* • FULL • +5 mil vendidos ✨",
-          "Presente sem erro! 👉 https://meli.la/2PkZhXB"
+          "*Perfume Árabe Yara 100ml*",
+          "De ~R$ 199,99~ por *R$ 129,90* (35% OFF • FULL) 🔥",
+          "🛒 https://meli.la/2PkZhXB"
+        ].join("\n")
+      },
+      {
+        id: "calca-alfaiataria-wide-leg-pantalona",
+        tipo: "publicacao",
+        pilar: "beleza",
+        recente: true,
+        ordemRecente: 8,
+        horario: "14h45",
+        categoria: "👖 Moda Feminina • 38% OFF",
+        selo: "+100 mil vendidos • 4.7★ • FULL",
+        motivoHorario: "14h45 — Tarde de alto engajamento feminino: peça viral (+100 mil vendidos, Loja Oficial) por R$ 30,90 com entrega FULL.",
+        titulo: "Calça Feminina Alfaiataria Wide Leg Social Pantalona (Preta)",
+        precoDe: "R$ 49,99",
+        precoPor: "R$ 30,90",
+        link: "https://meli.la/1n1rQaN",
+        image_url: "assets/publicacoes/calca-alfaiataria-wide-leg-pantalona.jpg",
+        imagem: "assets/ofertas/calca-alfaiataria-wide-leg-pantalona.jpg",
+        copyGrupos: [
+          "*Calça Feminina Alfaiataria Wide Leg Social Pantalona*",
+          "",
+          "De ~R$ 49,99~ por *R$ 30,90* (38% OFF • FULL) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1n1rQaN"
+        ].join("\n"),
+        copyStatus: [
+          "*Calça Alfaiataria Wide Leg Pantalona*",
+          "De ~R$ 49,99~ por *R$ 30,90* (38% OFF • FULL) 🔥",
+          "🛒 https://meli.la/1n1rQaN"
+        ].join("\n")
+      },
+      {
+        id: "drone-e99-hd-2-baterias",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 9,
+        horario: "15h00",
+        categoria: "🚁 Tech & Presente • 67% OFF",
+        selo: "2º em Drones • 2 Baterias • Frete Grátis",
+        motivoHorario: "15h00 — Meio da tarde: descontão chamativo de 67% OFF em drone completo com 2 baterias e case por R$ 122,97.",
+        titulo: "Drone E99 Com Câmera HD Mini 2 Baterias + Case",
+        precoDe: "R$ 372,86",
+        precoPor: "R$ 122,97",
+        link: "https://meli.la/1SumqYY",
+        image_url: "assets/publicacoes/drone-e99-hd-2-baterias.jpg",
+        imagem: "assets/ofertas/drone-e99-hd-2-baterias.jpg",
+        copyGrupos: [
+          "*Drone E99 com Câmera HD + 2 Baterias e Case*",
+          "",
+          "De ~R$ 372,86~ por *R$ 122,97* (67% OFF • Frete Grátis) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1SumqYY"
+        ].join("\n"),
+        copyStatus: [
+          "*Drone E99 HD + 2 Baterias e Case*",
+          "De ~R$ 372,86~ por *R$ 122,97* (67% OFF • Frete Grátis) 🔥",
+          "🛒 https://meli.la/1SumqYY"
+        ].join("\n")
+      },
+      {
+        id: "kit-4-blusas-nula-manga-fuflex",
+        tipo: "publicacao",
+        pilar: "beleza",
+        recente: true,
+        ordemRecente: 10,
+        horario: "15h15",
+        categoria: "👚 Moda Feminina • 31% OFF",
+        selo: "6º em Blusas • 4 Peças • FULL",
+        motivoHorario: "15h15 — Tarde de compras femininas: 4 blusas por R$ 68,90 (R$ 17,22 cada) com entrega FULL e Loja Oficial.",
+        titulo: "Kit 4 Blusas Nula Manga Feminina Elegante (4 Cores)",
+        precoDe: "R$ 99,99",
+        precoPor: "R$ 68,90",
+        link: "https://meli.la/1e9NiTa",
+        image_url: "assets/publicacoes/kit-4-blusas-nula-manga-fuflex.jpg",
+        imagem: "assets/ofertas/kit-4-blusas-nula-manga-fuflex.jpg",
+        copyGrupos: [
+          "*Kit 4 Blusas Nula Manga Feminina (Preto, Branco, Marrom e Nude)*",
+          "",
+          "De ~R$ 99,99~ por *R$ 68,90* (R$ 17,22 cada • FULL) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1e9NiTa"
+        ].join("\n"),
+        copyStatus: [
+          "*Kit 4 Blusas Nula Manga (4 Cores)*",
+          "De ~R$ 99,99~ por *R$ 68,90* (R$ 17,22/peça • FULL) 🔥",
+          "🛒 https://meli.la/1e9NiTa"
         ].join("\n")
       },
       {
         id: "kit-20-saches-whiskas-carne-gato-adulto",
         tipo: "publicacao",
         pilar: "varejo",
+        recente: true,
+        ordemRecente: 3,
         horario: "15h30",
         categoria: "🐱 Pet & Economia • Leve 20 Pague 16",
         selo: "4.9★ • +50 mil vendidos • R$ 2,39/unid",
@@ -610,23 +728,47 @@
         image_url: "assets/publicacoes/kit-20-saches-whiskas-carne-gato-adulto.jpg",
         imagem: "assets/ofertas/kit-20-saches-whiskas-carne-gato-adulto.jpg",
         copyGrupos: [
-          "🐱🔥 *ACHADO PET: WHISKAS SACHÊ POR R$ 2,39 A UNIDADE!*",
+          "*Kit 20 Sachês Whiskas Carne 85g (Gato Adulto)*",
           "",
-          "*Kit 20 Sachês Whiskas Premium Carne Ao Molho — Gato Adulto (85g)*",
-          "✅ *Por: R$ 47,84* (Caixa *Leve 20, Pague 16*)",
-          "⭐ *4.9* (10.686 avaliações) • *+50 mil vendidos* • *MercadoLíder Platinum*",
+          "Por *R$ 47,84* (R$ 2,39 cada sachê) 🔥",
           "",
-          "Pra abastecer o estoque do seu bichano pagando muito menos do que no mercado/pet shop!",
-          "",
-          "👉 Aproveite aqui:",
-          "https://meli.la/2myChRY",
-          "",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/2myChRY"
         ].join("\n"),
         copyStatus: [
-          "🐱🔥 *Kit 20 Sachês Whiskas Carne (85g) por R$ 47,84!*",
-          "Sai só *R$ 2,39 cada sachê* • Nota 4.9★ (+50 mil vendidos)!",
-          "👉 https://meli.la/2myChRY"
+          "*Kit 20 Sachês Whiskas Carne 85g*",
+          "Por *R$ 47,84* (R$ 2,39/unid) 🔥",
+          "🛒 https://meli.la/2myChRY"
+        ].join("\n")
+      },
+      {
+        id: "conjunto-ribana-tomara-que-caia-short",
+        tipo: "publicacao",
+        pilar: "beleza",
+        recente: true,
+        ordemRecente: 11,
+        horario: "16h00",
+        categoria: "🖤 Moda Feminina • 45% OFF",
+        selo: "45% OFF • Verão & Festas",
+        motivoHorario: "16h00 — Look completo (blusa assimétrica + short) por R$ 38,36 com 45% OFF tem clique imediato.",
+        titulo: "Conjunto Ribana Canelado Tomara Que Caia Assimétrico + Short",
+        precoDe: "R$ 69,99",
+        precoPor: "R$ 38,36",
+        link: "https://meli.la/189WQLE",
+        image_url: "assets/publicacoes/conjunto-ribana-tomara-que-caia-short.jpg",
+        imagem: "assets/ofertas/conjunto-ribana-tomara-que-caia-short.jpg",
+        copyGrupos: [
+          "*Conjunto Ribana Canelado Tomara Que Caia + Short (Preto)*",
+          "",
+          "De ~R$ 69,99~ por *R$ 38,36* (45% OFF) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/189WQLE"
+        ].join("\n"),
+        copyStatus: [
+          "*Conjunto Ribana Tomara Que Caia + Short*",
+          "De ~R$ 69,99~ por *R$ 38,36* (45% OFF) 🔥",
+          "🛒 https://meli.la/189WQLE"
         ].join("\n")
       },
       {
@@ -643,28 +785,55 @@
         link: "https://meli.la/2S1FZr9",
         imagem: "img/produtos/kit-eudora-siage.webp",
         copyGrupos: [
-          "✨💆‍♀️ *CABELO DE SALÃO EM CASA POR R$ 51,64!*",
+          "*Kit Eudora Siàge Cauterização dos Fios (Shampoo + Condicionador)*",
           "",
-          "*Kit Eudora Siàge Cauterização dos Fios* (Shampoo 250ml + Condicionador 200ml)",
-          "✅ *Por: R$ 51,64*",
+          "Por *R$ 51,64* 🔥",
           "",
-          "Linha queridinha da Eudora pra recuperar brilho, maciez e alinhamento desde a primeira lavagem. Excelente pra uso próprio ou pra montar um kit presente!",
-          "",
-          "👉 Aproveite aqui:",
-          "https://meli.la/2S1FZr9",
-          "",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/2S1FZr9"
         ].join("\n"),
         copyStatus: [
-          "💆‍♀️✨ *Kit Eudora Siàge Cauterização dos Fios*",
-          "Shampoo + Condicionador por apenas *R$ 51,64*!",
-          "👉 https://meli.la/2S1FZr9"
+          "*Kit Eudora Siàge Cauterização*",
+          "Por *R$ 51,64* 🔥",
+          "🛒 https://meli.la/2S1FZr9"
+        ].join("\n")
+      },
+      {
+        id: "porta-condimentos-giratorio-12-potes-inox",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 13,
+        horario: "17h00",
+        categoria: "🧂 Casa & Cozinha • 19% OFF",
+        selo: "8º Mais Vendido • 4.8★ • FULL",
+        motivoHorario: "17h00 — Fim da tarde: item queridinho de organização de cozinha (+10 mil vendidos, 14.814 avaliações) por R$ 63,90 com FULL.",
+        titulo: "Porta Condimentos 12 Potes Giratório Aço Inox Prateado",
+        precoDe: "R$ 79,38",
+        precoPor: "R$ 63,90",
+        link: "https://meli.la/26kTCxN",
+        image_url: "assets/publicacoes/porta-condimentos-giratorio-12-potes-inox.jpg",
+        imagem: "assets/ofertas/porta-condimentos-giratorio-12-potes-inox.jpg",
+        copyGrupos: [
+          "*Porta Condimentos Giratório 12 Potes em Aço Inox*",
+          "",
+          "De ~R$ 79,38~ por *R$ 63,90* (19% OFF • FULL) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/26kTCxN"
+        ].join("\n"),
+        copyStatus: [
+          "*Porta Condimentos Giratório 12 Potes Inox*",
+          "De ~R$ 79,38~ por *R$ 63,90* (19% OFF • FULL) 🔥",
+          "🛒 https://meli.la/26kTCxN"
         ].join("\n")
       },
       {
         id: "cobre-leito-queen-laura-enxovais-rose",
         tipo: "publicacao",
         pilar: "varejo",
+        recente: true,
+        ordemRecente: 4,
         horario: "17h30",
         categoria: "🛏️ Casa & Enxoval • 41% OFF",
         selo: "41% OFF • Loja Oficial • FULL",
@@ -676,26 +845,17 @@
         image_url: "assets/publicacoes/cobre-leito-queen-laura-enxovais-rose.jpg",
         imagem: "assets/ofertas/cobre-leito-queen-laura-enxovais-rose.jpg",
         copyGrupos: [
-          "🛏️🔥 *41% OFF EM COBRE LEITO QUEEN — ABAIXO DE R$ 46!*",
+          "*Cobre Leito Matelado Queen Laura Enxovais Dupla Face (Rose)*",
           "",
-          "*Cobre Leito Matelado Queen Laura Enxovais Dupla Face (Cor Rose)*",
-          "❌ De: ~R$ 78,90~",
-          "✅ *Por: R$ 45,90* (*41% OFF*)",
-          "⭐ *4.5* (22.818 avaliações) • *+10 mil vendidos* • *FULL*",
-          "🛡️ *Loja Oficial Mageal* (+1 M vendas)",
+          "De ~R$ 78,90~ por *R$ 45,90* (41% OFF • FULL) 🔥",
           "",
-          "Leve, confortável e dupla face pra deixar o quarto renovado gastando pouco!",
-          "",
-          "👉 Garanta aqui:",
-          "https://meli.la/1FJgfbo",
-          "",
-          "🌐 Mais achados de casa: https://alletechstore.com.br",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1FJgfbo"
         ].join("\n"),
         copyStatus: [
-          "🛏️🔥 *Cobre Leito Queen Dupla Face com 41% OFF!*",
-          "Laura Enxovais (Rose) • De ~R$ 78,90~ por *R$ 45,90* • FULL • Loja Oficial",
-          "👉 https://meli.la/1FJgfbo"
+          "*Cobre Leito Queen Dupla Face (Rose)*",
+          "De ~R$ 78,90~ por *R$ 45,90* (41% OFF • FULL) 🔥",
+          "🛒 https://meli.la/1FJgfbo"
         ].join("\n")
       },
       {
@@ -712,20 +872,47 @@
         link: "https://meli.la/1Ba6ezU",
         imagem: "img/produtos/protetor-loreal-fps70-cor2.jpeg",
         copyGrupos: [
-          "☀️💄 *SKINCARE + MAKE LEVE EM 1 PASSO — L'ORÉAL PARIS!*",
+          "*Protetor Solar Facial com Cor FPS 70 L'Oréal Paris (Cor 2.0)*",
           "",
-          "*Protetor Solar Facial com Cor FPS 70 L'Oréal Paris Efeito Make Up (Cor 2.0 • 30g)*",
-          "✨ Protege do sol, uniformiza o tom da pele e deixa acabamento sequinho pro dia a dia.",
+          "Efeito Make Up • Toque seco 🔥",
           "",
-          "👉 Confira o preço atualizado no Mercado Livre:",
-          "https://meli.la/1Ba6ezU",
-          "",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1Ba6ezU"
         ].join("\n"),
         copyStatus: [
-          "☀️ *Protetor Solar Facial com Cor FPS 70 L'Oréal Paris*",
-          "Efeito Make Up Cor 2.0 • Um dos mais buscados do dia!",
-          "👉 https://meli.la/1Ba6ezU"
+          "*Protetor Solar com Cor FPS 70 L'Oréal*",
+          "Efeito Make Up (Cor 2.0) 🔥",
+          "🛒 https://meli.la/1Ba6ezU"
+        ].join("\n")
+      },
+      {
+        id: "tablet-10-16gb-512gb-kit-completo",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 12,
+        horario: "18h45",
+        categoria: "📱 Tech & Estudos • 22% OFF",
+        selo: "16GB RAM / 512GB • Kit Completo • Frete Grátis",
+        motivoHorario: "18h45 — Início da noite: ótimo horário para itens de tech e estudos de ticket intermediário (tablet com teclado, mouse e caneta).",
+        titulo: "Tablet 10.1\" 16GB RAM 512GB Kit Teclado, Caneta e Mouse",
+        precoDe: "R$ 878,75",
+        precoPor: "R$ 685,42",
+        link: "https://meli.la/338uUfK",
+        image_url: "assets/publicacoes/tablet-10-16gb-512gb-kit-completo.jpg",
+        imagem: "assets/ofertas/tablet-10-16gb-512gb-kit-completo.jpg",
+        copyGrupos: [
+          "*Tablet 10.1\" 16GB RAM 512GB + Kit Teclado, Caneta e Mouse*",
+          "",
+          "De ~R$ 878,75~ por *R$ 685,42* (22% OFF • Frete Grátis) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/338uUfK"
+        ].join("\n"),
+        copyStatus: [
+          "*Tablet 10.1\" 16GB/512GB + Teclado, Mouse e Caneta*",
+          "De ~R$ 878,75~ por *R$ 685,42* (22% OFF • Frete Grátis) 🔥",
+          "🛒 https://meli.la/338uUfK"
         ].join("\n")
       },
       {
@@ -736,11 +923,9 @@
         tema: "Aquecimento noturno — Presente premium que impressiona",
         image_url: "assets/publicacoes/beleza-autocuidado.jpg",
         versaoGrupos: [
-          "💍✨ *Pra fechar a noite com chave de ouro:*",
-          "",
-          "Se você quer dar um presente marcante (com embalagem de cair o queixo em formato de anel de diamante!) pra namorada, esposa ou alguém especial, olha o kit edição especial da Franciny Ehlke que chegou com **Frete Grátis e 6x sem juros** 👇"
+          "💍 Presente premium pra fechar a noite: Kit Bride Franciny Ehlke com *Frete Grátis e 6x s/ juros* 👇"
         ].join("\n"),
-        versaoStatus: "💍 Quer surpreender no presente? Olha essa edição especial da Franciny Ehlke que entra agora no próximo story 👇✨"
+        versaoStatus: "💍 Próximo story: Kit Bride Franciny Ehlke com Frete Grátis 👇"
       },
       {
         id: "fran-kit-bride-franciny-ehlke",
@@ -756,24 +941,17 @@
         link: "https://meli.la/1MbypHD",
         imagem: "img/produtos/fran-kit-bride-franciny-ehlke.jpg",
         copyGrupos: [
-          "💍✨ *PRESENTE MARCANTE — FRANCINY EHLKE KIT BRIDE!* 🎁",
-          "",
           "*Franciny Ehlke Kit Bride (Edição Especial)*",
-          "❌ De: ~R$ 301,90~",
-          "✅ *Por: R$ 286,78*",
-          "💳 Ou *6x de R$ 47,80 sem juros* • 🚚 *Frete Grátis*",
           "",
-          "Embalagem presenteável lindíssima em formato de anel de diamante com 3 itens queridinhos da marca. Presentão pra surpreender quem você ama!",
+          "De ~R$ 301,90~ por *R$ 286,78* (6x s/ juros • Frete Grátis) 🔥",
           "",
-          "👉 Veja todos os detalhes:",
-          "https://meli.la/1MbypHD",
-          "",
-          "_Preço e estoque sujeitos a alteração pelo Mercado Livre._"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1MbypHD"
         ].join("\n"),
         copyStatus: [
-          "💍✨ *Franciny Ehlke Kit Bride — Edição Especial!*",
-          "De ~R$ 301,90~ por *R$ 286,78* (6x sem juros + Frete Grátis) 🎁",
-          "👉 https://meli.la/1MbypHD"
+          "*Franciny Ehlke Kit Bride*",
+          "De ~R$ 301,90~ por *R$ 286,78* (6x s/ juros) 🔥",
+          "🛒 https://meli.la/1MbypHD"
         ].join("\n")
       },
       {
@@ -790,23 +968,17 @@
         link: "https://meli.la/1hEm8d6",
         imagem: "img/produtos/lixeira-inteligente-16l-sensor.jpg",
         copyGrupos: [
-          "⚡🏠 *FECHANDO O DIA COM 75% OFF PRA CASA!*",
+          "*Lixeira Inteligente 16L com Sensor Automático*",
           "",
-          "*Lixeira Inteligente 16L com Abertura Automática por Sensor*",
-          "❌ De: ~R$ 249,99~",
-          "✅ *Por: R$ 61,99* (12x de R$ 6,11)",
-          "⭐ *4.8* (2.172 avaliações • +5 mil vendidos)",
+          "De ~R$ 249,99~ por *R$ 61,99* (75% OFF) 🔥",
           "",
-          "Abre por sensor automático, toque ou botão e isola odores na cozinha ou banheiro!",
-          "",
-          "👉 Confira aqui:",
-          "https://meli.la/1hEm8d6",
-          "",
-          "🌐 Veja o catálogo completo: https://alletechstore.com.br"
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1hEm8d6"
         ].join("\n"),
         copyStatus: [
-          "⚡ *75% OFF pra casa!* Lixeira Inteligente 16L com sensor de ~R$ 249,99~ por *R$ 61,99* (4.8★ • +5 mil vendidos)!",
-          "👉 https://meli.la/1hEm8d6"
+          "*Lixeira Inteligente 16L com Sensor*",
+          "De ~R$ 249,99~ por *R$ 61,99* (75% OFF) 🔥",
+          "🛒 https://meli.la/1hEm8d6"
         ].join("\n")
       }
     ];
@@ -983,6 +1155,23 @@
       return parseInt(m[1], 10) * 3600 + parseInt(m[2], 10) * 60;
     }
 
+    function segundosAgora() {
+      const agora = new Date();
+      return agora.getHours() * 3600 + agora.getMinutes() * 60 + agora.getSeconds();
+    }
+
+    function itemAindaPublicavelHoje(item, segAgora) {
+      return horarioParaSegundos(item.horario) >= (segAgora - TOLERANCIA_JANELA_SEG);
+    }
+
+    function assinaturaFilaAtual() {
+      const segAgora = segundosAgora();
+      return ROTEIRO
+        .filter(it => itemAindaPublicavelHoje(it, segAgora))
+        .map(it => it.id)
+        .join("|");
+    }
+
     function atualizarRelogioEProximo() {
       const agora = new Date();
       const hh = String(agora.getHours()).padStart(2, "0");
@@ -1052,65 +1241,89 @@
       document.getElementById("statProgresso").textContent = `${feitos}/${totalCanais} enviados`;
     }
 
-    function renderizar() {
-      const container = document.getElementById("roteiroContainer");
-      const filtrados = filtroAtivo === "todos"
-        ? ROTEIRO
-        : ROTEIRO.filter(i => i.pilar === filtroAtivo);
-
-      container.innerHTML = filtrados.map(item => {
-        const imgResolvida = resolverImagemItem(item);
-        if (item.tipo === "intermediaria") {
-          return `
-            <section id="card-${esc(item.id)}" class="inter-block">
-              <div class="inter-header">
-                ${criarBlocoImagemCard(imgResolvida, item.tema, item.id)}
-                <div class="offer-meta">
-                  <div class="badges">
-                    <span class="badge step">🕒 ${esc(item.horario)}</span>
-                    <span class="inter-label">🌿 Mensagem Intermediária</span>
-                  </div>
-                  <h2 class="offer-title">${esc(item.tema)}</h2>
-                  <p class="offer-why">🖼️ Arte pronta para copiar ou baixar e acompanhar a copy no WhatsApp ou Status.</p>
-                </div>
-              </div>
-              <div class="channels-grid">
-                ${criarCanalCard(`${item.id}__grupos`, "💬 Para Grupos", item.versaoGrupos)}
-                ${criarCanalCard(`${item.id}__status`, "📱 Para Status", item.versaoStatus)}
-              </div>
-            </section>
-          `;
-        }
-
-        const tudoEnviado = checks[`${item.id}__grupos`] && checks[`${item.id}__status`];
+    function renderizarCardItem(item, passado) {
+      const imgResolvida = resolverImagemItem(item);
+      const pastClass = passado ? "is-past" : "";
+      if (item.tipo === "intermediaria") {
         return `
-          <section id="card-${esc(item.id)}" class="offer-block glass ${tudoEnviado ? "is-all-sent" : ""}">
-            <div class="offer-header">
-              ${criarBlocoImagemCard(imgResolvida, item.titulo, item.id)}
-
+          <section id="card-${esc(item.id)}" class="inter-block ${pastClass}">
+            <div class="inter-header">
+              ${criarBlocoImagemCard(imgResolvida, item.tema, item.id)}
               <div class="offer-meta">
                 <div class="badges">
                   <span class="badge step">🕒 ${esc(item.horario)}</span>
-                  <span class="badge ${item.pilar === "beleza" ? "pink" : ""}">${esc(item.categoria)}</span>
-                  <span class="badge">${esc(item.selo)}</span>
+                  <span class="inter-label">🌿 Mensagem Intermediária</span>
+                  ${passado ? `<span class="badge">⏱️ Horário anterior</span>` : ""}
                 </div>
-                <h2 class="offer-title">${esc(item.titulo)}</h2>
-                <p class="offer-why">💡 ${esc(item.motivoHorario)}</p>
-                <div class="offer-price">
-                  ${item.precoDe ? `<span class="price-old">De ${esc(item.precoDe)}</span>` : ""}
-                  <span class="price-now">${esc(item.precoPor)}</span>
-                </div>
-                <a class="offer-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.link)} ↗</a>
+                <h2 class="offer-title">${esc(item.tema)}</h2>
+                <p class="offer-why">🖼️ Arte pronta para copiar ou baixar e acompanhar a copy no WhatsApp ou Status.</p>
               </div>
             </div>
-
             <div class="channels-grid">
-              ${criarCanalCard(`${item.id}__grupos`, "💬 Copy para Grupos / WhatsApp", item.copyGrupos)}
-              ${criarCanalCard(`${item.id}__status`, "📱 Copy Curta para Status", item.copyStatus)}
+              ${criarCanalCard(`${item.id}__grupos`, "💬 Para Grupos", item.versaoGrupos)}
+              ${criarCanalCard(`${item.id}__status`, "📱 Para Status", item.versaoStatus)}
             </div>
           </section>
         `;
-      }).join("");
+      }
+
+      const tudoEnviado = checks[`${item.id}__grupos`] && checks[`${item.id}__status`];
+      return `
+        <section id="card-${esc(item.id)}" class="offer-block glass ${tudoEnviado ? "is-all-sent" : ""} ${pastClass}">
+          <div class="offer-header">
+            ${criarBlocoImagemCard(imgResolvida, item.titulo, item.id)}
+
+            <div class="offer-meta">
+              <div class="badges">
+                ${item.recente ? `<span class="badge" style="background:#10b981;color:#052e16;">🆕 Recém-adicionado</span>` : ""}
+                <span class="badge step">🕒 ${esc(item.horario)}</span>
+                <span class="badge ${item.pilar === "beleza" ? "pink" : ""}">${esc(item.categoria)}</span>
+                <span class="badge">${esc(item.selo)}</span>
+                ${passado ? `<span class="badge">⏱️ Horário anterior</span>` : ""}
+              </div>
+              <h2 class="offer-title">${esc(item.titulo)}</h2>
+              <p class="offer-why">💡 ${esc(item.motivoHorario)}</p>
+              <div class="offer-price">
+                ${item.precoDe ? `<span class="price-old">De ${esc(item.precoDe)}</span>` : ""}
+                <span class="price-now">${esc(item.precoPor)}</span>
+              </div>
+              <a class="offer-link" href="${esc(item.link)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(item.link)} ↗</a>
+            </div>
+          </div>
+
+          <div class="channels-grid">
+            ${criarCanalCard(`${item.id}__grupos`, "💬 Copy para Grupos / WhatsApp", item.copyGrupos)}
+            ${criarCanalCard(`${item.id}__status`, "📱 Copy Curta para Status", item.copyStatus)}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderizar() {
+      const container = document.getElementById("roteiroContainer");
+      const segAgora = segundosAgora();
+      const base = (filtroAtivo === "todos"
+        ? ROTEIRO.slice()
+        : ROTEIRO.filter(i => i.pilar === filtroAtivo)
+      ).sort((a, b) => horarioParaSegundos(a.horario) - horarioParaSegundos(b.horario));
+
+      // Reorganiza automaticamente conforme a passagem de horário:
+      // primeiro o que ainda pode ser publicado hoje (com 15 min de tolerância), depois os horários anteriores
+      const disponiveis = base.filter(item => itemAindaPublicavelHoje(item, segAgora));
+      const anteriores = base.filter(item => !itemAindaPublicavelHoje(item, segAgora));
+
+      const blocos = [];
+      if (disponiveis.length > 0) {
+        blocos.push(`<div class="fila-divider upcoming">🚀 Próximas publicações de hoje (${disponiveis.length})</div>`);
+        blocos.push(disponiveis.map(item => renderizarCardItem(item, false)).join(""));
+      }
+      if (anteriores.length > 0) {
+        blocos.push(`<div class="fila-divider">⏱️ Horários anteriores de hoje (${anteriores.length})</div>`);
+        blocos.push(anteriores.map(item => renderizarCardItem(item, true)).join(""));
+      }
+
+      container.innerHTML = blocos.join("");
+      ultimaAssinaturaFila = assinaturaFilaAtual();
 
       atualizarContadores();
       atualizarRelogioEProximo();
@@ -1248,7 +1461,13 @@
     aplicarTema(localStorage.getItem(THEME_KEY) === "dark");
     renderizar();
     carregarFontesDinamicas();
-    setInterval(atualizarRelogioEProximo, 1000);
+    setInterval(() => {
+      atualizarRelogioEProximo();
+      const assinaturaAtual = assinaturaFilaAtual();
+      if (assinaturaAtual !== ultimaAssinaturaFila) {
+        renderizar();
+      }
+    }, 1000);
   </script>
 </body>
 

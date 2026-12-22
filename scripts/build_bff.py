@@ -160,31 +160,28 @@ async def checar_link(client: httpx.AsyncClient, item: dict) -> dict:
     }
 
 
-# 4. Monta a copy escolhendo o gancho pelo dia do ano (tm_yday)
+# 4. Monta a copy no padrão Ultra-Clean (curta, direta e sem poluição)
 def montar_copy(item: dict, dia_do_ano: int) -> str:
-    lista_ganchos = GANCHOS.get(item["pilar"], ["✨ Destaque AlleStore:"])
-    gancho = lista_ganchos[dia_do_ano % len(lista_ganchos)]
-
     if item["pilar"] == "gran":
         return (
-            f"{gancho}\n"
             f"*{item['titulo']}*\n\n"
-            f"🎟️ Cupom: `alexfernandess`\n"
-            f"👉 Link verificado:\n{item['url']}"
+            f"Cupom: *alexfernandess* 🎓\n\n"
+            f"*Link verificado* 👇🏼\n"
+            f"🔗 {item['url']}"
         )
 
     if item["pilar"] == "beleza":
         return (
-            f"{gancho}\n"
             f"*{item['titulo']}*\n\n"
-            f"✨ Seleção especial com Fran by Franciny Ehlke, Perfume Yara, Eudora Siàge e L'Oréal!\n"
-            f"👉 Confira no portal AlleStore:\n{item['url']}"
+            f"Seleção verificada a partir de *R$ 29* ✨\n\n"
+            f"*Confira na AlleStore* 👇🏼\n"
+            f"🛒 {item['url']}"
         )
 
     return (
-        f"{gancho}\n"
         f"*{item['titulo']}*\n\n"
-        f"👉 Garanta pelo link verificado:\n{item['url']}"
+        f"*Achei no Mercado Livre* 👇🏼\n"
+        f"🛒 {item['url']}"
     )
 
 
