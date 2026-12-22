@@ -1793,7 +1793,7 @@ const parceirosVerificados = [
     iconeBanner: "🔑",
     servico: "Chaveiro Automotivo e Residencial",
     categoria: "Chaveiro",
-    badgeSuperior: "🔑 CHAVEIRO VERIFICADO",
+    badgeSuperior: "🔑 PROFISSIONAL VERIFICADO",
     badgeInferior: "📍 Brasília, DF e Entorno",
     credencial: "Atendimento em Brasília, DF e Entorno",
     descricao: "Chaves simples, portas e portões, chaves de veículos (diversos modelos).",
