@@ -161,6 +161,12 @@ function processarEntradaTextoBot(textoBruto) {
     return;
   }
 
+  // Detecção de intenção para o Guia Passo a Passo de Publicação (família AlleStore)
+  if (window.AlleGuiaPublicacao && window.AlleGuiaPublicacao.ehGatilhoGuia(texto)) {
+    executarOpcaoBot("fluxo_guia_publicacao", texto);
+    return;
+  }
+
   // Roteamento natural de outras mensagens livres para os fluxos existentes
   if (norm.includes("cupom") || norm.includes("desconto")) {
     executarOpcaoBot("fluxo_cupom", texto);
@@ -333,6 +339,7 @@ const OPCOES_INICIAIS = [
   { acao: "fluxo_edital", label: "🎯 Quero um edital específico (DF ou Nacional)" },
   { acao: "fluxo_social", label: "🤝 Quero saber sobre a Assinatura Social" },
   { acao: "fluxo_cupom", label: "🎟️ Como usar o cupom e garantir o desconto?" },
+  { acao: "fluxo_guia_publicacao", label: "🤖 Como publicar" },
   { acao: "fluxo_whatsapp", label: "💬 Falar direto com o Alle no WhatsApp", destaque: true }
 ];
 
@@ -592,6 +599,40 @@ function executarOpcaoBot(acao, labelUsuario) {
       return;
     }
 
+    // FLUXO 5 — GUIA PASSO A PASSO DE PUBLICAÇÃO (FAMÍLIA ALLESTORE)
+    if (acao === "fluxo_guia_publicacao") {
+      const guiaHtml = window.AlleGuiaPublicacao
+        ? window.AlleGuiaPublicacao.montarHtmlGuia({ modo: "bot" })
+        : `<p class="text-xs text-slate-300">Guia indisponível no momento. Recarregue a página.</p>`;
+
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-[#EAB308]/40 p-3.5 rounded-2xl rounded-tl-sm shadow-md space-y-2.5 text-xs sm:text-sm text-[#F8FAFC]">
+          <div>
+            <p class="font-black text-[#EAB308]">🤖 Guia Passo a Passo de Publicação</p>
+            <p class="text-[11.5px] text-slate-300 mt-0.5">Siga os 4 passos abaixo na ordem — pode marcar cada um conforme for fazendo!</p>
+          </div>
+          ${guiaHtml}
+        </div>
+      `);
+
+      const roots = chat ? chat.querySelectorAll('[data-alle-guia-root="true"]') : [];
+      const ultimoRoot = roots[roots.length - 1];
+      if (ultimoRoot && window.AlleGuiaPublicacao) {
+        window.AlleGuiaPublicacao.ligarEventosGuia(ultimoRoot);
+      }
+
+      renderizarChipsInferiores([
+        { acao: "abrir_painel_atalho", label: "📣 Abrir Painel de Publicações" },
+        { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
+      ]);
+      return;
+    }
+
+    if (acao === "abrir_painel_atalho") {
+      iniciarFluxoCodigoDivulgacao();
+      return;
+    }
+
     iniciarSaudacaoBot();
   }, 260);
 }
@@ -619,6 +660,40 @@ function abrirBot() {
   document.body.style.overflow = "hidden";
   if (!botIniciado) {
     botIniciado = true;
+    // FLUXO 5 — GUIA PASSO A PASSO DE PUBLICAÇÃO (FAMÍLIA ALLESTORE)
+    if (acao === "fluxo_guia_publicacao") {
+      const guiaHtml = window.AlleGuiaPublicacao
+        ? window.AlleGuiaPublicacao.montarHtmlGuia({ modo: "bot" })
+        : `<p class="text-xs text-slate-300">Guia indisponível no momento. Recarregue a página.</p>`;
+
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-[#EAB308]/40 p-3.5 rounded-2xl rounded-tl-sm shadow-md space-y-2.5 text-xs sm:text-sm text-[#F8FAFC]">
+          <div>
+            <p class="font-black text-[#EAB308]">🤖 Guia Passo a Passo de Publicação</p>
+            <p class="text-[11.5px] text-slate-300 mt-0.5">Siga os 4 passos abaixo na ordem — pode marcar cada um conforme for fazendo!</p>
+          </div>
+          ${guiaHtml}
+        </div>
+      `);
+
+      const roots = chat ? chat.querySelectorAll('[data-alle-guia-root="true"]') : [];
+      const ultimoRoot = roots[roots.length - 1];
+      if (ultimoRoot && window.AlleGuiaPublicacao) {
+        window.AlleGuiaPublicacao.ligarEventosGuia(ultimoRoot);
+      }
+
+      renderizarChipsInferiores([
+        { acao: "abrir_painel_atalho", label: "📣 Abrir Painel de Publicações" },
+        { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
+      ]);
+      return;
+    }
+
+    if (acao === "abrir_painel_atalho") {
+      iniciarFluxoCodigoDivulgacao();
+      return;
+    }
+
     iniciarSaudacaoBot();
   }
 }

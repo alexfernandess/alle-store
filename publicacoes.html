@@ -246,6 +246,7 @@
         <div class="stats-bar">
           <span class="stat-pill" id="statPublicacoes">0 publicações</span>
           <span class="stat-pill progress" id="statProgresso">0/0 enviados</span>
+          <button type="button" class="icon-btn" id="btnGuiaPublicacao" style="border-color: var(--accent); background: var(--accent-soft);">🤖 Como publicar</button>
           <button type="button" class="icon-btn" id="btnResetChecklist">↺ Limpar hoje</button>
           <button type="button" class="icon-btn" id="btnTheme">🌙 Escuro</button>
           <a href="index.html" class="icon-btn">← Portal</a>
@@ -273,6 +274,7 @@
   <main class="container" id="roteiroContainer"></main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="js/guia-publicacao.js?v=20261221a"></script>
   <script>
     const CHECK_PREFIX = "alle_publicacoes_enviados_";
     const THEME_KEY = "alle_publicacoes_tema";
@@ -862,6 +864,10 @@
       salvarChecks();
       renderizar();
       showToast("↺ Checklist de hoje zerado!");
+    });
+
+    document.getElementById("btnGuiaPublicacao")?.addEventListener("click", () => {
+      window.AlleGuiaPublicacao?.abrirModalGuia();
     });
 
     const btnTheme = document.getElementById("btnTheme");
