@@ -726,6 +726,10 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
     const comPreco = produtos.filter(p => extrairPrecoNumerico(p) !== null);
     const base = comPreco.length >= 4 ? comPreco : produtos;
 
+    // Fixa sempre a publicação mais recente (1º item do catálogo) na primeira posição do bloco "Pra você"
+    const maisRecente = base[0];
+    const restante = base.slice(1);
+
     let ultimosIds = [];
     try {
         const salvo = sessionStorage.getItem(PRA_VOCE_STORAGE_KEY);
@@ -738,12 +742,13 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
     }
 
     const ultimosSet = new Set(ultimosIds);
-    const novos = embaralharLista(base.filter(p => !ultimosSet.has(p.id)));
-    const anteriores = embaralharLista(base.filter(p => ultimosSet.has(p.id)));
-    const selecionados = [...novos, ...anteriores].slice(0, 4);
+    const novos = embaralharLista(restante.filter(p => !ultimosSet.has(p.id)));
+    const anteriores = embaralharLista(restante.filter(p => ultimosSet.has(p.id)));
+    const outros3 = [...novos, ...anteriores].slice(0, 3);
+    const selecionados = maisRecente ? [maisRecente, ...outros3] : outros3;
 
     try {
-        sessionStorage.setItem(PRA_VOCE_STORAGE_KEY, JSON.stringify(selecionados.map(p => p.id)));
+        sessionStorage.setItem(PRA_VOCE_STORAGE_KEY, JSON.stringify(outros3.map(p => p.id)));
     } catch (_) {
         // Ignora indisponibilidade de sessionStorage
     }

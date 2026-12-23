@@ -6,14 +6,16 @@
 const ALLE_BOT_AVATAR = "assets/geral/avatar-alle-tech-natal.jpg";
 const ALLE_BOT_CUPOM = "alexfernandess";
 const ALLE_BOT_LINK_ILIMITADA = "https://mais.app/fUzlTV";
-const ALLE_BOT_DIVULGAR_B64 = "QEFsbGUyMDI2";
+const ALLE_BOT_DIVULGAR_B64 = "QEJyYXNpbDIwMTg=";
 const ALLE_BOT_DIVULGAR_URL = "./publicacoes.html";
 const GATILHOS_DIVULGACAO = [
   "abrir divulgacao",
   "painel de divulgacao",
   "divulgar",
+  "divulgacao",
   "abrir divulgar.html",
   "area de divulgacao",
+  "publicar",
   "publicacao",
   "publicacoes",
   "abrir publicacao",
@@ -155,7 +157,13 @@ function processarEntradaTextoBot(textoBruto) {
     return;
   }
 
-  // Passo 1 — Detecção de intenção para abrir o Painel de Divulgação
+  // Detecção de intenção para o Guia Passo a Passo de Publicação (checado antes de 'publicar'/'publicacao')
+  if (window.AlleGuiaPublicacao && window.AlleGuiaPublicacao.ehGatilhoGuia(texto)) {
+    executarOpcaoBot("fluxo_guia_publicacao", texto);
+    return;
+  }
+
+  // Passo 1 — Detecção de intenção para abrir o Painel de Divulgação / Publicações
   if (ehGatilhoDivulgacao(texto)) {
     adicionarMsgUsuario(texto);
     mostrarDigitando();
@@ -163,12 +171,6 @@ function processarEntradaTextoBot(textoBruto) {
       removerDigitando();
       iniciarFluxoCodigoDivulgacao();
     }, 220);
-    return;
-  }
-
-  // Detecção de intenção para o Guia Passo a Passo de Publicação (família AlleStore)
-  if (window.AlleGuiaPublicacao && window.AlleGuiaPublicacao.ehGatilhoGuia(texto)) {
-    executarOpcaoBot("fluxo_guia_publicacao", texto);
     return;
   }
 
