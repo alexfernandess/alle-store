@@ -1,5 +1,37 @@
 [
   {
+    "id": "scooter-eletrica-haixia-x16-2-1000w",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Esporte & Fitness",
+    "imagemCheia": true,
+    "badge": "30% OFF • LOJA OFICIAL HAIXIA • 10X S/ JUROS",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Scooter Elétrica Haixia X16-2 1000W 60V 20Ah (Até 55 km/h • Bateria Removível)",
+    "preco": 6999,
+    "preco_de": "R$ 9.999,00",
+    "preco_por": "R$ 6.999,00",
+    "parcelamento": "ou 10x de R$ 699,90 sem juros • Loja Oficial Haixia (+50 mil vendas)",
+    "avaliacao": "4.7 (91)",
+    "link": "https://meli.la/2vi1eWj",
+    "imagem": "img/produtos/scooter-eletrica-haixia-x16-2-1000w.jpg",
+    "alerta": "De R$ 9.999 por R$ 6.999 (30% OFF) • 10x s/ juros • Loja Oficial Haixia",
+    "opiniao": "Vendida pela Loja Oficial Haixia (+50 mil vendas no ML, +100 vendidos, nota 4.7★ em 91 avaliações). Motor 1000W (pico 2250W), bateria removível 60V 20Ah, autonomia de até 45 km, freio a disco e suporte até 200 kg. Atenção: entrega a combinar com o vendedor (consulte o valor do frete para o seu CEP nas perguntas dentro do Mercado Livre).",
+    "keywords": [
+      "scooter",
+      "scooter eletrica",
+      "haixia",
+      "x16-2",
+      "1000w",
+      "60v",
+      "20ah",
+      "bateria removivel",
+      "mobilidade",
+      "moto eletrica",
+      "loja oficial"
+    ]
+  },
+  {
     "id": "selecao-samsung-galaxy-5g-natal",
     "status": "ativo",
     "loja": "ml",
@@ -290,6 +322,37 @@
       "infantil",
       "tech",
       "case"
+    ]
+  },
+  {
+    "id": "bicicleta-eletrica-nado-k3-750w",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Esporte & Fitness",
+    "badge": "51% OFF • FRETE GRÁTIS • 10X S/ JUROS",
+    "badgeCor": "bg-red-600 text-white",
+    "titulo": "Bicicleta Elétrica Scooter Nado K3 750W Aro 20 Lítio 48V Preta",
+    "preco": 5333,
+    "preco_de": "R$ 10.900,00",
+    "preco_por": "R$ 5.333,00",
+    "parcelamento": "ou 10x de R$ 533,30 sem juros • Frete Grátis • MercadoLíder (+5 mil vendas)",
+    "avaliacao": "4.7 (118)",
+    "link": "https://meli.la/1VXESjT",
+    "imagem": "img/produtos/bicicleta-eletrica-nado-k3-750w.jpg",
+    "alerta": "De R$ 10.900 por R$ 5.333 (51% OFF) • 10x s/ juros • Frete Grátis • +500 vendidos",
+    "opiniao": "Sucesso de vendas (+500 vendidos, nota 4.7★ em 118 avaliações) pela NADO (MercadoLíder +5 mil vendas). Motor 750W, bateria de íon de lítio 48V, aro 20, Frete Grátis pelo Mercado Livre e Devolução Grátis em 30 dias.",
+    "keywords": [
+      "bicicleta eletrica",
+      "bike eletrica",
+      "scooter",
+      "nado",
+      "nado k3",
+      "750w",
+      "48v",
+      "litio",
+      "aro 20",
+      "mobilidade",
+      "frete gratis"
     ]
   },
   {
