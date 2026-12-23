@@ -262,6 +262,171 @@
     .is-past { opacity: 0.72; }
     .is-past:hover { opacity: 1; }
 
+    /* Novo Menu Principal SPA — Bento Grid AlleStore */
+    .spa-nav {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px; border-radius: 16px;
+      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.22);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .spa-nav::-webkit-scrollbar { display: none; }
+    .spa-tab {
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      display: inline-flex; align-items: center; gap: 7px;
+      border: 1px solid transparent; background: transparent;
+      color: #cbd5e1; font-size: 12.5px; font-weight: 800;
+      padding: 8px 13px; border-radius: 11px; transition: all 0.18s ease;
+    }
+    .spa-tab:hover { background: #1e293b; color: #f8fafc; }
+    .spa-tab.active {
+      background: #eab308; color: #0f172a;
+      box-shadow: 0 4px 14px rgba(234, 179, 8, 0.32);
+    }
+    .spa-count {
+      font-size: 10.5px; font-weight: 900; padding: 2px 7px; border-radius: 999px;
+      background: rgba(248, 250, 252, 0.14); color: #f8fafc;
+    }
+    .spa-tab.active .spa-count { background: #0f172a; color: #eab308; }
+
+    /* Barra secundária de filtros rápidos (Fila do Dia) */
+    .subfilters-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      padding: 9px 12px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .filter-group {
+      display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; scrollbar-width: none; max-width: 100%;
+    }
+    .filter-group::-webkit-scrollbar { display: none; }
+    .filter-group-label {
+      font-size: 10.5px; font-weight: 900; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--muted); white-space: nowrap;
+    }
+    .sub-pill {
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      border: 1px solid var(--border); background: var(--surface-strong);
+      color: var(--muted); font-size: 11.5px; font-weight: 700;
+      padding: 5px 10px; border-radius: 999px; transition: all 0.15s ease;
+    }
+    .sub-pill:hover { color: var(--text); border-color: var(--accent); }
+    .sub-pill.active { background: #10b981; color: #052e16; border-color: transparent; }
+
+    .btn-fav { border-color: rgba(234, 179, 8, 0.35); }
+    .btn-fav.is-fav { background: rgba(234, 179, 8, 0.18); border-color: #eab308; color: #b45309; }
+    html.dark .btn-fav.is-fav { color: #fde047; }
+
+    /* Painéis das novas abas SPA */
+    .tab-view { display: flex; flex-direction: column; gap: 20px; }
+    .bento-panel { border-radius: 24px; padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .bento-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+    .np-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; align-items: start; }
+    @media (max-width: 880px) { .np-grid { grid-template-columns: 1fr; } }
+    .np-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    @media (max-width: 560px) { .np-form { grid-template-columns: 1fr; } }
+    .np-full { grid-column: 1 / -1; }
+    .np-field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; font-weight: 700; color: var(--text); }
+    .np-field input, .np-field select {
+      width: 100%; padding: 10px 12px; border-radius: 11px;
+      border: 1px solid var(--border); background: var(--surface-strong); color: var(--text);
+      font-size: 13px; font-family: inherit;
+    }
+    .np-field input:focus, .np-field select:focus { outline: 2px solid #eab308; outline-offset: 1px; }
+    .np-actions { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 4px; }
+    .np-actions .btn { flex: 1; min-width: 150px; }
+
+    .np-preview-col { display: flex; flex-direction: column; gap: 12px; }
+    .np-subcard {
+      border-radius: 16px; padding: 14px; background: var(--surface-strong);
+      border: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px;
+    }
+    .np-preview-card { display: grid; grid-template-columns: 130px 1fr; gap: 14px; align-items: center; }
+    @media (max-width: 520px) { .np-preview-card { grid-template-columns: 1fr; } }
+    .np-preview-img-wrap {
+      background: #0f172a; border-radius: 12px; padding: 6px;
+      display: grid; place-items: center; aspect-ratio: 4 / 5; overflow: hidden;
+    }
+    .np-preview-img-wrap img { width: 100%; height: 100%; object-fit: contain; border-radius: 8px; }
+
+    /* Visual sóbrio para Parceiros & Imóveis (sem gatilhos de liquidação) */
+    .sober-panel { border-color: rgba(148, 163, 184, 0.28); }
+    .sober-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    @media (max-width: 760px) { .sober-grid { grid-template-columns: 1fr; } }
+    .sober-card {
+      border-radius: 18px; overflow: hidden; background: var(--surface-strong);
+      border: 1px solid var(--border); display: flex; flex-direction: column;
+    }
+    .sober-thumb { background: #0f172a; height: 180px; display: grid; place-items: center; overflow: hidden; }
+    .sober-thumb img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
+    .sober-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .sober-pill {
+      display: inline-block; align-self: flex-start; font-size: 10.5px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px;
+      background: rgba(100, 116, 139, 0.16); color: var(--muted);
+    }
+    .sober-title { font-size: 16px; font-weight: 800; line-height: 1.3; }
+    .sober-price { font-size: 18px; font-weight: 900; color: var(--text); }
+    .sober-empty {
+      border-radius: 18px; padding: 28px 20px; text-align: center;
+      background: var(--code-bg); border: 1.5px dashed var(--border);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+    }
+
+    /* Alle Bot Upload (Galeria + OCR) Mobile-First */
+    .ab-upload-panel { border-color: rgba(16, 185, 129, 0.35); }
+    .ab-composer {
+      display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+      padding: 8px; border-radius: 16px;
+      background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+    .ab-cam-btn {
+      cursor: pointer; width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+      border: 1px solid rgba(234, 179, 8, 0.45); background: #1e293b; color: #f8fafc;
+      font-size: 20px; display: grid; place-items: center; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .ab-cam-btn:hover { background: #eab308; color: #0f172a; transform: scale(1.04); }
+    .ab-text-input {
+      flex: 1; min-width: 0; height: 44px; padding: 0 12px; border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.22); background: #1e293b; color: #f8fafc;
+      font-size: 13px; font-family: inherit;
+    }
+    .ab-text-input::placeholder { color: #94a3b8; }
+    .ab-text-input:focus { outline: 2px solid #eab308; outline-offset: 1px; }
+    .ab-send-btn { height: 44px; white-space: nowrap; flex-shrink: 0; }
+    .ab-preview-strip {
+      display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+      border-radius: 14px; background: var(--surface-strong); border: 1px solid var(--border);
+    }
+    .ab-preview-strip img {
+      width: 58px; height: 58px; border-radius: 10px; object-fit: cover;
+      background: #0f172a; border: 1px solid var(--border); flex-shrink: 0;
+    }
+    .ab-progress-wrap {
+      width: 100%; height: 6px; border-radius: 999px; background: var(--border);
+      margin-top: 6px; overflow: hidden;
+    }
+    .ab-progress-bar {
+      height: 100%; background: linear-gradient(90deg, #eab308, #10b981);
+      transition: width 0.2s ease;
+    }
+    .ab-imovel-alert {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding: 14px 16px; border-radius: 14px;
+      background: rgba(234, 179, 8, 0.14); border: 1px solid rgba(234, 179, 8, 0.45);
+    }
+    .ab-conferencia { padding-top: 4px; }
+    @media (max-width: 560px) {
+      .ab-composer { flex-wrap: wrap; }
+      .ab-send-btn { width: 100%; }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner { padding: 10px 0; gap: 8px; }
+      .brand p { display: none; }
+      .spa-tab { padding: 7px 10px; font-size: 12px; }
+    }
+
     .hidden { display: none !important; }
     .toast {
       position: fixed; bottom: 20px; right: 20px; z-index: 60;
@@ -294,7 +459,27 @@
         </div>
       </div>
 
-      <div class="scheduler-bar">
+      <nav class="spa-nav" role="tablist" aria-label="Menu principal do Painel de Publicações">
+        <button type="button" class="spa-tab active" role="tab" aria-selected="true" data-tab="fila">
+          <span>📋 Fila do Dia</span>
+          <span class="spa-count" id="navCountFila">0</span>
+        </button>
+        <button type="button" class="spa-tab" role="tab" aria-selected="false" data-tab="novo">
+          <span>➕ Novo Produto</span>
+        </button>
+        <button type="button" class="spa-tab" role="tab" aria-selected="false" data-tab="parceiros">
+          <span>🏢 Parceiros &amp; Imóveis</span>
+        </button>
+        <button type="button" class="spa-tab" role="tab" aria-selected="false" data-tab="favoritos">
+          <span>⭐ Favoritos / Alle Bot</span>
+          <span class="spa-count" id="navCountFav">0</span>
+        </button>
+        <button type="button" class="spa-tab" role="tab" aria-selected="false" data-tab="tutorial">
+          <span>🤖 Tutorial</span>
+        </button>
+      </nav>
+
+      <div class="scheduler-bar" id="filaSchedulerBar">
         <div class="scheduler-info">
           <span class="clock-badge" id="clockNow">--:--:--</span>
           <span id="nextDispatchText">Calculando próxima publicação...</span>
@@ -302,17 +487,44 @@
         <button type="button" class="icon-btn" id="btnJumpNext" style="display:none;">⬇️ Ir para próxima</button>
       </div>
 
-      <nav class="filters" aria-label="Filtros por público e pilar">
-        <button type="button" class="filter-btn active" data-filter="todos">Todos (Próximos primeiro)</button>
-        <button type="button" class="filter-btn" data-filter="beleza">💄 Beleza &amp; Presentes (Elas)</button>
-        <button type="button" class="filter-btn" data-filter="gran">🎓 Gran Cursos</button>
-        <button type="button" class="filter-btn" data-filter="varejo">⚡ Casa &amp; Achados</button>
-        <button type="button" class="filter-btn" data-filter="intermediaria">🌿 Intermediárias</button>
-      </nav>
+      <div class="subfilters-bar" id="filaSubfilters" aria-label="Filtros rápidos da Fila do Dia">
+        <div class="filter-group" role="group" aria-label="Janela de horário">
+          <span class="filter-group-label">Horário:</span>
+          <button type="button" class="sub-pill active" data-janela="todas">Todas</button>
+          <button type="button" class="sub-pill" data-janela="manha">🌅 Manhã</button>
+          <button type="button" class="sub-pill" data-janela="almoco">☀️ Almoço</button>
+          <button type="button" class="sub-pill" data-janela="nobre">🌙 Horário Nobre</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Categoria">
+          <span class="filter-group-label">Categoria:</span>
+          <button type="button" class="sub-pill active" data-categoria="todos">Todos</button>
+          <button type="button" class="sub-pill" data-categoria="tech">📱 Tech</button>
+          <button type="button" class="sub-pill" data-categoria="beleza">💄 Beleza</button>
+          <button type="button" class="sub-pill" data-categoria="casa">🏠 Casa</button>
+          <button type="button" class="sub-pill" data-categoria="cursos">🎓 Cursos</button>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Status">
+          <span class="filter-group-label">Status:</span>
+          <button type="button" class="sub-pill active" data-status="todos">Todos</button>
+          <button type="button" class="sub-pill" data-status="pendentes">⏳ Pendentes</button>
+          <button type="button" class="sub-pill" data-status="enviados">✅ Enviados</button>
+          <button type="button" class="sub-pill" data-status="favoritos">⭐ Favoritos</button>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main class="container" id="roteiroContainer"></main>
+  <main class="container" id="spaMain">
+    <div id="tabFila" class="tab-view">
+      <div id="roteiroContainer" class="tab-view"></div>
+    </div>
+    <div id="tabNovoProduto" class="tab-view hidden"></div>
+    <div id="tabParceirosImoveis" class="tab-view hidden"></div>
+    <div id="tabFavoritosBot" class="tab-view hidden"></div>
+    <div id="tabTutorial" class="tab-view hidden"></div>
+  </main>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div id="imgZoomModal" class="zoom-modal hidden" role="dialog" aria-modal="true" aria-label="Visualizar imagem ampliada">
@@ -323,13 +535,21 @@
     </div>
   </div>
 
-  <script src="js/guia-publicacao.js?v=20261222a"></script>
+  <script src="js/guia-publicacao.js?v=20261223c"></script>
+  <script src="js/publicacoes-bot-upload.js?v=20261223c"></script>
+  <script src="js/publicacoes-menu.js?v=20261223c"></script>
   <script>
     const CHECK_PREFIX = "alle_publicacoes_enviados_";
     const THEME_KEY = "alle_publicacoes_tema";
+    const FAV_KEY = "alle_publicacoes_favoritos_v1";
     const FALLBACK_IMAGEM_PORTAL = "assets/geral/alle-store-produtos.png";
-    let filtroAtivo = "todos";
+    let abaAtiva = "fila";
+    let filtroJanela = "todas";
+    let filtroCategoria = "todos";
+    let filtroStatus = "todos";
     let checks = {};
+    let favoritos = {};
+    let catalogoProdutosCache = [];
     let proximoAlvoId = null;
     let mapaImagensCatalogo = {};
     let ultimaAssinaturaFila = "";
@@ -374,6 +594,36 @@
           "*Kit 4 Glosses Fran Chillicake*",
           "Por *R$ 29,74* (FULL) 🔥",
           "🛒 https://meli.la/1rv1fAn"
+        ].join("\n")
+      },
+      {
+        id: "fone-jbl-tune-530bt-preto",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 14,
+        horario: "10h00",
+        categoria: "🎧 Tech & Áudio • 20% OFF",
+        selo: "Loja Oficial JBL • 6x s/ juros • FULL",
+        motivoHorario: "10h00 — Manhã: presente desejado da Loja Oficial JBL com 20% OFF e entrega grátis hoje (FULL).",
+        titulo: "Fone de Ouvido Sem Fio JBL Tune 530BT Pure Bass Preto",
+        precoDe: "R$ 259,00",
+        precoPor: "R$ 206,51",
+        link: "https://meli.la/1f8j1p4",
+        image_url: "assets/publicacoes/fone-jbl-tune-530bt-preto.jpg",
+        imagem: "assets/ofertas/fone-jbl-tune-530bt-preto.jpg",
+        copyGrupos: [
+          "*Fone de Ouvido Sem Fio JBL Tune 530BT Pure Bass (Preto)*",
+          "",
+          "De ~R$ 259~ por *R$ 206,51* (20% OFF • 6x s/ juros • FULL) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1f8j1p4"
+        ].join("\n"),
+        copyStatus: [
+          "*JBL Tune 530BT Pure Bass Preto*",
+          "De ~R$ 259~ por *R$ 206,51* (6x s/ juros • FULL) 🔥",
+          "🛒 https://meli.la/1f8j1p4"
         ].join("\n")
       },
       {
@@ -526,6 +776,36 @@
         ].join("\n")
       },
       {
+        id: "air-fryer-mondial-3-5l-af35-preta",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 15,
+        horario: "12h00",
+        categoria: "🍟 Casa & Cozinha • Loja Oficial",
+        selo: "4.9★ (29.635 aval.) • 6x s/ juros",
+        motivoHorario: "12h00 — Horário do almoço: Air Fryer Mondial 3,5L (220V) da Loja Oficial Casas Bahia em 6x sem juros.",
+        titulo: "Fritadeira Elétrica Air Fryer Mondial 3,5L AF-35-BF Preta (220V)",
+        precoDe: "",
+        precoPor: "R$ 255,50",
+        link: "https://meli.la/333GB2x",
+        image_url: "assets/publicacoes/air-fryer-mondial-3-5l-af35-preta.jpg",
+        imagem: "assets/ofertas/air-fryer-mondial-3-5l-af35-preta.jpg",
+        copyGrupos: [
+          "*Air Fryer Mondial 3,5L AF-35-BF Preta (220V)*",
+          "",
+          "Por *R$ 255,50* (6x s/ juros • Loja Oficial Casas Bahia) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/333GB2x"
+        ].join("\n"),
+        copyStatus: [
+          "*Air Fryer Mondial 3,5L Preta (220V)*",
+          "Por *R$ 255,50* em 6x s/ juros (Nota 4.9★) 🔥",
+          "🛒 https://meli.la/333GB2x"
+        ].join("\n")
+      },
+      {
         id: "gran-ilimitada-11",
         tipo: "publicacao",
         pilar: "gran",
@@ -550,6 +830,36 @@
           "*Gran Assinatura Ilimitada 11*",
           "A partir de *R$ 2,67/dia* • Cupom: *alexfernandess* 🎓",
           "🔗 https://mais.app/fUzlTV"
+        ].join("\n")
+      },
+      {
+        id: "triciclo-eletrico-3000w-hama",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 17,
+        horario: "12h45",
+        categoria: "🛵 Mobilidade Elétrica • 1º Mais Vendido",
+        selo: "10x s/ juros • Frete Grátis • 3000W",
+        motivoHorario: "12h45 — Almoço: item de alto impacto visual (1º mais vendido em Elétricos, 10x sem juros e Frete Grátis).",
+        titulo: "Triciclo Elétrico 3000W Hama (Até 35 km/h • Suporta 180 kg)",
+        precoDe: "",
+        precoPor: "R$ 1.599,99",
+        link: "https://meli.la/29ocKXH",
+        image_url: "assets/publicacoes/triciclo-eletrico-3000w-hama.jpg",
+        imagem: "assets/ofertas/triciclo-eletrico-3000w-hama.jpg",
+        copyGrupos: [
+          "*Triciclo Elétrico 3000W Hama (Até 35 km/h • Suporta 180 kg)*",
+          "",
+          "Por *R$ 1.599,99* (10x de R$ 160 s/ juros • Frete Grátis) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/29ocKXH"
+        ].join("\n"),
+        copyStatus: [
+          "*Triciclo Elétrico 3000W Hama*",
+          "Por *R$ 1.599,99* (10x s/ juros • Frete Grátis) 🔥",
+          "🛒 https://meli.la/29ocKXH"
         ].join("\n")
       },
       {
@@ -916,6 +1226,36 @@
         ].join("\n")
       },
       {
+        id: "echo-dot-5-geracao-alexa-preto",
+        tipo: "publicacao",
+        pilar: "varejo",
+        recente: true,
+        ordemRecente: 16,
+        horario: "19h00",
+        categoria: "🔊 Casa Inteligente • Alexa",
+        selo: "5.0★ • Frete Grátis • Loja Oficial Magalu",
+        motivoHorario: "19h00 — Horário nobre: smart speaker com Alexa em 8x sem juros e Frete Grátis pela Loja Oficial Magalu.",
+        titulo: "Echo Dot 5ª Geração Smart Speaker Com Alexa (Preto)",
+        precoDe: "R$ 410,61",
+        precoPor: "R$ 398,29 no Pix",
+        link: "https://meli.la/1CUG5qK",
+        image_url: "assets/publicacoes/echo-dot-5-geracao-alexa-preto.jpg",
+        imagem: "assets/ofertas/echo-dot-5-geracao-alexa-preto.jpg",
+        copyGrupos: [
+          "*Echo Dot 5ª Geração Smart Speaker com Alexa (Preto)*",
+          "",
+          "De ~R$ 410,61~ por *R$ 398,29 no Pix* (ou 8x s/ juros • Frete Grátis) 🔥",
+          "",
+          "*Achei no Mercado Livre* 👇🏼",
+          "🛒 https://meli.la/1CUG5qK"
+        ].join("\n"),
+        copyStatus: [
+          "*Echo Dot 5ª Geração com Alexa*",
+          "Por *R$ 398,29 no Pix* (ou 8x s/ juros • Frete Grátis) 🔥",
+          "🛒 https://meli.la/1CUG5qK"
+        ].join("\n")
+      },
+      {
         id: "inter-noite",
         tipo: "intermediaria",
         pilar: "intermediaria",
@@ -1016,6 +1356,34 @@
 
     function salvarChecks() {
       try { localStorage.setItem(chaveHoje(), JSON.stringify(checks)); } catch (_) {}
+    }
+
+    function carregarFavoritos() {
+      try {
+        favoritos = JSON.parse(localStorage.getItem(FAV_KEY) || "{}") || {};
+      } catch (_) {
+        favoritos = {};
+      }
+    }
+
+    function salvarFavoritos() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favoritos)); } catch (_) {}
+    }
+
+    function classificarJanelaHorario(horario) {
+      const seg = horarioParaSegundos(horario);
+      const hora = seg / 3600;
+      if (hora < 12) return "manha";
+      if (hora < 17) return "almoco";
+      return "nobre";
+    }
+
+    function classificarCategoriaFiltro(item) {
+      if (item.pilar === "gran") return "cursos";
+      if (item.pilar === "beleza") return "beleza";
+      const texto = `${item.id || ""} ${item.categoria || ""} ${item.titulo || ""} ${item.tema || ""}`.toLowerCase();
+      if (/(tv|tablet|drone|s26|samsung|tech|eletron|smart|fone|notebook)/i.test(texto)) return "tech";
+      return "casa";
     }
 
     function showToast(msg) {
@@ -1237,13 +1605,23 @@
       const feitos = ROTEIRO.reduce((acc, it) => {
         return acc + (checks[`${it.id}__grupos`] ? 1 : 0) + (checks[`${it.id}__status`] ? 1 : 0);
       }, 0);
+      const pendentes = ROTEIRO.filter(it => !(checks[`${it.id}__grupos`] && checks[`${it.id}__status`])).length;
+      const totalFav = ROTEIRO.filter(it => !!favoritos[it.id]).length;
+
       document.getElementById("statPublicacoes").textContent = `${ROTEIRO.filter(i => i.tipo === "publicacao").length} produtos + ${ROTEIRO.filter(i => i.tipo === "intermediaria").length} inter.`;
       document.getElementById("statProgresso").textContent = `${feitos}/${totalCanais} enviados`;
+      const elFila = document.getElementById("navCountFila");
+      const elFav = document.getElementById("navCountFav");
+      if (elFila) elFila.textContent = String(pendentes);
+      if (elFav) elFav.textContent = String(totalFav);
     }
 
     function renderizarCardItem(item, passado) {
       const imgResolvida = resolverImagemItem(item);
       const pastClass = passado ? "is-past" : "";
+      const ehFav = !!favoritos[item.id];
+      const btnFavHtml = `<button type="button" class="btn btn-sm btn-fav ${ehFav ? "is-fav" : ""}" data-toggle-fav="${esc(item.id)}">${ehFav ? "⭐ Favorito" : "☆ Favoritar"}</button>`;
+
       if (item.tipo === "intermediaria") {
         return `
           <section id="card-${esc(item.id)}" class="inter-block ${pastClass}">
@@ -1254,6 +1632,7 @@
                   <span class="badge step">🕒 ${esc(item.horario)}</span>
                   <span class="inter-label">🌿 Mensagem Intermediária</span>
                   ${passado ? `<span class="badge">⏱️ Horário anterior</span>` : ""}
+                  ${btnFavHtml}
                 </div>
                 <h2 class="offer-title">${esc(item.tema)}</h2>
                 <p class="offer-why">🖼️ Arte pronta para copiar ou baixar e acompanhar a copy no WhatsApp ou Status.</p>
@@ -1280,6 +1659,7 @@
                 <span class="badge ${item.pilar === "beleza" ? "pink" : ""}">${esc(item.categoria)}</span>
                 <span class="badge">${esc(item.selo)}</span>
                 ${passado ? `<span class="badge">⏱️ Horário anterior</span>` : ""}
+                ${btnFavHtml}
               </div>
               <h2 class="offer-title">${esc(item.titulo)}</h2>
               <p class="offer-why">💡 ${esc(item.motivoHorario)}</p>
@@ -1302,10 +1682,15 @@
     function renderizar() {
       const container = document.getElementById("roteiroContainer");
       const segAgora = segundosAgora();
-      const base = (filtroAtivo === "todos"
-        ? ROTEIRO.slice()
-        : ROTEIRO.filter(i => i.pilar === filtroAtivo)
-      ).sort((a, b) => horarioParaSegundos(a.horario) - horarioParaSegundos(b.horario));
+      const base = ROTEIRO.filter((item) => {
+        if (filtroJanela !== "todas" && classificarJanelaHorario(item.horario) !== filtroJanela) return false;
+        if (filtroCategoria !== "todos" && classificarCategoriaFiltro(item) !== filtroCategoria) return false;
+        const enviado = !!(checks[`${item.id}__grupos`] && checks[`${item.id}__status`]);
+        if (filtroStatus === "pendentes" && enviado) return false;
+        if (filtroStatus === "enviados" && !enviado) return false;
+        if (filtroStatus === "favoritos" && !favoritos[item.id]) return false;
+        return true;
+      }).sort((a, b) => horarioParaSegundos(a.horario) - horarioParaSegundos(b.horario));
 
       // Reorganiza automaticamente conforme a passagem de horário:
       // primeiro o que ainda pode ser publicado hoje (com 15 min de tolerância), depois os horários anteriores
@@ -1321,6 +1706,14 @@
         blocos.push(`<div class="fila-divider">⏱️ Horários anteriores de hoje (${anteriores.length})</div>`);
         blocos.push(anteriores.map(item => renderizarCardItem(item, true)).join(""));
       }
+      if (!blocos.length) {
+        blocos.push(`
+          <section class="glass bento-panel" style="text-align:center;">
+            <p class="offer-title" style="font-size:17px;">Nenhuma publicação encontrada com esses filtros</p>
+            <p class="offer-why">Clique em <strong>Todas / Todos</strong> na barra de filtros para ver o roteiro completo do dia.</p>
+          </section>
+        `);
+      }
 
       container.innerHTML = blocos.join("");
       ultimaAssinaturaFila = assinaturaFilaAtual();
@@ -1329,11 +1722,60 @@
       atualizarRelogioEProximo();
     }
 
-    // Delegação de eventos limpa
-    document.getElementById("roteiroContainer").addEventListener("click", (e) => {
+    function criarContextoMenu() {
+      return {
+        getRoteiro: () => ROTEIRO,
+        getFavoritos: () => favoritos,
+        getCatalogoProdutos: () => catalogoProdutosCache,
+        resolverImagemItem,
+        copiarTexto,
+        showToast,
+        trocarAba
+      };
+    }
+
+    function trocarAba(novaAba) {
+      abaAtiva = novaAba || "fila";
+      const mapaTabs = {
+        fila: "tabFila",
+        novo: "tabNovoProduto",
+        parceiros: "tabParceirosImoveis",
+        favoritos: "tabFavoritosBot",
+        tutorial: "tabTutorial"
+      };
+
+      document.querySelectorAll(".spa-tab").forEach((btn) => {
+        const ativo = btn.dataset.tab === abaAtiva;
+        btn.classList.toggle("active", ativo);
+        btn.setAttribute("aria-selected", ativo ? "true" : "false");
+      });
+
+      Object.entries(mapaTabs).forEach(([chave, elId]) => {
+        document.getElementById(elId)?.classList.toggle("hidden", chave !== abaAtiva);
+      });
+
+      const ehFila = abaAtiva === "fila";
+      document.getElementById("filaSchedulerBar")?.classList.toggle("hidden", !ehFila);
+      document.getElementById("filaSubfilters")?.classList.toggle("hidden", !ehFila);
+
+      const ctx = criarContextoMenu();
+      if (abaAtiva === "novo") window.AllePublicacoesMenu?.inicializarAbaNovoProduto(ctx);
+      if (abaAtiva === "parceiros") window.AllePublicacoesMenu?.renderizarAbaParceirosImoveis(ctx);
+      if (abaAtiva === "favoritos") window.AllePublicacoesMenu?.renderizarAbaFavoritosBot(ctx);
+      if (abaAtiva === "tutorial") window.AllePublicacoesMenu?.renderizarAbaTutorial();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Delegação de eventos unificada para toda a SPA
+    document.getElementById("spaMain").addEventListener("click", (e) => {
       const btnCopy = e.target.closest("[data-copy]");
       if (btnCopy) {
         copiarTexto(decodeURIComponent(btnCopy.dataset.copy));
+        return;
+      }
+      const btnSoberCopy = e.target.closest("[data-sober-copy]");
+      if (btnSoberCopy) {
+        copiarTexto(decodeURIComponent(btnSoberCopy.dataset.soberCopy));
         return;
       }
       const btnCheck = e.target.closest("[data-check]");
@@ -1342,6 +1784,37 @@
         checks[key] = !checks[key];
         salvarChecks();
         renderizar();
+        return;
+      }
+      const btnFav = e.target.closest("[data-toggle-fav]");
+      if (btnFav) {
+        const id = btnFav.dataset.toggleFav;
+        if (favoritos[id]) {
+          delete favoritos[id];
+          showToast("☆ Removido dos favoritos.");
+        } else {
+          favoritos[id] = true;
+          showToast("⭐ Salvo em Favoritos!");
+        }
+        salvarFavoritos();
+        renderizar();
+        if (abaAtiva === "favoritos") {
+          window.AllePublicacoesMenu?.renderizarAbaFavoritosBot(criarContextoMenu());
+        }
+        return;
+      }
+      const btnIrCard = e.target.closest("[data-ir-card]");
+      if (btnIrCard) {
+        const alvoId = btnIrCard.dataset.irCard;
+        filtroJanela = "todas";
+        filtroCategoria = "todos";
+        filtroStatus = "todos";
+        document.querySelectorAll("[data-janela]").forEach(b => b.classList.toggle("active", b.dataset.janela === "todas"));
+        document.querySelectorAll("[data-categoria]").forEach(b => b.classList.toggle("active", b.dataset.categoria === "todos"));
+        document.querySelectorAll("[data-status]").forEach(b => b.classList.toggle("active", b.dataset.status === "todos"));
+        trocarAba("fila");
+        renderizar();
+        setTimeout(() => document.getElementById(`card-${alvoId}`)?.scrollIntoView({ behavior: "smooth", block: "start" }), 80);
         return;
       }
       const zoomImg = e.target.closest("[data-zoom-img]");
@@ -1368,22 +1841,43 @@
       if (e.key === "Escape") fecharZoomImagem();
     });
 
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
+    document.querySelectorAll(".spa-tab").forEach((btn) => {
+      btn.addEventListener("click", () => trocarAba(btn.dataset.tab));
+    });
+
+    document.querySelectorAll("[data-janela]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        filtroAtivo = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
+        filtroJanela = btn.dataset.janela;
+        document.querySelectorAll("[data-janela]").forEach(b => b.classList.toggle("active", b === btn));
+        renderizar();
+      });
+    });
+
+    document.querySelectorAll("[data-categoria]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filtroCategoria = btn.dataset.categoria;
+        document.querySelectorAll("[data-categoria]").forEach(b => b.classList.toggle("active", b === btn));
+        renderizar();
+      });
+    });
+
+    document.querySelectorAll("[data-status]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filtroStatus = btn.dataset.status;
+        document.querySelectorAll("[data-status]").forEach(b => b.classList.toggle("active", b === btn));
         renderizar();
       });
     });
 
     document.getElementById("btnJumpNext").addEventListener("click", () => {
       if (!proximoAlvoId) return;
-      if (filtroAtivo !== "todos") {
-        filtroAtivo = "todos";
-        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === "todos"));
-        renderizar();
-      }
+      filtroJanela = "todas";
+      filtroCategoria = "todos";
+      filtroStatus = "todos";
+      document.querySelectorAll("[data-janela]").forEach(b => b.classList.toggle("active", b.dataset.janela === "todas"));
+      document.querySelectorAll("[data-categoria]").forEach(b => b.classList.toggle("active", b.dataset.categoria === "todos"));
+      document.querySelectorAll("[data-status]").forEach(b => b.classList.toggle("active", b.dataset.status === "todos"));
+      renderizar();
       document.getElementById(`card-${proximoAlvoId}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
@@ -1395,7 +1889,7 @@
     });
 
     document.getElementById("btnGuiaPublicacao")?.addEventListener("click", () => {
-      window.AlleGuiaPublicacao?.abrirModalGuia();
+      trocarAba("tutorial");
     });
 
     const btnTheme = document.getElementById("btnTheme");
@@ -1412,6 +1906,7 @@
         if (respProd.ok) {
           const listaProd = await respProd.json();
           if (Array.isArray(listaProd)) {
+            catalogoProdutosCache = listaProd;
             listaProd.forEach((p) => {
               const img = String(p.imagem_card || p.imagem || "").trim();
               if (!img) return;
@@ -1454,17 +1949,21 @@
       } catch (_) {}
 
       renderizar();
+      if (abaAtiva === "favoritos") {
+        window.AllePublicacoesMenu?.renderizarAbaFavoritosBot(criarContextoMenu());
+      }
     }
 
     // Inicialização
     carregarChecks();
+    carregarFavoritos();
     aplicarTema(localStorage.getItem(THEME_KEY) === "dark");
     renderizar();
     carregarFontesDinamicas();
     setInterval(() => {
       atualizarRelogioEProximo();
       const assinaturaAtual = assinaturaFilaAtual();
-      if (assinaturaAtual !== ultimaAssinaturaFila) {
+      if (assinaturaAtual !== ultimaAssinaturaFila && abaAtiva === "fila") {
         renderizar();
       }
     }, 1000);

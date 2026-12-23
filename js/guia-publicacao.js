@@ -13,11 +13,11 @@
 
   // Roteiro falado limpo (sem emojis, URLs cruas ou códigos hex)
   const ROTEIRO_VOZ = {
-    abertura: "Olá! Eu sou a assistente virtual do portal Alle Bot e vou te guiar passo a passo pra publicar uma oferta na AlleStore. Pode pausar o áudio sempre que precisar fazer cada etapa no seu tempo.",
-    "passo-1": "Passo um: abra o Mercado Livre ou a Amazon usando o perfil já conectado na conta da AlleStore e confira se a barra de Afiliados aparece no topo da tela.",
-    "passo-2": "Passo dois: escolha o produto, clique no botão Compartilhar na barra de Afiliados e copie o link curto gerado.",
-    "passo-3": "Passo três: volte aqui no painel, preencha o nome do produto, o preço e o link que você copiou, e clique em Copiar Copy para levar o texto pronto pros grupos ou pro Status.",
-    "passo-4": "Passo quatro: todos os cards do painel já trazem a imagem pronta com pré-visualização ampliável. Clique em Copiar Imagem para colar direto no WhatsApp no computador, ou em Baixar Imagem no celular. Se quiser criar uma arte nova, copie o prompt de imagem, salve o arquivo na pasta assets publicacoes e, quando terminar de postar, marque o item como enviado aqui no painel. Prontinho!"
+    abertura: "Olá! Eu sou a assistente virtual do portal Alle Bot e vou te guiar pelo novo menu do painel de publicações da AlleStore: Fila do Dia, Novo Produto, Parceiros e Imóveis, Favoritos e Tutorial. Pode pausar o áudio sempre que precisar.",
+    "passo-1": "Passo um: abra o Mercado Livre, a Shopee ou a Amazon usando o perfil conectado na conta da AlleStore e confira se a barra de Afiliados aparece no topo.",
+    "passo-2": "Passo dois: escolha o produto, clique em Compartilhar na barra de Afiliados e copie o link curto gerado.",
+    "passo-3": "Passo três: no painel, abra a aba Favoritos e Alle Bot, toque no ícone de câmera para escolher o print direto da galeria do celular e cole o link de afiliado. O Alle Bot lê o print automaticamente, identifica a categoria, monta a prévia editável com copies Ultra-Clean e libera os botões para baixar a imagem padronizada e o produtos ponto json atualizado. Se preferir preencher manualmente, use a aba Novo Produto.",
+    "passo-4": "Passo quatro: na Fila do Dia, filtre por janela de horário, categoria ou status, favorite seus destaques na aba Favoritos e use Parceiros e Imóveis para divulgações sóbrias. Cada card traz pré-visualização ampliável, Copiar Imagem e Baixar Imagem. Salve novas artes em assets publicacoes e marque como enviado quando postar. Prontinho!"
   };
 
   const PRIORIDADE_VOZES_PTBR = [
@@ -318,17 +318,17 @@
     {
       id: "passo-3",
       numero: 3,
-      titulo: "Gerar a Copy padrão AlleStore",
-      resumo: "Preencha nome, preço/desconto e link abaixo para gerar na hora a mensagem de Grupos e a de Status — ou copie o comando pronto para IA.",
-      dica: "Se quiser ajustar o tom, basta editar depois de colar no WhatsApp.",
+      titulo: "Cadastrar por Foto da Galeria (Alle Bot) ou + Novo Produto",
+      resumo: "Na aba Favoritos / Alle Bot, toque no ícone 📷 para anexar um print direto da galeria do celular + colar o link de afiliado (sem comandos com barras). O OCR lê título, preço, desconto e categoria automaticamente, com prévia editável, Copies Ultra-Clean, download da imagem padronizada (assets/publicacoes/) e produtos.json atualizado.",
+      dica: "Se o print estiver desfocado, basta ajustar os campos na hora no card de conferência — ou usar o formulário manual na aba + Novo Produto.",
       temGerador: true
     },
     {
       id: "passo-4",
       numero: 4,
-      titulo: "Usar ou criar a imagem padrão AlleStore",
-      resumo: "Todos os cards do painel (inclusive mensagens intermediárias) já exibem pré-visualização clicável, Copiar Imagem (Ctrl+V no WhatsApp) e Baixar Imagem no celular. Para criar uma arte nova, use o prompt abaixo e salve em assets/publicacoes/.",
-      dica: "Ao terminar de postar, volte ao publicacoes.html e marque o item como ✅ Enviado para acompanhar o dia.",
+      titulo: "Publicar pela Fila do Dia, Favoritos e Parceiros & Imóveis",
+      resumo: "Na Fila do Dia, filtre por janela (Manhã, Almoço, Horário Nobre), categoria ou status (Pendentes, Enviados, Favoritos). Todos os cards trazem pré-visualização clicável, Copiar Imagem e Baixar Imagem; imóveis e parceiros ficam isolados na aba Parceiros & Imóveis.",
+      dica: "Salve novas artes 4:5 em assets/publicacoes/, favorite os destaques com ⭐ e marque cada disparo como ✅ Enviado.",
       temPromptImagem: true
     }
   ];
@@ -376,18 +376,15 @@
     const link = String(linkRaw || "").trim() || "https://meli.la/seu-link-aqui";
 
     const grupos = [
-      `✨ *ACHADO VERIFICADO ALLESTORE!*`,
+      `*${nome}*`,
       ``,
-      `🛍️ *${nome}*`,
-      `💰 Por *${preco}*`,
+      `Por *${preco}* 🔥`,
       ``,
-      `👉 Garanta aqui: ${link}`,
-      ``,
-      `⚠️ _Preço e estoque sujeitos a alteração pela loja._`,
-      `🌐 Mais achados em: https://alletechstore.com.br`
+      `*Achei no Mercado Livre* 👇🏼`,
+      `🛒 ${link}`
     ].join("\n");
 
-    const status = `✨ *${nome}* por *${preco}*! Garanta no link verificado 👉 ${link}`;
+    const status = `*${nome}*\nPor *${preco}* 🔥\n🛒 ${link}`;
 
     const comandoIA = [
       `Crie duas copies curtas no padrão AlleStore (tom acolhedor, direto e sem exagero) para o produto abaixo:`,

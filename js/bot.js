@@ -14,10 +14,15 @@ const GATILHOS_DIVULGACAO = [
   "divulgar",
   "abrir divulgar.html",
   "area de divulgacao",
+  "publicacao",
   "publicacoes",
+  "abrir publicacao",
   "abrir publicacoes",
+  "painel de publicacao",
   "painel de publicacoes",
-  "abrir publicacoes.html"
+  "abrir publicacoes.html",
+  "incluir produto",
+  "novo produto"
 ];
 
 const ALLE_BOT_LINKS_DF = [
@@ -58,7 +63,7 @@ function atualizarModoInputBot(modoCodigo) {
   botUserInput.type = aguardandoCodigoDivulgacao ? "password" : "text";
   botUserInput.placeholder = aguardandoCodigoDivulgacao
     ? "Digite o código de acesso ou 'cancelar'..."
-    : "Digite sua dúvida ou comando...";
+    : "Digite sua dúvida...";
 }
 
 function ehGatilhoDivulgacao(texto) {
@@ -164,6 +169,12 @@ function processarEntradaTextoBot(textoBruto) {
   // Detecção de intenção para o Guia Passo a Passo de Publicação (família AlleStore)
   if (window.AlleGuiaPublicacao && window.AlleGuiaPublicacao.ehGatilhoGuia(texto)) {
     executarOpcaoBot("fluxo_guia_publicacao", texto);
+    return;
+  }
+
+  // Detecção de intenção para Lista de Favoritos
+  if (norm.includes("favorito") || norm.includes("minha lista") || norm.includes("lista de desejos")) {
+    executarOpcaoBot("fluxo_favoritos", texto);
     return;
   }
 
@@ -344,6 +355,7 @@ const OPCOES_INICIAIS = [
   { acao: "fluxo_edital", label: "🎯 Quero um edital específico (DF ou Nacional)" },
   { acao: "fluxo_social", label: "🤝 Quero saber sobre a Assinatura Social" },
   { acao: "fluxo_cupom", label: "🎟️ Como usar o cupom e garantir o desconto?" },
+  { acao: "fluxo_favoritos", label: "💛 Minha Lista / Favoritos" },
   { acao: "fluxo_guia_publicacao", label: "🤖 Como publicar" },
   { acao: "fluxo_whatsapp", label: "💬 Falar direto com o Alle no WhatsApp", destaque: true }
 ];
@@ -605,7 +617,45 @@ function executarOpcaoBot(acao, labelUsuario) {
       return;
     }
 
-    // FLUXO 5 — GUIA PASSO A PASSO DE PUBLICAÇÃO (FAMÍLIA ALLESTORE)
+    // FLUXO 5 — MINHA LISTA / FAVORITOS (SINCRONIZADO COM O PORTAL E O PAINEL)
+    if (acao === "fluxo_favoritos") {
+      let totalPortal = 0;
+      let totalPainel = 0;
+      try {
+        const wl = JSON.parse(localStorage.getItem("alle_store_wishlist_v1") || "null");
+        if (wl && Array.isArray(wl.itens)) totalPortal = wl.itens.length;
+      } catch (_) {}
+      try {
+        const fav = JSON.parse(localStorage.getItem("alle_publicacoes_favoritos_v1") || "{}");
+        if (fav && typeof fav === "object") totalPainel = Object.keys(fav).filter((k) => fav[k]).length;
+      } catch (_) {}
+
+      adicionarMsgBot(`
+        <div class="bg-[#1E293B] border border-[#EAB308]/45 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC] leading-relaxed">
+          <p class="font-bold text-[#EAB308]">💛 Sua Lista de Favoritos AlleStore</p>
+          <p class="text-xs text-slate-200">
+            • <strong>Minha Lista no Portal:</strong> ${totalPortal} ${totalPortal === 1 ? "item salvo" : "itens salvos"}<br/>
+            • <strong>Favoritos no Painel de Publicações:</strong> ${totalPainel} ${totalPainel === 1 ? "oferta favoritada" : "ofertas favoritadas"}<br/>
+            • <strong>Novidade:</strong> no Painel de Publicações, a aba <em>Favoritos / Alle Bot</em> agora permite cadastrar ofertas enviando um <strong>print direto da galeria do celular + link</strong>!
+          </p>
+          <div class="space-y-2 pt-1">
+            <button type="button"
+              onclick="fecharBot(); if (typeof abrirModalWishlist === 'function') abrirModalWishlist();"
+              class="w-full inline-flex items-center justify-center gap-2 bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-xs py-2.5 px-4 rounded-xl transition shadow">
+              <span>🎁 Abrir Minha Lista no Portal</span>
+            </button>
+          </div>
+        </div>
+      `);
+      renderizarChipsInferiores([
+        { acao: "abrir_painel_atalho", label: "📣 Abrir Painel de Publicações" },
+        { acao: "fluxo_guia_publicacao", label: "🤖 Tutorial de Publicação" },
+        { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
+      ]);
+      return;
+    }
+
+    // FLUXO 6 — GUIA PASSO A PASSO DE PUBLICAÇÃO (FAMÍLIA ALLESTORE)
     if (acao === "fluxo_guia_publicacao") {
       const guiaHtml = window.AlleGuiaPublicacao
         ? window.AlleGuiaPublicacao.montarHtmlGuia({ modo: "bot" })
@@ -672,6 +722,7 @@ function abrirBot() {
   if (chat) {
     chat.scrollTop = 0;
   }
+  setTimeout(() => botUserInput?.focus(), 120);
 }
 window.abrirBot = abrirBot;
 
