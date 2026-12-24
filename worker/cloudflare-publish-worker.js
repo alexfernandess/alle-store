@@ -93,7 +93,7 @@ export default {
             preco_por: String(oferta.preco_por || "").trim(),
             preco_de: String(oferta.preco_de || "").trim(),
             desconto: String(oferta.desconto || "").trim(),
-            categoria: String(oferta.categoria || "Estudos & Ferramentas").trim(),
+            categoria: String(oferta.categoria || "").trim() || "Ofertas Gerais",
             descricao: String(oferta.descricao || "").trim(),
             imagem_b64: typeof oferta.imagem_b64 === "string" ? oferta.imagem_b64 : ""
           }

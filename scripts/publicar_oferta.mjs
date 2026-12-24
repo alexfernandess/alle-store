@@ -31,7 +31,8 @@ const CATEGORIAS_VALIDAS = new Set([
   "Esporte & Fitness",
   "Beleza",
   "Estudos & Ferramentas",
-  "Infantil"
+  "Infantil",
+  "Ofertas Gerais"
 ]);
 
 function slugify(str) {
@@ -95,12 +96,19 @@ function main() {
   const link = String(payload.link || "").trim();
   const descricao = String(payload.descricao || payload.opiniao || "").trim();
   const precoNum = parsePreco(payload.preco ?? payload.preco_por);
-  const precoPor = String(payload.preco_por || "").trim() || formatarMoeda(precoNum);
+  const precoPorBruto = String(payload.preco_por || "").trim();
+  const temSufixoEspecial = /(pix|cupom|partir)/i.test(precoPorBruto);
+  const precoPor = temSufixoEspecial
+    ? precoPorBruto
+    : (precoNum !== null ? formatarMoeda(precoNum) : (precoPorBruto || "Confira no link"));
   const precoDe = String(payload.preco_de || "").trim();
-  const desconto = String(payload.desconto || "").trim();
+  const descontoBruto = String(payload.desconto || "").trim();
+  const desconto = descontoBruto
+    ? (/^\d{1,2}$/.test(descontoBruto) ? `${descontoBruto}% OFF` : (descontoBruto.includes("%") && !/off/i.test(descontoBruto) ? `${descontoBruto} OFF` : descontoBruto.toUpperCase()))
+    : "";
   const parcelamento = String(payload.parcelamento || "").trim();
   const categoriaBruta = String(payload.categoria || "").trim();
-  const categoria = CATEGORIAS_VALIDAS.has(categoriaBruta) ? categoriaBruta : "Estudos & Ferramentas";
+  const categoria = CATEGORIAS_VALIDAS.has(categoriaBruta) ? categoriaBruta : "Ofertas Gerais";
 
   if (!titulo || titulo.length < 3) {
     throw new Error("Título do produto ausente ou muito curto.");
