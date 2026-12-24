@@ -125,21 +125,28 @@ function processarEntradaTextoBot(textoBruto) {
       removerDigitando();
       if (validarCodigoDivulgacaoBase64(texto)) {
         atualizarModoInputBot(false);
+        window.AlleBotPublicar?.setPinSessao?.(texto);
         botRegistrar("bot_acesso_divulgacao", "autorizado");
         adicionarMsgBot(`
           <div class="bg-[#1E293B] border border-[#10B981]/60 p-4 rounded-2xl rounded-tl-sm shadow-md space-y-3 text-xs sm:text-sm text-[#F8FAFC]">
-            <p class="font-bold text-[#10B981]">✅ Código validado! Abrindo o Painel de Publicações...</p>
-            <a href="${ALLE_BOT_DIVULGAR_URL}"
-              class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-2.5 px-4 rounded-xl transition shadow-md">
-              <span>📣 Abrir Painel de Publicações</span>
-              <span>→</span>
-            </a>
+            <p class="font-bold text-[#10B981]">✅ Código validado! O que você deseja fazer?</p>
+            <div class="space-y-2">
+              <button type="button" onclick="executarOpcaoBot('fluxo_publicar_direto', '🚀 Publicar nova oferta aqui')"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-xs py-2.5 px-4 rounded-xl transition shadow-md">
+                <span>🚀 Publicar nova oferta aqui</span>
+              </button>
+              <a href="${ALLE_BOT_DIVULGAR_URL}"
+                class="w-full inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-black text-xs py-2.5 px-4 rounded-xl transition shadow-md">
+                <span>📣 Abrir Painel de Publicações</span>
+                <span>→</span>
+              </a>
+            </div>
           </div>
         `);
-        renderizarChipsInferiores(OPCOES_INICIAIS);
-        setTimeout(() => {
-          window.location.href = ALLE_BOT_DIVULGAR_URL;
-        }, 650);
+        renderizarChipsInferiores([
+          { acao: "fluxo_publicar_direto", label: "🚀 Publicar nova oferta aqui", destaque: true },
+          { acao: "fluxo_guia_publicacao", label: "🤖 Como publicar" }
+        ]);
       } else {
         botRegistrar("bot_acesso_divulgacao", "negado");
         adicionarMsgBot(`
@@ -681,6 +688,25 @@ function executarOpcaoBot(acao, labelUsuario) {
 
       renderizarChipsInferiores([
         { acao: "abrir_painel_atalho", label: "📣 Abrir Painel de Publicações" },
+        { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
+      ]);
+      return;
+    }
+
+    // FLUXO 7 — PUBLICAÇÃO DIRETA DE OFERTA NO ALLE BOT (DISPARA GITHUB ACTION)
+    if (acao === "fluxo_publicar_direto") {
+      const cardHtml = window.AlleBotPublicar
+        ? window.AlleBotPublicar.montarCardPublicacaoHtml()
+        : `<p class="text-xs text-slate-300">Módulo de publicação indisponível. Recarregue a página.</p>`;
+
+      adicionarMsgBot(cardHtml);
+      const roots = chat ? chat.querySelectorAll('[data-bot-publicar-root="true"]') : [];
+      const ultimoRoot = roots[roots.length - 1];
+      if (ultimoRoot && window.AlleBotPublicar) {
+        window.AlleBotPublicar.ligarEventosCardPublicacao(ultimoRoot);
+      }
+      renderizarChipsInferiores([
+        { acao: "fluxo_guia_publicacao", label: "🤖 Ver Guia Passo a Passo" },
         { acao: "fluxo_whatsapp", label: "💬 Falar com o Alle no WhatsApp", destaque: true }
       ]);
       return;

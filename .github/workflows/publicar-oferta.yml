@@ -1,0 +1,61 @@
+name: Publicar Oferta (Alle Bot)
+
+on:
+  repository_dispatch:
+    types: [publicar-oferta]
+  workflow_dispatch:
+    inputs:
+      titulo:
+        description: "Título do produto"
+        required: true
+      link:
+        description: "Link afiliado (meli.la, link.amazon, s.shopee.com.br)"
+        required: true
+      preco_por:
+        description: "Preço atual (ex: R$ 199,90)"
+        required: true
+      categoria:
+        description: "Categoria"
+        required: false
+        default: "Estudos & Ferramentas"
+      descricao:
+        description: "Descrição curta"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Inserir produto em produtos.json e salvar imagem
+        env:
+          OFERTA_PAYLOAD_JSON: ${{ github.event_name == 'repository_dispatch' && toJson(github.event.client_payload) || toJson(github.event.inputs) }}
+        run: node scripts/publicar_oferta.mjs
+
+      - name: Validar integridade do catálogo
+        run: node scripts/validar_ofertas.mjs
+
+      - name: Commit e Push na main
+        run: |
+          git config user.name "AlleStore Bot"
+          git config user.email "bot@alletechstore.com.br"
+          git add produtos.json img/produtos/
+          if git diff --cached --quiet; then
+            echo "Nenhuma alteração detectada para commit."
+            exit 0
+          fi
+          git commit -m "feat(alle-bot): publica nova oferta verificada via Alle Bot"
+          git push origin main
