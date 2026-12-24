@@ -1,9 +1,12 @@
 /* ============================================================================
- * ALLE BOT PUBLICAR — PUBLICAÇÃO DIRETA POR PRINT (OCR) + LINK AFILIADO
- * Fluxo: Alle Bot -> "Publicar" -> Senha -> Link + Print -> OCR Automático -> Confirmar
- * • Lê Título, Preço Atual, Preço Antigo, % OFF, Parcelamento e Categoria via Tesseract.js
- * • Executa pré-auditoria Anti-Fraude no texto lido do print (anti-fraud-audit)
- * • Comprime a imagem no navegador (<= 38 KB) para 1 único commit atômico na GitHub Action
+ * ALLE BOT PUBLICAR — PUBLICAÇÃO EXPRESSA (PRINT + LINK + OCR INTELIGENTE)
+ * Fluxo: Alle Bot -> "Publicar" -> Senha -> Link + Print -> Conferir -> Confirmar
+ * • Print desktop paisagem (ML):
+ *     - OCR recorta automaticamente a coluna central (2x zoom) -> precisão muito maior!
+ *     - Foto do card recorta automaticamente a área do produto (c/ botão 1-clique p/ foto inteira)
+ * • Detecta categoria via mapa de palavras-chave (1-clique para ajustar)
+ * • Bloqueia anúncios de imóveis (casa, lote, apartamento, terreno, CRECI)
+ * • Executa pré-auditoria Anti-Fraude no texto lido (anti-fraud-audit)
  * ============================================================================ */
 
 (function () {
@@ -28,7 +31,6 @@
     "Ofertas Gerais"
   ];
 
-  // Mapa ordenado de palavras-chave por categoria (título tem prioridade sobre texto auxiliar)
   const MAPA_CATEGORIAS = [
     {
       categoria: "Beleza",
@@ -44,7 +46,7 @@
     },
     {
       categoria: "Infantil",
-      regex: /\b(drone|lego|brinquedo|infantil|pelucia|boneco|boneca|carrinho|miniatura|hot wheels|triciclo|gift card|xbox|nintendo|gta|console portatil|game stick|crianca|bebe|fralda|chupeta|mamadeira|escolar infantil)\b/i
+      regex: /\b(pista de carrinhos|lava rapido|drone|lego|brinquedo|infantil|pelucia|boneco|boneca|carrinho|carrinhos|miniatura|hot wheels|triciclo|gift card|xbox|nintendo|gta|console portatil|game stick|crianca|bebe|fralda|chupeta|mamadeira|escolar infantil)\b/i
     },
     {
       categoria: "Casa & Cozinha",
@@ -52,7 +54,6 @@
     }
   ];
 
-  // Bloqueio específico de anúncios de imóveis (não entram na vitrine de varejo)
   const REGEX_IMOVEIS_FORTE = /\b(lote|lotes|apartamento|apto|terreno|creci|imovel|imoveis|aluguel|aluga-se|condominio|iptu|sobrado|kitnet|cobertura|corretor|vagas de garagem|casa a venda|vende-se casa|casa para alugar|casa em condominio|casa \d+ quartos?)\b/i;
   const REGEX_TITULO_CASA_IMOVEL = /^casa\b.*\b(quarto|quartos|suite|suites|garagem|terreno|lote|m2|m²|venda|aluguel|df|brasilia|aguas claras|taguatinga|ceilandia|samambaia|vicente pires|guara)\b/i;
 
@@ -124,19 +125,96 @@
 
   function detectarCategoriaPorTexto(titulo, textoOcr) {
     const tNorm = normalizarTexto(titulo || "");
-    // 1. Prioriza correspondência direta no título (evita ruído de rodapé do ML/Amazon)
     if (tNorm) {
       for (const regra of MAPA_CATEGORIAS) {
         if (regra.regex.test(tNorm)) return regra.categoria;
       }
     }
-    // 2. Fallback nas primeiras linhas úteis do OCR (antes de "Produtos relacionados" / rodapé)
     const trechoPrincipal = String(textoOcr || "").split(/produtos relacionados|quem viu este produto/i)[0] || "";
     const cNorm = normalizarTexto(trechoPrincipal);
     for (const regra of MAPA_CATEGORIAS) {
       if (regra.regex.test(cNorm)) return regra.categoria;
     }
     return "Ofertas Gerais";
+  }
+
+  function carregarImagemArquivo(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error("Formato de imagem inválido."));
+        img.onload = () => resolve(img);
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function ehPrintDesktopML(img) {
+    return img && img.width >= 600 && (img.width / Math.max(img.height, 1)) >= 1.3;
+  }
+
+  // Gera imagem ampliada da coluna central (ou imagem inteira se mobile) para OCR preciso
+  function gerarCanvasParaOcr(img) {
+    const desktop = ehPrintDesktopML(img);
+    const sx = desktop ? Math.round(img.width * 0.37) : 0;
+    const sy = desktop ? Math.round(img.height * 0.02) : 0;
+    const sw = desktop ? Math.round(img.width * 0.32) : img.width;
+    const sh = desktop ? Math.round(img.height * 0.65) : img.height;
+
+    const escala = desktop ? Math.min(2.2, 1100 / Math.max(sw, 1)) : 1;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(sw * escala);
+    canvas.height = Math.round(sh * escala);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+    return canvas;
+  }
+
+  // Gera imagem comprimida <= ~38KB para o card (recortando foto do produto se print desktop ML)
+  function gerarImagemCard(img, recortarFotoML) {
+    let sx = 0, sy = 0, sw = img.width, sh = img.height;
+    if (recortarFotoML && ehPrintDesktopML(img)) {
+      sx = Math.round(img.width * 0.085);
+      sy = Math.round(img.height * 0.135);
+      sw = Math.round(img.width * 0.29);
+      sh = Math.round(img.height * 0.56);
+    }
+
+    const maxLado = 480;
+    let dw = sw;
+    let dh = sh;
+    if (dw > maxLado || dh > maxLado) {
+      if (dw >= dh) {
+        dh = Math.round((dh * maxLado) / dw);
+        dw = maxLado;
+      } else {
+        dw = Math.round((dw * maxLado) / dh);
+        dh = maxLado;
+      }
+    }
+
+    const canvas = document.createElement("canvas");
+    canvas.width = dw;
+    canvas.height = dh;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, dw, dh);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, dw, dh);
+
+    let qualidade = 0.78;
+    let dataUrl = canvas.toDataURL("image/jpeg", qualidade);
+    while (dataUrl.length > 39000 && qualidade > 0.35) {
+      qualidade -= 0.1;
+      dataUrl = canvas.toDataURL("image/jpeg", qualidade);
+    }
+    return dataUrl;
   }
 
   function carregarTesseractSobDemanda() {
@@ -159,9 +237,9 @@
     });
   }
 
-  async function executarOcrNoNavegador(file, onProgress) {
+  async function executarOcrNoNavegador(fonteImagem, onProgress) {
     const Tesseract = await carregarTesseractSobDemanda();
-    const res = await Tesseract.recognize(file, "por", {
+    const res = await Tesseract.recognize(fonteImagem, "por", {
       logger: (m) => {
         if (m && m.status === "recognizing text" && typeof m.progress === "number") {
           onProgress?.(Math.round(m.progress * 100));
@@ -188,9 +266,8 @@
       .map((l) => l.replace(/\s+/g, " ").trim())
       .filter((l) => l.length >= 2);
 
-    // Filtra linhas promocionais que não são o preço real do produto (frete, cartão MP, cashback)
     const textoSemRuidoPreco = linhas
-      .filter((l) => !/(frete gr[aá]tis acima|cart[aã]o mercado pago|cashback|meli\+|economize|cupom por seguir|em pedidos)/i.test(l))
+      .filter((l) => !/(frete gr[aá]tis acima|cart[aã]o mercado pago|cashback|meli\+|economize|cupom por seguir|em pedidos|chegar[aá]|retire)/i.test(l))
       .join("\n");
 
     // 1. % OFF
@@ -201,7 +278,7 @@
     const matchParc = textoSemRuidoPreco.match(/(\d{1,2}x\s*(?:de\s*)?R\$\s*[\d.,]+(?:\s*sem\s*juros)?)/i);
     const parcelamento = matchParc ? matchParc[1].replace(/\s+/g, " ").trim() : "";
 
-    // 3. Preços (suporta "R$ 189,90", "R$ 1.780", e centavos separados por espaço "R$ 189 90")
+    // 3. Preços (suporta "R$ 54,90", "R$ 54 90", "R$ 1.780")
     const precos = [];
     const regexPreco = /R\$\s*(\d{1,3}(?:\.\d{3})*(?:,\d{2})?|\d+(?:,\d{2})?)(?:\s+(\d{2})(?!\d))?/gi;
     let m;
@@ -212,7 +289,6 @@
       }
       const val = parseNumeroPreco(raw);
       if (val !== null && val >= 5 && val <= 99999) {
-        // Ignora se for exatamente o valor da parcela
         if (parcelamento && parcelamento.includes(m[1])) continue;
         if (!precos.some((p) => Math.abs(p.val - val) < 0.01)) {
           precos.push({ val, fmt: formatarMoedaBr(val) });
@@ -233,31 +309,37 @@
       precoPor = precos[0].fmt;
     }
 
-    // 4. Título do produto (ignora ruídos comuns de ML / Amazon / Shopee)
-    const ruidoTitulo = /^(novo|mais vendido|oferta|conferir mais|acesse a loja|ver meios|ver caracter|comprar agora|adicionar|chegar[aá]|retire|quantidade|vendido por|devolu|compra garantida|frete gr|assinando|meli\+|r\$|\d+\s*%|enviado pelo|armazenado|loja oficial|o que voc[eê]|escolha da amazon|hist[oó]rico|em estoque|marca:|cor:|tamanho|voltar|voc[eê] tamb[eé]m|produtos relacionados|ultimas?|aproveite)/i;
+    // 4. Título do produto (filtro substring robusto — ignora cabeçalhos/badges com ícones)
+    const ruidoSubstring = /(acesse a loja|loja oficial de|conferir mais|novo\s*\||\+\s*\d+\s*(mil\s*)?vendidos|mais vendido|\d+[º°]\s+em\s+|ver meios|ver caracter|comprar agora|adicionar ao|chegar[aá]|retire gr|quantidade:|vendido por|devolu[cç][aã]o|compra garantida|frete gr[aá]tis|assinando o|meli\+|cart[aã]o mercado pago|cashback|enviado pelo|armazenado|o que voc[eê] precisa|escolha da amazon|hist[oó]rico de pre|em estoque|produtos relacionados|voc[eê] tamb[eé]m pode)/i;
 
-    // Tenta unir 1 ou 2 linhas consecutivas que formem o título completo no ML/Amazon
     let titulo = "";
     for (let i = 0; i < linhas.length; i++) {
       const l = linhas[i];
-      if (l.length < 10 || l.length > 110) continue;
-      if (ruidoTitulo.test(l)) continue;
+      if (l.length < 8 || l.length > 115) continue;
+      if (ruidoSubstring.test(l)) continue;
       if (/^[\d.,\s★*•|()+-]+$/.test(l)) continue;
-      if (/R\$/i.test(l)) continue;
+      if (/R\$/i.test(l) || /\d+\s*%\s*OFF/i.test(l)) continue;
+      if (/^\d[.,]\d\s/.test(l)) continue; // linha de nota "4.7 ★★★★★"
 
       titulo = l;
-      const prox = linhas[i + 1];
-      if (
-        prox &&
-        prox.length >= 4 &&
-        prox.length <= 75 &&
-        !ruidoTitulo.test(prox) &&
-        !/^[\d.,\s★*•|()+-]+$/.test(prox) &&
-        !/R\$/i.test(prox) &&
-        !/^\d\.\d\b/.test(prox) &&
-        (titulo.length + prox.length) <= 125
-      ) {
-        titulo = `${titulo} ${prox}`;
+      // Une até 2 linhas seguintes se fizerem parte do título quebrado
+      for (let k = 1; k <= 2; k++) {
+        const prox = linhas[i + k];
+        if (
+          prox &&
+          prox.length >= 4 &&
+          prox.length <= 70 &&
+          !ruidoSubstring.test(prox) &&
+          !/^[\d.,\s★*•|()+-]+$/.test(prox) &&
+          !/R\$/i.test(prox) &&
+          !/\d+\s*%\s*OFF/i.test(prox) &&
+          !/^\d[.,]\d\b/.test(prox) &&
+          (titulo.length + prox.length) <= 130
+        ) {
+          titulo = `${titulo} ${prox}`;
+        } else {
+          break;
+        }
       }
       break;
     }
@@ -276,49 +358,6 @@
       ehImovel,
       alertasFraude
     };
-  }
-
-  // Comprime imagem do celular/PC em JPEG <= ~38KB para caber no payload da GitHub Action
-  function comprimirImagemParaPayload(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onerror = () => reject(new Error("Não foi possível ler a imagem."));
-      reader.onload = () => {
-        const img = new Image();
-        img.onerror = () => reject(new Error("Formato de imagem inválido."));
-        img.onload = () => {
-          const maxLado = 480;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxLado || h > maxLado) {
-            if (w >= h) {
-              h = Math.round((h * maxLado) / w);
-              w = maxLado;
-            } else {
-              w = Math.round((w * maxLado) / h);
-              h = maxLado;
-            }
-          }
-          const canvas = document.createElement("canvas");
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#ffffff";
-          ctx.fillRect(0, 0, w, h);
-          ctx.drawImage(img, 0, 0, w, h);
-
-          let qualidade = 0.72;
-          let dataUrl = canvas.toDataURL("image/jpeg", qualidade);
-          while (dataUrl.length > 39000 && qualidade > 0.35) {
-            qualidade -= 0.1;
-            dataUrl = canvas.toDataURL("image/jpeg", qualidade);
-          }
-          resolve(dataUrl);
-        };
-        img.src = reader.result;
-      };
-      reader.readAsDataURL(file);
-    });
   }
 
   function montarCopyRapida(oferta) {
@@ -362,14 +401,13 @@
 
   function montarCardPublicacaoHtml() {
     const uid = `botpub_${Math.random().toString(36).slice(2, 8)}`;
-    const optsCat = CATEGORIAS.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
 
     return `
       <div id="${uid}" data-bot-publicar-root="true"
         class="bg-[#1E293B] border border-[#10B981]/50 p-3.5 rounded-2xl rounded-tl-sm shadow-md space-y-2.5 text-xs text-[#F8FAFC]">
         <div class="space-y-0.5">
           <p class="font-black text-[#EAB308] text-xs sm:text-sm">🚀 Publicação Expressa (Print + Link)</p>
-          <p class="text-[11px] text-slate-300 leading-snug">Envie só o <strong>link</strong> e o <strong>print do anúncio</strong> — o OCR lê título, preço e % OFF automaticamente!</p>
+          <p class="text-[11px] text-slate-300 leading-snug">Cole o <strong>link</strong> e envie o <strong>print do anúncio</strong> — o OCR recorta a foto, lê os dados e você só confere!</p>
         </div>
 
         <div class="space-y-2">
@@ -377,18 +415,22 @@
           <input type="url" data-bp-field="link" placeholder="1. Cole o link afiliado (https://meli.la/... ou link.amazon/...)"
             class="w-full px-3 py-2.5 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
 
-          <!-- 2. PRINT DO ANÚNCIO (DISPARA OCR AUTOMÁTICO) -->
+          <!-- 2. PRINT DO ANÚNCIO (DISPARA OCR + RECORTE AUTOMÁTICO) -->
           <div class="rounded-xl bg-[#0F172A] border border-dashed border-[#EAB308]/55 p-3 space-y-2">
             <label class="flex items-center justify-between gap-2 cursor-pointer">
-              <span class="text-[11.5px] font-extrabold text-white">2. 📸 Print do anúncio</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-[11px] transition">Escolher print</span>
+              <span class="text-[11.5px] font-extrabold text-white">2. 📸 Print ou foto do produto</span>
+              <span class="px-3 py-1.5 rounded-lg bg-[#EAB308] hover:bg-amber-400 text-[#0F172A] font-black text-[11px] transition">Escolher foto</span>
               <input type="file" accept="image/*" data-bp-file class="hidden" />
             </label>
             <div data-bp-preview-wrap class="hidden flex items-center gap-2.5 pt-1">
-              <img data-bp-preview src="" alt="Prévia" class="w-14 h-14 rounded-lg object-contain bg-white p-1 shrink-0" />
-              <div class="min-w-0 space-y-0.5">
+              <img data-bp-preview src="" alt="Prévia" class="w-16 h-16 rounded-lg object-contain bg-white p-1 shrink-0 border border-slate-700" />
+              <div class="min-w-0 space-y-1 flex-1">
                 <p data-bp-file-info class="text-[10.5px] text-emerald-300 font-bold leading-snug"></p>
                 <p data-bp-ocr-progress class="text-[10.5px] text-[#EAB308] font-bold leading-snug"></p>
+                <button type="button" data-bp-toggle-crop
+                  class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 transition">
+                  🖼️ Usar imagem inteira
+                </button>
               </div>
             </div>
           </div>
@@ -399,56 +441,43 @@
             <p data-bp-fraud-list class="leading-snug"></p>
           </div>
 
-          <!-- BLOQUEIO DE IMÓVEIS (NÃO ENTRA NA VITRINE DE VAREJO) -->
+          <!-- BLOQUEIO DE IMÓVEIS -->
           <div data-bp-imovel-box class="hidden rounded-xl bg-amber-500/15 border border-amber-400/60 p-2.5 text-[11px] text-amber-100 space-y-1">
-            <p class="font-black text-[#EAB308]">🏠 Anúncio de Imóvel detectado — publicação bloqueada no varejo!</p>
-            <p class="leading-snug text-amber-200/90">Imóveis (casa, lote, apartamento, terreno, CRECI) não vão para a vitrine de produtos. Divulgue pela área de Serviços &amp; Indicações.</p>
+            <p class="font-black text-[#EAB308]">🏠 Anúncio de Imóvel detectado — bloqueado para varejo!</p>
+            <p class="leading-snug text-amber-200/90">Imóveis (casa, lote, apartamento, terreno, CRECI) não vão para a vitrine de produtos.</p>
           </div>
 
-          <!-- RESUMO AUTOMÁTICO LIDO PELO OCR + CATEGORIA COM TROCA EM 1 CLIQUE -->
+          <!-- CONFERÊNCIA RÁPIDA (CAMPOS JÁ PREENCHIDOS PELO OCR E PRONTOS PARA AJUSTE EM 1 SEGUNDO) -->
           <div data-bp-summary class="hidden rounded-xl bg-[#0F172A] border border-[#10B981]/40 p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[10px] font-black uppercase tracking-wider text-[#10B981]">✨ Lido automaticamente via OCR</span>
-              <button type="button" data-bp-toggle-edit class="text-[10.5px] font-extrabold text-[#EAB308] hover:underline">✏️ Editar</button>
+            <span class="block text-[10px] font-black uppercase tracking-wider text-[#10B981]">✨ Confira os dados lidos via OCR</span>
+
+            <input type="text" data-bp-field="titulo" placeholder="Título do produto"
+              class="w-full px-2.5 py-2 rounded-lg bg-[#1E293B] border border-slate-700 text-xs font-bold text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
+
+            <div class="grid grid-cols-3 gap-1.5">
+              <input type="text" data-bp-field="preco_por" placeholder="Preço (R$ 54,90)"
+                class="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-slate-700 text-[11.5px] font-bold text-[#10B981] placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
+              <input type="text" data-bp-field="desconto" placeholder="% OFF (60% OFF)"
+                class="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-slate-700 text-[11.5px] font-bold text-[#EAB308] placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
+              <input type="text" data-bp-field="preco_de" placeholder="De (opcional)"
+                class="w-full px-2 py-1.5 rounded-lg bg-[#1E293B] border border-slate-700 text-[11px] text-slate-300 placeholder-slate-500 focus:outline-none focus:border-[#EAB308]" />
             </div>
-            <p data-bp-sum-title class="font-bold text-white text-xs leading-snug line-clamp-2"></p>
-            <p data-bp-sum-price class="font-black text-[#10B981] text-xs"></p>
-            <div class="space-y-1 pt-0.5">
-              <p data-bp-sum-cat class="text-[10px] font-bold text-slate-400">Categoria detectada (toque para trocar em 1 clique):</p>
+
+            <div class="space-y-1">
+              <p data-bp-sum-cat class="text-[10px] font-bold text-slate-400">Categoria (1 clique para trocar):</p>
               <div data-bp-cat-pills class="flex flex-wrap gap-1">
                 ${CATEGORIAS.map((c) => `
                   <button type="button" data-bp-cat-pick="${esc(c)}"
-                    class="text-[10px] font-extrabold px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-[#EAB308] transition">
+                    class="text-[10px] font-bold px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-[#EAB308] transition">
                     ${esc(c)}
                   </button>
                 `).join("")}
               </div>
             </div>
-          </div>
 
-          <!-- CAMPOS EDITÁVEIS (RECOLHIDOS POR PADRÃO; ABREM SE PRECISAR AJUSTAR ALGO) -->
-          <div data-bp-edit-wrap class="hidden space-y-2 pt-0.5">
-            <input type="text" data-bp-field="titulo" placeholder="Título do produto"
-              class="w-full px-3 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
-
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" data-bp-field="preco_por" placeholder="Preço atual (ex.: R$ 199,90)"
-                class="w-full px-3 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
-              <input type="text" data-bp-field="desconto" placeholder="% OFF (ex.: 35% OFF)"
-                class="w-full px-3 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-              <input type="text" data-bp-field="preco_de" placeholder="Preço antigo (opcional)"
-                class="w-full px-3 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
-              <select data-bp-field="categoria"
-                class="w-full px-3 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white focus:outline-none focus:border-[#EAB308]">
-                ${optsCat}
-              </select>
-            </div>
-
-            <textarea rows="2" data-bp-field="descricao" placeholder="Descrição curta ou parcelamento (opcional)"
-              class="w-full px-3 py-2 rounded-xl bg-[#0F172A] border border-slate-700 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-[#EAB308] resize-none"></textarea>
+            <input type="hidden" data-bp-field="categoria" value="Ofertas Gerais" />
+            <input type="text" data-bp-field="descricao" placeholder="Observação ou parcelamento (opcional)"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-[#1E293B] border border-slate-700 text-[11px] text-slate-200 placeholder-slate-400 focus:outline-none focus:border-[#EAB308]" />
           </div>
 
           <label class="flex items-start gap-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 p-2.5 cursor-pointer select-none">
@@ -485,6 +514,8 @@
     if (!rootEl || rootEl.dataset.bpBound === "1") return;
     rootEl.dataset.bpBound = "1";
 
+    let imagemOriginalObj = null;
+    let usarRecorteML = false;
     let imagemB64 = "";
     let ocrRodando = false;
     let bloqueadoImovel = false;
@@ -498,55 +529,41 @@
     const previewImg = rootEl.querySelector("[data-bp-preview]");
     const fileInfo = rootEl.querySelector("[data-bp-file-info]");
     const ocrProgress = rootEl.querySelector("[data-bp-ocr-progress]");
+    const btnToggleCrop = rootEl.querySelector("[data-bp-toggle-crop]");
     const fraudBox = rootEl.querySelector("[data-bp-fraud-box]");
     const fraudList = rootEl.querySelector("[data-bp-fraud-list]");
     const imovelBox = rootEl.querySelector("[data-bp-imovel-box]");
     const summaryBox = rootEl.querySelector("[data-bp-summary]");
-    const sumTitle = rootEl.querySelector("[data-bp-sum-title]");
-    const sumPrice = rootEl.querySelector("[data-bp-sum-price]");
     const sumCat = rootEl.querySelector("[data-bp-sum-cat]");
-    const editWrap = rootEl.querySelector("[data-bp-edit-wrap]");
-    const btnToggleEdit = rootEl.querySelector("[data-bp-toggle-edit]");
 
     const getField = (name) => rootEl.querySelector(`[data-bp-field="${name}"]`);
 
-    const destacarPillCategoria = (catAtiva) => {
+    const atualizarCategoriaSelecionada = (cat) => {
+      const val = CATEGORIAS.includes(cat) ? cat : "Ofertas Gerais";
+      const hiddenCat = getField("categoria");
+      if (hiddenCat) hiddenCat.value = val;
+      if (sumCat) sumCat.textContent = `Categoria: ${val} (1 clique para trocar):`;
       rootEl.querySelectorAll("[data-bp-cat-pick]").forEach((btn) => {
-        const ativo = btn.dataset.bpCatPick === catAtiva;
+        const ativo = btn.dataset.bpCatPick === val;
         btn.className = ativo
           ? "text-[10px] font-black px-2 py-1 rounded-lg border border-[#EAB308] bg-[#EAB308] text-[#0F172A] shadow-sm transition"
           : "text-[10px] font-bold px-2 py-1 rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:border-[#EAB308] transition";
       });
     };
 
-    const atualizarResumoVisual = () => {
-      const titulo = getField("titulo")?.value.trim() || "(Título não identificado — toque em ✏️ Editar)";
-      const precoPor = getField("preco_por")?.value.trim() || "Preço não identificado";
-      const precoDe = getField("preco_de")?.value.trim() || "";
-      const desconto = getField("desconto")?.value.trim() || "";
-      const categoria = getField("categoria")?.value || "Ofertas Gerais";
-
-      if (sumTitle) sumTitle.textContent = titulo;
-      if (sumPrice) {
-        sumPrice.textContent = [
-          precoDe ? `De ${precoDe}` : "",
-          precoPor,
-          desconto ? `(${desconto})` : ""
-        ].filter(Boolean).join(" • ");
+    const atualizarImagemPreview = () => {
+      if (!imagemOriginalObj) return;
+      imagemB64 = gerarImagemCard(imagemOriginalObj, usarRecorteML);
+      if (previewImg) previewImg.src = imagemB64;
+      if (fileInfo) {
+        const modoTxt = usarRecorteML ? "Foto recortada do print ML" : "Imagem inteira";
+        fileInfo.textContent = `${modoTxt} (${Math.round(imagemB64.length / 1024)} KB)`;
       }
-      if (sumCat) sumCat.textContent = `Categoria: ${categoria} (toque para trocar em 1 clique):`;
-      destacarPillCategoria(categoria);
-      summaryBox?.classList.remove("hidden");
+      if (btnToggleCrop && ehPrintDesktopML(imagemOriginalObj)) {
+        btnToggleCrop.classList.remove("hidden");
+        btnToggleCrop.textContent = usarRecorteML ? "🖼️ Usar imagem inteira" : "✂️ Recortar foto (Print ML)";
+      }
     };
-
-    rootEl.addEventListener("click", (e) => {
-      const pill = e.target.closest("[data-bp-cat-pick]");
-      if (!pill) return;
-      const novaCat = pill.dataset.bpCatPick;
-      const sel = getField("categoria");
-      if (sel && novaCat) sel.value = novaCat;
-      atualizarResumoVisual();
-    });
 
     const mostrarStatus = (msg, tipo = "info") => {
       if (!statusEl) return;
@@ -559,15 +576,15 @@
       statusEl.classList.remove("hidden");
     };
 
-    btnToggleEdit?.addEventListener("click", () => {
-      const escondido = editWrap?.classList.toggle("hidden");
-      if (btnToggleEdit) btnToggleEdit.textContent = escondido ? "✏️ Editar" : "▲ Ocultar edição";
+    btnToggleCrop?.addEventListener("click", () => {
+      usarRecorteML = !usarRecorteML;
+      atualizarImagemPreview();
     });
 
-    rootEl.addEventListener("input", (e) => {
-      if (e.target.matches("[data-bp-field]") && !summaryBox?.classList.contains("hidden")) {
-        atualizarResumoVisual();
-      }
+    rootEl.addEventListener("click", (e) => {
+      const pill = e.target.closest("[data-bp-cat-pick]");
+      if (!pill) return;
+      atualizarCategoriaSelecionada(pill.dataset.bpCatPick);
     });
 
     fileInput?.addEventListener("change", async () => {
@@ -577,32 +594,33 @@
       fraudBox?.classList.add("hidden");
       imovelBox?.classList.add("hidden");
       bloqueadoImovel = false;
+
       try {
-        // 1. Comprime imagem para o commit do GitHub
-        imagemB64 = await comprimirImagemParaPayload(f);
-        if (previewImg) previewImg.src = imagemB64;
-        if (fileInfo) fileInfo.textContent = `Imagem pronta (${Math.round(imagemB64.length / 1024)} KB)`;
+        imagemOriginalObj = await carregarImagemArquivo(f);
+        usarRecorteML = ehPrintDesktopML(imagemOriginalObj);
+        atualizarImagemPreview();
         previewWrap?.classList.remove("hidden");
 
-        // 2. Executa OCR automático na foto original em alta resolução
+        // Executa OCR na coluna central ampliada (se desktop) ou na imagem inteira (se mobile)
         ocrRodando = true;
         if (btnSubmit) btnSubmit.disabled = true;
         if (ocrProgress) ocrProgress.textContent = "🔍 Lendo título e preço via OCR...";
 
-        const textoOcr = await executarOcrNoNavegador(f, (pct) => {
+        const canvasOcr = gerarCanvasParaOcr(imagemOriginalObj);
+        const textoOcr = await executarOcrNoNavegador(canvasOcr, (pct) => {
           if (ocrProgress) ocrProgress.textContent = `🔍 Lendo print via OCR... ${pct}%`;
         });
 
         const dados = extrairDadosDoOcr(textoOcr);
 
-        if (getField("titulo") && dados.titulo) getField("titulo").value = dados.titulo;
-        if (getField("preco_por") && dados.preco_por) getField("preco_por").value = dados.preco_por;
-        if (getField("preco_de") && dados.preco_de) getField("preco_de").value = dados.preco_de;
-        if (getField("desconto") && dados.desconto) getField("desconto").value = dados.desconto;
-        if (getField("categoria") && dados.categoria) getField("categoria").value = dados.categoria;
-        if (getField("descricao") && dados.parcelamento) getField("descricao").value = dados.parcelamento;
+        if (getField("titulo")) getField("titulo").value = dados.titulo || "";
+        if (getField("preco_por")) getField("preco_por").value = dados.preco_por || "";
+        if (getField("preco_de")) getField("preco_de").value = dados.preco_de || "";
+        if (getField("desconto")) getField("desconto").value = dados.desconto || "";
+        if (getField("descricao")) getField("descricao").value = dados.parcelamento || "";
 
-        atualizarResumoVisual();
+        atualizarCategoriaSelecionada(dados.categoria);
+        summaryBox?.classList.remove("hidden");
 
         bloqueadoImovel = Boolean(dados.ehImovel);
         imovelBox?.classList.toggle("hidden", !bloqueadoImovel);
@@ -612,19 +630,17 @@
           fraudBox.classList.remove("hidden");
         }
 
-        // Se o OCR não conseguiu extrair título ou preço, abre a área de edição automaticamente
         if (bloqueadoImovel) {
           if (ocrProgress) ocrProgress.textContent = "🏠 Imóvel detectado — bloqueado para vitrine de varejo.";
         } else if (!dados.titulo || !dados.preco_por) {
-          editWrap?.classList.remove("hidden");
-          if (btnToggleEdit) btnToggleEdit.textContent = "▲ Ocultar edição";
-          if (ocrProgress) ocrProgress.textContent = "⚠️ OCR parcial — complete o que faltou abaixo.";
+          if (ocrProgress) ocrProgress.textContent = "⚠️ OCR parcial — confira e complete abaixo.";
         } else {
-          if (ocrProgress) ocrProgress.textContent = "✅ Dados extraídos! Confira a categoria e confirme.";
+          if (ocrProgress) ocrProgress.textContent = "✅ Lido via OCR! Confira os campos abaixo e confirme.";
         }
       } catch (err) {
-        editWrap?.classList.remove("hidden");
-        if (ocrProgress) ocrProgress.textContent = "⚠️ OCR indisponível — preencha manualmente abaixo.";
+        summaryBox?.classList.remove("hidden");
+        atualizarCategoriaSelecionada("Ofertas Gerais");
+        if (ocrProgress) ocrProgress.textContent = "⚠️ OCR indisponível — preencha abaixo.";
         mostrarStatus(err.message || "Não foi possível ler o print automaticamente.", "info");
       } finally {
         ocrRodando = false;
@@ -652,19 +668,17 @@
         mostrarStatus("🏠 Publicação bloqueada: imóveis (casa, lote, apartamento, terreno, CRECI) não entram na vitrine de varejo.", "erro");
         return;
       }
-
       if (!linkValido(link)) {
         mostrarStatus("❌ Cole um link afiliado válido (https://meli.la/..., link.amazon/... ou s.shopee.com.br/...).", "erro");
         return;
       }
       if (!imagemB64) {
-        mostrarStatus("❌ Escolha o print/foto do anúncio para extrair os dados e publicar.", "erro");
+        mostrarStatus("❌ Escolha o print/foto do anúncio para publicar.", "erro");
         return;
       }
       if (titulo.length < 3 || !preco_por) {
-        editWrap?.classList.remove("hidden");
-        if (btnToggleEdit) btnToggleEdit.textContent = "▲ Ocultar edição";
-        mostrarStatus("⚠️ O OCR não conseguiu ler título ou preço completos — ajuste nos campos abertos acima e confirme.", "erro");
+        summaryBox?.classList.remove("hidden");
+        mostrarStatus("⚠️ Confira e preencha o título e o preço atual antes de confirmar.", "erro");
         return;
       }
       if (!antiFraudeOk) {
@@ -674,11 +688,6 @@
 
       ultimaOferta = { link, titulo, preco_por, preco_de, desconto, categoria, descricao, imagem_b64: imagemB64 };
       posActions?.classList.remove("hidden");
-
-      if (!ALLE_PUBLISH_WORKER_URL) {
-        mostrarStatus("⚠️ Worker não configurado em js/bot-publicar.js. Copy e JSON prontos abaixo!", "info");
-        return;
-      }
 
       btnSubmit.disabled = true;
       btnSubmit.textContent = "⏳ Enviando para o GitHub Actions...";
