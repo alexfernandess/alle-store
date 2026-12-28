@@ -1,0 +1,48 @@
+name: Radar Diário de Tendências (AlleStore)
+
+on:
+  schedule:
+    # Todos os dias às 07:00 horário de Brasília (10:00 UTC)
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repositório (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Gerar radar de sazonalidade, tendências e lacunas
+        run: node scripts/radar_tendencias.mjs
+
+      - name: Publicar data/radar_tendencias.json na branch dev
+        run: |
+          git config user.name "AlleStore Radar Bot"
+          git config user.email "bot@alletechstore.com.br"
+          git fetch origin dev || true
+          if git show-ref --verify --quiet refs/remotes/origin/dev; then
+            git checkout -B dev origin/dev
+          else
+            git checkout -B dev
+          fi
+          git checkout main -- scripts/radar_tendencias.mjs produtos.json
+          node scripts/radar_tendencias.mjs
+          git add data/radar_tendencias.json
+          if git diff --cached --quiet; then
+            echo "Nenhuma atualização no radar hoje."
+            exit 0
+          fi
+          git commit -m "chore(radar): atualiza radar diário de tendências e lacunas"
+          git push origin dev

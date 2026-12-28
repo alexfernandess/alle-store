@@ -22,11 +22,15 @@ const DOMINIOS_PERMITIDOS = [
   "produto.mercadolivre.com.br",
   "amzn.to",
   "link.amazon",
+  "amazon.com.br",
+  "www.amazon.com.br",
   "s.shopee.com.br",
   "magazineluiza.onelink.me"
 ];
 
 const CATEGORIAS_VALIDAS = new Set([
+  "Tech & Games",
+  "Fé & Família",
   "Casa & Cozinha",
   "Esporte & Fitness",
   "Beleza",
@@ -89,9 +93,7 @@ function lerPayload() {
   throw new Error("Nenhum payload informado (OFERTA_PAYLOAD_JSON ou --payload-file).");
 }
 
-function main() {
-  const payload = lerPayload();
-
+function processarItem(payload, produtosAtuais) {
   const titulo = String(payload.titulo || "").trim();
   const link = String(payload.link || "").trim();
   const descricao = String(payload.descricao || payload.opiniao || "").trim();
@@ -117,13 +119,8 @@ function main() {
     throw new Error(`Link afiliado inválido ou domínio não permitido: ${link}`);
   }
 
-  const produtos = JSON.parse(fs.readFileSync(PRODUTOS_PATH, "utf8"));
-  if (!Array.isArray(produtos)) {
-    throw new Error("produtos.json não é um array válido.");
-  }
-
   let id = slugify(payload.id || titulo);
-  const idsExistentes = new Set(produtos.map((p) => p && p.id));
+  const idsExistentes = new Set(produtosAtuais.map((p) => p && p.id));
   if (idsExistentes.has(id)) {
     id = `${id}-${Date.now().toString().slice(-4)}`;
   }
@@ -165,7 +162,7 @@ function main() {
     status: "ativo",
     loja,
     categoria,
-    imagemCheia: true,
+    imagemCheia: false,
     badge,
     badgeCor: desconto ? "bg-red-600 text-white" : "bg-emerald-600 text-white",
     titulo,
@@ -183,13 +180,29 @@ function main() {
 
   if (novoItem.preco === undefined) delete novoItem.preco;
 
-  // Remove duplicata pelo mesmo link se existir e insere no topo (#1 -> 1º slot de "Pra você")
-  const filtrados = produtos.filter((p) => p && p.link !== link);
+  const filtrados = produtosAtuais.filter((p) => p && p.link !== link);
   filtrados.unshift(novoItem);
+  console.log(`✅ Oferta publicada: [${id}] ${titulo} (${precoPor}) | ${categoria}`);
+  return filtrados;
+}
 
-  fs.writeFileSync(PRODUTOS_PATH, JSON.stringify(filtrados, null, 2) + "\n", "utf8");
-  console.log(`✅ Oferta publicada no topo de produtos.json: [${id}] ${titulo} (${precoPor})`);
-  console.log(`🖼️ Imagem: ${caminhoImagem}`);
+function main() {
+  const rawPayload = lerPayload();
+  const itens = Array.isArray(rawPayload)
+    ? rawPayload
+    : (Array.isArray(rawPayload.itens) ? rawPayload.itens : [rawPayload]);
+
+  let produtos = JSON.parse(fs.readFileSync(PRODUTOS_PATH, "utf8"));
+  if (!Array.isArray(produtos)) {
+    throw new Error("produtos.json não é um array válido.");
+  }
+
+  for (const item of itens) {
+    produtos = processarItem(item, produtos);
+  }
+
+  fs.writeFileSync(PRODUTOS_PATH, JSON.stringify(produtos, null, 2) + "\n", "utf8");
+  console.log(`📦 Total publicado neste lote: ${itens.length} | Catálogo total: ${produtos.length}`);
 }
 
 main();
