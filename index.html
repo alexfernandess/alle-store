@@ -6,12 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>AlleStore | Ofertas e Serviços Verificados</title>
   <meta name="description"
-    content="Achados verificados da semana e Parceiros de Confiança no DF e online. DF • RJ • Em breve em SP." />
+    content="Achados verificados da semana e Parceiros de Confiança no DF e online. DF • GO • RJ • SP • MG." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://alletechstore.com.br/" />
   <meta property="og:title" content="AlleStore — Conectando Pessoas aos Melhores Achados e Serviços" />
   <meta property="og:description"
-    content="Achados verificados da semana e Parceiros de Confiança no DF e online. DF • RJ • Em breve em SP." />
+    content="Achados verificados da semana e Parceiros de Confiança no DF e online. DF • GO • RJ • SP • MG." />
 
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-G945EWPX2V"></script>
@@ -193,8 +193,8 @@
       --ds-gold-soft-border: rgba(234, 179, 8, 0.34);
       --ds-search-btn: #EAB308;
       --ds-search-btn-hover: #CA8A04;
-      --ds-deal-red: #E11D48;
-      --ds-deal-red-hover: #BE123C;
+      --ds-deal-red: #DC2626;
+      --ds-deal-red-hover: #B91C1C;
       --ds-blue-muted: #2563EB;
       --ds-blue-muted-hover: #1D4ED8;
       --ds-orange-muted: #EA6A2A;
@@ -202,6 +202,11 @@
       --ds-emerald-action-hover: #059669;
       --ds-page-bg: #F4F6FA;
       --ds-card-bg: #FFFFFF;
+      --ds-card-border: #E2E8F0;
+      --ds-carmim-from: #991B1B;
+      --ds-carmim-to: #B91C1C;
+      --ds-esmeralda-from: #065F46;
+      --ds-esmeralda-to: #047857;
       /* Superfícies escuras suavizadas (Grafite Azulado confortável aos olhos) */
       --ds-surface-deep: #182336;
       --ds-surface-card: #24334A;
@@ -351,44 +356,52 @@
       border: 1px solid var(--ds-gold-soft-border) !important;
     }
 
-    /* 1º Card ("Pra você"): verde pinheiro/esmeralda vivo e natalino no light e no dark */
+    /* ================= TEMA LIGHT OCRE SUAVE & CAMPANHAS SAZONAIS ================= */
+    body {
+      background-color: var(--ds-page-bg);
+    }
+
+    html.dark body {
+      background-color: #162032;
+    }
+
+    /* 1º Card ("Pra você"): Vermelho Carmim (#B91C1C) na Virada 2026 | Verde Esmeralda (#047857) no Ano Novo 2027 */
     #bentoDestaquesCard,
-    html.dark #bentoDestaquesCard {
-      background: linear-gradient(155deg, #065F46 0%, #047857 55%, #059669 100%) !important;
+    html.dark #bentoDestaquesCard,
+    body.campanha-virada2026 #bentoDestaquesCard,
+    html.dark body.campanha-virada2026 #bentoDestaquesCard {
+      background: linear-gradient(155deg, var(--ds-carmim-from) 0%, var(--ds-carmim-to) 100%) !important;
+      border: 1px solid rgba(254, 226, 226, 0.28) !important;
+      box-shadow: 0 14px 28px -12px rgba(153, 27, 27, 0.45) !important;
+      color: #FFFFFF !important;
+    }
+
+    body.campanha-anoNovo2027 #bentoDestaquesCard,
+    html.dark body.campanha-anoNovo2027 #bentoDestaquesCard {
+      background: linear-gradient(155deg, var(--ds-esmeralda-from) 0%, var(--ds-esmeralda-to) 100%) !important;
       border: 1px solid rgba(234, 179, 8, 0.35) !important;
       box-shadow: 0 14px 28px -12px rgba(6, 78, 59, 0.45) !important;
-      color: #F8FAFC !important;
+      color: #FFFFFF !important;
     }
 
     #bentoDestaquesCard h2,
     html.dark #bentoDestaquesCard h2 {
-      color: #F8FAFC !important;
+      color: #FFFFFF !important;
     }
 
     #bentoDestaquesCard .pravoce-footer-link,
     html.dark #bentoDestaquesCard .pravoce-footer-link {
-      color: #F8FAFC !important;
+      color: #FFFFFF !important;
     }
 
-    #bentoDestaquesCard #bentoGrid2x2>a span.bg-emerald-600,
-    #bentoDestaquesCard #bentoGrid2x2>a span.bg-red-600,
-    #bentoDestaquesCard #bentoGrid2x2>button span.bg-emerald-600,
-    #bentoDestaquesCard #bentoGrid2x2>button span.bg-red-600 {
-      background-color: #10B981 !important;
+    /* Selos de % OFF dos mini-cards 2x2 sempre em Vermelho #DC2626 limpo */
+    #bentoDestaquesCard #bentoGrid2x2 .badge-off-bento {
+      background-color: #DC2626 !important;
       color: #FFFFFF !important;
       border: none !important;
-      border-radius: 0.375rem;
     }
 
-    /* Card 2 Bento (Natal & Até R$ 100) — Unificado #1E293B -> #0F172A */
-    #bentoNatalCard {
-      background: linear-gradient(160deg, var(--ds-bento-green-from) 0%, var(--ds-bento-green-to) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.08) !important;
-      box-shadow: 0 14px 28px -12px rgba(15, 23, 42, 0.45) !important;
-      color: #F8FAFC !important;
-    }
-
-    /* Card 3 Bento (Lojas Oficiais & VIP) — Unificado #1E293B -> #0F172A */
+    /* Card 3 Bento (Educação & Concursos) — Unificado #1E293B -> #0F172A */
     #bentoLojasCard {
       background: linear-gradient(160deg, var(--ds-bento-royal-from) 0%, var(--ds-bento-royal-to) 100%) !important;
       border: 1px solid rgba(255, 255, 255, 0.08) !important;
@@ -410,155 +423,61 @@
       color: #FFFFFF !important;
     }
 
-    /* Badges de desconto suavizados (#B91C3C) na faixa Top Ofertas e Vitrine */
+    /* Badges de desconto (#DC2626) na faixa Top Achados e Vitrine */
     #bentoTopOfertasStrip a span.bg-emerald-600,
     #bentoTopOfertasStrip a span.bg-red-600,
+    #bentoTopOfertasStrip .badge-off-strip,
     #produtosGrid article span.bg-emerald-600,
     #produtosGrid article span.bg-red-600 {
       background-color: var(--ds-deal-red) !important;
       color: #FFFFFF !important;
     }
 
-    /* ================= TEMA DE NATAL MODULAR (body.tema-natal) =================
-       Para desativar após 25/12, basta remover a classe "tema-natal" da tag <body>. */
-    .natal-topbar {
-      display: none;
+    /* Cards brancos com borda neutra limpa no Light Mode */
+    #topAchadosBox {
+      background-color: #FFFFFF;
+      border-color: var(--ds-card-border);
     }
 
-    body.tema-natal {
-      --natal-bg-escuro: #23302C;
-      --natal-bg-grad: #2C3E39;
-      --natal-dourado: #D8B86A;
-      --natal-carmim: #9E4F5D;
-      --natal-card-bg: #FFFFFF;
-      --natal-borda-dourada: rgba(216, 184, 106, 0.35);
-      background-color: var(--ds-page-bg);
+    html.dark #topAchadosBox {
+      background-color: rgba(36, 50, 72, 0.92);
+      border-color: #1E293B;
     }
 
-    html.dark body.tema-natal {
-      background-color: var(--natal-bg-escuro);
+    #bentoTopOfertasStrip .bento-top-oferta-dinamica {
+      background-color: #FFFFFF;
+      border-color: var(--ds-card-border);
     }
 
-    /* Faixa fina no topo visível exclusivamente com .tema-natal */
-    body.tema-natal .natal-topbar {
-      display: flex;
-      background: linear-gradient(90deg, var(--natal-bg-escuro) 0%, var(--natal-bg-grad) 50%, var(--natal-bg-escuro) 100%);
-      border-bottom: 1px solid var(--natal-borda-dourada);
-      color: #FFFFFF;
+    html.dark #bentoTopOfertasStrip .bento-top-oferta-dinamica {
+      background-color: rgba(15, 23, 42, 0.82);
+      border-color: #334155;
     }
 
-    body.tema-natal .natal-topbar strong {
-      color: var(--natal-dourado);
+    #produtosGrid article {
+      background-color: #FFFFFF;
+      border-color: var(--ds-card-border);
     }
 
-    /* Hero HUB de Parceiros: Verde-Floresta profundo e fosco (#122B22) */
-    body.tema-natal #heroRedeAmigosCard {
-      background: linear-gradient(160deg, var(--ds-bento-hub-from) 0%, var(--ds-bento-hub-to) 100%) !important;
-      border: 1px solid rgba(52, 211, 153, 0.18) !important;
-      box-shadow: 0 14px 28px -12px rgba(7, 20, 15, 0.45) !important;
+    html.dark #produtosGrid article {
+      background-color: #1E293B;
+      border-color: rgba(51, 65, 85, 0.75);
     }
 
-    body.tema-natal #heroRedeAmigosCard h1 {
-      color: #FFFFFF;
-    }
-
-    /* Faixa VIP secundária harmonizada em verde-esmeralda escuro */
-    body.tema-natal .faixa-vip-topo {
-      background: var(--natal-bg-escuro) !important;
-      border-bottom-color: rgba(229, 184, 75, 0.35) !important;
-    }
-
-    /* Títulos premium com contraste AA/AAA (esmeralda profundo no claro, dourado no escuro) */
-    body.tema-natal #vitrineTitulo,
-    body.tema-natal #rede-amigos h2,
-    body.tema-natal #parceiros-verificados h3 {
-      color: var(--natal-bg-escuro);
-    }
-
-    html.dark body.tema-natal #vitrineTitulo,
-    html.dark body.tema-natal #rede-amigos h2,
-    html.dark body.tema-natal #parceiros-verificados h3 {
-      color: var(--natal-dourado);
-    }
-
-    /* Selos de desconto e urgência (% OFF / Chega antes do Natal) em Vermelho Carmim (#A30B2E) com texto branco (7.6:1 AAA) */
-    body.tema-natal #produtosGrid article span.bg-emerald-600,
-    body.tema-natal #produtosGrid article span.bg-red-600,
-    body.tema-natal #bentoGrid2x2 a span.bg-emerald-600,
-    body.tema-natal #bentoGrid2x2 a span.bg-red-600,
-    body.tema-natal #bentoTopOfertasStrip a span.bg-emerald-600,
-    body.tema-natal #bentoTopOfertasStrip a span.bg-red-600 {
-      background-color: var(--natal-carmim) !important;
-      color: #FFFFFF !important;
-      border: 1px solid rgba(229, 184, 75, 0.4);
-    }
-
-    /* Cards de produto: fundo branco limpo e borda sutil dourada no hover/focus */
-    body.tema-natal #produtosGrid article {
-      background-color: var(--natal-card-bg);
-      border-color: rgba(11, 41, 36, 0.12);
-    }
-
-    html.dark body.tema-natal #produtosGrid article {
-      background-color: #1D332E;
-      border-color: rgba(229, 184, 75, 0.22);
-    }
-
-    body.tema-natal #produtosGrid article:hover,
-    body.tema-natal #produtosGrid article:focus-within,
-    body.tema-natal #bentoGrid2x2 a:hover,
-    body.tema-natal #bentoGrid2x2 a:focus-visible,
-    body.tema-natal #bentoTopOfertasStrip a:hover,
-    body.tema-natal #bentoTopOfertasStrip a:focus-visible,
-    body.tema-natal #bentoDestaquesCard:hover {
-      border-color: rgba(234, 179, 8, 0.42) !important;
-      box-shadow: 0 8px 20px -10px rgba(15, 23, 42, 0.16) !important;
-    }
-
-    /* Borda dourada sutil nos badges de destaque do header/seções */
-    body.tema-natal header {
-      border-bottom-color: rgba(229, 184, 75, 0.35);
-    }
-
-    /* Central de Compartilhamentos harmonizada com .tema-natal */
-    body.tema-natal #btnCentralCompartilhar {
-      background: linear-gradient(135deg, var(--natal-bg-escuro) 0%, var(--natal-bg-grad) 100%);
-      border-color: var(--natal-dourado);
-      color: #FFFFFF;
-    }
-
-    body.tema-natal #btnCentralCompartilhar:hover {
-      box-shadow: 0 12px 28px -8px rgba(11, 41, 36, 0.65), 0 0 0 2px var(--natal-borda-dourada);
-    }
-
-    body.tema-natal #shareHubHeader {
-      background: linear-gradient(135deg, var(--natal-bg-escuro) 0%, var(--natal-bg-grad) 100%);
-      border-bottom-color: var(--natal-borda-dourada);
-      color: #FFFFFF;
-    }
-
-    body.tema-natal #shareHubHeader h2 {
-      color: var(--natal-dourado);
-    }
-
-    body.tema-natal #shareHubHeader p {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    body.tema-natal #btnFecharShareHub {
-      background-color: rgba(255, 255, 255, 0.14);
-      color: #FFFFFF;
+    #produtosGrid article:hover,
+    #bentoTopOfertasStrip .bento-top-oferta-dinamica:hover {
+      border-color: rgba(234, 179, 8, 0.65);
     }
   </style>
 </head>
 
 <body
-  class="tema-natal bg-slate-100 text-slate-900 dark:bg-brand-dark dark:text-slate-100 min-h-screen pb-32 md:pb-16 transition-colors duration-300">
+  class="campanha-virada2026 bg-[#F4F6FA] text-slate-900 dark:bg-brand-dark dark:text-slate-100 min-h-screen pb-32 md:pb-16 transition-colors duration-300">
 
-  <!-- FAIXA SUPERIOR ÚNICA (LIMPA E OBJETIVA) -->
-  <div
+  <!-- FAIXA SUPERIOR ÚNICA (DINÂMICA VIA CAMPAIGN_SCHEDULE) -->
+  <div id="campaignTopbar"
     class="bg-[#0F172A] border-b border-white/10 text-[#F8FAFC] text-center text-[11px] sm:text-xs font-medium py-1.5 px-4 flex items-center justify-center gap-2.5 flex-wrap">
-    <span>🎄 <strong class="text-[#EAB308]">Especial de Natal</strong> • Achados verificados antes do dia 25</span>
+    <span id="campaignTopbarText">☀️ <strong class="text-[#EAB308]">Especial Virada &amp; Verão</strong> • Achados verificados para começar 2027 economizando</span>
     <span class="text-white/25 hidden sm:inline">|</span>
     <a href="#" data-link-vip onclick="registrarClique('whatsapp', 'faixa_vip')" target="_blank"
       rel="noopener noreferrer" class="text-[#EAB308] hover:text-yellow-300 font-bold hover:underline">
@@ -578,7 +497,7 @@
                 class="text-[#EAB308]">Store</span></span>
             <span
               class="badge-dourado-suave inline-flex items-center text-[9px] font-extrabold px-1.5 py-0.5 rounded-full whitespace-nowrap">
-              DF • RJ • Em breve SP
+              DF • GO • RJ • SP • MG
             </span>
           </div>
           <span
@@ -649,9 +568,12 @@
         <div class="flex items-center gap-1.5 shrink-0">
           <button data-cat="todos" id="btnTodos" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-bold transition">☰
             Todos</button>
+          <button data-cat="tech" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🎮
+            Tech &amp; Games</button>
+          <button data-cat="fe" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">✝️
+            Fé &amp; Família</button>
           <button data-cat="Casa & Cozinha" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🏠
-            Casa
-            &amp; Cozinha</button>
+            Casa &amp; Cozinha</button>
           <button data-cat="Esporte & Fitness"
             class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🏋️
             Esporte &amp; Fitness</button>
@@ -767,19 +689,19 @@
         <!-- B. LINHA SUPERIOR: 4 CARDS ALINHADOS LADO A LADO NO DESKTOP (PROPORÇÃO AMAZON BENTO GRID) -->
         <div class="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-5 items-stretch">
 
-          <!-- Card 1 — Pra você (Verde pinheiro natalino vivo • 4 mini-cards brancos, atualiza só no reload) -->
-          <div id="bentoDestaquesCard" class="rounded-2xl p-4 flex flex-col shadow-lg">
+          <!-- Card 1 — Pra você (Vermelho Carmim na Virada 2026 | Verde Esmeralda em 2027 • 4 mini-cards brancos) -->
+          <div id="bentoDestaquesCard" class="rounded-2xl p-4 flex flex-col shadow-lg min-w-0">
             <div>
               <div class="flex items-center justify-between gap-2 mb-3">
-                <h2 class="font-black text-base tracking-tight leading-tight text-[#F8FAFC]">
+                <h2 class="font-black text-base tracking-tight leading-tight text-white">
                   Pra você
                 </h2>
-                <span
-                  class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#EAB308] text-slate-950 shadow-sm">
-                  🎄 Natal
+                <span id="bentoCard1Badge"
+                  class="inline-flex items-center gap-1 text-[9.5px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#EAB308] text-slate-950 shadow-sm whitespace-nowrap">
+                  VIRADA &amp; VERÃO
                 </span>
               </div>
-              <div id="bentoGrid2x2" class="grid grid-cols-2 gap-2"></div>
+              <div id="bentoGrid2x2" class="grid grid-cols-2 gap-2.5"></div>
             </div>
             <button type="button" onclick="filtrarCategoria('todos')"
               class="pravoce-footer-link mt-auto pt-3 text-left text-xs font-extrabold hover:text-[#EAB308] hover:underline">
@@ -822,9 +744,9 @@
 
               <!-- 3 pílulas rápidas -->
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" onclick="filtrarCategoria('natal'); rolarParaVitrine();"
+                <button id="bentoCard2CampaignPill" type="button" onclick="acionarPilulaCampanha()"
                   class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 transition">
-                  🎄 Natal
+                  ☀️ Verão &amp; Virada
                 </button>
                 <button type="button" onclick="filtrarCategoria('todos'); rolarParaVitrine();"
                   class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-slate-100 transition">
@@ -955,9 +877,9 @@
           </div>
         </div>
 
-        <!-- C. LINHA INFERIOR: FAIXA HORIZONTAL RÁPIDA (CONTINUE EXPLORANDO / TOP OFERTAS) -->
-        <div
-          class="rounded-2xl glass bg-white/90 dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 shadow-lg min-w-0">
+        <!-- C. LINHA INFERIOR: FAIXA HORIZONTAL RÁPIDA (CONTINUE EXPLORANDO / TOP ACHADOS) -->
+        <div id="topAchadosBox"
+          class="rounded-2xl bg-white dark:bg-brand-card/90 border border-slate-200 dark:border-slate-800 p-4 shadow-md min-w-0">
           <div class="flex items-center justify-between gap-2 mb-3">
             <h2 class="font-extrabold text-sm tracking-tight flex items-center gap-1.5">
               <span>⚡ Continue explorando • Top Achados</span>
@@ -1029,59 +951,6 @@
         </span>
         <span class="text-[#EAB308] shrink-0">Ver →</span>
       </a>
-    </section>
-
-    <!-- ================= CARD DE NATAL ESTILO AMAZON (PANETONES & PRESENTES ATÉ R$ 100) ================= -->
-    <section id="natalCardSection"
-      class="relative overflow-hidden rounded-3xl bg-white dark:bg-brand-card border border-slate-200 dark:border-slate-800 shadow-md">
-      <div
-        class="bg-gradient-to-r from-[#4E3840] via-[#3B383E] to-[#2B3B36] px-5 py-4 text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
-        <div class="space-y-1">
-          <span
-            class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-amber-200">
-            🎄 Especial de Natal • Estilo Vitrine Amazon
-          </span>
-          <h2 class="text-lg md:text-xl font-black tracking-tight leading-tight">
-            Marque agora a sua goloseima ou sobremesa de Natal!
-          </h2>
-          <p class="text-xs text-red-50/90">
-            Panetones Lindt e Bauducco com entrega <strong>Full Super</strong>. Toque no ❤️ para salvar na sua Lista de
-            Natal ou filtre presentes até R$ 100!
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 shrink-0">
-          <button type="button" data-price-filter="ate100" onclick="alternarFiltroAte100()"
-            class="price-filter-cta inline-flex items-center gap-1.5 bg-brand-yellow hover:bg-yellow-300 text-slate-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl transition shadow-md">
-            🎁 Presentes até R$ 100
-          </button>
-          <button type="button" onclick="abrirWishlistNatal()"
-            class="inline-flex items-center gap-1.5 bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold text-xs px-3.5 py-2.5 rounded-xl transition">
-            ❤️ Minha Lista de Natal
-          </button>
-        </div>
-      </div>
-
-      <div class="p-4 md:p-5 space-y-4">
-        <div id="natalPanetonesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-        <div
-          class="pt-2 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <div class="flex flex-wrap items-center gap-3">
-            <button type="button" onclick="filtrarCategoria('natal'); rolarParaVitrine();"
-              class="font-extrabold text-red-600 dark:text-red-400 hover:underline">
-              Ver todos os Panetones &amp; Natal →
-            </button>
-            <button type="button" onclick="ativarFiltroAte100()"
-              class="font-extrabold text-emerald-700 dark:text-emerald-400 hover:underline">
-              🎁 Ver todos os presentes até R$ 100 →
-            </button>
-          </div>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400">
-            ⚡ Entrega Full Super • Preços sujeitos a alteração
-          </span>
-        </div>
-      </div>
     </section>
 
     <section id="vitrine" class="space-y-5 scroll-mt-24">
@@ -1577,7 +1446,7 @@
         <div class="space-y-1">
           <span
             class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500/15 text-amber-700 dark:text-brand-yellow border border-amber-500/30">
-            🤝 INDICAÇÕES VERIFICADAS • DF • RJ • Em breve SP
+            🤝 INDICAÇÕES VERIFICADAS • DF • GO • RJ • SP • MG
           </span>
           <h3 class="text-lg md:text-xl font-black tracking-tight">Parceiros de Confiança</h3>
           <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
@@ -1718,7 +1587,7 @@
               <option value="casamento">💍 Lista de Casamento</option>
               <option value="aniversario">🎂 Aniversário</option>
               <option value="casanova">🏡 Chá de Casa Nova</option>
-              <option value="natal">🎄 Natal / Amigo Oculto</option>
+              <option value="festas">🎉 Amigo Oculto / Festas</option>
             </select>
           </div>
           <div>
@@ -1769,12 +1638,13 @@
           <option value="amazon">Amazon</option>
         </select>
         <select id="admCategoria" class="bg-slate-950 border border-slate-800 rounded-xl p-2.5">
-          <option value="natal">🎄 Natal &amp; Panetones</option>
-          <option value="setup">Notebooks &amp; Setup</option>
-          <option value="suplementos">Suplementos</option>
-          <option value="casa">Casa &amp; Decor</option>
-          <option value="esporte">🥊 Esporte &amp; Lutas</option>
-          <option value="mobile">Smartphones</option>
+          <option value="Estudos & Ferramentas">🛠️ Estudos &amp; Ferramentas</option>
+          <option value="Casa & Cozinha">🏠 Casa &amp; Cozinha</option>
+          <option value="Esporte & Fitness">🏋️ Esporte &amp; Fitness</option>
+          <option value="Beleza">✨ Beleza</option>
+          <option value="Infantil">🧸 Infantil</option>
+          <option value="Tech & Games">🎮 Tech &amp; Games</option>
+          <option value="Fé & Família">✝️ Fé &amp; Família</option>
         </select>
         <input id="admLink" placeholder="Link curto afiliado (meli.la / magalu)"
           class="col-span-2 bg-slate-950 border border-slate-800 rounded-xl p-2.5" />
@@ -1940,12 +1810,12 @@
     </div>
   </div>
 
-  <script src="js/wishlist.js?v=20261204c"></script>
+  <script src="js/wishlist.js?v=20261228a"></script>
   <script src="js/guia-publicacao.js?v=20261223c"></script>
   <script src="js/bot.js?v=20261223c"></script>
   <script src="js/bot-publicar.js?v=20261223e"></script>
   <script src="js/bot.js?v=20261223d"></script>
-  <script src="js/app.js?v=20261223a"></script>
+  <script src="js/app.js?v=20261228b"></script>
   <script src="js/cursos_gran.js?v=20261219a"></script>
   <script src="js/anuncios.js?v=20261221b"></script>
   <script src="js/compartilhar.js?v=20261218b"></script>

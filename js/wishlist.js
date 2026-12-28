@@ -22,10 +22,15 @@ const TEMAS_LISTA = {
         rotulo: "Chá de Casa Nova",
         bannerClass: "bg-gradient-to-r from-emerald-950 via-slate-900 to-teal-950 border-emerald-400/50 text-emerald-50"
     },
+    festas: {
+        icone: "🎉",
+        rotulo: "Lista de Amigo Oculto / Festas",
+        bannerClass: "bg-gradient-to-r from-red-950 via-slate-900 to-emerald-950 border-amber-400/50 text-amber-50"
+    },
     natal: {
-        icone: "🎄",
-        rotulo: "Lista de Natal / Amigo Oculto",
-        bannerClass: "bg-gradient-to-r from-red-950 via-slate-900 to-emerald-950 border-red-400/50 text-red-50"
+        icone: "🎉",
+        rotulo: "Lista de Amigo Oculto / Festas",
+        bannerClass: "bg-gradient-to-r from-red-950 via-slate-900 to-emerald-950 border-amber-400/50 text-amber-50"
     }
 };
 

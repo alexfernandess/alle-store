@@ -363,6 +363,142 @@ function atualizarContadores() {
 }
 setInterval(atualizarContadores, 1000);
 
+// ================= AGENDAMENTO AUTOMÁTICO DE CAMPANHA (VIRADA 2026 -> 2027) =================
+const CAMPAIGN_SCHEDULE = {
+    cutoffIso: "2027-01-01T00:00:00-03:00",
+    fases: {
+        virada2026: {
+            id: "virada2026",
+            bodyClass: "campanha-virada2026",
+            topbarHtml: '☀️ <strong class="text-[#EAB308]">Especial Virada &amp; Verão</strong> • Achados verificados para começar 2027 economizando',
+            card1Badge: "VIRADA & VERÃO",
+            card2PillLabel: "☀️ Verão & Virada",
+            card2PillCategory: "verao",
+            prioritizeTechGamesStudies: false
+        },
+        anoNovo2027: {
+            id: "anoNovo2027",
+            bodyClass: "campanha-anoNovo2027",
+            topbarHtml: '🚀 <strong class="text-[#EAB308]">Semana Tech 2027 no ar</strong> • Smartphones, Games, Estudos &amp; Fé com curadoria real',
+            card1Badge: "SEMANA TECH",
+            card2PillLabel: "🚀 Semana Tech",
+            card2PillCategory: "tech",
+            prioritizeTechGamesStudies: true
+        }
+    }
+};
+
+let campanhaAtiva = CAMPAIGN_SCHEDULE.fases.virada2026;
+let viradaTimerId = null;
+
+function obterCampanhaAtiva(agora = new Date()) {
+    const params = new URLSearchParams(window.location.search);
+    const preview = (params.get("preview") || "").trim();
+    if (preview === "2027") {
+        return CAMPAIGN_SCHEDULE.fases.anoNovo2027;
+    }
+    if (preview === "2026") {
+        return CAMPAIGN_SCHEDULE.fases.virada2026;
+    }
+    const cutoffMs = new Date(CAMPAIGN_SCHEDULE.cutoffIso).getTime();
+    if (!isNaN(cutoffMs) && agora.getTime() >= cutoffMs) {
+        return CAMPAIGN_SCHEDULE.fases.anoNovo2027;
+    }
+    return CAMPAIGN_SCHEDULE.fases.virada2026;
+}
+
+function aplicarCampanhaAtiva(agora = new Date()) {
+    campanhaAtiva = obterCampanhaAtiva(agora);
+
+    document.body.classList.remove("campanha-virada2026", "campanha-anoNovo2027", "tema-natal");
+    document.body.classList.add(campanhaAtiva.bodyClass);
+
+    const topbarText = document.getElementById("campaignTopbarText");
+    if (topbarText) {
+        topbarText.innerHTML = campanhaAtiva.topbarHtml;
+    }
+
+    const card1Badge = document.getElementById("bentoCard1Badge");
+    if (card1Badge) {
+        card1Badge.textContent = campanhaAtiva.card1Badge;
+    }
+
+    const card2Pill = document.getElementById("bentoCard2CampaignPill");
+    if (card2Pill) {
+        card2Pill.textContent = campanhaAtiva.card2PillLabel;
+    }
+
+    if (Array.isArray(PRODUTOS) && PRODUTOS.length > 0) {
+        renderizarPraVoceNaCarga(PRODUTOS);
+    }
+}
+
+function agendarViradaAutomatica() {
+    if (viradaTimerId) clearTimeout(viradaTimerId);
+    const preview = (new URLSearchParams(window.location.search).get("preview") || "").trim();
+    if (preview === "2027" || preview === "2026") return;
+
+    const cutoffMs = new Date(CAMPAIGN_SCHEDULE.cutoffIso).getTime();
+    const restanteMs = cutoffMs - Date.now();
+    if (!isNaN(restanteMs) && restanteMs > 0 && restanteMs <= 2147483000) {
+        viradaTimerId = setTimeout(() => {
+            aplicarCampanhaAtiva(new Date());
+        }, restanteMs + 250);
+    }
+}
+
+function acionarPilulaCampanha() {
+    const catAlvo = campanhaAtiva?.card2PillCategory || "todos";
+    filtrarCategoria(catAlvo);
+    rolarParaVitrine();
+}
+
+// ================= FILTROS INTELIGENTES DE CATEGORIAS VIRTUAIS =================
+const REGEX_TECH_GAMES = /\b(iphone|samsung|galaxy|smartphone|celular|smart\s*tv|tv\s*\d+|4k|qled|ps5|playstation|dualsense|gta|gift\s*card|console|gamer|games|controle|notebook|vivobook|lenovo|tablet|fone|jbl|alexa|echo\s*dot|camera|wifi|wi-fi|drone|carregador|usb-c|usb|filtro\s*de\s*linha|regua\s*de\s*energia|mouse\s*pad|deskpad|monitor|powerbank)\b/i;
+const REGEX_FE_CRISTA = /\b(jesus|cristo|biblia|catolic\w*|terco|nossa\s*senhora|santo|santa|salmo|oracao|fe|crucifixo|sagrada\s*familia|evangelho|devocional|quadro\s*decorativo\s*jesus)\b/i;
+const REGEX_FAMILIA_LAR = /\b(familia|mesa\s*posta|queijeira|cantinho\s*cafe|potes?\s*hermeticos?|manta\s*sofa|cobre\s*leito|porta\s*condimentos)\b/i;
+const REGEX_VERAO_VIRADA = /\b(ventilador|caixa\s*termica|cooler|toalha\s*gelada|protetor\s*solar|chinelo|slide|bermudas?|dry\s*fit|top\s*academia|perfume|gloss|sandalia|blusas|conjunto\s*ribana|bike|bicicleta|scooter|tenis|creatina|air\s*fryer|grill)\b/i;
+
+function textoProdutoNormalizado(p) {
+    return normalizarTextoBusca([
+        p.id,
+        p.categoria,
+        p.titulo,
+        p.opiniao,
+        Array.isArray(p.keywords) ? p.keywords.join(" ") : ""
+    ].join(" "));
+}
+
+function produtoPertenceCategoria(p, cat) {
+    if (cat === "todos") return true;
+    if (p.categoria === cat) return true;
+    const texto = textoProdutoNormalizado(p);
+    if (cat === "tech") {
+        return p.categoria === "Tech & Games" || REGEX_TECH_GAMES.test(texto);
+    }
+    if (cat === "fe") {
+        return p.categoria === "Fé & Família" || REGEX_FE_CRISTA.test(texto) || REGEX_FAMILIA_LAR.test(texto);
+    }
+    if (cat === "verao") {
+        return REGEX_VERAO_VIRADA.test(texto);
+    }
+    return false;
+}
+
+function mapearCategoriaUrl(catParam) {
+    const norm = normalizarTextoBusca(catParam);
+    if (!norm) return null;
+    if (norm === "tech" || norm === "tech-games" || norm === "games") return "tech";
+    if (norm === "fe" || norm === "fe-familia" || norm === "familia") return "fe";
+    if (norm === "verao" || norm === "virada") return "verao";
+    if (norm === "casa" || norm === "casa-cozinha") return "Casa & Cozinha";
+    if (norm === "esporte" || norm === "fitness") return "Esporte & Fitness";
+    if (norm === "beleza") return "Beleza";
+    if (norm === "infantil") return "Infantil";
+    if (norm === "estudos" || norm === "ferramentas") return "Estudos & Ferramentas";
+    return catParam;
+}
+
 // ================= VITRINE SPA & FILTROS =================
 // Estado global do catálogo e dos filtros ativos
 let PRODUTOS = [];
@@ -459,19 +595,10 @@ function alternarFiltroAte100() {
 function ativarFiltroAte100() {
     categoriaAtual = "todos";
     filtroAte100 = true;
-    registrarClique("filtro_preco", "natal_cta_ate_100");
+    registrarClique("filtro_preco", "cta_ate_100");
     atualizarBotoesFiltro();
     renderizarVitrine();
     rolarParaVitrine();
-}
-
-// Abre a Lista de Presentes já no tema Natal / Amigo Oculto
-function abrirWishlistNatal() {
-    if (typeof wishlistState !== "undefined" && (!wishlistState.tipo || wishlistState.tipo === "desejos")) {
-        wishlistState.tipo = "natal";
-        if (typeof persistirWishlistLocal === "function") persistirWishlistLocal();
-    }
-    if (typeof abrirWishlist === "function") abrirWishlist();
 }
 
 // Compartilha qualquer produto diretamente no WhatsApp (usado na Home e na Vitrine)
@@ -502,8 +629,16 @@ function resetarFiltros() {
     });
     try {
         const url = new URL(window.location.href);
+        let mudou = false;
         if (url.searchParams.has("produto")) {
             url.searchParams.delete("produto");
+            mudou = true;
+        }
+        if (url.searchParams.has("cat")) {
+            url.searchParams.delete("cat");
+            mudou = true;
+        }
+        if (mudou) {
             window.history.replaceState({}, "", url.pathname + url.search + url.hash);
         }
     } catch { }
@@ -562,7 +697,7 @@ function filtrarCategoria(cat) {
     } else if (filtroAte100) {
         const temNoPreco = PRODUTOS.some(p => {
             const pr = extrairPrecoNumerico(p);
-            return p.categoria === cat && pr !== null && pr <= 100;
+            return produtoPertenceCategoria(p, cat) && pr !== null && pr <= 100;
         });
         if (!temNoPreco) filtroAte100 = false;
     }
@@ -622,81 +757,6 @@ function atualizarBotoesFiltro() {
     });
 }
 
-// Renderiza o Card de Natal estilo Amazon com os panetones e opção rápida de marcar na Lista de Natal
-function renderizarCardNatal() {
-    const gridNatal = document.getElementById("natalPanetonesGrid");
-    const natalSection = document.getElementById("natalCardSection");
-    if (!gridNatal || !natalSection) return;
-
-    const panetones = PRODUTOS.filter(p => p.categoria === "natal");
-    if (panetones.length === 0 || modoListaCompartilhada) {
-        natalSection.classList.add("hidden");
-        return;
-    }
-
-    natalSection.classList.remove("hidden");
-    gridNatal.innerHTML = panetones.map(p => {
-        const salvo = itemEstaNaWishlist(p.id);
-        const linkSeguro = sanitizarUrl(p.link);
-        const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/300");
-        const precoNum = extrairPrecoNumerico(p);
-        const precoFmt = precoNum !== null
-            ? `R$ ${precoNum.toFixed(2).replace(".", ",")}`
-            : (p.alerta || "Ver oferta");
-
-        return `
-      <div class="group rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-red-500/50 transition p-3.5 flex flex-col justify-between gap-3 shadow-sm">
-        <div class="space-y-2.5">
-          <div class="relative h-40 bg-white rounded-xl p-3 flex items-center justify-center overflow-hidden">
-            ${p.badge ? `
-              <span class="absolute top-2 left-2 z-20 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow ${p.badgeCor || "bg-red-600 text-white"}">
-                ${escaparHtml(p.badge)}
-              </span>
-            ` : ""}
-            <button type="button" onclick="toggleItemWishlist('${p.id}')" aria-label="Marcar goloseima na Lista de Natal"
-              title="${salvo ? "Remover da Lista de Natal" : "Marcar na Minha Lista de Natal"}"
-              class="absolute top-2 right-2 z-20 w-8 h-8 rounded-full bg-slate-900/80 hover:bg-slate-950 text-white backdrop-blur flex items-center justify-center shadow transition transform active:scale-90">
-              <span class="text-sm leading-none">${salvo ? "❤️" : "🤍"}</span>
-            </button>
-            <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}"
-              onerror="this.style.display='none';"
-              class="max-h-32 object-contain group-hover:scale-105 transition duration-300" />
-          </div>
-
-          <div class="space-y-1">
-            <h3 class="font-extrabold text-xs sm:text-sm leading-snug line-clamp-2 text-slate-900 dark:text-slate-100">
-              ${escaparHtml(p.titulo)}
-            </h3>
-            <div class="flex items-baseline gap-2 flex-wrap">
-              ${p.precoDe ? `<span class="text-[11px] text-slate-400 line-through">R$ ${escaparHtml(p.precoDe)},${escaparHtml(p.precoDeCentavos || "00")}</span>` : ""}
-              <span class="text-base font-black text-emerald-700 dark:text-emerald-400">${escaparHtml(precoFmt)}</span>
-              ${p.desconto ? `<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-red-600 text-white">${escaparHtml(p.desconto)}</span>` : ""}
-            </div>
-            <p class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed">
-              ${escaparHtml(p.opiniao)}
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="toggleItemWishlist('${p.id}')"
-            class="inline-flex items-center justify-center gap-1 text-[11px] font-extrabold py-2 px-2.5 rounded-xl border transition ${salvo
-                ? "bg-red-600 text-white border-red-600 shadow-sm"
-                : "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-300 dark:border-slate-700 hover:border-red-500"
-            }">
-            <span>${salvo ? "❤️ Marcado" : "🤍 Marcar"}</span>
-          </button>
-          <a href="${linkSeguro}" onclick="registrarClique('natal_card_ml', '${p.id}')" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-1 bg-green-600 hover:bg-green-500 text-white text-[11px] font-extrabold py-2 px-2.5 rounded-xl transition shadow-sm">
-            <span>Ver oferta</span>
-            <i data-lucide="external-link" class="w-3 h-3"></i>
-          </a>
-        </div>
-      </div>
-    `;
-    }).join("");
-}
-
 // Extrai rótulo curto de desconto ou preço para badges compactos estilo Amazon
 function extrairBadgeDescontoAmazon(p) {
     if (p.desconto) return String(p.desconto).split("•")[0].trim();
@@ -725,6 +785,35 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
     // Prioriza apenas itens com preço numérico real para sempre exibir preço no card "Pra você"
     const comPreco = produtos.filter(p => extrairPrecoNumerico(p) !== null);
     const base = comPreco.length >= 4 ? comPreco : produtos;
+
+    // Na campanha anoNovo2027 (Semana Tech), prioriza Tech/Smartphones, Games/Gift Cards e Estudos
+    if (campanhaAtiva && campanhaAtiva.prioritizeTechGamesStudies) {
+        const techGames = base.filter(p => produtoPertenceCategoria(p, "tech"));
+        const estudos = base.filter(p => p.categoria === "Estudos & Ferramentas" && !techGames.some(t => t.id === p.id));
+        const poolPrioritario = [...techGames, ...estudos];
+        if (poolPrioritario.length >= 4) {
+            const smartphones = embaralharLista(techGames.filter(p => /\b(iphone|samsung|galaxy|smartphone)\b/i.test(textoProdutoNormalizado(p))));
+            const games = embaralharLista(techGames.filter(p => /\b(ps5|playstation|dualsense|gta|gift\s*card|console)\b/i.test(textoProdutoNormalizado(p))));
+            const notebooksEstudos = embaralharLista(poolPrioritario.filter(p => /\b(notebook|tablet|pomodoro|fichario|cadeira|escrivaninha|fone|tv)\b/i.test(textoProdutoNormalizado(p))));
+            const escolhidos = [];
+            const adicionarUnico = (lista) => {
+                for (const item of lista) {
+                    if (item && !escolhidos.some(e => e.id === item.id)) {
+                        escolhidos.push(item);
+                        return;
+                    }
+                }
+            };
+            adicionarUnico(smartphones);
+            adicionarUnico(games);
+            adicionarUnico(notebooksEstudos);
+            for (const item of embaralharLista(poolPrioritario)) {
+                if (escolhidos.length >= 4) break;
+                if (!escolhidos.some(e => e.id === item.id)) escolhidos.push(item);
+            }
+            return escolhidos.slice(0, 4);
+        }
+    }
 
     // Fixa sempre a publicação mais recente (1º item do catálogo) na primeira posição do bloco "Pra você"
     const maisRecente = base[0];
@@ -773,10 +862,8 @@ function renderizarPraVoceNaCarga(produtos) {
 
     grid2x2.innerHTML = selecionados.map(p => {
         const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
-        const linkSeguro = sanitizarUrl(p.link);
         const badgeOff = extrairBadgeDescontoAmazon(p);
         const temPercentual = /%/.test(badgeOff);
-        const lojaInfo = obterInfoLojaCurta(p);
         const precoNum = extrairPrecoNumerico(p);
         const precoCurto = precoNum !== null
             ? `R$ ${precoNum.toFixed(2).replace(".", ",")}`
@@ -786,22 +873,14 @@ function renderizarPraVoceNaCarga(produtos) {
       <div role="button" tabindex="0" title="${escaparHtml(p.titulo)}"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="group w-full rounded-xl bg-white border border-white/85 p-1.5 flex flex-col justify-between gap-1 hover:border-[#EAB308] transition cursor-pointer text-left shadow-sm">
-        <div class="relative w-full h-20 bg-white rounded-lg p-1 flex items-center justify-center overflow-hidden">
-          ${temPercentual ? `<span class="absolute top-0.5 left-0.5 z-10 text-[8px] font-black uppercase px-1.5 py-0.5 rounded bg-[#047857] text-white leading-none">${escaparHtml(badgeOff)}</span>` : ""}
-          <span class="absolute top-0.5 right-0.5 z-10 text-[8px] font-black uppercase px-1.5 py-0.5 rounded border leading-none ${lojaInfo.cor}">${escaparHtml(lojaInfo.badge)}</span>
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
+         class="group w-full rounded-xl bg-white border border-white/95 p-2 flex flex-col justify-between gap-1.5 hover:border-[#EAB308] hover:shadow-md transition cursor-pointer text-left shadow-sm min-w-0">
+        <div class="relative w-full h-24 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+          ${temPercentual ? `<span class="badge-off-bento absolute top-1 left-1 z-10 text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-[#DC2626] text-white leading-none shadow-sm">${escaparHtml(badgeOff)}</span>` : ""}
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-20 w-auto h-auto object-contain group-hover:scale-105 transition duration-200" />
         </div>
-        <div class="px-0.5 space-y-0.5">
-          <span class="block text-[10px] font-bold leading-tight line-clamp-2 text-slate-800">${escaparHtml(p.titulo)}</span>
-          <div class="flex items-center justify-between gap-1 pt-0.5">
-            <span class="text-[11px] font-black text-[#047857] leading-tight">${escaparHtml(precoCurto)}</span>
-            <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer"
-              onclick="event.stopPropagation(); registrarClique('pravoce_ir_loja', '${p.id}')"
-              class="text-[9px] font-extrabold text-slate-700 hover:text-[#047857] underline decoration-slate-300 shrink-0 leading-none">
-              ${escaparHtml(lojaInfo.cta)}
-            </a>
-          </div>
+        <div class="px-0.5 space-y-1">
+          <span class="text-[11px] font-bold leading-snug line-clamp-2 overflow-hidden text-slate-800">${escaparHtml(p.titulo)}</span>
+          <span class="block text-xs font-black text-[#047857] leading-tight">${escaparHtml(precoCurto)}</span>
         </div>
       </div>
     `;
@@ -838,7 +917,7 @@ function renderizarBentoGrid() {
       <div role="button" tabindex="0"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="bento-top-oferta-dinamica group w-[166px] shrink-0 rounded-xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left">
+         class="bento-top-oferta-dinamica group w-[166px] shrink-0 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left shadow-sm">
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-1">
             <span class="block text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow truncate">${rotulos[i % rotulos.length]}</span>
@@ -856,7 +935,7 @@ function renderizarBentoGrid() {
           </div>
           <div class="space-y-1">
             <div class="flex items-center gap-1 flex-wrap">
-              <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-emerald-600 text-white leading-none">${escaparHtml(badgeOff)}</span>
+              <span class="badge-off-strip text-[9px] font-black px-1.5 py-0.5 rounded bg-[#DC2626] text-white leading-none">${escaparHtml(badgeOff)}</span>
               ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
             </div>
             <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
@@ -912,7 +991,6 @@ function renderizarVitrine() {
     const tituloEl = document.getElementById("vitrineTitulo");
     const contadorEl = document.getElementById("contadorResultados");
     const bentoSection = document.getElementById("bentoSection");
-    const natalSection = document.getElementById("natalCardSection");
     const destaqueDFSection = document.getElementById("destaqueOportunidadesDF");
     const filtroBar = document.getElementById("filtroAtivoBar");
     const filtroResumo = document.getElementById("filtroAtivoResumo");
@@ -927,7 +1005,6 @@ function renderizarVitrine() {
 
     if (modoListaCompartilhada) {
         if (bentoSection) bentoSection.classList.add("hidden");
-        if (natalSection) natalSection.classList.add("hidden");
         if (destaqueDFSection) destaqueDFSection.classList.add("hidden");
         if (filtroBar) filtroBar.classList.add("hidden");
         filtrados = modoListaCompartilhada.itens
@@ -939,7 +1016,7 @@ function renderizarVitrine() {
         if (destaqueDFSection) destaqueDFSection.classList.toggle("hidden", temBuscaOuFiltro);
         const buscaNorm = normalizarTextoBusca(termoBusca);
         filtrados = PRODUTOS.filter(p => {
-            const matchCat = categoriaAtual === "todos" || p.categoria === categoriaAtual;
+            const matchCat = produtoPertenceCategoria(p, categoriaAtual);
             const matchLoja = lojaAtual === "todas" || detectarLojaProduto(p) === lojaAtual;
             const precoNum = extrairPrecoNumerico(p);
             const matchPreco = !filtroAte100 || (precoNum !== null && precoNum <= 100);
@@ -954,6 +1031,13 @@ function renderizarVitrine() {
         });
         if (categoriaAtual === "todos") {
             filtrados = intercalarCategorias(filtrados);
+        } else if (categoriaAtual === "fe") {
+            // Prioriza artigos religiosos/cristãos antes dos demais itens de família e lar
+            filtrados.sort((a, b) => {
+                const aFe = a.categoria === "Fé & Família" || REGEX_FE_CRISTA.test(textoProdutoNormalizado(a)) ? 1 : 0;
+                const bFe = b.categoria === "Fé & Família" || REGEX_FE_CRISTA.test(textoProdutoNormalizado(b)) ? 1 : 0;
+                return bFe - aFe;
+            });
         }
         if (produtoDestaqueId) {
             const idxDestaque = filtrados.findIndex(p => p.id === produtoDestaqueId);
@@ -963,12 +1047,14 @@ function renderizarVitrine() {
             }
         }
         const nomesCat = {
+            tech: "🎮 Tech & Games",
+            fe: "✝️ Fé & Família",
+            verao: "☀️ Verão & Virada",
             "Casa & Cozinha": "🏠 Casa & Cozinha",
             "Esporte & Fitness": "🏋️ Esporte & Fitness",
             "Beleza": "✨ Beleza",
             "Infantil": "🧸 Infantil",
             "Estudos & Ferramentas": "🛠️ Estudos & Ferramentas",
-            natal: "🎄 Natal & Panetones",
             presentes: "🎁 Presentes",
             setup: "💻 Notebooks & Setup",
             suplementos: "💪 Suplementos",
@@ -996,12 +1082,6 @@ function renderizarVitrine() {
                 filtroBar.classList.add("hidden");
             }
         }
-    }
-
-    if (temBuscaOuFiltro) {
-        if (natalSection) natalSection.classList.add("hidden");
-    } else {
-        renderizarCardNatal();
     }
 
     if (contadorEl) {
@@ -1239,6 +1319,8 @@ function configurarLinksWhatsAppPortal() {
 async function carregarCatalogo() {
     try {
         configurarLinksWhatsAppPortal();
+        aplicarCampanhaAtiva();
+        agendarViradaAutomatica();
         const resp = await fetch(`produtos.json?v=${Date.now()}`);
         if (!resp.ok) throw new Error("Falha ao carregar produtos.json");
         const todosCarregados = await resp.json();
@@ -1253,13 +1335,20 @@ async function carregarCatalogo() {
         carregarWishlistLocal();
         verificarUrlListaCompartilhada();
         inicializarModoAdmin();
+
+        const paramsInit = new URLSearchParams(window.location.search);
+        const catUrl = mapearCategoriaUrl(paramsInit.get("cat"));
+        if (catUrl && !modoListaCompartilhada) {
+            categoriaAtual = catUrl;
+        }
+
         atualizarBotoesFiltro();
         renderizarBentoGrid();
         renderizarVitrine();
         atualizarIcones();
 
         // Suporte ao Link-Gancho (?produto=ID): abre a vitrine já filtrada pela categoria com o item em 1º lugar
-        const produtoUrlId = new URLSearchParams(window.location.search).get("produto");
+        const produtoUrlId = paramsInit.get("produto");
         if (produtoUrlId && !modoListaCompartilhada) {
             const prodAlvo = PRODUTOS.find(p => p && p.id === produtoUrlId);
             if (prodAlvo) {
