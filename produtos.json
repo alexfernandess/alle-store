@@ -1,5 +1,34 @@
 [
   {
+    "id": "apple-iphone-16-128gb-rosa",
+    "status": "ativo",
+    "loja": "amazon",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "34% OFF PIX • ESCOLHA DA AMAZON",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Apple iPhone 16 (128 GB) — Rosa (Vendido e Enviado pela Amazon)",
+    "preco": 4509.69,
+    "preco_de": "R$ 6.799,00",
+    "preco_por": "R$ 4.509,69 no Pix",
+    "parcelamento": "ou 12x de R$ 404,14 sem juros • Entrega Grátis Amazon",
+    "avaliacao": "4.8 (6.576)",
+    "link": "https://link.amazon/B0c0GlSRx",
+    "imagem": "img/produtos/apple-iphone-16-128gb-rosa.jpg",
+    "alerta": "De R$ 6.799,00 por R$ 4.509,69 no Pix (7% off à vista) • +1 mil compras/mês",
+    "opiniao": "Escolha da Amazon com mais de 6.500 avaliações (4.8★) e desconto agressivo no Pix direto pela Amazon.com.br — ótimo custo-benefício para quem busca o iPhone 16 original com entrega rápida e garantia oficial Apple.",
+    "keywords": [
+      "iphone 16",
+      "apple",
+      "smartphone",
+      "128gb",
+      "rosa",
+      "celular",
+      "tech",
+      "amazon"
+    ]
+  },
+  {
     "id": "ventilador-mondial-40cm-super-power-vsp40b",
     "status": "ativo",
     "loja": "amazon",
@@ -92,6 +121,37 @@
       "academia",
       "estudos",
       "ml"
+    ]
+  },
+  {
+    "id": "nintendo-gift-card-eshop-100-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "5.0★ • LOJA OFICIAL NINTENDO",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Nintendo Gift Card eShop R$ 100 — Código Digital (Envio Imediato)",
+    "preco": 100,
+    "preco_de": "",
+    "preco_por": "R$ 100,00",
+    "parcelamento": "4x de R$ 25,00 sem juros • Loja Oficial Nintendo • Entrega Imediata",
+    "avaliacao": "5.0 (15.723)",
+    "link": "https://meli.la/1EGXRLn",
+    "imagem": "img/produtos/nintendo-gift-card-eshop-100-digital.webp",
+    "alerta": "R$ 100,00 em 4x sem juros • Até R$ 6 cashback Meli+ • +100 mil vendidos",
+    "opiniao": "Crédito oficial da Loja Oficial Nintendo no Brasil com entrega digital imediata e nota máxima 5.0 em mais de 15.700 avaliações (opções de R$ 50 a R$ 500 na mesma página).",
+    "keywords": [
+      "nintendo",
+      "gift card",
+      "eshop",
+      "switch",
+      "switch 2",
+      "cartao presente",
+      "digital",
+      "games",
+      "ml",
+      "ate 100"
     ]
   },
   {
@@ -191,6 +251,38 @@
     ]
   },
   {
+    "id": "ssd-kingston-nv3-1tb-nvme-gen4",
+    "status": "ativo",
+    "loja": "amazon",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "ESCOLHA DA AMAZON • +3 MIL/MÊS",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "SSD Kingston NV3 1TB M.2 2280 NVMe PCIe Gen4 (SNV3S/1000G)",
+    "preco": 1072.55,
+    "preco_de": "",
+    "preco_por": "R$ 1.072,55 no Pix",
+    "parcelamento": "ou 12x de R$ 94,12 sem juros • Entrega Grátis Amazon",
+    "avaliacao": "4.8 (12.449)",
+    "link": "https://link.amazon/B0hOu7HS2",
+    "imagem": "img/produtos/ssd-kingston-nv3-1tb-nvme-gen4.jpg",
+    "alerta": "R$ 1.072,55 no Pix (5% off à vista) • +3 mil compras no mês passado • 4.8★ (12.449)",
+    "opiniao": "Um dos SSDs NVMe mais confiáveis para dar vida nova a PCs, Mini PCs (ex.: Dell OptiPlex com slot M.2 2280) e notebooks: formato M.2 2280 PCIe 4.0 (retrocompatível com Gen3) e mais de 12 mil avaliações.",
+    "keywords": [
+      "ssd",
+      "nvme",
+      "kingston",
+      "nv3",
+      "1tb",
+      "m2 2280",
+      "upgrade pc",
+      "mini pc",
+      "notebook",
+      "tech",
+      "amazon"
+    ]
+  },
+  {
     "id": "impressora-hp-smart-tank-210-wifi",
     "status": "ativo",
     "loja": "amazon",
@@ -281,6 +373,37 @@
       "fitness",
       "esporte",
       "amazon"
+    ]
+  },
+  {
+    "id": "xbox-game-pass-premium-1-mes-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "MAIS VENDIDO • ENTREGA IMEDIATA",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Xbox Game Pass Premium — Assinatura 1 Mês (Código Digital)",
+    "preco": 59.9,
+    "preco_de": "",
+    "preco_por": "R$ 59,90",
+    "parcelamento": "2x de R$ 29,95 sem juros • DIGITALGOODS (+1M vendas)",
+    "avaliacao": "4.9 (2.914)",
+    "link": "https://meli.la/2z3fshM",
+    "imagem": "img/produtos/xbox-game-pass-premium-1-mes-digital.webp",
+    "alerta": "R$ 59,90 em 2x sem juros • +200 jogos Xbox, PC e Nuvem • Entrega Imediata",
+    "opiniao": "Acesso imediato a mais de 200 jogos no Xbox Series X|S, Xbox One, PC e nuvem. Vendido por DIGITALGOODS (MercadoLíder com +1 milhão de vendas) e nota 4.9.",
+    "keywords": [
+      "xbox",
+      "game pass",
+      "game pass premium",
+      "assinatura",
+      "1 mes",
+      "digital",
+      "games",
+      "pc",
+      "ml",
+      "ate 100"
     ]
   },
   {
@@ -375,6 +498,34 @@
       "presente",
       "ml",
       "ate 100"
+    ]
+  },
+  {
+    "id": "mario-kart-world-switch-2-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "SWITCH 2 • LOJA OFICIAL NINTENDO",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Mario Kart World — Nintendo Switch 2 (Código Digital Oficial)",
+    "preco": 439.9,
+    "preco_de": "",
+    "preco_por": "R$ 439,90",
+    "parcelamento": "8x de R$ 54,99 sem juros • Loja Oficial Nintendo • Entrega Imediata",
+    "avaliacao": "4.9 (1.117)",
+    "link": "https://meli.la/171vuzV",
+    "imagem": "img/produtos/mario-kart-world-switch-2-digital.webp",
+    "alerta": "R$ 439,90 em 8x sem juros • Mais Vendido Switch 2 • Entrega Digital Imediata",
+    "opiniao": "O grande destaque de corrida do Nintendo Switch 2 com entrega de código digital imediata pela Loja Oficial Nintendo (+1M vendas) e parcelamento em até 8x sem juros. Atenção: exclusivo para Nintendo Switch 2.",
+    "keywords": [
+      "mario kart world",
+      "nintendo",
+      "switch 2",
+      "jogo digital",
+      "games",
+      "corrida",
+      "ml"
     ]
   },
   {
@@ -503,6 +654,35 @@
     ]
   },
   {
+    "id": "xbox-gift-card-200-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "1º MAIS VENDIDO • 5.0★ (25 MIL)",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Xbox Cartão Presente R$ 200 Gift Card Digital (Opções R$ 10 a R$ 200)",
+    "preco": 200,
+    "preco_de": "",
+    "preco_por": "R$ 200,00",
+    "parcelamento": "6x de R$ 33,33 sem juros • DIGITALGOODS (+1M vendas) • Entrega Imediata",
+    "avaliacao": "5.0 (25.259)",
+    "link": "https://meli.la/2aQFTSu",
+    "imagem": "img/produtos/xbox-gift-card-200-digital.webp",
+    "alerta": "R$ 200,00 em 6x sem juros • Até R$ 12 cashback Meli+ • +250 mil vendidos",
+    "opiniao": "1º Mais Vendido em Cartões Pré-Pagos para Jogos com nota máxima 5.0 em mais de 25 mil avaliações! Entrega imediata e opção de escolher créditos de R$ 10, R$ 50, R$ 100 ou R$ 200 na mesma página.",
+    "keywords": [
+      "xbox",
+      "gift card",
+      "cartao presente",
+      "microsoft",
+      "200 reais",
+      "digital",
+      "games",
+      "ml"
+    ]
+  },
+  {
     "id": "fone-bluetooth-inava-esportivo-clipe-72h",
     "status": "ativo",
     "loja": "amazon",
@@ -622,6 +802,34 @@
       "estudos",
       "amazon",
       "ate 100"
+    ]
+  },
+  {
+    "id": "zelda-breath-of-the-wild-switch-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "5.0★ • LOJA OFICIAL NINTENDO",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "The Legend of Zelda: Breath of the Wild — Nintendo Switch (Digital)",
+    "preco": 329.9,
+    "preco_de": "",
+    "preco_por": "R$ 329,90",
+    "parcelamento": "6x de R$ 54,98 sem juros • Loja Oficial Nintendo • Entrega Imediata",
+    "avaliacao": "5.0 (11.482)",
+    "link": "https://meli.la/1BUdthG",
+    "imagem": "img/produtos/zelda-breath-of-the-wild-switch-digital.webp",
+    "alerta": "R$ 329,90 em 6x sem juros • 5.0 estrelas (11.482 avaliações) • Loja Oficial",
+    "opiniao": "Um dos jogos mais aclamados de todos os tempos com nota máxima 5.0 em mais de 11.400 avaliações. Código digital oficial enviado na hora pela Loja Oficial Nintendo com 6x sem juros.",
+    "keywords": [
+      "zelda",
+      "breath of the wild",
+      "nintendo switch",
+      "jogo digital",
+      "games",
+      "aventura",
+      "ml"
     ]
   },
   {
@@ -746,6 +954,35 @@
       "estudos",
       "full",
       "ate 100"
+    ]
+  },
+  {
+    "id": "xbox-game-pass-ultimate-3-meses-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "MAIS VENDIDO • 3 MESES ULTIMATE",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Xbox Game Pass Ultimate — Assinatura de 3 Meses (Código Digital)",
+    "preco": 229.99,
+    "preco_de": "",
+    "preco_por": "R$ 229,99",
+    "parcelamento": "6x de R$ 38,33 sem juros • DIGITALGOODS (+1M vendas) • Entrega Imediata",
+    "avaliacao": "4.9 (3.541)",
+    "link": "https://meli.la/1R4zpF6",
+    "imagem": "img/produtos/xbox-game-pass-ultimate-3-meses-digital.webp",
+    "alerta": "R$ 229,99 em 6x sem juros • +400 jogos + Lançamentos no 1º dia • +50 mil vendidos",
+    "opiniao": "O plano mais completo do Xbox e PC por 3 meses: biblioteca com mais de 400 jogos, lançamentos no primeiro dia e entrega imediata pela DIGITALGOODS (+1M vendas).",
+    "keywords": [
+      "xbox",
+      "game pass ultimate",
+      "3 meses",
+      "assinatura",
+      "pc",
+      "digital",
+      "games",
+      "ml"
     ]
   },
   {
@@ -877,6 +1114,34 @@
     ]
   },
   {
+    "id": "mario-kart-8-deluxe-switch-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "MAIS VENDIDO • LOJA OFICIAL",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Mario Kart 8 Deluxe — Nintendo Switch (Código Digital Oficial)",
+    "preco": 329.9,
+    "preco_de": "",
+    "preco_por": "R$ 329,90",
+    "parcelamento": "6x de R$ 54,98 sem juros • Loja Oficial Nintendo • Entrega Imediata",
+    "avaliacao": "4.9 (31.337)",
+    "link": "https://meli.la/24hjvV6",
+    "imagem": "img/produtos/mario-kart-8-deluxe-switch-digital.webp",
+    "alerta": "R$ 329,90 em 6x sem juros • 4.9★ em +31.300 avaliações • Loja Oficial Nintendo",
+    "opiniao": "Diversão garantida pra jogar sozinho, online ou com a família inteira no sofá! Mais de 31 mil avaliações (4.9★) e código digital imediato direto da Loja Oficial Nintendo.",
+    "keywords": [
+      "mario kart 8 deluxe",
+      "nintendo switch",
+      "jogo digital",
+      "familia",
+      "games",
+      "corrida",
+      "ml"
+    ]
+  },
+  {
     "id": "quadro-decorativo-jesus-sobre-as-aguas-cristo-com-moldur",
     "status": "ativo",
     "loja": "ml",
@@ -1004,6 +1269,34 @@
       "preto",
       "estudos",
       "tech"
+    ]
+  },
+  {
+    "id": "pokemon-pokopia-switch-2-digital",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "SWITCH 2 • LOJA OFICIAL NINTENDO",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Pokémon Pokopia — Nintendo Switch 2 (Código Digital Oficial)",
+    "preco": 389.9,
+    "preco_de": "",
+    "preco_por": "R$ 389,90",
+    "parcelamento": "7x de R$ 55,70 sem juros • Loja Oficial Nintendo • Entrega Imediata",
+    "avaliacao": "4.9 (181)",
+    "link": "https://meli.la/1iUHYPu",
+    "imagem": "img/produtos/pokemon-pokopia-switch-2-digital.webp",
+    "alerta": "R$ 389,90 em 7x sem juros • +1.000 vendidos • Exclusivo Nintendo Switch 2",
+    "opiniao": "Lançamento Pokémon para Nintendo Switch 2 com resgate oficial direto na eShop Brasil, nota 4.9 e entrega imediata pela Loja Oficial Nintendo. Atenção: exclusivo para console Switch 2.",
+    "keywords": [
+      "pokemon",
+      "pokopia",
+      "nintendo switch 2",
+      "switch 2",
+      "jogo digital",
+      "games",
+      "ml"
     ]
   },
   {

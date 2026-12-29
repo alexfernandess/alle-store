@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-28T18:09:56-03:00",
-  "total_ativos_catalogo": 95,
+  "gerado_em": "2026-12-28T22:52:44-03:00",
+  "total_ativos_catalogo": 105,
   "periodo_ativo": {
     "id": "virada_verao",
     "nome": "Virada & Verão",
@@ -27,11 +27,6 @@
       "prioridade": "alta"
     },
     {
-      "categoria": "Tech & Games",
-      "itens_ativos": 8,
-      "prioridade": "media"
-    },
-    {
       "categoria": "Infantil",
       "itens_ativos": 9,
       "prioridade": "media"
@@ -52,42 +47,17 @@
       "prioridade": "estavel"
     },
     {
+      "categoria": "Tech & Games",
+      "itens_ativos": 18,
+      "prioridade": "estavel"
+    },
+    {
       "categoria": "Estudos & Ferramentas",
       "itens_ativos": 27,
       "prioridade": "estavel"
     }
   ],
   "oportunidades": [
-    {
-      "termo": "ssd nvme 1tb kingston nv3",
-      "categoria_portal": "Tech & Games",
-      "tipo": "mais_comprado",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/ssd-nvme-1tb-kingston-nv3",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=ssd%20nvme%201tb%20kingston%20nv3&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
-      "termo": "gift card xbox game pass ultimate",
-      "categoria_portal": "Tech & Games",
-      "tipo": "mais_desejado",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/gift-card-xbox-game-pass-ultimate",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=gift%20card%20xbox%20game%20pass%20ultimate&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
-      "termo": "gift card nintendo eshop",
-      "categoria_portal": "Tech & Games",
-      "tipo": "mais_desejado",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/gift-card-nintendo-eshop",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=gift%20card%20nintendo%20eshop&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
     {
       "termo": "headset gamer hyperx cloud stinger 2",
       "categoria_portal": "Tech & Games",
@@ -217,6 +187,36 @@
       "busca_ml": "https://lista.mercadolivre.com.br/webcam-full-hd-1080p-logitech-c270-c920",
       "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=webcam%20full%20hd%201080p%20logitech%20c270%20c920&tag=alletechstore-20",
       "status": "pendente_link_afiliado"
+    },
+    {
+      "termo": "ssd nvme 1tb kingston nv3",
+      "categoria_portal": "Tech & Games",
+      "tipo": "mais_comprado",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/ssd-nvme-1tb-kingston-nv3",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=ssd%20nvme%201tb%20kingston%20nv3&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
+      "termo": "gift card xbox game pass ultimate",
+      "categoria_portal": "Tech & Games",
+      "tipo": "mais_desejado",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/gift-card-xbox-game-pass-ultimate",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=gift%20card%20xbox%20game%20pass%20ultimate&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
+      "termo": "gift card nintendo eshop",
+      "categoria_portal": "Tech & Games",
+      "tipo": "mais_desejado",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/gift-card-nintendo-eshop",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=gift%20card%20nintendo%20eshop&tag=alletechstore-20",
+      "status": "coberto"
     }
   ]
 }
