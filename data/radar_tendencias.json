@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-28T22:52:44-03:00",
-  "total_ativos_catalogo": 105,
+  "gerado_em": "2026-12-29T19:45:15-03:00",
+  "total_ativos_catalogo": 104,
   "periodo_ativo": {
     "id": "virada_verao",
     "nome": "Virada & Verão",
@@ -48,12 +48,12 @@
     },
     {
       "categoria": "Tech & Games",
-      "itens_ativos": 18,
+      "itens_ativos": 19,
       "prioridade": "estavel"
     },
     {
       "categoria": "Estudos & Ferramentas",
-      "itens_ativos": 27,
+      "itens_ativos": 25,
       "prioridade": "estavel"
     }
   ],
