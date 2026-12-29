@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-29T19:45:15-03:00",
-  "total_ativos_catalogo": 104,
+  "gerado_em": "2026-12-29T19:55:54-03:00",
+  "total_ativos_catalogo": 108,
   "periodo_ativo": {
     "id": "virada_verao",
     "nome": "Virada & Verão",
@@ -48,7 +48,7 @@
     },
     {
       "categoria": "Tech & Games",
-      "itens_ativos": 19,
+      "itens_ativos": 23,
       "prioridade": "estavel"
     },
     {
@@ -86,16 +86,6 @@
       "ja_existe_no_catalogo": false,
       "busca_ml": "https://lista.mercadolivre.com.br/hub-usb-c-7-em-1-hdmi-4k",
       "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=hub%20usb%20c%207%20em%201%20hdmi%204k&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
-      "termo": "smartwatch redmi watch 5 active",
-      "categoria_portal": "Tech & Games",
-      "tipo": "viral",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/smartwatch-redmi-watch-5-active",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=smartwatch%20redmi%20watch%205%20active&tag=alletechstore-20",
       "status": "pendente_link_afiliado"
     },
     {
@@ -179,16 +169,6 @@
       "status": "pendente_link_afiliado"
     },
     {
-      "termo": "webcam full hd 1080p logitech c270 c920",
-      "categoria_portal": "Tech & Games",
-      "tipo": "mais_pesquisado",
-      "sazonalidade": "proxima_onda",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/webcam-full-hd-1080p-logitech-c270-c920",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=webcam%20full%20hd%201080p%20logitech%20c270%20c920&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
       "termo": "ssd nvme 1tb kingston nv3",
       "categoria_portal": "Tech & Games",
       "tipo": "mais_comprado",
@@ -216,6 +196,26 @@
       "ja_existe_no_catalogo": true,
       "busca_ml": "https://lista.mercadolivre.com.br/gift-card-nintendo-eshop",
       "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=gift%20card%20nintendo%20eshop&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
+      "termo": "smartwatch redmi watch 5 active",
+      "categoria_portal": "Tech & Games",
+      "tipo": "viral",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/smartwatch-redmi-watch-5-active",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=smartwatch%20redmi%20watch%205%20active&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
+      "termo": "webcam full hd 1080p logitech c270 c920",
+      "categoria_portal": "Tech & Games",
+      "tipo": "mais_pesquisado",
+      "sazonalidade": "proxima_onda",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/webcam-full-hd-1080p-logitech-c270-c920",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=webcam%20full%20hd%201080p%20logitech%20c270%20c920&tag=alletechstore-20",
       "status": "coberto"
     }
   ]
