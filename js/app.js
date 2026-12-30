@@ -873,14 +873,14 @@ function renderizarPraVoceNaCarga(produtos) {
       <div role="button" tabindex="0" title="${escaparHtml(p.titulo)}"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="group w-full rounded-xl bg-white border border-white/95 p-2 flex flex-col justify-between gap-1.5 hover:border-[#EAB308] hover:shadow-md transition cursor-pointer text-left shadow-sm min-w-0">
-        <div class="relative w-full h-24 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-          ${temPercentual ? `<span class="badge-off-bento absolute top-1 left-1 z-10 text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-[#DC2626] text-white leading-none shadow-sm">${escaparHtml(badgeOff)}</span>` : ""}
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-20 w-auto h-auto object-contain group-hover:scale-105 transition duration-200" />
+         class="group w-full rounded-xl bg-white border border-slate-200/80 p-2 flex flex-col justify-between gap-1.5 hover:border-amber-400 hover:shadow-md transition cursor-pointer text-left shadow-sm min-w-0">
+        <div class="relative w-full h-28 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
+          ${temPercentual ? `<span class="badge-off-bento absolute top-1 left-1 z-10 text-[9.5px] font-black uppercase px-1.5 py-0.5 rounded bg-[#CC0C39] text-white leading-none shadow-sm">${escaparHtml(badgeOff)}</span>` : ""}
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-24 w-auto h-auto object-contain group-hover:scale-105 transition duration-200" />
         </div>
-        <div class="px-0.5 space-y-1">
-          <span class="text-[11px] font-bold leading-snug line-clamp-2 overflow-hidden text-slate-800">${escaparHtml(p.titulo)}</span>
-          <span class="block text-xs font-black text-[#047857] leading-tight">${escaparHtml(precoCurto)}</span>
+        <div class="px-0.5 space-y-0.5">
+          <span class="text-[11px] font-semibold leading-tight line-clamp-1 overflow-hidden text-slate-800">${escaparHtml(p.titulo)}</span>
+          <span class="block text-xs sm:text-[13px] font-black text-slate-900 leading-tight">${escaparHtml(precoCurto)}</span>
         </div>
       </div>
     `;
@@ -934,11 +934,11 @@ function renderizarBentoGrid() {
             <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-16 w-auto h-auto object-contain group-hover:scale-105 transition" />
           </div>
           <div class="space-y-1">
-            <div class="flex items-center gap-1 flex-wrap">
-              <span class="badge-off-strip text-[9px] font-black px-1.5 py-0.5 rounded bg-[#DC2626] text-white leading-none">${escaparHtml(badgeOff)}</span>
-              ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[10px] font-extrabold text-emerald-700 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="badge-off-strip text-[9.5px] font-black px-1.5 py-0.5 rounded bg-[#CC0C39] text-white leading-none">${escaparHtml(badgeOff)}</span>
+              ${precoTxt && badgeOff !== precoTxt ? `<span class="text-[11px] font-black text-slate-900 dark:text-emerald-400 leading-none">${escaparHtml(precoTxt)}</span>` : ""}
             </div>
-            <span class="block text-[11px] font-bold line-clamp-2 leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
+            <span class="text-[11px] font-semibold line-clamp-2 overflow-hidden min-h-[1.85rem] leading-tight text-slate-800 dark:text-slate-200">${escaparHtml(p.titulo)}</span>
           </div>
         </div>
         <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer"
