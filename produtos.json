@@ -35,6 +35,38 @@
     ]
   },
   {
+    "id": "bicicleta-infantil-oryon-aro-24-preto-amarelo",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Infantil",
+    "imagemCheia": false,
+    "badge": "27% OFF • LOJA OFICIAL BIKE4U",
+    "badgeCor": "bg-red-600 text-white",
+    "desconto": "27% OFF",
+    "titulo": "Bicicleta Infantil Oryon Aro 24 com 18 Marchas (Preto e Amarelo)",
+    "preco": 550.83,
+    "preco_de": "R$ 757,97",
+    "preco_por": "R$ 550,83",
+    "parcelamento": "ou 10x de R$ 61,79 sem juros (R$ 617,87) • Loja Oficial BIKE4U",
+    "avaliacao": "4.5 (174)",
+    "link": "https://meli.la/2WHJsf5",
+    "imagem": "img/produtos/bicicleta-infantil-oryon-aro-24-preto-amarelo.webp",
+    "alerta": "De R$ 757,97 por R$ 550,83 (27% OFF) • +1.000 vendidos • Suporta até 60 kg",
+    "opiniao": "Ótimo custo-benefício para férias da criançada: aro 24 com 18 marchas, quadro XS em aço resistente, aros de alumínio mais leves e suporte para até 60 kg. Vendida pela Loja Oficial BIKE4U (+10 mil vendas).",
+    "keywords": [
+      "bicicleta",
+      "bike",
+      "infantil",
+      "oryon",
+      "aro 24",
+      "18 marchas",
+      "preto e amarelo",
+      "ferias",
+      "esporte",
+      "ml"
+    ]
+  },
+  {
     "id": "microfone-dinamico-fifine-k688-usb-xlr",
     "status": "ativo",
     "loja": "amazon",
@@ -319,6 +351,38 @@
       "estudos",
       "ml",
       "ate 100"
+    ]
+  },
+  {
+    "id": "bicicleta-infantil-oryon-aro-24-branco-verde",
+    "status": "ativo",
+    "loja": "ml",
+    "categoria": "Infantil",
+    "imagemCheia": true,
+    "badge": "27% OFF • ARO 24 18 MARCHAS",
+    "badgeCor": "bg-red-600 text-white",
+    "desconto": "27% OFF",
+    "titulo": "Bicicleta Infantil Oryon Aro 24 com 18 Marchas M18 (Branco e Verde)",
+    "preco": 550.83,
+    "preco_de": "R$ 757,97",
+    "preco_por": "R$ 550,83",
+    "parcelamento": "12x de R$ 53,27 • Até R$ 15,51 cashback Meli+ • MercadoLíder",
+    "avaliacao": "4.6 (5)",
+    "link": "https://meli.la/1ua8Naq",
+    "imagem": "img/produtos/bicicleta-infantil-oryon-aro-24-branco-verde.webp",
+    "alerta": "De R$ 757,97 por R$ 550,83 (27% OFF) • Quadro 13\" aço • Freios V-Brake",
+    "opiniao": "Versão Branco e Verde da Oryon Aro 24 com câmbios Index 3v/6v (18 marchas), freios V-Brake, quadro 13\" em aço e peso aproximado de 10 kg. Vendida por MercadoLíder (+10 mil vendas); confira o prazo de entrega para seu CEP.",
+    "keywords": [
+      "bicicleta",
+      "bike",
+      "infantil",
+      "oryon",
+      "aro 24",
+      "18 marchas",
+      "branco e verde",
+      "ferias",
+      "esporte",
+      "ml"
     ]
   },
   {

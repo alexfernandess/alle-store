@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-29T19:55:54-03:00",
-  "total_ativos_catalogo": 108,
+  "gerado_em": "2026-12-29T22:29:50-03:00",
+  "total_ativos_catalogo": 110,
   "periodo_ativo": {
     "id": "virada_verao",
     "nome": "Virada & Verão",
@@ -28,7 +28,7 @@
     },
     {
       "categoria": "Infantil",
-      "itens_ativos": 9,
+      "itens_ativos": 11,
       "prioridade": "media"
     },
     {
