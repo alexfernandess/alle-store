@@ -14,7 +14,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 const PRODUTOS_PATH = path.join(ROOT_DIR, "produtos.json");
-const IMG_DIR = path.join(ROOT_DIR, "img", "produtos");
+const IMG_DIR = path.join(ROOT_DIR, "assets", "produtos");
 const CHECK_HTTP = process.argv.includes("--check-http");
 
 const DOMINIOS_PERMITIDOS = [
@@ -141,16 +141,16 @@ async function main() {
     if (typeof p?.imagem === "string" && p.imagem.trim() !== "") {
       const imgNorm = p.imagem.replace(/\\/g, "/");
       if (/^https?:\/\//i.test(imgNorm)) {
-        avisos.push(`[${rotulo}] usa URL externa em imagem (${imgNorm}) em vez de img/produtos/`);
+        avisos.push(`[${rotulo}] usa URL externa em imagem (${imgNorm}) em vez de assets/produtos/`);
       } else {
         const baseName = path.basename(imgNorm);
         const caminhoEsperado = path.join(ROOT_DIR, imgNorm);
-        const dentroDeImgProdutos = imgNorm.startsWith("img/produtos/");
+        const dentroDeImgProdutos = imgNorm.startsWith("assets/produtos/");
 
         if (dentroDeImgProdutos) {
           imagensReferenciadas.add(baseName);
           if (!setArquivosCaseSensitive.has(baseName)) {
-            errosItem.push(`imagem não encontrada (case-sensitive) em img/produtos/: "${baseName}"`);
+            errosItem.push(`imagem não encontrada (case-sensitive) em assets/produtos/: "${baseName}"`);
           } else {
             const stat = fs.statSync(caminhoEsperado);
             if (!stat.isFile() || stat.size === 0) {
@@ -186,11 +186,11 @@ async function main() {
     }
   }
 
-  // 6. Imagens órfãs em img/produtos/
+  // 6. Imagens órfãs em assets/produtos/
   const orfas = arquivosEmImgProdutos.filter((arq) => !imagensReferenciadas.has(arq));
   if (orfas.length > 0) {
     for (const o of orfas) {
-      avisos.push(`imagem órfã em img/produtos/ não referenciada no produtos.json: "${o}"`);
+      avisos.push(`imagem órfã em assets/produtos/ não referenciada no produtos.json: "${o}"`);
     }
   }
 

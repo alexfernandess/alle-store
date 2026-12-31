@@ -52,7 +52,7 @@ jobs:
         run: |
           git config user.name "AlleStore Bot"
           git config user.email "bot@alletechstore.com.br"
-          git add produtos.json img/produtos/
+          git add produtos.json assets/produtos/
           if git diff --cached --quiet; then
             echo "Nenhuma alteração detectada para commit."
             exit 0

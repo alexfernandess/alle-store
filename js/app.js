@@ -780,19 +780,19 @@ function embaralharLista(lista) {
     return copia;
 }
 
-// Detecta a cor predominante do produto (por campo cor, título ou imagem) para evitar repetições lado a lado
+// Detecta a cor predominante do produto (por campo cor, título ou família visual) para evitar repetições lado a lado ou um embaixo do outro
 function detectarCorPredominante(p) {
     if (!p) return "neutro";
     if (p.cor) return normalizarTextoBusca(p.cor);
     const txt = normalizarTextoBusca(`${p.titulo || ""} ${p.id || ""}`);
-    if (/\b(branc[oa]|polar|off[\s-]?white|white|trionda)\b/.test(txt)) return "branco";
-    if (/\b(pret[oa]|black|grafite|cinza\s*escuro|carbon)\b/.test(txt)) return "preto";
-    if (/\b(prata|pratead[oa]|inox|cinza|silver|grey|gray)\b/.test(txt)) return "prata";
-    if (/\b(rosa|rose|pink)\b/.test(txt)) return "rosa";
-    if (/\b(azul|turquesa|blue|sky)\b/.test(txt)) return "azul";
-    if (/\b(verde|green|esmeralda)\b/.test(txt)) return "verde";
-    if (/\b(vermelh[oa]|red|carmim)\b/.test(txt)) return "vermelho";
-    if (/\b(marrom|caramelo|couro|bege|dourad[oa]|amarel[oa])\b/.test(txt)) return "quente";
+    if (/\b(branc[oa]|polar|off[\s-]?white|white|trionda|queijeira|camera\s*dupla|lixeira|filtro\s*de\s*linha|regua\s*de\s*energia|smart\s*tank|ps5|dualsense)\b/.test(txt)) return "branco";
+    if (/\b(pret[oa]|black|grafite|cinza\s*escuro|carbon|bicicleta\s*eletrica|scooter\s*eletrica|bike\s*spinning|air\s*fryer|grill|webcam|c920|roku|fire\s*tv|echo\s*dot|power\s*bank\s*i2go|smart\s*tv|mouse\s*pad|deskpad|parafusadeira|cadeira\s*de\s*escritorio|escrivaninha|kindle)\b/.test(txt)) return "preto";
+    if (/\b(prata|pratead[oa]|inox|cinza|silver|grey|gray|vivobook|lenovo|micro-?ondas|porta\s*condimentos)\b/.test(txt)) return "prata";
+    if (/\b(rosa|rose|pink|yara|gloss|fran)\b/.test(txt)) return "rosa";
+    if (/\b(azul|turquesa|blue|sky|termolar|kingston\s*nv3)\b/.test(txt)) return "azul";
+    if (/\b(verde|green|esmeralda|xbox)\b/.test(txt)) return "verde";
+    if (/\b(vermelh[oa]|red|carmim|nintendo|mario|uno)\b/.test(txt)) return "vermelho";
+    if (/\b(marrom|caramelo|couro|bege|dourad[oa]|amarel[oa]|imitacao\s*de\s*cristo|asad|azzaro|manta\s*sofa)\b/.test(txt)) return "quente";
     return "outro";
 }
 
@@ -975,11 +975,11 @@ function renderizarBentoGrid() {
         renderizarPraVoceNaCarga(PRODUTOS);
     }
 
-    // Mini-cards dinâmicos na faixa horizontal "Continue explorando • Top Ofertas"
+    // Mini-cards dinâmicos na faixa horizontal "Continue explorando • Top Ofertas" (sem mesma cor/categoria lado a lado)
     const strip = document.getElementById("bentoTopOfertasStrip");
     if (strip && PRODUTOS.length > 0) {
         strip.querySelectorAll(".bento-top-oferta-dinamica").forEach(el => el.remove());
-        const topOfertas = PRODUTOS.slice(0, 12);
+        const topOfertas = intercalarCategorias(PRODUTOS.slice(0, 18)).slice(0, 12);
         const rotulos = ["Top Achado", "Oferta pra você", "Mais Vendido", "Achado do Dia", "Top Achado"];
         const htmlExtras = topOfertas.map((p, i) => {
             const imgSegura = sanitizarUrl(p.imagem, "https://via.placeholder.com/200");
@@ -1029,34 +1029,45 @@ function renderizarBentoGrid() {
     }
 }
 
-// Reorganiza a lista de forma balanceada para nunca repetir a mesma categoria lado a lado (preservando prioridade)
+// Reorganiza a lista em 2D para nunca repetir a mesma cor ou categoria lado a lado (horizontal) nem um embaixo do outro (vertical em 2 ou 4 colunas)
 function intercalarCategorias(lista) {
     if (lista.length <= 2) return lista;
     const pendentes = [...lista];
     const resultado = [];
 
     while (pendentes.length > 0) {
-        const ultimaCat = resultado.length > 0 ? resultado[resultado.length - 1].categoria : null;
-        const counts = {};
-        for (const item of pendentes) {
-            counts[item.categoria] = (counts[item.categoria] || 0) + 1;
-        }
-        const restante = pendentes.length;
-        let catObrigatoria = null;
-        for (const [cat, qtd] of Object.entries(counts)) {
-            if (cat !== ultimaCat && qtd * 2 > restante) {
-                catObrigatoria = cat;
-                break;
+        const pos = resultado.length;
+        const vizinhoEsq = pos > 0 ? resultado[pos - 1] : null;
+        const vizinhoAcima2 = pos >= 2 ? resultado[pos - 2] : null;
+        const vizinhoAcima4 = pos >= 4 ? resultado[pos - 4] : null;
+
+        let melhorIdx = 0;
+        let menorPenalidade = Infinity;
+        const janelaBusca = Math.min(pendentes.length, 20);
+
+        for (let i = 0; i < janelaBusca; i++) {
+            const cand = pendentes[i];
+            const corCand = detectarCorPredominante(cand);
+            let pen = i * 0.15; // leve preferência para manter prioridade de exibição
+
+            const checarVizinho = (viz, pesoCor, pesoCat) => {
+                if (!viz) return;
+                if (cand.categoria && cand.categoria === viz.categoria) pen += pesoCat;
+                const corViz = detectarCorPredominante(viz);
+                if (corCand !== "outro" && corCand === corViz) pen += pesoCor;
+            };
+
+            checarVizinho(vizinhoEsq, 30, 20);
+            checarVizinho(vizinhoAcima4, 25, 14);
+            checarVizinho(vizinhoAcima2, 18, 10);
+
+            if (pen < menorPenalidade) {
+                menorPenalidade = pen;
+                melhorIdx = i;
+                if (pen === 0) break;
             }
         }
-        let idx = -1;
-        if (catObrigatoria) {
-            idx = pendentes.findIndex(item => item.categoria === catObrigatoria);
-        } else {
-            idx = pendentes.findIndex(item => item.categoria !== ultimaCat);
-        }
-        if (idx === -1) idx = 0;
-        resultado.push(pendentes.splice(idx, 1)[0]);
+        resultado.push(pendentes.splice(melhorIdx, 1)[0]);
     }
     return resultado;
 }

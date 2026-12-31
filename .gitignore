@@ -2,9 +2,12 @@
 .config.js
 .env
 .env.*
+.secret/
+*.secret
 
-# Skills e configurações locais do agente Antigravity
+# Skills e configurações locais do agente Antigravity e Claude
 .agents/
+.claude/
 
 # Ambiente virtual Python e caches locais
 venv/

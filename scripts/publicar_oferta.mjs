@@ -2,7 +2,7 @@
 /**
  * Publicador Automático de Ofertas — AlleStore (executado pela GitHub Action)
  * Lê o payload JSON (OFERTA_PAYLOAD_JSON ou --payload-file), salva a imagem
- * em img/produtos/<slug>.jpg e insere o item na posição #1 de produtos.json.
+ * em assets/produtos/<slug>.jpg e insere o item na posição #1 de produtos.json.
  */
 
 import fs from "node:fs";
@@ -13,7 +13,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT_DIR = path.resolve(__dirname, "..");
 const PRODUTOS_PATH = path.join(ROOT_DIR, "produtos.json");
-const IMG_DIR = path.join(ROOT_DIR, "img", "produtos");
+const IMG_DIR = path.join(ROOT_DIR, "assets", "produtos");
 
 const DOMINIOS_PERMITIDOS = [
   "meli.la",
@@ -136,7 +136,7 @@ function processarItem(payload, produtosAtuais) {
       if (!fs.existsSync(IMG_DIR)) fs.mkdirSync(IMG_DIR, { recursive: true });
       const nomeArquivo = `${id}.${ext}`;
       fs.writeFileSync(path.join(IMG_DIR, nomeArquivo), buffer);
-      caminhoImagem = `img/produtos/${nomeArquivo}`;
+      caminhoImagem = `assets/produtos/${nomeArquivo}`;
     }
   } else if (payload.imagem && typeof payload.imagem === "string" && payload.imagem.trim()) {
     caminhoImagem = payload.imagem.trim();

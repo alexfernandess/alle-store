@@ -822,7 +822,7 @@
           <a id="heroCampanhaFeriasCard" href="#destaqueOportunidadesDF"
             onclick="if (typeof registrarClique === 'function') registrarClique('hero_banner', 'ferias_reveillon_revisao_seguros')"
             class="group relative overflow-hidden rounded-2xl min-h-[250px] sm:min-h-[280px] xl:min-h-full flex flex-col justify-between p-4 sm:p-5 shadow-sm border border-sky-300/40 dark:border-slate-700/80 transition hover:shadow-lg"
-            style="background: url('img/hero-ferias-reveillon.jpg') center bottom / cover no-repeat;">
+            style="background: url('assets/campanhas/hero-ferias-reveillon.jpg') center bottom / cover no-repeat;">
             <!-- Gradiente sutil apenas no topo para legibilidade perfeita do texto -->
             <div class="absolute inset-0 bg-gradient-to-b from-slate-950/45 via-slate-950/10 to-slate-950/30 pointer-events-none"></div>
 
@@ -1300,9 +1300,17 @@
 
         <div
           class="relative z-10 pt-1 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/90 pt-5">
-          <p class="text-xs text-slate-400">
-            Ficou com alguma dúvida ou quer fazer parceria com a AlleStore / Alle Tech?
-          </p>
+          <div class="space-y-0.5">
+            <p class="text-xs text-slate-300">
+              Ficou com alguma dúvida, precisa de suporte ou quer fazer parceria com a AlleStore / Alle Tech?
+            </p>
+            <a href="mailto:contato@alletechstore.com.br"
+              onclick="registrarClique('email', 'quem_somos_contato')"
+              class="inline-flex items-center gap-1.5 text-xs font-bold text-[#EAB308] hover:underline">
+              <i data-lucide="mail" class="w-3.5 h-3.5"></i>
+              <span>contato@alletechstore.com.br</span>
+            </a>
+          </div>
           <button id="btnQuemSomosWhatsApp" type="button"
             class="inline-flex items-center justify-center gap-2 bg-[#10B981] hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-5 py-2.5 rounded-xl transition shadow-md">
             <i data-lucide="message-circle" class="w-4 h-4"></i>
@@ -1641,19 +1649,27 @@
         </button>
       </div>
 
-      <!-- Coluna 3: Atendimento & Parcerias -->
+      <!-- Coluna 3: Atendimento, Suporte & Parcerias -->
       <div class="space-y-3">
-        <p class="font-extrabold text-sm text-slate-900 dark:text-white">Atendimento &amp; Parcerias</p>
+        <p class="font-extrabold text-sm text-slate-900 dark:text-white">Atendimento, Suporte &amp; Parcerias</p>
         <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
-          Precisa de ajuda para escolher um produto, quer divulgar um anúncio verificado ou solicitar uma página sob
-          medida?
+          Precisa de ajuda para escolher um produto, suporte ao cliente, divulgar um anúncio verificado ou solicitar uma
+          página sob medida?
         </p>
-        <button type="button"
-          onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Olá Alex! Vim pelo rodapé da Alle Store.')"
-          class="inline-flex items-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 font-extrabold text-xs px-4 py-2.5 rounded-xl transition shadow">
-          <i data-lucide="message-circle" class="w-4 h-4 text-green-400"></i>
-          <span>Falar no WhatsApp</span>
-        </button>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-2">
+          <button type="button"
+            onclick="abrirWhatsAppCodificado(ADMIN_WHATSAPP_B64, 'Olá Alex! Vim pelo rodapé da Alle Store.')"
+            class="inline-flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-800 hover:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 font-extrabold text-xs px-4 py-2.5 rounded-xl transition shadow">
+            <i data-lucide="message-circle" class="w-4 h-4 text-green-400"></i>
+            <span>Falar no WhatsApp</span>
+          </button>
+          <a href="mailto:contato@alletechstore.com.br"
+            onclick="registrarClique('email', 'footer_suporte')"
+            class="inline-flex items-center justify-center gap-2 bg-white dark:bg-slate-800/80 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-sm">
+            <i data-lucide="mail" class="w-4 h-4 text-amber-600 dark:text-[#EAB308]"></i>
+            <span>contato@alletechstore.com.br</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -1956,7 +1972,7 @@
   <script src="js/bot.js?v=20261223c"></script>
   <script src="js/bot-publicar.js?v=20261223e"></script>
   <script src="js/bot.js?v=20261223d"></script>
-  <script src="js/app.js?v=20261230c"></script>
+  <script src="js/app.js?v=20261231a"></script>
   <script src="js/cursos_gran.js?v=20261219a"></script>
   <script src="js/anuncios.js?v=20261221b"></script>
   <script src="js/compartilhar.js?v=20261218b"></script>
