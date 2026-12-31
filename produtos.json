@@ -1,5 +1,36 @@
 [
   {
+    "id": "redmi-watch-5-active-preto",
+    "status": "ativo",
+    "loja": "amazon",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "+1 MIL/MÊS • 4.7★ (18.7 MIL)",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Smartwatch Xiaomi Redmi Watch 5 Active — Tela 2\" Chamadas Bluetooth (Preto)",
+    "preco": 293.45,
+    "preco_de": "",
+    "preco_por": "R$ 293,45 no Pix",
+    "parcelamento": "ou 6x de R$ 51,50 sem juros • Entrega Grátis Amazon",
+    "avaliacao": "4.7 (18.708)",
+    "link": "https://link.amazon/B0jkxAcf8",
+    "imagem": "img/produtos/redmi-watch-5-active-preto.jpg",
+    "alerta": "R$ 293,45 no Pix (5% off à vista) • +1 mil compras no mês passado • Enviado pela Amazon",
+    "opiniao": "Um dos smartwatches custo-benefício mais bem avaliados da Xiaomi: mais de 18.700 avaliações (4.7★), bateria de longa duração (470 mAh), chamadas Bluetooth e rastreamento completo de atividades. Enviado pela Amazon com entrega grátis.",
+    "keywords": [
+      "smartwatch",
+      "xiaomi",
+      "redmi",
+      "redmi watch 5 active",
+      "preto",
+      "relogio inteligente",
+      "bluetooth",
+      "treino",
+      "tech",
+      "amazon"
+    ]
+  },
+  {
     "id": "stanley-garrafa-aerolight-fast-flow-polar-710ml",
     "status": "ativo",
     "loja": "amazon",
@@ -449,6 +480,38 @@
       "ferias",
       "esporte",
       "ml"
+    ]
+  },
+  {
+    "id": "redmi-watch-5-active-branco",
+    "status": "ativo",
+    "loja": "amazon",
+    "categoria": "Tech & Games",
+    "imagemCheia": false,
+    "badge": "ÚLTIMAS UNIDADES • 4.7★ (12.8 MIL)",
+    "badgeCor": "bg-emerald-600 text-white",
+    "titulo": "Smartwatch Xiaomi Redmi Watch 5 Active — Tela 2\" 5ATM +140 Modos (Branco)",
+    "preco": 337.25,
+    "preco_de": "",
+    "preco_por": "R$ 337,25 no Pix",
+    "parcelamento": "ou 7x de R$ 50,74 sem juros • Entrega Grátis Amazon",
+    "avaliacao": "4.7 (12.868)",
+    "link": "https://link.amazon/B02TcNO79",
+    "imagem": "img/produtos/redmi-watch-5-active-branco.jpg",
+    "alerta": "R$ 337,25 no Pix (5% off à vista) • Estoque crítico (últimas unidades) • Enviado pela Amazon",
+    "opiniao": "Versão Branca/Prata do Redmi Watch 5 Active com tela LCD de 2\", chamadas Bluetooth, até 18 dias de bateria, resistência 5ATM e mais de 140 modos de treino. Atenção: estoque crítico (pouquíssimas unidades disponíveis).",
+    "keywords": [
+      "smartwatch",
+      "xiaomi",
+      "redmi",
+      "redmi watch 5 active",
+      "branco",
+      "prata",
+      "relogio inteligente",
+      "5atm",
+      "bluetooth",
+      "tech",
+      "amazon"
     ]
   },
   {

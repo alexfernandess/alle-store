@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-12-29T22:29:50-03:00",
-  "total_ativos_catalogo": 110,
+  "gerado_em": "2026-12-31T00:16:14-03:00",
+  "total_ativos_catalogo": 114,
   "periodo_ativo": {
     "id": "virada_verao",
     "nome": "Virada & Verão",
@@ -27,18 +27,18 @@
       "prioridade": "alta"
     },
     {
-      "categoria": "Infantil",
-      "itens_ativos": 11,
-      "prioridade": "media"
-    },
-    {
       "categoria": "Beleza",
       "itens_ativos": 12,
       "prioridade": "media"
     },
     {
+      "categoria": "Infantil",
+      "itens_ativos": 12,
+      "prioridade": "media"
+    },
+    {
       "categoria": "Esporte & Fitness",
-      "itens_ativos": 15,
+      "itens_ativos": 16,
       "prioridade": "estavel"
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "categoria": "Tech & Games",
-      "itens_ativos": 23,
+      "itens_ativos": 25,
       "prioridade": "estavel"
     },
     {
