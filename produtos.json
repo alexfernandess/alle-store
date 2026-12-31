@@ -1,5 +1,38 @@
 [
   {
+    "id": "stanley-garrafa-aerolight-fast-flow-polar-710ml",
+    "status": "ativo",
+    "loja": "amazon",
+    "categoria": "Esporte & Fitness",
+    "imagemCheia": false,
+    "badge": "36% OFF • ESCOLHA DA AMAZON",
+    "badgeCor": "bg-red-600 text-white",
+    "desconto": "36% OFF",
+    "titulo": "Stanley Garrafa Térmica Aerolight Fast Flow Polar 710ml (Branco)",
+    "preco": 195.69,
+    "preco_de": "R$ 309,00",
+    "preco_por": "R$ 195,69",
+    "parcelamento": "6x de R$ 32,64 sem juros • Vendido e enviado por Amazon.com.br",
+    "avaliacao": "4.8 (3.770)",
+    "link": "https://link.amazon/B020QQEEK",
+    "imagem": "img/produtos/stanley-garrafa-aerolight-fast-flow-polar-710ml.jpg",
+    "alerta": "De R$ 309,00 por R$ 195,69 (36% OFF) • +500 compras no mês passado • 4.8★ (3.770)",
+    "opiniao": "Garrafa Stanley original da linha Aerolight (33% mais leve que as tradicionais) com bico Fast Flow ideal para treino, praia, trabalho e viagem. Vendida e enviada pela própria Amazon com entrega grátis e 6x sem juros.",
+    "keywords": [
+      "stanley",
+      "garrafa termica",
+      "aerolight",
+      "fast flow",
+      "polar",
+      "710ml",
+      "academia",
+      "verao",
+      "viagem",
+      "esporte",
+      "amazon"
+    ]
+  },
+  {
     "id": "webcam-logitech-c920s-full-hd-1080p",
     "status": "ativo",
     "loja": "amazon",
