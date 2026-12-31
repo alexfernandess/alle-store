@@ -780,6 +780,59 @@ function embaralharLista(lista) {
     return copia;
 }
 
+// Detecta a cor predominante do produto (por campo cor, título ou imagem) para evitar repetições lado a lado
+function detectarCorPredominante(p) {
+    if (!p) return "neutro";
+    if (p.cor) return normalizarTextoBusca(p.cor);
+    const txt = normalizarTextoBusca(`${p.titulo || ""} ${p.id || ""}`);
+    if (/\b(branc[oa]|polar|off[\s-]?white|white|trionda)\b/.test(txt)) return "branco";
+    if (/\b(pret[oa]|black|grafite|cinza\s*escuro|carbon)\b/.test(txt)) return "preto";
+    if (/\b(prata|pratead[oa]|inox|cinza|silver|grey|gray)\b/.test(txt)) return "prata";
+    if (/\b(rosa|rose|pink)\b/.test(txt)) return "rosa";
+    if (/\b(azul|turquesa|blue|sky)\b/.test(txt)) return "azul";
+    if (/\b(verde|green|esmeralda)\b/.test(txt)) return "verde";
+    if (/\b(vermelh[oa]|red|carmim)\b/.test(txt)) return "vermelho";
+    if (/\b(marrom|caramelo|couro|bege|dourad[oa]|amarel[oa])\b/.test(txt)) return "quente";
+    return "outro";
+}
+
+// Reordena 4 itens no Bento Grid 2x2 [0,1 / 2,3] garantindo que mesma categoria ou mesma cor fiquem em X (diagonal) e nunca lado a lado
+function ordenarGrid2x2EmX(itens) {
+    if (!Array.isArray(itens) || itens.length < 4) return itens || [];
+    const [p0, a, b, c] = itens;
+    const permutacoes = [
+        [p0, a, b, c],
+        [p0, a, c, b],
+        [p0, b, a, c],
+        [p0, b, c, a],
+        [p0, c, a, b],
+        [p0, c, b, a]
+    ];
+    // Pares adjacentes (horizontal: 0-1, 2-3 | vertical: 0-2, 1-3)
+    const arestasAdjacentes = [[0, 1], [2, 3], [0, 2], [1, 3]];
+    const pontuar = (arr) => {
+        let penalidade = 0;
+        for (const [i, j] of arestasAdjacentes) {
+            if (arr[i].categoria && arr[i].categoria === arr[j].categoria) penalidade += 10;
+            const corI = detectarCorPredominante(arr[i]);
+            const corJ = detectarCorPredominante(arr[j]);
+            if (corI !== "outro" && corI === corJ) penalidade += 10;
+        }
+        return penalidade;
+    };
+    let melhor = permutacoes[0];
+    let menorPenalidade = pontuar(melhor);
+    for (let k = 1; k < permutacoes.length; k++) {
+        const score = pontuar(permutacoes[k]);
+        if (score < menorPenalidade) {
+            menorPenalidade = score;
+            melhor = permutacoes[k];
+            if (menorPenalidade === 0) break;
+        }
+    }
+    return melhor;
+}
+
 function selecionarProdutosPraVoceNaCarga(produtos) {
     if (!Array.isArray(produtos) || produtos.length === 0) return [];
     // Prioriza apenas itens com preço numérico real para sempre exibir preço no card "Pra você"
@@ -811,11 +864,11 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
                 if (escolhidos.length >= 4) break;
                 if (!escolhidos.some(e => e.id === item.id)) escolhidos.push(item);
             }
-            return escolhidos.slice(0, 4);
+            return ordenarGrid2x2EmX(escolhidos.slice(0, 4));
         }
     }
 
-    // Fixa sempre a publicação mais recente (1º item do catálogo) na primeira posição do bloco "Pra você"
+    // Fixa sempre a publicação mais recente (1º item do catálogo) na posição P1 (top-left)
     const maisRecente = base[0];
     const restante = base.slice(1);
 
@@ -831,10 +884,33 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
     }
 
     const ultimosSet = new Set(ultimosIds);
-    const novos = embaralharLista(restante.filter(p => !ultimosSet.has(p.id)));
-    const anteriores = embaralharLista(restante.filter(p => ultimosSet.has(p.id)));
-    const outros3 = [...novos, ...anteriores].slice(0, 3);
-    const selecionados = maisRecente ? [maisRecente, ...outros3] : outros3;
+    const candidatos = [
+        ...embaralharLista(restante.filter(p => !ultimosSet.has(p.id))),
+        ...embaralharLista(restante.filter(p => ultimosSet.has(p.id)))
+    ];
+
+    // Prefere diversidade de categorias e cores antes de completar os 3 itens extras
+    const outros3 = [];
+    const catsUsadas = new Set(maisRecente ? [maisRecente.categoria] : []);
+    const coresUsadas = new Set(maisRecente ? [detectarCorPredominante(maisRecente)] : []);
+
+    for (const item of candidatos) {
+        if (outros3.length >= 3) break;
+        const cor = detectarCorPredominante(item);
+        if (!catsUsadas.has(item.categoria) && (cor === "outro" || !coresUsadas.has(cor))) {
+            outros3.push(item);
+            catsUsadas.add(item.categoria);
+            if (cor !== "outro") coresUsadas.add(cor);
+        }
+    }
+    for (const item of candidatos) {
+        if (outros3.length >= 3) break;
+        if (!outros3.some(o => o.id === item.id)) {
+            outros3.push(item);
+        }
+    }
+
+    const selecionados = ordenarGrid2x2EmX(maisRecente ? [maisRecente, ...outros3] : outros3);
 
     try {
         sessionStorage.setItem(PRA_VOCE_STORAGE_KEY, JSON.stringify(outros3.map(p => p.id)));
@@ -873,14 +949,14 @@ function renderizarPraVoceNaCarga(produtos) {
       <div role="button" tabindex="0" title="${escaparHtml(p.titulo)}"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="group w-full rounded-xl bg-white border border-slate-200/80 p-2 flex flex-col justify-between gap-1.5 hover:border-amber-400 hover:shadow-md transition cursor-pointer text-left shadow-sm min-w-0">
-        <div class="relative w-full h-28 bg-white rounded-lg p-1.5 flex items-center justify-center overflow-hidden">
-          ${temPercentual ? `<span class="badge-off-bento absolute top-1 left-1 z-10 text-[9.5px] font-black uppercase px-1.5 py-0.5 rounded bg-[#CC0C39] text-white leading-none shadow-sm">${escaparHtml(badgeOff)}</span>` : ""}
-          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-24 w-auto h-auto object-contain group-hover:scale-105 transition duration-200" />
+         class="group w-full rounded-xl bg-white border border-slate-200/80 p-1.5 flex flex-col justify-between gap-1 hover:border-amber-400 hover:shadow-md transition cursor-pointer text-left shadow-sm min-w-0">
+        <div class="relative w-full h-24 bg-white rounded-lg p-1 flex items-center justify-center overflow-hidden">
+          ${temPercentual ? `<span class="badge-off-bento absolute bottom-1 left-1 z-10 text-[9px] font-black uppercase px-1.5 py-0.5 rounded bg-[#CC0C39] text-white leading-none shadow-sm">${escaparHtml(badgeOff)}</span>` : ""}
+          <img src="${imgSegura}" alt="${escaparHtml(p.titulo)}" loading="lazy" style="image-rendering: auto;" class="max-w-full max-h-20 w-auto h-auto object-contain group-hover:scale-105 transition duration-200" />
         </div>
-        <div class="px-0.5 space-y-0.5">
-          <span class="text-[11px] font-semibold leading-tight line-clamp-1 overflow-hidden text-slate-800">${escaparHtml(p.titulo)}</span>
-          <span class="block text-xs sm:text-[13px] font-black text-slate-900 leading-tight">${escaparHtml(precoCurto)}</span>
+        <div class="px-0.5">
+          <span class="text-[10.5px] font-semibold leading-tight line-clamp-1 overflow-hidden text-slate-800">${escaparHtml(p.titulo)}</span>
+          <span class="block text-xs font-black text-slate-900 leading-tight mt-0.5">${escaparHtml(precoCurto)}</span>
         </div>
       </div>
     `;
@@ -917,7 +993,7 @@ function renderizarBentoGrid() {
       <div role="button" tabindex="0"
          onclick="abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}')"
          onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirProdutoNaVitrine('${p.id}', '${escaparHtml(p.categoria || "todos")}');}"
-         class="bento-top-oferta-dinamica group w-[166px] shrink-0 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2.5 flex flex-col justify-between gap-2 transition cursor-pointer text-left shadow-sm">
+         class="bento-top-oferta-dinamica group w-[144px] shrink-0 rounded-xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-yellow p-2 flex flex-col justify-between gap-1.5 transition cursor-pointer text-left shadow-sm">
         <div class="space-y-2">
           <div class="flex items-center justify-between gap-1">
             <span class="block text-[9px] font-extrabold uppercase tracking-wider text-amber-700 dark:text-brand-yellow truncate">${rotulos[i % rotulos.length]}</span>
