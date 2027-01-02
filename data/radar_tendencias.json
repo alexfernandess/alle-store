@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2027-01-02T12:12:30-03:00",
-  "total_ativos_catalogo": 143,
+  "gerado_em": "2027-01-02T12:20:07-03:00",
+  "total_ativos_catalogo": 148,
   "periodo_ativo": {
     "id": "semana_tech_volta_aulas",
     "nome": "Semana Tech & Volta às Aulas",
@@ -37,17 +37,17 @@
     },
     {
       "categoria": "Autocuidado & Estilo",
-      "itens_ativos": 13,
-      "prioridade": "media"
+      "itens_ativos": 15,
+      "prioridade": "estavel"
     },
     {
       "categoria": "Conforto & Lar",
-      "itens_ativos": 18,
+      "itens_ativos": 19,
       "prioridade": "estavel"
     },
     {
       "categoria": "Rotina & Movimento",
-      "itens_ativos": 21,
+      "itens_ativos": 23,
       "prioridade": "estavel"
     },
     {
