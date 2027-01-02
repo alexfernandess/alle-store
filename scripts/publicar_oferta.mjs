@@ -34,6 +34,7 @@ const CATEGORIAS_VALIDAS = new Set([
   "Fé & Família",
   "Conforto & Lar",
   "Rotina & Movimento",
+  "Auto & Estrada",
   "Autocuidado & Estilo",
   "Kids & Férias"
 ]);

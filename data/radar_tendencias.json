@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2027-01-02T00:44:02-03:00",
-  "total_ativos_catalogo": 131,
+  "gerado_em": "2027-01-02T00:50:57-03:00",
+  "total_ativos_catalogo": 134,
   "periodo_ativo": {
     "id": "semana_tech_volta_aulas",
     "nome": "Semana Tech & Volta às Aulas",
@@ -20,6 +20,11 @@
     ]
   },
   "lacunas_catalogo": [
+    {
+      "categoria": "Auto & Estrada",
+      "itens_ativos": 3,
+      "prioridade": "alta"
+    },
     {
       "categoria": "Kids & Férias",
       "itens_ativos": 10,

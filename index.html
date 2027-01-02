@@ -708,6 +708,9 @@
           <button data-cat="Rotina & Movimento"
             class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">⚡
             Rotina &amp; Movimento</button>
+          <button data-cat="Auto & Estrada"
+            class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🚗
+            Auto &amp; Estrada</button>
           <button data-cat="Autocuidado & Estilo" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">✨
             Autocuidado &amp; Estilo</button>
           <button data-cat="Kids & Férias" class="cat-btn shrink-0 px-2.5 py-1 rounded-md font-semibold transition">🎈
@@ -837,7 +840,9 @@
                 <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white text-slate-900 font-black text-[11px] shadow-sm">
                   🛡️ Proteção DF
                 </span>
-                <span class="inline-flex items-center px-2.5 py-1 rounded-md bg-white text-slate-900 font-black text-[11px] shadow-sm">
+                <span role="button" tabindex="0"
+                  onclick="event.preventDefault(); event.stopPropagation(); filtrarCategoria('Auto & Estrada');"
+                  class="inline-flex items-center px-2.5 py-1 rounded-md bg-white hover:bg-[#EAB308] text-slate-900 font-black text-[11px] shadow-sm cursor-pointer transition">
                   🚗 Revisão &amp; Pneus
                 </span>
               </div>
@@ -1797,6 +1802,7 @@
           <option value="Fé & Família">✝️ Fé &amp; Família</option>
           <option value="Conforto & Lar">🏡 Conforto &amp; Lar</option>
           <option value="Rotina & Movimento">⚡ Rotina &amp; Movimento</option>
+          <option value="Auto & Estrada">🚗 Auto &amp; Estrada</option>
           <option value="Autocuidado & Estilo">✨ Autocuidado &amp; Estilo</option>
           <option value="Kids & Férias">🎈 Kids &amp; Férias</option>
         </select>
@@ -1970,9 +1976,9 @@
   <script src="js/wishlist.js?v=20261228a"></script>
   <script src="js/guia-publicacao.js?v=20261223c"></script>
   <script src="js/bot.js?v=20261223c"></script>
-  <script src="js/bot-publicar.js?v=20270102a"></script>
+  <script src="js/bot-publicar.js?v=20270102b"></script>
   <script src="js/bot.js?v=20261223d"></script>
-  <script src="js/app.js?v=20270102b"></script>
+  <script src="js/app.js?v=20270102c"></script>
   <script src="js/cursos_gran.js?v=20261219a"></script>
   <script src="js/anuncios.js?v=20261221b"></script>
   <script src="js/compartilhar.js?v=20261218b"></script>

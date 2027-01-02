@@ -28,11 +28,16 @@
     "Fé & Família",
     "Conforto & Lar",
     "Rotina & Movimento",
+    "Auto & Estrada",
     "Autocuidado & Estilo",
     "Kids & Férias"
   ];
 
   const MAPA_CATEGORIAS = [
+    {
+      categoria: "Auto & Estrada",
+      regex: /\b(pneu|pneus|aro 1[3-9]|goodyear|pirelli|michelin|bridgestone|continental|dunlop|automotivo|veicular|macaco hidraulico|calibrador|compressor automotivo|aspirador automotivo|cabo de chupeta|bateria automotiva|capacete moto|bau moto)\b/i
+    },
     {
       categoria: "Fé & Família",
       regex: /\b(biblia|catolic\w*|terco|sao bento|nossa senhora|santo|santa missa|banquete do cordeiro|crucifixo|devocional|oracao|evangelho|sagrada familia|uno|jogo de tabuleiro)\b/i

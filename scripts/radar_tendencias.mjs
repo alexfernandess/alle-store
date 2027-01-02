@@ -124,6 +124,7 @@ function main() {
     "Fé & Família",
     "Conforto & Lar",
     "Rotina & Movimento",
+    "Auto & Estrada",
     "Autocuidado & Estilo",
     "Kids & Férias"
   ];

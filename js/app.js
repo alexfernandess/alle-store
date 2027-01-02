@@ -501,6 +501,7 @@ function mapearCategoriaUrl(catParam) {
     if (norm === "verao" || norm === "virada") return "verao";
     if (norm === "lar" || norm === "conforto" || norm === "conforto-lar" || norm === "casa" || norm === "casa-cozinha") return "Conforto & Lar";
     if (norm === "rotina" || norm === "movimento" || norm === "rotina-movimento" || norm === "esporte" || norm === "fitness") return "Rotina & Movimento";
+    if (norm === "auto" || norm === "estrada" || norm === "auto-estrada" || norm === "pneus" || norm === "veiculos") return "Auto & Estrada";
     if (norm === "estilo" || norm === "autocuidado" || norm === "autocuidado-estilo" || norm === "beleza") return "Autocuidado & Estilo";
     if (norm === "kids" || norm === "ferias" || norm === "kids-ferias" || norm === "infantil") return "Kids & Férias";
     if (norm === "setup" || norm === "estudos" || norm === "setup-estudos" || norm === "ferramentas") return "Setup & Estudos";
@@ -1150,6 +1151,7 @@ function renderizarVitrine() {
             "Setup & Estudos": "💻 Setup & Estudos",
             "Conforto & Lar": "🏡 Conforto & Lar",
             "Rotina & Movimento": "⚡ Rotina & Movimento",
+            "Auto & Estrada": "🚗 Auto & Estrada",
             "Autocuidado & Estilo": "✨ Autocuidado & Estilo",
             "Kids & Férias": "🎈 Kids & Férias",
             "Casa & Cozinha": "🏡 Conforto & Lar",
