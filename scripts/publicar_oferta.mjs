@@ -30,14 +30,21 @@ const DOMINIOS_PERMITIDOS = [
 
 const CATEGORIAS_VALIDAS = new Set([
   "Tech & Games",
+  "Setup & Estudos",
   "Fé & Família",
-  "Casa & Cozinha",
-  "Esporte & Fitness",
-  "Beleza",
-  "Estudos & Ferramentas",
-  "Infantil",
-  "Ofertas Gerais"
+  "Conforto & Lar",
+  "Rotina & Movimento",
+  "Autocuidado & Estilo",
+  "Kids & Férias"
 ]);
+
+const MAPA_CATEGORIAS_LEGADAS = {
+  "Casa & Cozinha": "Conforto & Lar",
+  "Esporte & Fitness": "Rotina & Movimento",
+  "Beleza": "Autocuidado & Estilo",
+  "Estudos & Ferramentas": "Setup & Estudos",
+  "Infantil": "Kids & Férias"
+};
 
 function slugify(str) {
   return String(str || "")
@@ -110,7 +117,8 @@ function processarItem(payload, produtosAtuais) {
     : "";
   const parcelamento = String(payload.parcelamento || "").trim();
   const categoriaBruta = String(payload.categoria || "").trim();
-  const categoria = CATEGORIAS_VALIDAS.has(categoriaBruta) ? categoriaBruta : "Ofertas Gerais";
+  const categoriaNorm = MAPA_CATEGORIAS_LEGADAS[categoriaBruta] || categoriaBruta;
+  const categoria = CATEGORIAS_VALIDAS.has(categoriaNorm) ? categoriaNorm : "Conforto & Lar";
 
   if (!titulo || titulo.length < 3) {
     throw new Error("Título do produto ausente ou muito curto.");

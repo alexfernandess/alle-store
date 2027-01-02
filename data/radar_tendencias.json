@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2027-01-02T00:18:34-03:00",
-  "total_ativos_catalogo": 124,
+  "gerado_em": "2027-01-02T00:44:02-03:00",
+  "total_ativos_catalogo": 131,
   "periodo_ativo": {
     "id": "semana_tech_volta_aulas",
     "nome": "Semana Tech & Volta às Aulas",
     "foco": [
       "Tech & Games",
-      "Estudos & Ferramentas",
+      "Setup & Estudos",
       "Fé & Família"
     ]
   },
@@ -14,45 +14,45 @@
     "id": "carnaval_verao",
     "nome": "Carnaval & Verão",
     "foco": [
-      "Esporte & Fitness",
-      "Beleza",
-      "Casa & Cozinha"
+      "Rotina & Movimento",
+      "Autocuidado & Estilo",
+      "Conforto & Lar"
     ]
   },
   "lacunas_catalogo": [
     {
+      "categoria": "Kids & Férias",
+      "itens_ativos": 10,
+      "prioridade": "media"
+    },
+    {
       "categoria": "Fé & Família",
-      "itens_ativos": 9,
+      "itens_ativos": 11,
       "prioridade": "media"
     },
     {
-      "categoria": "Beleza",
+      "categoria": "Autocuidado & Estilo",
       "itens_ativos": 12,
       "prioridade": "media"
     },
     {
-      "categoria": "Infantil",
-      "itens_ativos": 12,
-      "prioridade": "media"
-    },
-    {
-      "categoria": "Esporte & Fitness",
-      "itens_ativos": 16,
+      "categoria": "Conforto & Lar",
+      "itens_ativos": 17,
       "prioridade": "estavel"
     },
     {
-      "categoria": "Casa & Cozinha",
-      "itens_ativos": 19,
+      "categoria": "Rotina & Movimento",
+      "itens_ativos": 18,
       "prioridade": "estavel"
     },
     {
-      "categoria": "Estudos & Ferramentas",
-      "itens_ativos": 25,
+      "categoria": "Setup & Estudos",
+      "itens_ativos": 27,
       "prioridade": "estavel"
     },
     {
       "categoria": "Tech & Games",
-      "itens_ativos": 31,
+      "itens_ativos": 36,
       "prioridade": "estavel"
     }
   ],
@@ -79,7 +79,7 @@
     },
     {
       "termo": "hub usb c 7 em 1 hdmi 4k",
-      "categoria_portal": "Tech & Games",
+      "categoria_portal": "Setup & Estudos",
       "tipo": "mais_comprado",
       "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": false,
@@ -89,7 +89,7 @@
     },
     {
       "termo": "mochila impermeavel notebook executiva escolar",
-      "categoria_portal": "Estudos & Ferramentas",
+      "categoria_portal": "Setup & Estudos",
       "tipo": "mais_pesquisado",
       "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": false,
@@ -99,7 +99,7 @@
     },
     {
       "termo": "caderno inteligente grande disco reposicionavel",
-      "categoria_portal": "Estudos & Ferramentas",
+      "categoria_portal": "Setup & Estudos",
       "tipo": "viral",
       "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": false,
@@ -109,7 +109,7 @@
     },
     {
       "termo": "kit marca texto stabilo boss pastel",
-      "categoria_portal": "Estudos & Ferramentas",
+      "categoria_portal": "Setup & Estudos",
       "tipo": "mais_comprado",
       "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": false,
@@ -139,7 +139,7 @@
     },
     {
       "termo": "protetor solar corporal fps 50 neutrogena sundown",
-      "categoria_portal": "Beleza",
+      "categoria_portal": "Autocuidado & Estilo",
       "tipo": "mais_comprado",
       "sazonalidade": "proxima_onda",
       "ja_existe_no_catalogo": false,
@@ -189,7 +189,7 @@
     },
     {
       "termo": "webcam full hd 1080p logitech c270 c920",
-      "categoria_portal": "Tech & Games",
+      "categoria_portal": "Setup & Estudos",
       "tipo": "mais_pesquisado",
       "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": true,
@@ -209,7 +209,7 @@
     },
     {
       "termo": "umidificador de ar ultrassonico 3l silencioso",
-      "categoria_portal": "Casa & Cozinha",
+      "categoria_portal": "Conforto & Lar",
       "tipo": "mais_pesquisado",
       "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": true,

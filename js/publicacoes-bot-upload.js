@@ -95,18 +95,18 @@
   function detectarCategoriaPorTexto(texto) {
     const norm = normalizarTexto(texto);
     if (/(perfume|gloss|batom|shampoo|protetor solar|skincare|blusa|calca|vestido|sandalia|tenis|sapato|bolsa|conjunto|beleza|maquiagem|secador|chapinha)/i.test(norm)) {
-      return "Beleza";
+      return "Autocuidado & Estilo";
     }
     if (/(curso|concurso|gran|edital|tablet|notebook|fone|jbl|smartwatch|celular|iphone|samsung|galaxy|mouse|teclado|monitor|impressora|ssd|carregador|power bank|pomodoro)/i.test(norm)) {
-      return "Estudos & Ferramentas";
+      return "Setup & Estudos";
     }
     if (/(whey|creatina|omega|suplemento|halter|academia|termolar|cooler|caixa termica|camping|praia|pesca|bicicleta|patinete|esporte|fitness|short duplo|top puma)/i.test(norm)) {
-      return "Esporte & Fitness";
+      return "Rotina & Movimento";
     }
     if (/(drone|lego|brinquedo|infantil|playstation|gift card|xbox|nintendo|crianca|bebe)/i.test(norm)) {
-      return "Infantil";
+      return "Kids & Férias";
     }
-    return "Casa & Cozinha";
+    return "Conforto & Lar";
   }
 
   function extrairCamposDoTextoOcr(textoOcr, textoUsuario) {
@@ -253,7 +253,7 @@
 
   function montarDadosConferencia() {
     const titulo = (document.getElementById("abTitulo")?.value || "").trim() || "Nova Oferta AlleStore";
-    const categoria = document.getElementById("abCategoria")?.value || "Casa & Cozinha";
+    const categoria = document.getElementById("abCategoria")?.value || "Conforto & Lar";
     const loja = document.getElementById("abLoja")?.value || "ml";
     const precoDeRaw = (document.getElementById("abPrecoDe")?.value || "").trim();
     const precoPixRaw = (document.getElementById("abPrecoPix")?.value || "").trim() || "99,90";
@@ -471,11 +471,11 @@
               <label class="np-field">
                 <span>Categoria detectada</span>
                 <select id="abCategoria">
-                  <option value="Casa & Cozinha">Casa &amp; Cozinha</option>
-                  <option value="Beleza">Beleza</option>
-                  <option value="Estudos & Ferramentas">Estudos &amp; Ferramentas (Tech/Cursos)</option>
-                  <option value="Esporte & Fitness">Esporte &amp; Fitness</option>
-                  <option value="Infantil">Infantil</option>
+                  <option value="Conforto & Lar">Conforto &amp; Lar</option>
+                  <option value="Autocuidado & Estilo">Autocuidado &amp; Estilo</option>
+                  <option value="Setup & Estudos">Setup &amp; Estudos (Tech/Cursos)</option>
+                  <option value="Rotina & Movimento">Rotina &amp; Movimento</option>
+                  <option value="Kids & Férias">Kids &amp; Férias</option>
                 </select>
               </label>
 

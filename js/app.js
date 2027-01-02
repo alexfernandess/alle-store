@@ -472,11 +472,19 @@ function textoProdutoNormalizado(p) {
 function produtoPertenceCategoria(p, cat) {
     if (cat === "todos") return true;
     if (p.categoria === cat) return true;
+    const aliasesLegados = {
+        "Conforto & Lar": ["Casa & Cozinha", "casa"],
+        "Rotina & Movimento": ["Esporte & Fitness", "esporte"],
+        "Autocuidado & Estilo": ["Beleza"],
+        "Kids & Férias": ["Infantil"],
+        "Setup & Estudos": ["Estudos & Ferramentas", "setup"]
+    };
+    if (aliasesLegados[cat] && aliasesLegados[cat].includes(p.categoria)) return true;
     const texto = textoProdutoNormalizado(p);
-    if (cat === "tech") {
+    if (cat === "tech" || cat === "Tech & Games") {
         return p.categoria === "Tech & Games" || REGEX_TECH_GAMES.test(texto);
     }
-    if (cat === "fe") {
+    if (cat === "fe" || cat === "Fé & Família") {
         return p.categoria === "Fé & Família" || REGEX_FE_CRISTA.test(texto) || REGEX_FAMILIA_LAR.test(texto);
     }
     if (cat === "verao") {
@@ -491,11 +499,11 @@ function mapearCategoriaUrl(catParam) {
     if (norm === "tech" || norm === "tech-games" || norm === "games") return "tech";
     if (norm === "fe" || norm === "fe-familia" || norm === "familia") return "fe";
     if (norm === "verao" || norm === "virada") return "verao";
-    if (norm === "casa" || norm === "casa-cozinha") return "Casa & Cozinha";
-    if (norm === "esporte" || norm === "fitness") return "Esporte & Fitness";
-    if (norm === "beleza") return "Beleza";
-    if (norm === "infantil") return "Infantil";
-    if (norm === "estudos" || norm === "ferramentas") return "Estudos & Ferramentas";
+    if (norm === "lar" || norm === "conforto" || norm === "conforto-lar" || norm === "casa" || norm === "casa-cozinha") return "Conforto & Lar";
+    if (norm === "rotina" || norm === "movimento" || norm === "rotina-movimento" || norm === "esporte" || norm === "fitness") return "Rotina & Movimento";
+    if (norm === "estilo" || norm === "autocuidado" || norm === "autocuidado-estilo" || norm === "beleza") return "Autocuidado & Estilo";
+    if (norm === "kids" || norm === "ferias" || norm === "kids-ferias" || norm === "infantil") return "Kids & Férias";
+    if (norm === "setup" || norm === "estudos" || norm === "setup-estudos" || norm === "ferramentas") return "Setup & Estudos";
     return catParam;
 }
 
@@ -839,10 +847,10 @@ function selecionarProdutosPraVoceNaCarga(produtos) {
     const comPreco = produtos.filter(p => extrairPrecoNumerico(p) !== null);
     const base = comPreco.length >= 4 ? comPreco : produtos;
 
-    // Na campanha anoNovo2027 (Semana Tech), prioriza Tech/Smartphones, Games/Gift Cards e Estudos
+    // Na campanha anoNovo2027 (Semana Tech), prioriza Tech/Smartphones, Games/Gift Cards e Setup & Estudos
     if (campanhaAtiva && campanhaAtiva.prioritizeTechGamesStudies) {
         const techGames = base.filter(p => produtoPertenceCategoria(p, "tech"));
-        const estudos = base.filter(p => p.categoria === "Estudos & Ferramentas" && !techGames.some(t => t.id === p.id));
+        const estudos = base.filter(p => (p.categoria === "Setup & Estudos" || p.categoria === "Estudos & Ferramentas") && !techGames.some(t => t.id === p.id));
         const poolPrioritario = [...techGames, ...estudos];
         if (poolPrioritario.length >= 4) {
             const smartphones = embaralharLista(techGames.filter(p => /\b(iphone|samsung|galaxy|smartphone)\b/i.test(textoProdutoNormalizado(p))));
@@ -1135,18 +1143,25 @@ function renderizarVitrine() {
         }
         const nomesCat = {
             tech: "🎮 Tech & Games",
+            "Tech & Games": "🎮 Tech & Games",
             fe: "✝️ Fé & Família",
+            "Fé & Família": "✝️ Fé & Família",
             verao: "☀️ Verão & Virada",
-            "Casa & Cozinha": "🏠 Casa & Cozinha",
-            "Esporte & Fitness": "🏋️ Esporte & Fitness",
-            "Beleza": "✨ Beleza",
-            "Infantil": "🧸 Infantil",
-            "Estudos & Ferramentas": "🛠️ Estudos & Ferramentas",
+            "Setup & Estudos": "💻 Setup & Estudos",
+            "Conforto & Lar": "🏡 Conforto & Lar",
+            "Rotina & Movimento": "⚡ Rotina & Movimento",
+            "Autocuidado & Estilo": "✨ Autocuidado & Estilo",
+            "Kids & Férias": "🎈 Kids & Férias",
+            "Casa & Cozinha": "🏡 Conforto & Lar",
+            "Esporte & Fitness": "⚡ Rotina & Movimento",
+            "Beleza": "✨ Autocuidado & Estilo",
+            "Infantil": "🎈 Kids & Férias",
+            "Estudos & Ferramentas": "💻 Setup & Estudos",
             presentes: "🎁 Presentes",
-            setup: "💻 Notebooks & Setup",
-            suplementos: "💪 Suplementos",
-            casa: "🏠 Casa & Decor",
-            esporte: "🥊 Esporte & Lutas",
+            setup: "💻 Setup & Estudos",
+            suplementos: "⚡ Rotina & Movimento",
+            casa: "🏡 Conforto & Lar",
+            esporte: "⚡ Rotina & Movimento",
             mobile: "📱 Smartphones"
         };
         const baseTitulo = nomesCat[categoriaAtual] || "Catálogo de Achados";

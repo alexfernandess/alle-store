@@ -108,7 +108,7 @@
 
   function montarObjetoProdutoFormulario() {
     const titulo = (document.getElementById("npTitulo")?.value || "").trim() || "Nome do Produto";
-    const categoria = document.getElementById("npCategoria")?.value || "Casa & Cozinha";
+    const categoria = document.getElementById("npCategoria")?.value || "Conforto & Lar";
     const loja = document.getElementById("npLoja")?.value || "ml";
     const precoDeRaw = (document.getElementById("npPrecoDe")?.value || "").trim();
     const precoPixRaw = (document.getElementById("npPrecoPix")?.value || "").trim() || "99,90";
@@ -271,11 +271,11 @@
             <label class="np-field">
               <span>Categoria</span>
               <select id="npCategoria">
-                <option value="Casa & Cozinha">Casa &amp; Cozinha</option>
-                <option value="Beleza">Beleza</option>
-                <option value="Estudos & Ferramentas">Estudos &amp; Ferramentas</option>
-                <option value="Esporte & Fitness">Esporte &amp; Fitness</option>
-                <option value="Infantil">Infantil</option>
+                <option value="Conforto & Lar">Conforto &amp; Lar</option>
+                <option value="Autocuidado & Estilo">Autocuidado &amp; Estilo</option>
+                <option value="Setup & Estudos">Setup &amp; Estudos</option>
+                <option value="Rotina & Movimento">Rotina &amp; Movimento</option>
+                <option value="Kids & Férias">Kids &amp; Férias</option>
               </select>
             </label>
 

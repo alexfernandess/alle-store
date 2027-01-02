@@ -24,19 +24,19 @@ const RADAR_PATH = path.join(DATA_DIR, "radar_tendencias.json");
 const AMAZON_TAG = "alletechstore-20";
 
 const CALENDARIO_SAZONAL = [
-  { id: "virada_verao", nome: "Virada & Verão", inicio: [12, 26], fim: [12, 31], foco: ["Verão", "Viagem", "Tech & Games", "Fé & Família"] },
-  { id: "semana_tech_volta_aulas", nome: "Semana Tech & Volta às Aulas", inicio: [1, 1], fim: [2, 10], foco: ["Tech & Games", "Estudos & Ferramentas", "Fé & Família"] },
-  { id: "carnaval_verao", nome: "Carnaval & Verão", inicio: [2, 11], fim: [3, 5], foco: ["Esporte & Fitness", "Beleza", "Casa & Cozinha"] },
-  { id: "dia_consumidor", nome: "Semana do Consumidor", inicio: [3, 6], fim: [3, 20], foco: ["Tech & Games", "Casa & Cozinha", "Estudos & Ferramentas"] },
-  { id: "pascoa_outono", nome: "Páscoa & Família", inicio: [3, 21], fim: [4, 20], foco: ["Fé & Família", "Casa & Cozinha", "Infantil"] },
-  { id: "dia_maes", nome: "Dia das Mães", inicio: [4, 21], fim: [5, 15], foco: ["Beleza", "Casa & Cozinha", "Fé & Família"] },
-  { id: "dia_namorados", nome: "Dia dos Namorados", inicio: [5, 16], fim: [6, 12], foco: ["Beleza", "Tech & Games", "Esporte & Fitness"] },
-  { id: "ferias_julho", nome: "Férias de Julho & Concursos", inicio: [6, 13], fim: [7, 25], foco: ["Tech & Games", "Estudos & Ferramentas", "Infantil"] },
-  { id: "dia_pais", nome: "Dia dos Pais", inicio: [7, 26], fim: [8, 15], foco: ["Tech & Games", "Estudos & Ferramentas", "Esporte & Fitness"] },
-  { id: "semana_brasil", nome: "Semana do Brasil", inicio: [8, 16], fim: [9, 20], foco: ["Casa & Cozinha", "Tech & Games", "Esporte & Fitness"] },
-  { id: "dia_criancas", nome: "Dia das Crianças", inicio: [9, 21], fim: [10, 15], foco: ["Infantil", "Tech & Games", "Fé & Família"] },
-  { id: "esquenta_black_friday", nome: "Esquenta & Black Friday", inicio: [10, 16], fim: [11, 30], foco: ["Tech & Games", "Casa & Cozinha", "Estudos & Ferramentas"] },
-  { id: "natal", nome: "Especial de Natal", inicio: [12, 1], fim: [12, 25], foco: ["Fé & Família", "Tech & Games", "Infantil", "Beleza"] }
+  { id: "virada_verao", nome: "Virada & Verão", inicio: [12, 26], fim: [12, 31], foco: ["Rotina & Movimento", "Conforto & Lar", "Tech & Games", "Fé & Família"] },
+  { id: "semana_tech_volta_aulas", nome: "Semana Tech & Volta às Aulas", inicio: [1, 1], fim: [2, 10], foco: ["Tech & Games", "Setup & Estudos", "Fé & Família"] },
+  { id: "carnaval_verao", nome: "Carnaval & Verão", inicio: [2, 11], fim: [3, 5], foco: ["Rotina & Movimento", "Autocuidado & Estilo", "Conforto & Lar"] },
+  { id: "dia_consumidor", nome: "Semana do Consumidor", inicio: [3, 6], fim: [3, 20], foco: ["Tech & Games", "Conforto & Lar", "Setup & Estudos"] },
+  { id: "pascoa_outono", nome: "Páscoa & Família", inicio: [3, 21], fim: [4, 20], foco: ["Fé & Família", "Conforto & Lar", "Kids & Férias"] },
+  { id: "dia_maes", nome: "Dia das Mães", inicio: [4, 21], fim: [5, 15], foco: ["Autocuidado & Estilo", "Conforto & Lar", "Fé & Família"] },
+  { id: "dia_namorados", nome: "Dia dos Namorados", inicio: [5, 16], fim: [6, 12], foco: ["Autocuidado & Estilo", "Tech & Games", "Rotina & Movimento"] },
+  { id: "ferias_julho", nome: "Férias de Julho & Concursos", inicio: [6, 13], fim: [7, 25], foco: ["Tech & Games", "Setup & Estudos", "Kids & Férias"] },
+  { id: "dia_pais", nome: "Dia dos Pais", inicio: [7, 26], fim: [8, 15], foco: ["Tech & Games", "Setup & Estudos", "Rotina & Movimento"] },
+  { id: "semana_brasil", nome: "Semana do Brasil", inicio: [8, 16], fim: [9, 20], foco: ["Conforto & Lar", "Tech & Games", "Rotina & Movimento"] },
+  { id: "dia_criancas", nome: "Dia das Crianças", inicio: [9, 21], fim: [10, 15], foco: ["Kids & Férias", "Tech & Games", "Fé & Família"] },
+  { id: "esquenta_black_friday", nome: "Esquenta & Black Friday", inicio: [10, 16], fim: [11, 30], foco: ["Tech & Games", "Conforto & Lar", "Setup & Estudos"] },
+  { id: "natal", nome: "Especial de Natal", inicio: [12, 1], fim: [12, 25], foco: ["Fé & Família", "Tech & Games", "Kids & Férias", "Autocuidado & Estilo"] }
 ];
 
 const BANCO_OPORTUNIDADES = [
@@ -46,20 +46,20 @@ const BANCO_OPORTUNIDADES = [
   { termo: "gift card nintendo eshop", categoria_portal: "Tech & Games", tipo: "mais_desejado", periodos: ["semana_tech_volta_aulas", "virada_verao", "dia_criancas", "natal"], matchRegex: /gift\s*card\s*nintendo|eshop/i },
   { termo: "headset gamer hyperx cloud stinger 2", categoria_portal: "Tech & Games", tipo: "mais_pesquisado", periodos: ["semana_tech_volta_aulas", "virada_verao", "dia_pais", "esquenta_black_friday"], matchRegex: /headset\s*gamer|hyperx\s*cloud/i },
   { termo: "controle gamer hall effect 8bitdo pc switch", categoria_portal: "Tech & Games", tipo: "viral", periodos: ["semana_tech_volta_aulas", "virada_verao", "dia_criancas"], matchRegex: /8bitdo|hall\s*effect/i },
-  { termo: "hub usb c 7 em 1 hdmi 4k", categoria_portal: "Tech & Games", tipo: "mais_comprado", periodos: ["semana_tech_volta_aulas", "virada_verao", "ferias_julho"], matchRegex: /hub\s*usb/i },
-  { termo: "webcam full hd 1080p logitech c270 c920", categoria_portal: "Tech & Games", tipo: "mais_pesquisado", periodos: ["semana_tech_volta_aulas", "ferias_julho"], matchRegex: /webcam|logitech\s*c920/i },
+  { termo: "hub usb c 7 em 1 hdmi 4k", categoria_portal: "Setup & Estudos", tipo: "mais_comprado", periodos: ["semana_tech_volta_aulas", "virada_verao", "ferias_julho"], matchRegex: /hub\s*usb/i },
+  { termo: "webcam full hd 1080p logitech c270 c920", categoria_portal: "Setup & Estudos", tipo: "mais_pesquisado", periodos: ["semana_tech_volta_aulas", "ferias_julho"], matchRegex: /webcam|logitech\s*c920/i },
   { termo: "smartwatch redmi watch 5 active", categoria_portal: "Tech & Games", tipo: "viral", periodos: ["virada_verao", "semana_tech_volta_aulas", "dia_namorados"], matchRegex: /redmi\s*watch|smartwatch/i },
-  // Estudos & Volta às Aulas
-  { termo: "mochila impermeavel notebook executiva escolar", categoria_portal: "Estudos & Ferramentas", tipo: "mais_pesquisado", periodos: ["semana_tech_volta_aulas", "virada_verao", "ferias_julho"], matchRegex: /mochila/i },
-  { termo: "caderno inteligente grande disco reposicionavel", categoria_portal: "Estudos & Ferramentas", tipo: "viral", periodos: ["semana_tech_volta_aulas", "virada_verao"], matchRegex: /caderno\s*inteligente/i },
-  { termo: "kit marca texto stabilo boss pastel", categoria_portal: "Estudos & Ferramentas", tipo: "mais_comprado", periodos: ["semana_tech_volta_aulas", "virada_verao"], matchRegex: /stabilo|marca\s*texto/i },
+  // Setup & Estudos
+  { termo: "mochila impermeavel notebook executiva escolar", categoria_portal: "Setup & Estudos", tipo: "mais_pesquisado", periodos: ["semana_tech_volta_aulas", "virada_verao", "ferias_julho"], matchRegex: /mochila/i },
+  { termo: "caderno inteligente grande disco reposicionavel", categoria_portal: "Setup & Estudos", tipo: "viral", periodos: ["semana_tech_volta_aulas", "virada_verao"], matchRegex: /caderno\s*inteligente/i },
+  { termo: "kit marca texto stabilo boss pastel", categoria_portal: "Setup & Estudos", tipo: "mais_comprado", periodos: ["semana_tech_volta_aulas", "virada_verao"], matchRegex: /stabilo|marca\s*texto/i },
   // Fé & Família
   { termo: "liturgia diaria 2027 paulus", categoria_portal: "Fé & Família", tipo: "mais_pesquisado", periodos: ["virada_verao", "semana_tech_volta_aulas", "pascoa_outono"], matchRegex: /liturgia\s*diaria/i },
   { termo: "imagem nossa senhora aparecida resina 20cm", categoria_portal: "Fé & Família", tipo: "mais_desejado", periodos: ["virada_verao", "pascoa_outono", "dia_maes", "natal"], matchRegex: /nossa\s*senhora\s*aparecida/i },
   { termo: "jogo perfil grow tabuleiro familia", categoria_portal: "Fé & Família", tipo: "mais_comprado", periodos: ["virada_verao", "semana_tech_volta_aulas", "ferias_julho", "dia_criancas"], matchRegex: /jogo\s*perfil/i },
-  // Verão & Casa
-  { termo: "protetor solar corporal fps 50 neutrogena sundown", categoria_portal: "Beleza", tipo: "mais_comprado", periodos: ["virada_verao", "carnaval_verao"], matchRegex: /protetor\s*solar\s*corporal|sundown|neutrogena/i },
-  { termo: "umidificador de ar ultrassonico 3l silencioso", categoria_portal: "Casa & Cozinha", tipo: "mais_pesquisado", periodos: ["virada_verao", "semana_tech_volta_aulas", "ferias_julho"], matchRegex: /umidificador/i }
+  // Autocuidado & Conforto
+  { termo: "protetor solar corporal fps 50 neutrogena sundown", categoria_portal: "Autocuidado & Estilo", tipo: "mais_comprado", periodos: ["virada_verao", "carnaval_verao"], matchRegex: /protetor\s*solar\s*corporal|sundown|neutrogena/i },
+  { termo: "umidificador de ar ultrassonico 3l silencioso", categoria_portal: "Conforto & Lar", tipo: "mais_pesquisado", periodos: ["virada_verao", "semana_tech_volta_aulas", "ferias_julho"], matchRegex: /umidificador|climatizador/i }
 ];
 
 function dataBrasilia(agora = new Date()) {
@@ -120,12 +120,12 @@ function main() {
 
   const categoriasMonitoradas = [
     "Tech & Games",
+    "Setup & Estudos",
     "Fé & Família",
-    "Estudos & Ferramentas",
-    "Casa & Cozinha",
-    "Esporte & Fitness",
-    "Beleza",
-    "Infantil"
+    "Conforto & Lar",
+    "Rotina & Movimento",
+    "Autocuidado & Estilo",
+    "Kids & Férias"
   ];
 
   const lacunas = categoriasMonitoradas

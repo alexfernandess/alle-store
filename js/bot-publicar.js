@@ -23,34 +23,43 @@
   ];
 
   const CATEGORIAS = [
-    "Casa & Cozinha",
-    "Beleza",
-    "Estudos & Ferramentas",
-    "Esporte & Fitness",
-    "Infantil",
-    "Ofertas Gerais"
+    "Tech & Games",
+    "Setup & Estudos",
+    "Fé & Família",
+    "Conforto & Lar",
+    "Rotina & Movimento",
+    "Autocuidado & Estilo",
+    "Kids & Férias"
   ];
 
   const MAPA_CATEGORIAS = [
     {
-      categoria: "Beleza",
-      regex: /\b(perfume|colonia|edp|edt|gloss|batom|blush|rimel|base facial|corretivo|shampoo|condicionador|mascara capilar|protetor solar|skincare|hidratante|serum|creme facial|blusa|calca|vestido|saia|sandalia|salto|bolsa|conjunto feminino|beleza|maquiagem|secador|chapinha|modelador|eudora|siage|franciny|fran|loreal|l'oreal|natura|boticario|azzaro|yara|asad)\b/i
+      categoria: "Fé & Família",
+      regex: /\b(biblia|catolic\w*|terco|sao bento|nossa senhora|santo|santa missa|banquete do cordeiro|crucifixo|devocional|oracao|evangelho|sagrada familia|uno|jogo de tabuleiro)\b/i
     },
     {
-      categoria: "Estudos & Ferramentas",
-      regex: /\b(iphone|samsung|galaxy|xiaomi|poco|motorola|celular|smartphone|tablet|ipad|notebook|laptop|macbook|fone|headphone|earbuds|jbl|smartwatch|mouse|mousepad|deskpad|teclado|monitor|impressora|ssd|hd externo|carregador|fonte \d+w|cabo usb|power bank|pomodoro|timer|temporizador|escrivaninha|cadeira de escritorio|cadeira ergonomica|parafusadeira|furadeira|ferramenta|chave de fenda|ps5|playstation 5|dualsense|controle sem fio|livro|concurso|estudo|calculadora)\b/i
+      categoria: "Autocuidado & Estilo",
+      regex: /\b(perfume|colonia|edp|edt|gloss|batom|blush|rimel|base facial|corretivo|shampoo|condicionador|mascara capilar|protetor solar|skincare|hidratante|serum|creme facial|blusa|calca|vestido|saia|sandalia|salto|conjunto feminino|beleza|maquiagem|secador|chapinha|modelador|eudora|siage|franciny|fran|loreal|l'oreal|natura|boticario|azzaro|yara|asad)\b/i
     },
     {
-      categoria: "Esporte & Fitness",
-      regex: /\b(whey|creatina|omega|suplemento|pre treino|halter|anilha|academia|termolar|cooler|caixa termica|camping|praia|pesca|bicicleta|bike|scooter|patinete|tenis|chuteira|chinelo|slide|bola de futebol|luva de boxe|saco de pancada|bermuda|dry fit|esporte|fitness|top academia|puma|mizuno|adidas|nike|olympikus)\b/i
+      categoria: "Tech & Games",
+      regex: /\b(iphone|samsung|galaxy|xiaomi|poco|motorola|celular|smartphone|tablet|ipad|fone|headphone|earbuds|jbl|smartwatch|redmi watch|ssd|power bank|ps5|playstation|dualsense|xbox|nintendo|razer gold|gift card|gta|console|roku|fire tv|echo dot|alexa|smart tv|camera wi-?fi|kindle)\b/i
     },
     {
-      categoria: "Infantil",
-      regex: /\b(pista de carrinhos|lava rapido|drone|lego|brinquedo|infantil|pelucia|boneco|boneca|carrinho|carrinhos|miniatura|hot wheels|triciclo|gift card|xbox|nintendo|gta|console portatil|game stick|crianca|bebe|fralda|chupeta|mamadeira|escolar infantil)\b/i
+      categoria: "Setup & Estudos",
+      regex: /\b(notebook|laptop|macbook|mouse|mousepad|deskpad|teclado|monitor|impressora|webcam|microfone|fifine|carregador|fonte \d+w|cabo usb|filtro de linha|regua de energia|pomodoro|timer|temporizador|escrivaninha|cadeira de escritorio|cadeira ergonomica|parafusadeira|furadeira|ferramenta|chave de fenda|concurso|estudo|fichario|calculadora)\b/i
     },
     {
-      categoria: "Casa & Cozinha",
-      regex: /\b(quadro decorativo|moldura|air fryer|airfryer|fritadeira|micro-ondas|microondas|grill|sanduicheira|liquidificador|cafeteira|panela|frigideira|pote hermetico|porta condimentos|queijeira|lixeira|ventilador|ar condicionado|smart tv|televisao|echo dot|alexa|camera seguranca|manta sofa|cobre leito|lencol|edredom|toalha|tapete|cortina|almofada|cozinha|sala|quarto|banheiro|decoracao|whiskas|racao|pet|gato|cachorro)\b/i
+      categoria: "Rotina & Movimento",
+      regex: /\b(whey|creatina|omega|suplemento|pre treino|halter|anilha|academia|stanley|garrafa termica|termolar|bolsa termica|lancheira|marmita|cooler|caixa termica|camping|praia|pesca|bicicleta eletrica|bike spinning|scooter|patinete|tenis|chuteira|chinelo|slide|bola de futebol|luva de boxe|saco de pancada|bermuda|dry fit|esporte|fitness|top academia|toalha gelada|puma|mizuno|adidas|nike|olympikus)\b/i
+    },
+    {
+      categoria: "Kids & Férias",
+      regex: /\b(bicicleta infantil|aro 24|aro 20|pista de carrinhos|lava rapido|drone|lego|brinquedo|infantil|pelucia|boneco|boneca|carrinho|carrinhos|miniatura|hot wheels|triciclo|crianca|bebe|fralda|chupeta|mamadeira|escolar infantil)\b/i
+    },
+    {
+      categoria: "Conforto & Lar",
+      regex: /\b(quadro decorativo|moldura|air fryer|airfryer|fritadeira|micro-ondas|microondas|grill|sanduicheira|liquidificador|cafeteira|panela|frigideira|pote hermetico|porta condimentos|queijeira|lixeira|ventilador|climatizador|umidificador|ar condicionado|manta sofa|cobre leito|lencol|edredom|toalha|tapete|cortina|almofada|cozinha|sala|quarto|banheiro|decoracao|whiskas|racao|pet|gato|cachorro)\b/i
     }
   ];
 
