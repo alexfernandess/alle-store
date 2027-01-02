@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2027-01-02T12:38:47-03:00",
-  "total_ativos_catalogo": 154,
+  "gerado_em": "2027-01-02T12:55:56-03:00",
+  "total_ativos_catalogo": 155,
   "periodo_ativo": {
     "id": "semana_tech_volta_aulas",
     "nome": "Semana Tech & Volta às Aulas",
@@ -57,7 +57,7 @@
     },
     {
       "categoria": "Tech & Games",
-      "itens_ativos": 37,
+      "itens_ativos": 38,
       "prioridade": "estavel"
     }
   ],
