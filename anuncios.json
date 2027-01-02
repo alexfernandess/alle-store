@@ -23,7 +23,7 @@
     "imagem_capa": "assets/anuncios/bike-houston-aro16/01-em-uso.webp",
     "foto_posicao": "object-top",
     "video": {
-      "url": "assets/bike-houston-aro16.mp4",
+      "url": "assets/anuncios/bike-houston-aro16/video.mp4",
       "poster": "assets/anuncios/bike-houston-aro16/01-em-uso.webp",
       "destaque": true,
       "legenda": "Vídeo real mostrando a Bicicleta Infantil Houston Aro 16 em detalhes."

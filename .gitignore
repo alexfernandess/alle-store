@@ -9,6 +9,10 @@
 .agents/
 .claude/
 
+# Área de entrada/rascunhos locais (prints crus, testes e documentos privados — NUNCA vão para produção)
+.inbox/
+tmp/
+
 # Ambiente virtual Python e caches locais
 venv/
 .venv/
