@@ -1,17 +1,7 @@
 {
-  "gerado_em": "2026-12-31T00:16:14-03:00",
-  "total_ativos_catalogo": 114,
+  "gerado_em": "2027-01-02T00:18:34-03:00",
+  "total_ativos_catalogo": 124,
   "periodo_ativo": {
-    "id": "virada_verao",
-    "nome": "Virada & Verão",
-    "foco": [
-      "Verão",
-      "Viagem",
-      "Tech & Games",
-      "Fé & Família"
-    ]
-  },
-  "proximo_periodo": {
     "id": "semana_tech_volta_aulas",
     "nome": "Semana Tech & Volta às Aulas",
     "foco": [
@@ -20,11 +10,20 @@
       "Fé & Família"
     ]
   },
+  "proximo_periodo": {
+    "id": "carnaval_verao",
+    "nome": "Carnaval & Verão",
+    "foco": [
+      "Esporte & Fitness",
+      "Beleza",
+      "Casa & Cozinha"
+    ]
+  },
   "lacunas_catalogo": [
     {
       "categoria": "Fé & Família",
-      "itens_ativos": 7,
-      "prioridade": "alta"
+      "itens_ativos": 9,
+      "prioridade": "media"
     },
     {
       "categoria": "Beleza",
@@ -43,17 +42,17 @@
     },
     {
       "categoria": "Casa & Cozinha",
-      "itens_ativos": 17,
-      "prioridade": "estavel"
-    },
-    {
-      "categoria": "Tech & Games",
-      "itens_ativos": 25,
+      "itens_ativos": 19,
       "prioridade": "estavel"
     },
     {
       "categoria": "Estudos & Ferramentas",
       "itens_ativos": 25,
+      "prioridade": "estavel"
+    },
+    {
+      "categoria": "Tech & Games",
+      "itens_ativos": 31,
       "prioridade": "estavel"
     }
   ],
@@ -129,16 +128,6 @@
       "status": "pendente_link_afiliado"
     },
     {
-      "termo": "imagem nossa senhora aparecida resina 20cm",
-      "categoria_portal": "Fé & Família",
-      "tipo": "mais_desejado",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/imagem-nossa-senhora-aparecida-resina-20cm",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=imagem%20nossa%20senhora%20aparecida%20resina%2020cm&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
       "termo": "jogo perfil grow tabuleiro familia",
       "categoria_portal": "Fé & Família",
       "tipo": "mais_comprado",
@@ -152,20 +141,20 @@
       "termo": "protetor solar corporal fps 50 neutrogena sundown",
       "categoria_portal": "Beleza",
       "tipo": "mais_comprado",
-      "sazonalidade": "ativo_agora",
+      "sazonalidade": "proxima_onda",
       "ja_existe_no_catalogo": false,
       "busca_ml": "https://lista.mercadolivre.com.br/protetor-solar-corporal-fps-50-neutrogena-sundown",
       "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=protetor%20solar%20corporal%20fps%2050%20neutrogena%20sundown&tag=alletechstore-20",
       "status": "pendente_link_afiliado"
     },
     {
-      "termo": "umidificador de ar ultrassonico 3l silencioso",
-      "categoria_portal": "Casa & Cozinha",
-      "tipo": "mais_pesquisado",
-      "sazonalidade": "ativo_agora",
+      "termo": "imagem nossa senhora aparecida resina 20cm",
+      "categoria_portal": "Fé & Família",
+      "tipo": "mais_desejado",
+      "sazonalidade": "evergreen",
       "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/umidificador-de-ar-ultrassonico-3l-silencioso",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=umidificador%20de%20ar%20ultrassonico%203l%20silencioso&tag=alletechstore-20",
+      "busca_ml": "https://lista.mercadolivre.com.br/imagem-nossa-senhora-aparecida-resina-20cm",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=imagem%20nossa%20senhora%20aparecida%20resina%2020cm&tag=alletechstore-20",
       "status": "pendente_link_afiliado"
     },
     {
@@ -199,6 +188,16 @@
       "status": "coberto"
     },
     {
+      "termo": "webcam full hd 1080p logitech c270 c920",
+      "categoria_portal": "Tech & Games",
+      "tipo": "mais_pesquisado",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/webcam-full-hd-1080p-logitech-c270-c920",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=webcam%20full%20hd%201080p%20logitech%20c270%20c920&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
       "termo": "smartwatch redmi watch 5 active",
       "categoria_portal": "Tech & Games",
       "tipo": "viral",
@@ -209,13 +208,13 @@
       "status": "coberto"
     },
     {
-      "termo": "webcam full hd 1080p logitech c270 c920",
-      "categoria_portal": "Tech & Games",
+      "termo": "umidificador de ar ultrassonico 3l silencioso",
+      "categoria_portal": "Casa & Cozinha",
       "tipo": "mais_pesquisado",
-      "sazonalidade": "proxima_onda",
+      "sazonalidade": "ativo_agora",
       "ja_existe_no_catalogo": true,
-      "busca_ml": "https://lista.mercadolivre.com.br/webcam-full-hd-1080p-logitech-c270-c920",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=webcam%20full%20hd%201080p%20logitech%20c270%20c920&tag=alletechstore-20",
+      "busca_ml": "https://lista.mercadolivre.com.br/umidificador-de-ar-ultrassonico-3l-silencioso",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=umidificador%20de%20ar%20ultrassonico%203l%20silencioso&tag=alletechstore-20",
       "status": "coberto"
     }
   ]

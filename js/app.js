@@ -4,7 +4,7 @@
 const ALLE_PRIV_CONFIG = window.ALLE_CONFIG || {};
 const ALLE_WA_CIPHER_KEY = "AlleStore#LGPD2026";
 const ALLE_WA_CIPHER_TOKEN = ALLE_PRIV_CONFIG.WHATSAPP_TOKEN || "dFlaVGpMXkVVE3x3ZQ==";
-const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/DgY3dUiEdRr1S0L4qCiPZt";
+const GRUPO_VIP_URL = ALLE_PRIV_CONFIG.GRUPO_VIP_URL || "https://chat.whatsapp.com/F3Yeyaq71xZ9J8N0dSidF8";
 const PIX_KEY = ALLE_PRIV_CONFIG.PIX_KEY || "contato@alletechstore.com.br";
 const PIX_RECEIVER = ALLE_PRIV_CONFIG.PIX_RECEIVER || "AlleStore / Alle Tech";
 const WHATSAPP_MSG_PADRAO = "Fala Alle Store! Vim pela vitrine, preciso de ajuda e não sei o que comprar!";
