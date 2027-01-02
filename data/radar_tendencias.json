@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2027-01-02T00:56:20-03:00",
-  "total_ativos_catalogo": 137,
+  "gerado_em": "2027-01-02T12:12:30-03:00",
+  "total_ativos_catalogo": 143,
   "periodo_ativo": {
     "id": "semana_tech_volta_aulas",
     "nome": "Semana Tech & Volta às Aulas",
@@ -26,23 +26,23 @@
       "prioridade": "alta"
     },
     {
-      "categoria": "Kids & Férias",
-      "itens_ativos": 10,
-      "prioridade": "media"
-    },
-    {
       "categoria": "Fé & Família",
       "itens_ativos": 11,
       "prioridade": "media"
     },
     {
+      "categoria": "Kids & Férias",
+      "itens_ativos": 11,
+      "prioridade": "media"
+    },
+    {
       "categoria": "Autocuidado & Estilo",
-      "itens_ativos": 12,
+      "itens_ativos": 13,
       "prioridade": "media"
     },
     {
       "categoria": "Conforto & Lar",
-      "itens_ativos": 17,
+      "itens_ativos": 18,
       "prioridade": "estavel"
     },
     {
@@ -52,12 +52,12 @@
     },
     {
       "categoria": "Setup & Estudos",
-      "itens_ativos": 27,
+      "itens_ativos": 29,
       "prioridade": "estavel"
     },
     {
       "categoria": "Tech & Games",
-      "itens_ativos": 36,
+      "itens_ativos": 37,
       "prioridade": "estavel"
     }
   ],
@@ -93,16 +93,6 @@
       "status": "pendente_link_afiliado"
     },
     {
-      "termo": "mochila impermeavel notebook executiva escolar",
-      "categoria_portal": "Setup & Estudos",
-      "tipo": "mais_pesquisado",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/mochila-impermeavel-notebook-executiva-escolar",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=mochila%20impermeavel%20notebook%20executiva%20escolar&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
       "termo": "caderno inteligente grande disco reposicionavel",
       "categoria_portal": "Setup & Estudos",
       "tipo": "viral",
@@ -110,16 +100,6 @@
       "ja_existe_no_catalogo": false,
       "busca_ml": "https://lista.mercadolivre.com.br/caderno-inteligente-grande-disco-reposicionavel",
       "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=caderno%20inteligente%20grande%20disco%20reposicionavel&tag=alletechstore-20",
-      "status": "pendente_link_afiliado"
-    },
-    {
-      "termo": "kit marca texto stabilo boss pastel",
-      "categoria_portal": "Setup & Estudos",
-      "tipo": "mais_comprado",
-      "sazonalidade": "ativo_agora",
-      "ja_existe_no_catalogo": false,
-      "busca_ml": "https://lista.mercadolivre.com.br/kit-marca-texto-stabilo-boss-pastel",
-      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=kit%20marca%20texto%20stabilo%20boss%20pastel&tag=alletechstore-20",
       "status": "pendente_link_afiliado"
     },
     {
@@ -210,6 +190,26 @@
       "ja_existe_no_catalogo": true,
       "busca_ml": "https://lista.mercadolivre.com.br/smartwatch-redmi-watch-5-active",
       "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=smartwatch%20redmi%20watch%205%20active&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
+      "termo": "mochila impermeavel notebook executiva escolar",
+      "categoria_portal": "Setup & Estudos",
+      "tipo": "mais_pesquisado",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/mochila-impermeavel-notebook-executiva-escolar",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=mochila%20impermeavel%20notebook%20executiva%20escolar&tag=alletechstore-20",
+      "status": "coberto"
+    },
+    {
+      "termo": "kit marca texto stabilo boss pastel",
+      "categoria_portal": "Setup & Estudos",
+      "tipo": "mais_comprado",
+      "sazonalidade": "ativo_agora",
+      "ja_existe_no_catalogo": true,
+      "busca_ml": "https://lista.mercadolivre.com.br/kit-marca-texto-stabilo-boss-pastel",
+      "busca_amazon_afiliado": "https://www.amazon.com.br/s?k=kit%20marca%20texto%20stabilo%20boss%20pastel&tag=alletechstore-20",
       "status": "coberto"
     },
     {
